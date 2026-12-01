@@ -3,6 +3,7 @@ import { useFocusEngine } from "@/hooks/useFocusEngine";
 import { useAppStore } from "@/store/useAppStore";
 import { useCallback, useMemo, useState } from "react";
 import { Vibration } from "react-native";
+import i18n from "@/i18n";
 
 export function useBlocklistController() {
     const engine = useFocusEngine();
@@ -36,9 +37,9 @@ export function useBlocklistController() {
         engine.toggleApp(packageName);
 
         if (isCurrentlySelected) {
-            showToast("App removed from block list")
+            showToast(i18n.t("apps.toasts.removed"))
         } else {
-            showToast("App added to block list")
+            showToast(i18n.t("apps.toasts.added"))
         }
     }, [engine.isSessionActive, engine.selectedApps, showToast, engine.toggleApp]);
 

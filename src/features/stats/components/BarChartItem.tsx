@@ -3,6 +3,7 @@ import * as Haptics from "expo-haptics";
 import { memo, useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
+import { useTranslation } from "react-i18next";
 
 export const BarChartItem = memo(function BarChartItem({
     day,
@@ -21,6 +22,7 @@ export const BarChartItem = memo(function BarChartItem({
     primaryColor: string;
     onPress?: () => void;
 }) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const heightAnim = useSharedValue(0);
 
@@ -52,8 +54,8 @@ export const BarChartItem = memo(function BarChartItem({
             disabled={!onPress}
             className="items-center flex-1 mx-0.5 active:opacity-60"
             accessibilityRole="button"
-            accessibilityLabel={`${day}: ${minutes} minutes of focus`}
-            accessibilityHint="Tap to view details for this day"
+            accessibilityLabel={t("progress.weekly.barA11yLabel", { day, minutes })}
+            accessibilityHint={t("progress.weekly.barA11yHint")}
         >
             <View className="h-5 items-center justify-center mb-2">
                 {minutes > 0 ? (
@@ -61,7 +63,9 @@ export const BarChartItem = memo(function BarChartItem({
                         className="text-[11px] font-bold text-textSecondary"
                         numberOfLines={1}
                     >
-                        {minutes >= 60 ? `${Math.floor(minutes / 60)}h` : `${minutes}m`}
+                        {minutes >= 60
+                            ? t("common.time.hoursShort", { hours: Math.floor(minutes / 60) })
+                            : t("common.time.minutesShort", { minutes })}
                     </Text>
                 ) : null}
             </View>

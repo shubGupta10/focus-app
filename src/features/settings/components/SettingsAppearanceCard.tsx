@@ -3,8 +3,10 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import * as Haptics from "expo-haptics";
 import { Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 export function SettingsAppearanceCard() {
+    const { t } = useTranslation();
     const {
         themeMode,
         setThemeMode,
@@ -22,7 +24,7 @@ export function SettingsAppearanceCard() {
     return (
         <View className="px-6 mt-6 mb-6">
             <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                Appearance
+                {t("settings.appearance.section")}
             </Text>
 
             <View
@@ -36,9 +38,9 @@ export function SettingsAppearanceCard() {
                 }}
             >
                 <View className="mb-4">
-                    <Text className="text-text font-bold text-[16px] mb-1">Theme</Text>
+                    <Text className="text-text font-bold text-[16px] mb-1">{t("settings.appearance.title")}</Text>
                     <Text className="text-textSecondary text-sm leading-5">
-                        Choose how Lockout looks.
+                        {t("settings.appearance.description")}
                     </Text>
                 </View>
 
@@ -48,7 +50,7 @@ export function SettingsAppearanceCard() {
                         const iconName =
                             mode === "system" ? "settings-outline" :
                                 mode === "light" ? "sunny-outline" : "moon-outline";
-                        const label = mode.charAt(0).toUpperCase() + mode.slice(1);
+                        const label = t(`settings.appearance.modes.${mode}`);
 
                         return (
                             <Pressable
@@ -82,19 +84,19 @@ export function SettingsAppearanceCard() {
                         }`}
                     accessibilityRole="switch"
                     accessibilityState={{ checked: useDynamicTheme, disabled: !isDynamicColorSupported }}
-                    accessibilityLabel="Toggle Dynamic Colors (Material You)"
+                    accessibilityLabel={t("settings.appearance.dynamicColorsA11y")}
                     disabled={!isDynamicColorSupported}
                 >
                     <View className="flex-1 pr-4">
                         <View className="flex-row items-center gap-2 mb-1">
                             <Text className="text-text font-bold text-[16px]">
-                                Dynamic Colors
+                                {t("settings.appearance.dynamicColorsTitle")}
                             </Text>
                         </View>
                         <Text className="text-textSecondary text-sm leading-5">
                             {isDynamicColorSupported
-                                ? "Match app colors with your phone's active wallpaper & palette."
-                                : "Requires Android 12 or newer."}
+                                ? t("settings.appearance.dynamicColorsSupported")
+                                : t("settings.appearance.dynamicColorsUnsupported")}
                         </Text>
                     </View>
                     <Material3Switch

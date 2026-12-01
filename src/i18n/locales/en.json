@@ -1,0 +1,792 @@
+{
+    "tabs": {
+        "home": "Home",
+        "routines": "Routines",
+        "apps": "Apps",
+        "progress": "Progress",
+        "a11y": {
+            "home": "Home tab",
+            "routines": "Routines tab",
+            "apps": "Apps tab",
+            "progress": "Progress tab"
+        }
+    },
+    "common": {
+        "appName": "Lockout",
+        "actions": {
+            "goBack": "Go back",
+            "close": "Close",
+            "closeModal": "Close modal",
+            "cancel": "Cancel",
+            "save": "Save",
+            "delete": "Delete",
+            "done": "Done",
+            "continue": "Continue",
+            "dismiss": "Dismiss",
+            "gotIt": "Got it",
+            "skip": "Skip",
+            "tryAgain": "Try Again",
+            "openSettings": "Open Settings",
+            "restore": "Restore",
+            "clearAll": "Clear All"
+        },
+        "alerts": {
+            "error": "Error",
+            "success": "Success",
+            "done": "Done"
+        },
+        "time": {
+            "justNow": "Just now",
+            "minutesAgo": "{{count}}m ago",
+            "hoursAgo": "{{count}}h ago",
+            "daysAgo": "{{count}}d ago",
+            "hoursShort": "{{hours}}h",
+            "minutesShort": "{{minutes}}m",
+            "hoursMinutesShort": "{{hours}}h {{minutes}}m",
+            "lessThanOneMin": "< 1 min",
+            "lessThanOneMinDay": "< 1m a day",
+            "minutesPerDay": "{{minutes}}m a day",
+            "hourUnit": "h",
+            "minuteUnit": "m",
+            "minuteShort": "{{count}}m",
+            "minutes": "{{count}} minutes",
+            "day_one": "day",
+            "day_other": "days",
+            "renewsToday": "Renews today",
+            "renewsTomorrow": "Renews tomorrow",
+            "renewsInDays": "Renews in {{count}} days",
+            "renewsMonday": "Renews Monday",
+            "am": "AM",
+            "pm": "PM"
+        },
+        "days": {
+            "short": {
+                "mo": "Mo",
+                "tu": "Tu",
+                "we": "We",
+                "th": "Th",
+                "fr": "Fr",
+                "sa": "Sa",
+                "su": "Su"
+            },
+            "medium": {
+                "1": "Mon",
+                "2": "Tue",
+                "3": "Wed",
+                "4": "Thu",
+                "5": "Fri",
+                "6": "Sat",
+                "7": "Sun"
+            },
+            "everyDay": "Every day",
+            "weekdays": "Weekdays",
+            "weekends": "Weekends",
+            "noDays": "No days",
+            "activeState": "active",
+            "inactiveState": "inactive"
+        },
+        "a11y": {
+            "moreInfo": "More information about {{title}}",
+            "dismissSheet": "Dismiss sheet"
+        },
+        "errorBoundary": {
+            "title": "Something went wrong.",
+            "tryAgain": "Try Again"
+        }
+    },
+    "permissions": {
+        "modalTitle": "Permissions Required",
+        "modalDescription": "Lockout needs a few permissions to block distractions and keep the timer running smoothly.",
+        "closeA11y": "Close permissions modal",
+        "doneA11y": "Done and return",
+        "statusGranted": "✓ Granted",
+        "statusSetup": "→ Setup",
+        "alreadyGrantedHint": "Already granted",
+        "items": {
+            "usage": {
+                "label": "1. Usage Access",
+                "description": "To know when you open a distracting app",
+                "a11yLabel": "Usage Access permission",
+                "a11yHint": "Opens system settings to grant usage access"
+            },
+            "overlay": {
+                "label": "2. Display Over Apps",
+                "description": "To show the block screen over apps",
+                "a11yLabel": "Display Over Apps permission",
+                "a11yHint": "Opens system settings to grant overlay permission"
+            },
+            "battery": {
+                "label": "3. Ignore Battery",
+                "description": "To keep background blocking alive",
+                "a11yLabel": "Ignore Battery Optimization permission",
+                "a11yHint": "Opens system settings to disable battery optimization"
+            },
+            "notifications": {
+                "label": "4. Notifications",
+                "description": "To alert you when a session ends",
+                "a11yLabel": "Notifications permission",
+                "a11yHint": "Prompts to allow notifications"
+            }
+        },
+        "notificationBgAlert": "Notification permission is required to keep the Focus session running in the background."
+    },
+    "home": {
+        "greetings": {
+            "morning": "Good morning",
+            "afternoon": "Good afternoon",
+            "evening": "Good evening"
+        },
+        "header": {
+            "openNotifications": "Open Notifications",
+            "openShop": "Shop, balance {{balance}} coins",
+            "openSettings": "Open Settings"
+        },
+        "setup": {
+            "chooseAppsStep": "1. Choose apps to guard",
+            "enablePermissionsStep": "2. Enable permissions",
+            "tapToChooseApps": "Tap to choose apps",
+            "tapToGrantPermissions": "Tap to grant permissions"
+        },
+        "stats": {
+            "focusedToday": "focused today",
+            "session_one": "session",
+            "session_other": "sessions"
+        },
+        "blockedPill": {
+            "count_one": "{{count}} app blocked",
+            "count_other": "{{count}} apps blocked"
+        },
+        "orb": {
+            "startLabel": "Start focus session",
+            "startHint": "Double tap to configure and begin a focus session",
+            "activeLabel": "Active focus session. {{timeLeft}} remaining. Press and hold to stop.",
+            "holdingToEnd": "HOLDING TO END...",
+            "noSkipsLeft": "NO SKIPS LEFT",
+            "holdToSkip": "HOLD TO SKIP",
+            "holdToEnd": "HOLD TO END",
+            "active": "Active",
+            "remaining": "Remaining"
+        },
+        "session": {
+            "strictModeBadge": "Strict Mode",
+            "takingABreak": "Taking a Break",
+            "takeABreak": "Take a Break",
+            "blockedAppsCount_one": "{{count}} App Blocked",
+            "blockedAppsCount_other": "{{count}} Apps Blocked",
+            "noAppsBlocked": "No Apps Blocked",
+            "titleLockedIn": "Locked In",
+            "titleFlowState": "Flow State",
+            "titleFocusSession": "Focus Session",
+            "subtitleBreak": "Guarded apps temporarily unlocked",
+            "subtitleFlow": "Stay in the zone",
+            "subtitleTimed": "Stay on track",
+            "coinsEarned_one": "+{{count}} coin earned",
+            "coinsEarned_other": "+{{count}} coins earned",
+            "lockedHint": "Session locked · Unlocks at 00:00",
+            "emergencySkipHint_one": "{{count}} emergency skip left · Hold timer to skip",
+            "emergencySkipHint_other": "{{count}} emergency skips left · Hold timer to skip",
+            "holdToEndHint": "Press and hold timer to end session",
+            "strictActiveAlertTitle": "Strict Mode Active",
+            "strictActiveAlertBody": "This session is locked in Strict Mode and you have 0 emergency skips left this week ({{resetCountdown}}). It will unlock when the timer finishes.",
+            "errorStarting": "Error Starting: {{message}}",
+            "errorStopping": "Error stopping: {{message}}"
+        },
+        "timerModal": {
+            "title": "Start a Session",
+            "infoTitle": "Focus Modes",
+            "infoDescription": "- Stopwatch\nA free-flowing timer that counts up. This is great when you want to focus, but aren't sure how long it will take. You can stop it whenever you're done.\n\n- Timed Focus\nYou pick a specific amount of time (like 25 minutes) and the timer counts down. Perfect if you want to commit to a solid block of work.\n\n- Strict Mode (Timed Only)\nIf you turn this on, your phone will be completely locked down until the time is up. You get exactly 1 Emergency Skip just in case, but if you don't use it and successfully finish, you earn 1.5x bonus coins!",
+            "noTimerSection": "No Timer",
+            "stopwatchTitle": "Stopwatch Mode",
+            "stopwatchSubtitle": "Counts up until you stop",
+            "stopwatchA11y": "Select stopwatch mode — counts up until you stop",
+            "timedFocusSection": "Timed Focus",
+            "strictModeTitle": "Strict Mode",
+            "strictBonusBadge": "1.5x Coins",
+            "strictRequiresTimed": "Requires a timed session",
+            "strictCannotEndEarly": "Timer cannot be ended early",
+            "skipAvailable": "1 Emergency Skip Available ({{resetCountdown}})",
+            "noSkipsLeft": "0 Skips left ({{resetCountdown}}) · Full lockout",
+            "startStopwatch": "Start Stopwatch Session",
+            "startStopwatchA11y": "Start stopwatch focus session",
+            "startTimed": "Start {{minutes}}m Session",
+            "startStrictTimed": "Start {{minutes}}m Strict Session",
+            "startTimedA11y": "Start {{minutes}} minute focus session"
+        },
+        "breakModal": {
+            "title": "Take a Break",
+            "description": "Guarded apps will be temporarily unlocked. Your break time is added to your target so you still complete your full focus goal.",
+            "durationLabel": "Break Duration",
+            "startButton": "Start {{minutes}} Min Break"
+        },
+        "blockedAppsModal": {
+            "title": "Blocked Apps",
+            "strictSubtitle": "Strict Mode · Locked until 00:00",
+            "activeSubtitle": "Active Session · Cannot unblock while running",
+            "empty": "No apps are currently blocked",
+            "badge": "Blocked",
+            "backButton": "Back to Focus"
+        },
+        "endSessionModal": {
+            "strictTitle": "Use Emergency Skip?",
+            "normalTitle": "End Session",
+            "strictBody": "This will consume your ONLY emergency skip this week ({{resetCountdown}}). Any future strict sessions this week cannot be ended early.",
+            "normalBody": "Your focus session will end early and you won't earn the completion reward for this session.",
+            "keepFocusing": "Keep focusing",
+            "endSession": "End session",
+            "useEmergencySkip": "Use Emergency Skip",
+            "emergencySkipCountdown": "Emergency Skip ({{seconds}}s)"
+        },
+        "resultModal": {
+            "completedTitle": "Session Complete",
+            "canceledTitle": "Session Ended",
+            "completedBody_one": "You stayed locked in for {{count}} minute. Great work!",
+            "completedBody_other": "You stayed locked in for {{count}} minutes. Great work!",
+            "canceledBody_one": "You focused for {{count}} minute. Every minute counts!",
+            "canceledBody_other": "You focused for {{count}} minutes. Every minute counts!",
+            "rewardEarned": "Reward Earned",
+            "strictBonus": "Includes 1.5x Strict Bonus",
+            "continue": "CONTINUE",
+            "dismiss": "DISMISS"
+        },
+        "whatsNewModal": {
+            "releaseNotes": "RELEASE NOTES · v{{version}}"
+        },
+        "feedbackMilestoneModal": {
+            "title": "How's Lockout going?",
+            "body": "You've finished {{count}} sessions. Tell us what's working and what isn't.",
+            "notNow": "Not now",
+            "giveFeedback": "Give feedback"
+        }
+    },
+    "routines": {
+        "title": "Routines",
+        "infoTitle": "How Routines Work",
+        "infoDescription": "Routines are schedules you create so you do not have to start timers yourself.\n\nFor example, you can set a routine for 'Work' from 9 AM to 5 PM. When the time comes, the app will automatically lock your distracting apps for you so you can focus.",
+        "subtitleEmpty": "Automated schedules",
+        "subtitleCount": "{{active}} of {{total}} active",
+        "lockedStrict": "Routines are locked during a strict session",
+        "lockedActiveSession": "End your current session to modify routines",
+        "yourSchedules": "Your Schedules",
+        "createFabA11y": "Create new routine",
+        "card": {
+            "a11y": "Routine {{name}}",
+            "strictBadge": "Strict",
+            "deleteA11y": "Delete routine"
+        },
+        "empty": {
+            "title": "Automate Your Schedule",
+            "description": "Recurring focus blocks start automatically and guard your selected apps on cue.",
+            "createButton": "Create Routine",
+            "createA11y": "Create Custom Routine",
+            "suggestedTemplates": "Suggested Templates",
+            "useTemplateA11y": "Use template {{name}}",
+            "useButton": "Use",
+            "templates": {
+                "workday": "Workday Focus",
+                "bedtime": "Bedtime Wind-down"
+            }
+        },
+        "editor": {
+            "editTitle": "Edit Routine",
+            "newTitle": "New Routine",
+            "closeA11y": "Close routine editor",
+            "saveA11y": "Save routine",
+            "nameLabel": "Routine Name",
+            "namePlaceholder": "e.g. Workday Focus",
+            "presets": {
+                "workday": "Workday Focus",
+                "study": "Deep Study",
+                "evening": "Evening Wind-down"
+            },
+            "setPresetA11y": "Set preset name to {{preset}}",
+            "timeWindow": "Time Window",
+            "durationLabel": "{{duration}} duration",
+            "starts": "Starts",
+            "ends": "Ends",
+            "selectStartA11y": "Select start time",
+            "selectEndA11y": "Select end time",
+            "activeDays": "Active Days",
+            "strictTitle": "Strict Mode",
+            "strictBadge": "1.5x Coins",
+            "strictDescription": "Requires weekly emergency skip to end early. System settings and app stores will be guarded.",
+            "appsToBlock": "Apps to Block",
+            "customAppsSelected_one": "{{count}} Custom App Selected",
+            "customAppsSelected_other": "{{count}} Custom Apps Selected",
+            "usingGlobalBlocklist": "Using Global Blocklist",
+            "errors": {
+                "missingName": "Please enter a routine name.",
+                "sameTime": "Start time and end time cannot be the same.",
+                "noDays": "Please select at least one active day."
+            }
+        },
+        "appSelection": {
+            "title": "Select Apps",
+            "closeA11y": "Close app selection",
+            "saveA11y": "Save app selections",
+            "selectedCount_one": "{{count}} app selected to be blocked.",
+            "selectedCount_other": "{{count}} apps selected to be blocked."
+        },
+        "alerts": {
+            "exactAlarmTitle": "Exact Alarms Required",
+            "exactAlarmBody": "To start your sessions automatically at the exact time you schedule them, Lockout needs the Alarms & Reminders permission.",
+            "deleteTitle": "Delete Routine",
+            "deleteBody": "Are you sure you want to delete \"{{name}}\"?"
+        },
+        "toasts": {
+            "updated": "\"{{name}}\" updated",
+            "created": "\"{{name}}\" routine created",
+            "deleted": "{{name}} routine deleted"
+        }
+    },
+    "apps": {
+        "title": "Global Blocklist",
+        "infoTitle": "What is the Block List?",
+        "infoDescription": "This is where you choose which apps distract you the most.\n\nAny app you select here will be completely locked while your timer is running. If you try to open one of these apps, we will immediately close it and send you back here.",
+        "banners": {
+            "lockedStrict": "Block list is locked during a strict session.",
+            "lockedActive": "End your current session to modify the block list."
+        },
+        "search": {
+            "placeholder": "Search apps...",
+            "clearA11y": "Clear search text",
+            "allFilter": "All ({{count}})",
+            "allFilterA11y": "Show all apps",
+            "blockedFilter": "Blocked ({{count}})",
+            "blockedFilterA11y": "Show guarded apps only"
+        },
+        "list": {
+            "loading": "Loading installed apps...",
+            "emptySearchTitle": "No apps found",
+            "emptySearchBody": "No results matching \"{{query}}\"",
+            "emptyBlockedTitle": "Block List is Empty",
+            "emptyBlockedBody": "You haven't blocked any apps yet. Switch to 'All' to select apps that distract you most.",
+            "noAppsDetected": "No installed apps detected",
+            "clearSearch": "Clear Search",
+            "clearSearchA11y": "Clear search and show all apps",
+            "itemSelectedA11y": "selected to block",
+            "itemNotBlockedA11y": "not blocked",
+            "itemHintA11y": "Double tap to toggle blocking"
+        },
+        "toasts": {
+            "removed": "App removed from block list",
+            "added": "App added to block list"
+        }
+    },
+    "progress": {
+        "title": "Progress",
+        "focusedToday": "Focused Today",
+        "coinsInfo": {
+            "title": "How Coins Work",
+            "description": "You earn 1 coin for every minute of deep focus. Spend your coins in the Shop to unlock new animations and features!"
+        },
+        "todaySummary": "from {{count}} {{sessionLabel}} today",
+        "session_one": "session",
+        "session_other": "sessions",
+        "noFocusToday": "No focus logged yet today",
+        "metrics": {
+            "coinBalance": "coin balance",
+            "dayStreak": "day streak",
+            "bestStreak": "best streak",
+            "day_one": "day",
+            "day_other": "days"
+        },
+        "weekly": {
+            "title": "Weekly Rhythm",
+            "prevWeekA11y": "Previous week",
+            "nextWeekA11y": "Next week",
+            "dateRange": "{{start}} to {{end}}",
+            "totalPrefix": "total, about {{avg}}",
+            "barA11yLabel": "{{day}}: {{minutes}} minutes of focus",
+            "barA11yHint": "Tap to view details for this day"
+        },
+        "interceptions": {
+            "title": "Most Blocked Today",
+            "count_one": "{{count}} block",
+            "count_other": "{{count}} blocks",
+            "appBlockedCount": "{{count}} blocked",
+            "emptyTitle": "No Distractions Blocked",
+            "emptySubtitle": "Zero interruptions recorded today."
+        },
+        "streakCard": {
+            "dayStreak": "Day Streak",
+            "best": "Best: {{count}}",
+            "appsBlocked": "Apps Blocked",
+            "thisWeek": "This week"
+        },
+        "allTime": {
+            "title": "All-Time Stats",
+            "totalFocus": "Total Focus",
+            "sessions": "Sessions",
+            "coins": "Coins"
+        },
+        "dayDetails": {
+            "prevDayA11y": "Previous day",
+            "nextDayA11y": "Next day",
+            "focused": "Focused",
+            "coinsEarned": "Coins Earned",
+            "focusTimeline": "Focus Timeline",
+            "timelineMarkers": {
+                "midnight": "12 AM",
+                "sixAm": "6 AM",
+                "noon": "12 PM",
+                "sixPm": "6 PM"
+            },
+            "timeRangeSamePeriod": "{{start}} to {{end}} {{period}}",
+            "timeRangeDiffPeriod": "{{start}} {{startPeriod}} to {{end}} {{endPeriod}}",
+            "sessionDurationMin": "{{minutes}} min session",
+            "coinsDelta": "+{{count}} coins",
+            "strictBadge": "Strict",
+            "noSessionsTitle": "No Focus Sessions",
+            "noSessionsBody": "No sessions were recorded on this day.",
+            "distractionsBlocked": "Distractions Blocked",
+            "appBlockedCount": "{{count}} blocked",
+            "noDistractionsTitle": "No Distractions Blocked",
+            "noDistractionsBody": "No apps were intercepted during focus on this day."
+        }
+    },
+    "settings": {
+        "title": "Settings",
+        "goBackHomeA11y": "Go back to Home",
+        "appearance": {
+            "section": "Appearance",
+            "title": "Theme",
+            "description": "Choose how Lockout looks.",
+            "modes": {
+                "system": "System",
+                "light": "Light",
+                "dark": "Dark"
+            },
+            "dynamicColorsTitle": "Dynamic Colors",
+            "dynamicColorsA11y": "Toggle Dynamic Colors (Material You)",
+            "dynamicColorsSupported": "Match app colors with your phone's active wallpaper & palette.",
+            "dynamicColorsUnsupported": "Requires Android 12 or newer."
+        },
+        "language": {
+            "section": "Language",
+            "title": "App language",
+            "description": "Choose the language Lockout uses.",
+            "modalSubtitle": "Changes apply right away.",
+            "systemDefault": "System default",
+            "systemDescription": "Use your phone language ({{language}})",
+            "missingLanguage": "Missing your language? Tell us"
+        },
+        "session": {
+            "section": "Session Preferences",
+            "defaultTimerTitle": "Default Timer",
+            "defaultTimerDescription": "Pre-selected duration when starting a new session.",
+            "defaultTimerValue": "{{minutes}} min",
+            "defaultTimerA11y": "Default Timer: {{minutes}} minutes. Tap to change.",
+            "modal": {
+                "title": "Default Duration",
+                "selectDefault": "Select Default",
+                "saveButton": "Set as Default"
+            }
+        },
+        "notifications": {
+            "section": "Notification & Sounds",
+            "hapticsTitle": "Haptic Feedback",
+            "hapticsDescription": "Feel gentle vibrations when starting, stopping, or pausing sessions.",
+            "hapticsA11y": "Toggle Haptic Feedback",
+            "silenceTitle": "Silence Blocked App Notifications",
+            "silenceDescription": "Automatically dismiss notifications from blocked apps while a focus session is active.",
+            "silenceA11y": "Toggle Silence Blocked App Notifications",
+            "accessRequiredTitle": "Notification Access Required",
+            "accessRequiredBody": "To silence incoming notifications from blocked apps during a focus session, Lockout requires Notification Access.\n\nLockout only dismisses notifications from apps in your active session blocklist."
+        },
+        "device": {
+            "section": "Device",
+            "permissionsTitle": "System Permissions",
+            "allActive": "All Active",
+            "setupNeeded": "Setup Needed",
+            "permissionsDescription": "Required for foreground app detection, blocking overlays, background tracking, and notifications.",
+            "reviewButton": "Review Permissions",
+            "grantButton": "Grant Permissions"
+        },
+        "guides": {
+            "section": "Guides",
+            "onboardingTitle": "Onboarding Guide",
+            "onboardingDescription": "Review how Lockout works and learn about intentional focus.",
+            "revisitButton": "Revisit Guide"
+        },
+        "dataManagement": {
+            "section": "Data Management",
+            "backupAndRestore": "Backup and Restore",
+            "backupAndRestoreA11y": "Open Backup and Restore",
+            "pageTitle": "Data Management",
+            "pageDescription": "Create your backup and restore if you decided to uninstall the app.",
+            "createTitle": "Create Backup",
+            "creatingTitle": "Creating Backup...",
+            "createDescription": "Export your routines, blocked apps, focus history, and stats into a backup.",
+            "restoreTitle": "Restore Backup",
+            "restoringTitle": "Restoring...",
+            "restoreDescription": "Import and restore your routines, stats, and blocklist from a backup.",
+            "alerts": {
+                "backupSavedTitle": "Backup Saved",
+                "backupSavedBody": "Your backup file \"{{fileName}}\" was successfully saved to {{folder}}",
+                "selectedFolderFallback": "your selected folder",
+                "backupFailedTitle": "Backup Failed",
+                "backupFailedFallback": "An error occurred while creating the backup.",
+                "restoreSuccessTitle": "Success",
+                "restoreSuccessBody": "Your backup has been restored successfully!",
+                "restoreFailedTitle": "Restore Failed",
+                "restoreFailedFallback": "Failed to restore data from backup.",
+                "invalidFileTitle": "Invalid File",
+                "invalidFileBody": "The selected file is not a valid JSON document.",
+                "invalidBackupTitle": "Invalid Backup",
+                "invalidBackupBody": "This file is not a valid Lockout backup file.",
+                "confirmRestoreTitle": "Restore Backup",
+                "confirmRestoreBody": "Backup Date: {{date}}\n\nRestoring will replace your current routines, stats, and blocklist with the data in this backup. Do you want to continue?",
+                "unknownDate": "Unknown date",
+                "readErrorFallback": "Failed to read the backup file."
+            }
+        },
+        "dangerZone": {
+            "section": "Danger Zone",
+            "resetTitle": "Reset All Data",
+            "resetDescription": "Delete all sessions, stats, coins, and cached data. This action cannot be undone.",
+            "deleteButton": "Delete Data",
+            "deleteA11y": "Delete all data",
+            "confirmTitle": "Reset All Data",
+            "confirmBody": "This will permanently delete all sessions, stats, coins, and cached data. This cannot be undone.",
+            "confirmButton": "Reset Everything",
+            "resetDoneBody": "All data has been reset."
+        },
+        "about": {
+            "section": "About & Support",
+            "appUpdates": "App Updates",
+            "sendFeedback": "Send Feedback",
+            "contactSupport": "Contact Support",
+            "privacyPolicy": "Privacy Policy",
+            "transparency": "Transparency",
+            "website": "Website",
+            "analyticsTitle": "Anonymous Usage Data",
+            "analyticsDescription": "Share stats to help improve Lockout. No personal info.",
+            "versionLabel": "Lockout v{{version}}"
+        }
+    },
+    "updates": {
+        "title": "App Updates",
+        "installedVersion": "Installed Version",
+        "description": "Keep your app running smoothly with the latest features, improvements, and fixes.",
+        "quickUpdate": "Quick Update",
+        "checking": "Checking for updates...",
+        "updateReady": "Update Ready",
+        "quickUpdateDescription": "Applies the latest interface improvements and fixes instantly without reinstalling.",
+        "fullRelease": "Full App Release",
+        "findingRelease": "Finding latest release...",
+        "updateAvailable": "Update Available {{tag}}",
+        "fullReleaseDescription": "Download the newest standalone release directly from GitHub with all core system upgrades.",
+        "alerts": {
+            "devModeTitle": "Development Mode",
+            "devModeBody": "OTA Updates are not available in development builds.",
+            "otaUnavailableTitle": "OTA Unavailable",
+            "otaUnavailableBody": "Quick updates are not enabled for this build.",
+            "downloadedTitle": "Update Downloaded",
+            "downloadedBody": "A new version of the app has been downloaded. Restart the app to apply the changes.",
+            "restartLater": "Restart Later",
+            "restartNow": "Restart Now",
+            "upToDateTitle": "Up to Date",
+            "upToDateBody": "You are already running the latest version.",
+            "upToDateVersionBody": "You already have the latest version installed (v{{version}}).",
+            "checkFailedTitle": "Check Failed",
+            "checkFailedBody": "Could not check for OTA updates right now. Please check your internet connection."
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "clearAllA11y": "Clear all notifications",
+        "emptyTitle": "All caught up",
+        "emptySubtitle": "No notifications right now.",
+        "sections": {
+            "today": "Today",
+            "yesterday": "Yesterday",
+            "earlier": "Earlier"
+        },
+        "clearDialog": {
+            "title": "Clear Notifications",
+            "body": "Are you sure you want to clear all notifications?"
+        },
+        "generated": {
+            "sessionStrictTitle": "Strict session completed",
+            "sessionNormalTitle": "Session completed",
+            "sessionDescription_one": "You focused for {{minutes}} min and earned +{{coins}} coins.",
+            "sessionDescription_other": "You focused for {{minutes}} mins and earned +{{coins}} coins.",
+            "defenseTitle_one": "{{count}} app open blocked",
+            "defenseTitle_other": "{{count}} app opens blocked",
+            "defenseDescription_one": "Lockout blocked {{count}} attempt to open distracting apps during your session.",
+            "defenseDescription_other": "Lockout blocked {{count}} attempts to open distracting apps during your session.",
+            "updatedTitle": "Updated to v{{version}}",
+            "updatedDescription": "You're all set on version {{version}} with the latest improvements.",
+            "fullUpdateTitle": "Full update available (v{{version}})",
+            "fullUpdateFallbackDesc": "A new update is ready for you with fixes and improvements.",
+            "viewUpdate": "View update"
+        }
+    },
+    "feedback": {
+        "title": "Feedback",
+        "categories": {
+            "feedback": "Feedback",
+            "feature": "Idea",
+            "bug": "Bug"
+        },
+        "prompts": {
+            "bug": "What happened?",
+            "feature": "What's your idea?",
+            "feedback": "What's on your mind?"
+        },
+        "messagePlaceholder": "Write your thoughts...",
+        "emailTitle": "Email",
+        "optional": "Optional",
+        "emailPlaceholder": "name@example.com",
+        "emailHelper": "Only used if we need to reply to you.",
+        "includeDeviceInfo": "Include device info",
+        "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
+        "submitButton": "Send Feedback",
+        "success": {
+            "title": "Feedback Received",
+            "body": "Thank you for helping us improve Lockout. We review every note directly.",
+            "done": "Done"
+        },
+        "errors": {
+            "tooShort": "Please enter at least 5 characters",
+            "submitFailed": "Failed to submit feedback",
+            "networkError": "Could not submit. Please check your internet connection."
+        }
+    },
+    "onboarding": {
+        "skipA11y": "Skip onboarding",
+        "step1": {
+            "title": "Welcome to Lockout",
+            "subtitle": "Put up a wall between you and your distractions so you can stay locked into what matters.",
+            "feature1Title": "Timed Focus & Strict Mode",
+            "feature1Body": "Set a quick countdown or free-flow stopwatch. Turn on Strict Mode when you need zero loopholes.",
+            "feature2Title": "Instant App Shield",
+            "feature2Body": "The moment you habitually open a distracting app, Lockout steps in and sends you back to focus.",
+            "feature3Title": "100% Offline & Private",
+            "feature3Body": "No sign-up, no ads, and no tracking. Your focus history and guarded apps stay private on your phone.",
+            "cta": "Get Started"
+        },
+        "step2": {
+            "title": "Guard Distractions",
+            "subtitle": "Select the apps that pull you away during work or study. You can change these anytime.",
+            "searchPlaceholder": "Search apps...",
+            "installedAppsLabel": "Installed Applications",
+            "selectedCount": "{{count}} selected",
+            "continueButton": "Continue",
+            "continueA11y": "Continue to permissions"
+        },
+        "step3": {
+            "title": "Enable Lockout Protection",
+            "subtitle": "Android requires these system capabilities so Lockout can detect distractions and present the blocking guard.",
+            "analyticsTitle": "Anonymous Usage Data",
+            "analyticsBody": "Share anonymous stats like session completions to help make the app better. Zero personal data is collected.",
+            "startFocusing": "Start Focusing",
+            "completeSetup": "Complete Setup",
+            "finishA11y": "Finish and Start Focusing"
+        }
+    },
+    "shop": {
+        "tabs": {
+            "animations": "Animation Styles",
+            "themes": "Colors"
+        },
+        "hero": {
+            "coinBalanceA11y": "Coin balance: {{coins}}"
+        },
+        "status": {
+            "equipped": "Equipped",
+            "owned": "Owned",
+            "coinsA11y": "{{cost}} coins",
+            "lockedA11y": "Locked, costs {{cost}} coins"
+        },
+        "actionBar": {
+            "remainingCoins": "You will have {{count}} coins left",
+            "itemCost": "{{name}} costs {{cost}} coins",
+            "equipped": "Equipped",
+            "equip": "Equip",
+            "equipA11y": "Equip {{name}}",
+            "buyFor": "Buy for {{cost}}",
+            "buyA11y": "Buy {{name}} for {{cost}} coins",
+            "needMoreCoins": "Need {{count}} more coins",
+            "unlockTheme": "Unlock Theme"
+        },
+        "alerts": {
+            "notEnoughCoinsTitle": "Not enough coins",
+            "notEnoughCoinsBody": "You need {{count}} more coins to unlock {{name}}",
+            "unlockTitle": "Unlock Theme",
+            "unlockBody": "Buy {{name}} for {{cost}} coins?",
+            "unlockButton": "Unlock",
+            "transactionFailed": "Transaction failed, Please try again",
+            "secretAlreadyClaimedTitle": "Secret Bonus",
+            "secretAlreadyClaimed": "Secret bonus already claimed!",
+            "secretUnlockedTitle": "Secret Unlocked",
+            "secretAdded": "10,000 Coins Added!"
+        },
+        "items": {
+            "theme_default": {
+                "name": "Classic Blue",
+                "description": "The original Lockout blue aesthetic."
+            },
+            "theme_ocean": {
+                "name": "Deep Ocean",
+                "description": "A serene, deep blue gradient for intense focus"
+            },
+            "theme_forest": {
+                "name": "Forest Zen",
+                "description": "Earthy green tones to ground your mind."
+            },
+            "theme_sunset": {
+                "name": "Golden Sunset",
+                "description": "Warm, energetic colors for productive evenings."
+            },
+            "theme_crimson": {
+                "name": "Crimson Focus",
+                "description": "An intense, high-energy crimson for deep work."
+            },
+            "theme_monochrome": {
+                "name": "Monochrome Minimal",
+                "description": "A sleek, distraction-free grayscale aesthetic."
+            },
+            "theme_cyberpunk": {
+                "name": "Neon Cyberpunk",
+                "description": "A vibrant, high-contrast neon magenta."
+            },
+            "animation_solar": {
+                "name": "Solar System",
+                "description": "The default orbiting planetary rings."
+            },
+            "animation_classic": {
+                "name": "Classic Progress",
+                "description": "A clean, minimalist circular progress ring."
+            },
+            "animation_prismatic_core": {
+                "name": "Prismatic Core",
+                "description": "Shifting geometric facets that rotate slowly to center your mind."
+            },
+            "animation_zen_ripples": {
+                "name": "Zen Ripples",
+                "description": "Endless outward expanding rings for a deeply meditative state."
+            },
+            "animation_eclipse": {
+                "name": "Eclipse",
+                "description": "A breathtaking high-contrast solar eclipse. True stillness."
+            },
+            "animation_particle_drift": {
+                "name": "Particle Drift",
+                "description": "Ambient floating particles for a calm, meditative atmosphere."
+            },
+            "animation_constellation": {
+                "name": "Constellation",
+                "description": "A starfield that shimmers quietly around your focus orb."
+            },
+            "animation_waveform_pulse": {
+                "name": "Waveform Pulse",
+                "description": "Rhythmic bars that pulse like a calm heartbeat."
+            },
+            "animation_helix_orbit": {
+                "name": "Helix Orbit",
+                "description": "A double-helix DNA strand weaving around your focus orb."
+            }
+        }
+    }
+}

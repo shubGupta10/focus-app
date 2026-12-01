@@ -7,6 +7,7 @@ import React, { memo } from "react";
 import { Pressable, Text, View } from "react-native";
 import { ShopItem } from "../data/shopCatalog";
 import { formatCoinBalance } from "@/features/stats/utils/stats_utils";
+import { useTranslation } from "react-i18next";
 
 interface ShopStyleTileProps {
     item: ShopItem;
@@ -25,7 +26,9 @@ export const ShopStyleTile = memo(function ShopStyleTile({
     canAfford,
     onSelect,
 }: ShopStyleTileProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode } = useTheme();
+    const localizedName = t(`shop.items.${item.id}.name`, { defaultValue: item.name });
 
     const OrbBg = getOrbBackground(item.themeValue);
     const swatchColor =
@@ -36,12 +39,12 @@ export const ShopStyleTile = memo(function ShopStyleTile({
             : colors.accent;
 
     const accessibilityStatus = isEquipped
-        ? "Equipped"
+        ? t("shop.status.equipped")
         : isOwned
-            ? "Owned"
+            ? t("shop.status.owned")
             : canAfford
-                ? `${item.cost} coins`
-                : `Locked, costs ${item.cost} coins`;
+                ? t("shop.status.coinsA11y", { cost: item.cost })
+                : t("shop.status.lockedA11y", { cost: item.cost });
 
     return (
         <Pressable
@@ -56,7 +59,7 @@ export const ShopStyleTile = memo(function ShopStyleTile({
             }}
             accessibilityRole="button"
             accessibilityState={{ selected: isSelected }}
-            accessibilityLabel={`${item.name}, ${accessibilityStatus}`}
+            accessibilityLabel={`${localizedName}, ${accessibilityStatus}`}
         >
             <View
                 className="w-full h-[74px] rounded-[10px] items-center justify-center overflow-hidden border border-border"
@@ -109,7 +112,7 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                 adjustsFontSizeToFit
                 minimumFontScale={0.82}
             >
-                {item.name}
+                {localizedName}
             </Text>
 
             <View className="flex-row items-center justify-center mt-1 h-4">
@@ -125,12 +128,12 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                             style={{ color: colors.accentForeground }}
                             className="text-[11px] font-bold"
                         >
-                            Equipped
+                            {t("shop.status.equipped")}
                         </Text>
                     </View>
                 ) : isOwned ? (
                     <Text className="text-textSecondary text-[11px] font-semibold">
-                        Owned
+                        {t("shop.status.owned")}
                     </Text>
                 ) : canAfford ? (
                     <>

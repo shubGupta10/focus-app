@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import {
     Animated,
     Modal,
@@ -23,6 +24,7 @@ export function FeedbackMilestoneModal({
     onClose,
     sessionCount = 2,
 }: FeedbackMilestoneModalProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const { width } = useWindowDimensions();
     const modalWidth = Math.min(width - 48, 360);
@@ -109,11 +111,11 @@ export function FeedbackMilestoneModal({
                     </View>
 
                     <Text className="text-text text-2xl font-black tracking-tight text-center mb-2">
-                        How's Lockout going?
+                        {t("home.feedbackMilestoneModal.title")}
                     </Text>
 
                     <Text className="text-textSecondary text-sm leading-5 text-center mb-6 px-1">
-                        You've finished {sessionCount} sessions. Tell us what's working and what isn't.
+                        {t("home.feedbackMilestoneModal.body", { count: sessionCount })}
                     </Text>
 
                     <View className="flex-row items-center gap-3 w-full">
@@ -124,7 +126,7 @@ export function FeedbackMilestoneModal({
                             className="flex-1 py-3.5 rounded-full items-center justify-center border border-border bg-surfaceElevated"
                         >
                             <Text className="text-text font-bold text-[15px]">
-                                Not now
+                                {t("home.feedbackMilestoneModal.notNow")}
                             </Text>
                         </AnimatedPressable>
 
@@ -139,7 +141,7 @@ export function FeedbackMilestoneModal({
                                 className="font-bold text-[15px]"
                                 style={{ color: colors.accentForeground }}
                             >
-                                Give feedback
+                                {t("home.feedbackMilestoneModal.giveFeedback")}
                             </Text>
                         </AnimatedPressable>
                     </View>

@@ -2,6 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Text } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface FeedbackSubmitButtonProps {
     isSubmitting: boolean;
@@ -14,6 +15,7 @@ export function FeedbackSubmitButton({
     disabled,
     onSubmit,
 }: FeedbackSubmitButtonProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
@@ -35,7 +37,7 @@ export function FeedbackSubmitButton({
                     className="text-accentForeground font-bold text-base text-center"
                     style={{ color: colors.accentForeground }}
                 >
-                    Send Feedback
+                    {t("feedback.submitButton")}
                 </Text>
             )}
         </AnimatedPressable>

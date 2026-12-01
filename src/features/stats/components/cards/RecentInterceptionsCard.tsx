@@ -4,8 +4,10 @@ import { useFocusEngine } from "@/hooks/useFocusEngine";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 export function RecentInterceptionsCard() {
+    const { t } = useTranslation();
     const { todayBlockedApps, todayBlockedCount } = useAnalytics();
     const { installedApps } = useFocusEngine();
     const { colors } = useTheme();
@@ -20,11 +22,11 @@ export function RecentInterceptionsCard() {
         <View className="mb-6">
             <View className="flex-row justify-between items-center mb-3 px-1">
                 <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider">
-                    Most Blocked Today
+                    {t("progress.interceptions.title")}
                 </Text>
 
                 <Text className="text-textSecondary text-xs font-medium">
-                    {todayBlockedCount} {todayBlockedCount === 1 ? "block" : "blocks"}
+                    {t("progress.interceptions.count", { count: todayBlockedCount })}
                 </Text>
             </View>
 
@@ -72,7 +74,7 @@ export function RecentInterceptionsCard() {
                                         </Text>
 
                                         <Text className="text-textSecondary text-xs font-medium tabular-nums">
-                                            {item.count} {item.count === 1 ? "blocked" : "blocked"}
+                                            {t("progress.interceptions.appBlockedCount", { count: item.count })}
                                         </Text>
                                     </View>
 
@@ -95,10 +97,10 @@ export function RecentInterceptionsCard() {
                             style={{ marginBottom: 8 }}
                         />
                         <Text className="text-text font-bold text-sm text-center">
-                            No Distractions Blocked
+                            {t("progress.interceptions.emptyTitle")}
                         </Text>
                         <Text className="text-textMuted text-xs text-center mt-1">
-                            Zero interruptions recorded today.
+                            {t("progress.interceptions.emptySubtitle")}
                         </Text>
                     </View>
                 )}

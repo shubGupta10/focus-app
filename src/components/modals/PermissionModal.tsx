@@ -6,6 +6,7 @@ import { Modal, Text, View } from "react-native";
 import FocusBlocker from "../../../modules/focus-blocker/src/FocusBlockerModule";
 import { useTheme } from "../../contexts/ThemeContext";
 import { usePermissions } from "@/hooks/usePermissions";
+import { useTranslation } from "react-i18next";
 
 cssInterop(Ionicons, {
     className: {
@@ -41,6 +42,7 @@ export function PermissionRow({
     accessibilityLabel: string;
     accessibilityHint: string;
 }) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
@@ -53,13 +55,13 @@ export function PermissionRow({
             hapticMode="light"
             accessibilityRole={isGranted ? "text" : "button"}
             accessibilityLabel={accessibilityLabel}
-            accessibilityHint={isGranted ? "Already granted" : accessibilityHint}
+            accessibilityHint={isGranted ? t("permissions.alreadyGrantedHint") : accessibilityHint}
         >
             <View className="flex-1 mr-3">
                 <View className="flex-row items-center mb-0.5">
                     <Text className="text-text font-bold text-base mr-2">{label}</Text>
                     <Text className={`text-[11px] font-bold ${isGranted ? 'text-success' : 'text-warning'}`}>
-                        {isGranted ? "✓ Granted" : "→ Setup"}
+                        {isGranted ? t("permissions.statusGranted") : t("permissions.statusSetup")}
                     </Text>
                 </View>
                 <Text className="text-textSecondary text-xs">{description}</Text>
@@ -83,6 +85,7 @@ export function PermissionModal({
     hasNotification: propHasNotification,
     requestNotification: propRequestNotification,
 }: PermissionModalProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode } = useTheme();
     const permissions = usePermissions();
 
@@ -116,7 +119,7 @@ export function PermissionModal({
                     }}
                 >
                     <View className="flex-row justify-between items-center mb-3">
-                        <Text className="text-text text-xl font-black tracking-tight">Permissions Required</Text>
+                        <Text className="text-text text-xl font-black tracking-tight">{t("permissions.modalTitle")}</Text>
                         <AnimatedPressable
                             className="w-10 h-10 rounded-full bg-surface items-center justify-center"
                             onPress={onClose}
@@ -124,47 +127,47 @@ export function PermissionModal({
                             hapticMode="light"
                             hitSlop={12}
                             accessibilityRole="button"
-                            accessibilityLabel="Close permissions modal"
+                            accessibilityLabel={t("permissions.closeA11y")}
                         >
                             <Ionicons name="close" size={20} color={colors.textSecondary} />
                         </AnimatedPressable>
                     </View>
                     <Text className="text-textSecondary text-sm leading-5 mb-5 font-medium">
-                        Lockout needs a few permissions to block distractions and keep the timer running smoothly.
+                        {t("permissions.modalDescription")}
                     </Text>
 
                     <View className="gap-3">
                         <PermissionRow
-                            label="1. Usage Access"
-                            description="To know when you open a distracting app"
+                            label={t("permissions.items.usage.label")}
+                            description={t("permissions.items.usage.description")}
                             isGranted={hasUsage}
                             onRequest={() => FocusBlocker.requestUsagePermission()}
-                            accessibilityLabel="Usage Access permission"
-                            accessibilityHint="Opens system settings to grant usage access"
+                            accessibilityLabel={t("permissions.items.usage.a11yLabel")}
+                            accessibilityHint={t("permissions.items.usage.a11yHint")}
                         />
                         <PermissionRow
-                            label="2. Display Over Apps"
-                            description="To show the block screen over apps"
+                            label={t("permissions.items.overlay.label")}
+                            description={t("permissions.items.overlay.description")}
                             isGranted={hasOverlay}
                             onRequest={() => FocusBlocker.requestOverlayPermission()}
-                            accessibilityLabel="Display Over Apps permission"
-                            accessibilityHint="Opens system settings to grant overlay permission"
+                            accessibilityLabel={t("permissions.items.overlay.a11yLabel")}
+                            accessibilityHint={t("permissions.items.overlay.a11yHint")}
                         />
                         <PermissionRow
-                            label="3. Ignore Battery"
-                            description="To keep background blocking alive"
+                            label={t("permissions.items.battery.label")}
+                            description={t("permissions.items.battery.description")}
                             isGranted={hasBattery}
                             onRequest={() => FocusBlocker.requestBatteryPermission()}
-                            accessibilityLabel="Ignore Battery Optimization permission"
-                            accessibilityHint="Opens system settings to disable battery optimization"
+                            accessibilityLabel={t("permissions.items.battery.a11yLabel")}
+                            accessibilityHint={t("permissions.items.battery.a11yHint")}
                         />
                         <PermissionRow
-                            label="4. Notifications"
-                            description="To alert you when a session ends"
+                            label={t("permissions.items.notifications.label")}
+                            description={t("permissions.items.notifications.description")}
                             isGranted={hasNotification}
                             onRequest={requestNotification}
-                            accessibilityLabel="Notifications permission"
-                            accessibilityHint="Prompts to allow notifications"
+                            accessibilityLabel={t("permissions.items.notifications.a11yLabel")}
+                            accessibilityHint={t("permissions.items.notifications.a11yHint")}
                         />
                     </View>
 
@@ -175,9 +178,9 @@ export function PermissionModal({
                         scaleTo={0.97}
                         hapticMode="light"
                         accessibilityRole="button"
-                        accessibilityLabel="Done and return"
+                        accessibilityLabel={t("permissions.doneA11y")}
                     >
-                        <Text className="text-accentForeground font-bold text-sm tracking-wider uppercase">Done</Text>
+                        <Text className="text-accentForeground font-bold text-sm tracking-wider uppercase">{t("common.actions.done")}</Text>
                     </AnimatedPressable>
                 </View>
             </BlurView>

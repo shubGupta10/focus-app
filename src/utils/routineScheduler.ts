@@ -1,30 +1,31 @@
 import { Routine } from "@/types/routine";
+import i18n from "@/i18n";
 
 export function formatTime12Hour(time24: string): string {
     const [hourStr, minStr] = time24.split(":");
     const hour = parseInt(hourStr, 10);
     const minute = parseInt(minStr, 10);
-    const period = hour >= 12 ? "PM" : "AM";
+    const period = hour >= 12 ? i18n.t("common.time.pm") : i18n.t("common.time.am");
     const displayHour = hour % 12 === 0 ? 12 : hour % 12;
     const displayMinute = minute < 10 ? `0${minute}` : minute;
     return `${displayHour}:${displayMinute} ${period}`;
 }
 
 export function formatRoutineDays(daysOfWeek: string): string {
-    if (!daysOfWeek) return "No days";
+    if (!daysOfWeek) return i18n.t("common.days.noDays");
     const days = daysOfWeek.split(",").map(Number).sort((a, b) => a - b);
-    if (days.length === 7) return "Every day";
-    if (days.length === 5 && days.join(",") === "1,2,3,4,5") return "Weekdays";
-    if (days.length === 2 && days.join(",") === "6,7") return "Weekends";
+    if (days.length === 7) return i18n.t("common.days.everyDay");
+    if (days.length === 5 && days.join(",") === "1,2,3,4,5") return i18n.t("common.days.weekdays");
+    if (days.length === 2 && days.join(",") === "6,7") return i18n.t("common.days.weekends");
 
     const dayLabels: Record<number, string> = {
-        1: "Mon",
-        2: "Tue",
-        3: "Wed",
-        4: "Thu",
-        5: "Fri",
-        6: "Sat",
-        7: "Sun"
+        1: i18n.t("common.days.medium.1"),
+        2: i18n.t("common.days.medium.2"),
+        3: i18n.t("common.days.medium.3"),
+        4: i18n.t("common.days.medium.4"),
+        5: i18n.t("common.days.medium.5"),
+        6: i18n.t("common.days.medium.6"),
+        7: i18n.t("common.days.medium.7")
     };
 
     return days.map((d) => dayLabels[d] || "").filter(Boolean).join(", ");

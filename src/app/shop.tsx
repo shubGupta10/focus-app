@@ -12,6 +12,7 @@ import { router, useFocusEffect } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 type ShopTab = "animation" | "theme";
 type ShopGridCell = ShopItem | { id: string; isSpacer: true };
@@ -30,6 +31,7 @@ function padGridRows(items: ShopItem[], columns = 3): ShopGridCell[] {
 }
 
 export default function ShopScreen() {
+    const { t } = useTranslation();
     const { activeStyle, colors, isDarkMode } = useTheme();
     const [isFocused, setIsFocused] = useState(true);
     const [activeTab, setActiveTab] = useState<ShopTab>("animation");
@@ -226,8 +228,8 @@ export default function ShopScreen() {
                     >
                         {(
                             [
-                                { key: "animation", label: "Animation Styles", icon: "sparkles-outline" as const },
-                                { key: "theme", label: "Colors", icon: "color-palette-outline" as const },
+                                { key: "animation", label: t("shop.tabs.animations"), icon: "sparkles-outline" as const },
+                                { key: "theme", label: t("shop.tabs.themes"), icon: "color-palette-outline" as const },
                             ] as const
                         ).map((tab) => {
                             const isActive = activeTab === tab.key;

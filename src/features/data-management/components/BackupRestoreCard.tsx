@@ -1,6 +1,7 @@
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface BackupRestoreCardProps {
     isExporting: boolean;
@@ -15,6 +16,7 @@ export function BackupRestoreCard({
     onCreateBackup,
     onRestoreBackup,
 }: BackupRestoreCardProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
@@ -33,7 +35,7 @@ export function BackupRestoreCard({
                 disabled={isExporting}
                 className="p-5 border-b border-border active:bg-surface"
                 accessibilityRole="button"
-                accessibilityLabel="Create Backup"
+                accessibilityLabel={t("settings.dataManagement.createTitle")}
             >
                 <View className="flex-row items-center justify-between mb-2">
                     <View className="flex-row items-center">
@@ -44,7 +46,7 @@ export function BackupRestoreCard({
                             style={{ marginRight: 12 }}
                         />
                         <Text className="text-text font-bold text-base">
-                            {isExporting ? "Creating Backup..." : "Create Backup"}
+                            {isExporting ? t("settings.dataManagement.creatingTitle") : t("settings.dataManagement.createTitle")}
                         </Text>
                     </View>
                     <Ionicons
@@ -54,7 +56,7 @@ export function BackupRestoreCard({
                     />
                 </View>
                 <Text className="text-textSecondary text-sm ml-8">
-                    Export your routines, blocked apps, focus history, and stats into a backup.
+                    {t("settings.dataManagement.createDescription")}
                 </Text>
             </Pressable>
 
@@ -63,7 +65,7 @@ export function BackupRestoreCard({
                 disabled={isRestoring}
                 className="p-5 active:bg-surface"
                 accessibilityRole="button"
-                accessibilityLabel="Restore Backup"
+                accessibilityLabel={t("settings.dataManagement.restoreTitle")}
             >
                 <View className="flex-row items-center justify-between mb-2">
                     <View className="flex-row items-center">
@@ -74,7 +76,7 @@ export function BackupRestoreCard({
                             style={{ marginRight: 12 }}
                         />
                         <Text className="text-text font-bold text-base">
-                            {isRestoring ? "Restoring..." : "Restore Backup"}
+                            {isRestoring ? t("settings.dataManagement.restoringTitle") : t("settings.dataManagement.restoreTitle")}
                         </Text>
                     </View>
                     <Ionicons
@@ -84,7 +86,7 @@ export function BackupRestoreCard({
                     />
                 </View>
                 <Text className="text-textSecondary text-sm ml-8">
-                    Import and restore your routines, stats, and blocklist from a backup.
+                    {t("settings.dataManagement.restoreDescription")}
                 </Text>
             </Pressable>
         </View>

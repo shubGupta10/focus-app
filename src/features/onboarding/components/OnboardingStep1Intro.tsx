@@ -1,22 +1,24 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View } from "react-native";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useTranslation } from "react-i18next";
 
 interface OnboardingStep1IntroProps {
     onNext: () => void;
 }
 
 export function OnboardingStep1Intro({ onNext }: OnboardingStep1IntroProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
         <View className="flex-1 px-6 justify-between py-6">
             <View className="flex-1 justify-center">
                 <Text className="text-text text-4xl font-black tracking-tight mb-3">
-                    Welcome to Lockout
+                    {t("onboarding.step1.title")}
                 </Text>
                 <Text className="text-textSecondary text-base leading-relaxed mb-10">
-                    Put up a wall between you and your distractions so you can stay locked into what matters.
+                    {t("onboarding.step1.subtitle")}
                 </Text>
 
                 <View className="space-y-6">
@@ -25,9 +27,9 @@ export function OnboardingStep1Intro({ onNext }: OnboardingStep1IntroProps) {
                             <Ionicons name="hourglass-outline" size={22} color={colors.accent} />
                         </View>
                         <View className="flex-1">
-                            <Text className="text-text font-bold text-lg mb-1">Timed Focus & Strict Mode</Text>
+                            <Text className="text-text font-bold text-lg mb-1">{t("onboarding.step1.feature1Title")}</Text>
                             <Text className="text-textSecondary text-sm leading-relaxed">
-                                Set a quick countdown or free-flow stopwatch. Turn on Strict Mode when you need zero loopholes.
+                                {t("onboarding.step1.feature1Body")}
                             </Text>
                         </View>
                     </View>
@@ -37,9 +39,9 @@ export function OnboardingStep1Intro({ onNext }: OnboardingStep1IntroProps) {
                             <Ionicons name="shield-checkmark-outline" size={22} color={colors.accent} />
                         </View>
                         <View className="flex-1">
-                            <Text className="text-text font-bold text-lg mb-1">Instant App Shield</Text>
+                            <Text className="text-text font-bold text-lg mb-1">{t("onboarding.step1.feature2Title")}</Text>
                             <Text className="text-textSecondary text-sm leading-relaxed">
-                                The moment you habitually open a distracting app, Lockout steps in and sends you back to focus.
+                                {t("onboarding.step1.feature2Body")}
                             </Text>
                         </View>
                     </View>
@@ -49,9 +51,9 @@ export function OnboardingStep1Intro({ onNext }: OnboardingStep1IntroProps) {
                             <Ionicons name="finger-print-outline" size={22} color={colors.accent} />
                         </View>
                         <View className="flex-1">
-                            <Text className="text-text font-bold text-lg mb-1">100% Offline & Private</Text>
+                            <Text className="text-text font-bold text-lg mb-1">{t("onboarding.step1.feature3Title")}</Text>
                             <Text className="text-textSecondary text-sm leading-relaxed">
-                                No sign-up, no ads, and no tracking. Your focus history and guarded apps stay private on your phone.
+                                {t("onboarding.step1.feature3Body")}
                             </Text>
                         </View>
                     </View>
@@ -62,10 +64,10 @@ export function OnboardingStep1Intro({ onNext }: OnboardingStep1IntroProps) {
                 onPress={onNext}
                 className="bg-accent py-4 rounded-full items-center justify-center active:opacity-90 mt-4"
                 accessibilityRole="button"
-                accessibilityLabel="Get Started"
+                accessibilityLabel={t("onboarding.step1.cta")}
             >
                 <Text className="text-accentForeground font-bold text-[15px] tracking-wide">
-                    Get Started
+                    {t("onboarding.step1.cta")}
                 </Text>
             </Pressable>
         </View>

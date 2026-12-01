@@ -6,6 +6,7 @@ import { useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Platform } from "react-native";
 import { FeedbackCategory } from "../types";
+import i18n from "@/i18n";
 
 export function useFeedbackController() {
     const params = useLocalSearchParams<{ type?: FeedbackCategory }>();
@@ -27,7 +28,7 @@ export function useFeedbackController() {
     const handleSubmit = async () => {
         const trimmedMessage = message.trim();
         if (trimmedMessage.length < 5) {
-            setErrorMessage("Please enter at least 5 characters");
+            setErrorMessage(i18n.t("feedback.errors.tooShort"));
             return;
         }
 
@@ -52,7 +53,7 @@ export function useFeedbackController() {
 
             if (!response.ok) {
                 const data = await response.json().catch(() => null);
-                throw new Error(data?.error || "Failed to submit feedback");
+                throw new Error(data?.error || i18n.t("feedback.errors.submitFailed"));
             }
 
             await AsyncStorage.setItem("has_submitted_feedback", "true");
@@ -60,7 +61,7 @@ export function useFeedbackController() {
             setIsSuccess(true);
         } catch (error: any) {
             await Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => { });
-            setErrorMessage(error?.message || "Could not submit. Please check your internet connection.");
+            setErrorMessage(error?.message || i18n.t("feedback.errors.networkError"));
         } finally {
             setIsSubmitting(false);
         }

@@ -2,9 +2,12 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useState } from "react";
 import { Alert } from "react-native";
 import { Directory, File } from "expo-file-system"
+import i18n from "@/i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function useDataManagementController() {
     const db = useSQLiteContext();
+    const { dateLocale } = useLanguage();
     const [isExporting, setIsExporting] = useState(false);
     const [isRestoring, setIsRestoring] = useState(false);
 
@@ -59,14 +62,17 @@ export function useDataManagementController() {
             await backupFile.write(jsonString);
 
             Alert.alert(
-                "Backup Saved",
-                `Your backup file "${fileName}" was successfully saved to ${targetDirectory.name || "your selected folder"}`
+                i18n.t("settings.dataManagement.alerts.backupSavedTitle"),
+                i18n.t("settings.dataManagement.alerts.backupSavedBody", {
+                    fileName,
+                    folder: targetDirectory.name || i18n.t("settings.dataManagement.alerts.selectedFolderFallback"),
+                })
             )
         } catch (error: any) {
             console.error("Backup failed:", error);
             Alert.alert(
-                "Backup Failed",
-                error.message || "An error occurred while creating the backup."
+                i18n.t("settings.dataManagement.alerts.backupFailedTitle"),
+                error.message || i18n.t("settings.dataManagement.alerts.backupFailedFallback")
             );
         } finally {
             setIsExporting(false);
@@ -174,12 +180,15 @@ export function useDataManagementController() {
                 }
             });
 
-            Alert.alert("Success", "Your backup has been restored successfully!");
+            Alert.alert(
+                i18n.t("settings.dataManagement.alerts.restoreSuccessTitle"),
+                i18n.t("settings.dataManagement.alerts.restoreSuccessBody")
+            );
         } catch (error: any) {
             console.error("Restore failed:", error);
             Alert.alert(
-                "Restore Failed",
-                error.message || "Failed to restore data from backup."
+                i18n.t("settings.dataManagement.alerts.restoreFailedTitle"),
+                error.message || i18n.t("settings.dataManagement.alerts.restoreFailedFallback")
             );
         } finally {
             setIsRestoring(false);
@@ -206,31 +215,31 @@ export function useDataManagementController() {
                 parsed = JSON.parse(content);
             } catch {
                 Alert.alert(
-                    "Invalid File",
-                    "The selected file is not a valid JSON document."
+                    i18n.t("settings.dataManagement.alerts.invalidFileTitle"),
+                    i18n.t("settings.dataManagement.alerts.invalidFileBody")
                 );
                 return;
             }
 
             if (!parsed || parsed.app !== "lockout" || !parsed.data) {
                 Alert.alert(
-                    "Invalid Backup",
-                    "This file is not a valid Lockout backup file."
+                    i18n.t("settings.dataManagement.alerts.invalidBackupTitle"),
+                    i18n.t("settings.dataManagement.alerts.invalidBackupBody")
                 );
                 return;
             }
 
             const formattedDate = parsed.exportedAt
-                ? new Date(parsed.exportedAt).toLocaleDateString()
-                : "Unknown date";
+                ? new Date(parsed.exportedAt).toLocaleDateString(dateLocale)
+                : i18n.t("settings.dataManagement.alerts.unknownDate");
 
             Alert.alert(
-                "Restore Backup",
-                `Backup Date: ${formattedDate}\n\nRestoring will replace your current routines, stats, and blocklist with the data in this backup. Do you want to continue?`,
+                i18n.t("settings.dataManagement.alerts.confirmRestoreTitle"),
+                i18n.t("settings.dataManagement.alerts.confirmRestoreBody", { date: formattedDate }),
                 [
-                    { text: "Cancel", style: "cancel" },
+                    { text: i18n.t("common.actions.cancel"), style: "cancel" },
                     {
-                        text: "Restore",
+                        text: i18n.t("common.actions.restore"),
                         style: "destructive",
                         onPress: () => handlePerformRestore(parsed.data),
                     },
@@ -238,7 +247,10 @@ export function useDataManagementController() {
             );
         } catch (error: any) {
             console.error("Error reading backup file:", error);
-            Alert.alert("Error", error.message || "Failed to read the backup file.");
+            Alert.alert(
+                i18n.t("common.alerts.error"),
+                error.message || i18n.t("settings.dataManagement.alerts.readErrorFallback")
+            );
         }
     };
 

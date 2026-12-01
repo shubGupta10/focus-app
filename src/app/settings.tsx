@@ -13,8 +13,11 @@ import { SettingsNavigationCard } from "../features/settings/components/Settings
 import { SettingsPermissionsCard } from "../features/settings/components/SettingsPermissionsCard";
 import { useSettingsController } from "../features/settings/hooks/useSettingsController";
 import { SettingsDataManagementCard } from "@/features/settings/components/SettingsDataManagementCard";
+import { SettingsLanguageCard } from "@/features/settings/components/SettingsLanguageCard";
+import { useTranslation } from "react-i18next";
 
 export default function SettingsTab() {
+    const { t } = useTranslation();
     const { activeStyle, colors } = useTheme();
     const { resetAllData } = useSettingsController();
 
@@ -28,15 +31,17 @@ export default function SettingsTab() {
                     className="mr-4 w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm"
                     style={{ elevation: 2 }}
                     accessibilityRole="button"
-                    accessibilityLabel="Go back to Home"
+                    accessibilityLabel={t("settings.goBackHomeA11y")}
                 >
                     <Ionicons name="chevron-back" size={20} color={colors.text} />
                 </AnimatedPressable>
-                <Text className="text-text text-3xl font-black tracking-tight leading-none">Settings</Text>
+                <Text className="text-text text-3xl font-black tracking-tight leading-none">{t("settings.title")}</Text>
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>
                 <SettingsAppearanceCard />
+
+                <SettingsLanguageCard />
 
                 <SettingsSessionCard />
                 <SettingNotificationCard />

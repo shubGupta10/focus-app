@@ -5,6 +5,7 @@ import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
 import { Modal, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 interface DefaultTimerModalProps {
     visible: boolean;
@@ -21,6 +22,7 @@ export function DefaultTimerModal({
     currentMinutes,
     onSelect,
 }: DefaultTimerModalProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode, activeStyle } = useTheme();
     const [tempMinutes, setTempMinutes] = useState(currentMinutes);
     const insets = useSafeAreaInsets();
@@ -57,7 +59,7 @@ export function DefaultTimerModal({
 
                     <View className="flex-row justify-between items-center mb-6">
                         <Text className="text-text text-xl font-black tracking-tight">
-                            Default Duration
+                            {t("settings.session.modal.title")}
                         </Text>
                         <AnimatedPressable
                             className="w-9 h-9 rounded-full bg-surface items-center justify-center border border-border"
@@ -65,14 +67,14 @@ export function DefaultTimerModal({
                             scaleTo={0.88}
                             onPress={onClose}
                             accessibilityRole="button"
-                            accessibilityLabel="Close"
+                            accessibilityLabel={t("common.actions.close")}
                         >
                             <Ionicons name="close" size={18} color={colors.text} />
                         </AnimatedPressable>
                     </View>
 
                     <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-3">
-                        Select Default
+                        {t("settings.session.modal.selectDefault")}
                     </Text>
 
                     <View className="flex-row flex-wrap gap-2.5 mb-6">
@@ -89,7 +91,7 @@ export function DefaultTimerModal({
                                         : "bg-surface border-border"
                                         }`}
                                     accessibilityRole="button"
-                                    accessibilityLabel={`${m} minutes`}
+                                    accessibilityLabel={t("common.time.minutes", { count: m })}
                                     accessibilityState={{ selected: isSelected }}
                                 >
                                     <Text
@@ -98,7 +100,7 @@ export function DefaultTimerModal({
                                             : "text-textSecondary"
                                             }`}
                                     >
-                                        {m}m
+                                        {t("common.time.minuteShort", { count: m })}
                                     </Text>
                                 </AnimatedPressable>
                             );
@@ -113,7 +115,7 @@ export function DefaultTimerModal({
                         style={{ elevation: 2 }}
                     >
                         <Text className="text-accentForeground font-black text-base">
-                            Set as Default
+                            {t("settings.session.modal.saveButton")}
                         </Text>
                     </AnimatedPressable>
                 </View>

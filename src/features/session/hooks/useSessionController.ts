@@ -14,6 +14,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "@/store/useAppStore";
 import { usePermissions } from "@/hooks/usePermissions";
 import { analytics } from "@/utils/analytics";
+import i18n from "@/i18n";
 
 
 export function useSessionController() {
@@ -104,8 +105,8 @@ export function useSessionController() {
                 await addNotification(db, {
                     id: `session_${endTimeMs || Date.now()}`,
                     type: "session",
-                    title: wasStrict ? "Strict session completed" : "Session completed",
-                    description: `You focused for ${minutes} min${minutes > 1 ? "s" : ""} and earned +${earnedCoins} coins.`,
+                    title: wasStrict ? i18n.t("notifications.generated.sessionStrictTitle") : i18n.t("notifications.generated.sessionNormalTitle"),
+                    description: i18n.t("notifications.generated.sessionDescription", { count: minutes, minutes, coins: earnedCoins }),
                     timestamp: endTimeMs || Date.now(),
                     action_label: null,
                     action_url: null,
@@ -124,8 +125,8 @@ export function useSessionController() {
                         await addNotification(db, {
                             id: `defense_${endTimeMs || Date.now()}`,
                             type: "defense",
-                            title: `${blockCount} app open${blockCount > 1 ? "s" : ""} blocked`,
-                            description: `Lockout blocked ${blockCount} attempt${blockCount > 1 ? "s" : ""} to open distracting apps during your session.`,
+                            title: i18n.t("notifications.generated.defenseTitle", { count: blockCount }),
+                            description: i18n.t("notifications.generated.defenseDescription", { count: blockCount }),
                             timestamp: (endTimeMs || Date.now()) + 1,
                             action_label: null,
                             action_url: null,
@@ -259,8 +260,8 @@ export function useSessionController() {
 
             if (engine.isStrictSession && skipsRemaining <= 0) {
                 Alert.alert(
-                    "Strict Mode Active",
-                    `This session is locked in Strict Mode and you have 0 emergency skips left this week (${resetCountdownText}). It will unlock when the timer finishes.`
+                    i18n.t("home.session.strictActiveAlertTitle"),
+                    i18n.t("home.session.strictActiveAlertBody", { resetCountdown: resetCountdownText })
                 );
                 return;
             }

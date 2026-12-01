@@ -2,6 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, TextInput, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface BlocklistSearchHeaderProps {
     searchQuery: string;
@@ -20,6 +21,7 @@ export function BlocklistSearchHeader({
     installedAppsCount,
     selectedAppsCount
 }: BlocklistSearchHeaderProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
@@ -37,7 +39,7 @@ export function BlocklistSearchHeader({
                 <Ionicons name="search" size={20} color={colors.textSecondary} />
                 <TextInput
                     className="flex-1 ml-2.5 text-text text-[15px] font-medium py-0"
-                    placeholder="Search apps..."
+                    placeholder={t("apps.search.placeholder")}
                     placeholderTextColor={colors.textMuted}
                     value={searchQuery}
                     onChangeText={setSearchQuery}
@@ -51,7 +53,7 @@ export function BlocklistSearchHeader({
                         className="p-1"
                         hitSlop={8}
                         accessibilityRole="button"
-                        accessibilityLabel="Clear search text"
+                        accessibilityLabel={t("apps.search.clearA11y")}
                     >
                         <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
                     </Pressable>
@@ -68,13 +70,13 @@ export function BlocklistSearchHeader({
                         : "bg-surfaceElevated border-border"
                         }`}
                     accessibilityRole="button"
-                    accessibilityLabel="Show all apps"
+                    accessibilityLabel={t("apps.search.allFilterA11y")}
                 >
                     <Text
                         className={`text-xs font-bold ${filterMode === "all" ? "text-accentForeground" : "text-textSecondary"
                             }`}
                     >
-                        All ({installedAppsCount})
+                        {t("apps.search.allFilter", { count: installedAppsCount })}
                     </Text>
                 </AnimatedPressable>
 
@@ -87,13 +89,13 @@ export function BlocklistSearchHeader({
                         : "bg-surfaceElevated border-border"
                         }`}
                     accessibilityRole="button"
-                    accessibilityLabel="Show guarded apps only"
+                    accessibilityLabel={t("apps.search.blockedFilterA11y")}
                 >
                     <Text
                         className={`text-xs font-bold ${filterMode === "guarded" ? "text-accentForeground" : "text-textSecondary"
                             }`}
                     >
-                        Blocked ({selectedAppsCount})
+                        {t("apps.search.blockedFilter", { count: selectedAppsCount })}
                     </Text>
                 </AnimatedPressable>
             </View>

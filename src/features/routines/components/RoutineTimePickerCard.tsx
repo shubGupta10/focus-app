@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { formatTime12Hour } from "@/utils/routineScheduler";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface RoutineTimePickerCardProps {
     startTime: string;
@@ -19,16 +20,17 @@ export function RoutineTimePickerCard({
     onSelectStartTime,
     onSelectEndTime
 }: RoutineTimePickerCardProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
         <View className="mb-7">
             <View className="flex-row items-center justify-between mb-2.5 px-1">
                 <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider">
-                    Time Window
+                    {t("routines.editor.timeWindow")}
                 </Text>
                 <Text className="text-accent text-xs font-semibold">
-                    {durationLabel} duration
+                    {t("routines.editor.durationLabel", { duration: durationLabel })}
                 </Text>
             </View>
 
@@ -46,9 +48,9 @@ export function RoutineTimePickerCard({
                         shadowRadius: 10,
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel="Select start time"
+                    accessibilityLabel={t("routines.editor.selectStartA11y")}
                 >
-                    <Text className="text-textSecondary text-xs font-medium mb-1.5">Starts</Text>
+                    <Text className="text-textSecondary text-xs font-medium mb-1.5">{t("routines.editor.starts")}</Text>
                     <View className="flex-row items-center justify-between">
                         <Text className="text-text font-black text-xl tracking-tight">
                             {formatTime12Hour(startTime)}
@@ -70,9 +72,9 @@ export function RoutineTimePickerCard({
                         shadowRadius: 10,
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel="Select end time"
+                    accessibilityLabel={t("routines.editor.selectEndA11y")}
                 >
-                    <Text className="text-textSecondary text-xs font-medium mb-1.5">Ends</Text>
+                    <Text className="text-textSecondary text-xs font-medium mb-1.5">{t("routines.editor.ends")}</Text>
                     <View className="flex-row items-center justify-between">
                         <Text className="text-text font-black text-xl tracking-tight">
                             {formatTime12Hour(endTime)}

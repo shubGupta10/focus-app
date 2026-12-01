@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlashList } from "@shopify/flash-list";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { GlobalLoader } from "@/components/GlobalLoader";
+import { useTranslation } from "react-i18next";
 
 interface OnboardingStep2AppsProps {
     searchQuery: string;
@@ -28,16 +29,17 @@ export function OnboardingStep2Apps({
     onSkip,
     onContinue
 }: OnboardingStep2AppsProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
         <View className="flex-1 px-6 pt-2 pb-6 justify-between">
             <View className="flex-1">
                 <Text className="text-text text-3xl font-black tracking-tight mb-2">
-                    Guard Distractions
+                    {t("onboarding.step2.title")}
                 </Text>
                 <Text className="text-textSecondary text-sm leading-5 mb-4">
-                    Select the apps that pull you away during work or study. You can change these anytime.
+                    {t("onboarding.step2.subtitle")}
                 </Text>
 
                 <View className="flex-row items-center bg-surfaceElevated border border-border rounded-full px-4 py-2 mb-3">
@@ -45,7 +47,7 @@ export function OnboardingStep2Apps({
                     <TextInput
                         value={searchQuery}
                         onChangeText={setSearchQuery}
-                        placeholder="Search apps..."
+                        placeholder={t("onboarding.step2.searchPlaceholder")}
                         placeholderTextColor={colors.textMuted}
                         className="flex-1 text-text ml-2 text-[15px] py-1.5 font-medium"
                     />
@@ -58,10 +60,10 @@ export function OnboardingStep2Apps({
 
                 <View className="flex-row items-center justify-between mb-3 px-1 mt-2">
                     <Text className="text-textSecondary text-[11px] font-medium uppercase tracking-widest">
-                        Installed Applications
+                        {t("onboarding.step2.installedAppsLabel")}
                     </Text>
                     <Text className="text-accent text-[11px] font-bold uppercase tracking-widest">
-                        {selectedSetSize} selected
+                        {t("onboarding.step2.selectedCount", { count: selectedSetSize })}
                     </Text>
                 </View>
 
@@ -92,10 +94,10 @@ export function OnboardingStep2Apps({
                     onPress={onContinue}
                     className="w-full bg-accent py-4 rounded-full items-center justify-center active:opacity-90"
                     accessibilityRole="button"
-                    accessibilityLabel="Continue to permissions"
+                    accessibilityLabel={t("onboarding.step2.continueA11y")}
                 >
                     <Text className="text-accentForeground font-bold text-[15px] tracking-wide">
-                        Continue
+                        {t("onboarding.step2.continueButton")}
                     </Text>
                 </Pressable>
             </View>

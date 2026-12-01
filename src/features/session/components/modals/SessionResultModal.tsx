@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { Modal, Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface SessionResultModalProps {
     visible: boolean;
@@ -16,6 +17,7 @@ interface SessionResultModalProps {
 }
 
 export function SessionResultModal({ visible, onClose, result }: SessionResultModalProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode } = useTheme();
     if (!result) return null;
 
@@ -48,19 +50,19 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                     </View>
 
                     <Text className="text-text text-2xl font-black tracking-tight text-center mb-3">
-                        {isSuccess ? "Session Complete" : "Session Ended"}
+                        {isSuccess ? t("home.resultModal.completedTitle") : t("home.resultModal.canceledTitle")}
                     </Text>
 
                     <Text className="text-textSecondary text-center leading-5 text-base px-2 font-medium mb-6">
                         {isSuccess
-                            ? `You stayed locked in for ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}. Great work!`
-                            : `You focused for ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}. Every minute counts!`}
+                            ? t("home.resultModal.completedBody", { count: minutes })
+                            : t("home.resultModal.canceledBody", { count: minutes })}
                     </Text>
 
                     {isSuccess && result.coins > 0 && (
                         <View className="bg-surface rounded-2xl py-4 px-6 w-full items-center mb-2">
                             <Text className="text-textSecondary text-[10px] font-bold uppercase tracking-wider mb-1">
-                                Reward Earned
+                                {t("home.resultModal.rewardEarned")}
                             </Text>
                             <View className="flex-row items-center justify-center">
                                 <Text style={{ fontSize: 26, marginRight: 6 }}>🪙</Text>
@@ -70,7 +72,7 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                                 <View className="flex-row items-center mt-2">
                                     <Ionicons name="shield-checkmark" size={12} color={colors.accent} style={{ marginRight: 4 }} />
                                     <Text className="text-accent text-[10px] font-bold uppercase tracking-wider">
-                                        Includes 1.5x Strict Bonus
+                                        {t("home.resultModal.strictBonus")}
                                     </Text>
                                 </View>
                             )}
@@ -84,10 +86,10 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                         scaleTo={0.97}
                         className="w-full rounded-full py-4 items-center justify-center bg-accent mt-4"
                         accessibilityRole="button"
-                        accessibilityLabel={isSuccess ? "Continue" : "Dismiss"}
+                        accessibilityLabel={isSuccess ? t("common.actions.continue") : t("common.actions.dismiss")}
                     >
                         <Text className="font-bold text-base uppercase tracking-wider text-accentForeground">
-                            {isSuccess ? "CONTINUE" : "DISMISS"}
+                            {isSuccess ? t("home.resultModal.continue") : t("home.resultModal.dismiss")}
                         </Text>
                     </AnimatedPressable>
                 </View>

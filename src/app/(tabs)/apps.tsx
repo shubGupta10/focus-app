@@ -6,8 +6,10 @@ import { useBlocklistController } from "../../features/blocklist/hooks/useBlockl
 import { BlocklistSearchHeader } from "../../features/blocklist/components/BlocklistSearchHeader";
 import { BlocklistStatusBanners } from "../../features/blocklist/components/BlocklistStatusBanners";
 import { AppList } from "../../features/blocklist/components/AppList";
+import { useTranslation } from "react-i18next";
 
 export default function AppsTab() {
+    const { t } = useTranslation();
     const { activeStyle } = useTheme();
     const {
         engine,
@@ -23,11 +25,11 @@ export default function AppsTab() {
         <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={['top', 'left', 'right']}>
 
             <View className="flex-row justify-between items-center px-6 pt-5 pb-4">
-                <Text className="text-text font-black text-3xl tracking-tight">Global Blocklist</Text>
+                <Text className="text-text font-black text-3xl tracking-tight">{t("apps.title")}</Text>
 
                 <InfoSheet
-                    title="What is the Block List?"
-                    description={"This is where you choose which apps distract you the most.\n\nAny app you select here will be completely locked while your timer is running. If you try to open one of these apps, we will immediately close it and send you back here."}
+                    title={t("apps.infoTitle")}
+                    description={t("apps.infoDescription")}
                 />
             </View>
 

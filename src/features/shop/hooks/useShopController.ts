@@ -11,12 +11,15 @@ import { analytics } from "@/utils/analytics";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useAppStore } from "@/store/useAppStore";
 import * as Haptics from "expo-haptics";
+import i18n from "@/i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function useShopController() {
     const db = useSQLiteContext();
     const { stats, refreshStats } = useUserStats();
     const { getSetting, setSetting } = useSettings();
     const { setGlobalOrbTheme } = useTheme();
+    const { dateLocale } = useLanguage();
 
     const [purchasedItems, setPurchasedItems] = useState<Set<string>>(new Set(["theme_default", "animation_solar"]));
     const [equippedTheme, setEquippedTheme] = useState<string>("theme_default");
@@ -52,19 +55,29 @@ export function useShopController() {
 
 
     const handleBuyItem = async (item: ShopItem) => {
+        const localizedName = i18n.t(`shop.items.${item.id}.name`, { defaultValue: item.name });
         if (stats.total_coins < item.cost) {
-            Alert.alert("Not enough coins", `You need ${item.cost - stats.total_coins} more coins to unlock ${item.name}`);
+            Alert.alert(
+                i18n.t("shop.alerts.notEnoughCoinsTitle"),
+                i18n.t("shop.alerts.notEnoughCoinsBody", {
+                    count: (item.cost - stats.total_coins).toLocaleString(dateLocale) as any,
+                    name: localizedName,
+                })
+            );
             return;
         }
 
 
         Alert.alert(
-            "Unlock Theme",
-            `Buy ${item.name} for ${item.cost} coins?`,
+            i18n.t("shop.alerts.unlockTitle"),
+            i18n.t("shop.alerts.unlockBody", {
+                name: localizedName,
+                cost: item.cost.toLocaleString(dateLocale),
+            }),
             [
-                { text: "Cancel", style: "cancel" },
+                { text: i18n.t("common.actions.cancel"), style: "cancel" },
                 {
-                    text: "Unlock",
+                    text: i18n.t("shop.alerts.unlockButton"),
                     onPress: async () => {
                         setIsProcessing(true);
                         const success = await purchasedItem(db, item.id, item.cost);
@@ -79,7 +92,10 @@ export function useShopController() {
                                 cost: item.cost,
                             })
                         } else {
-                            Alert.alert("Error", "Transaction failed, Please try again");
+                            Alert.alert(
+                                i18n.t("common.alerts.error"),
+                                i18n.t("shop.alerts.transactionFailed")
+                            );
                         }
                         setIsProcessing(false);
                     }
@@ -110,9 +126,12 @@ export function useShopController() {
             const hasClaimed = await AsyncStorage.getItem("userSecret");
             if (hasClaimed) {
                 if (Platform.OS === "android") {
-                    ToastAndroid.show("Secret bonus already claimed!", ToastAndroid.SHORT);
+                    ToastAndroid.show(i18n.t("shop.alerts.secretAlreadyClaimed"), ToastAndroid.SHORT);
                 } else {
-                    Alert.alert("Secret Bonus", "Secret bonus already claimed!");
+                    Alert.alert(
+                        i18n.t("shop.alerts.secretAlreadyClaimedTitle"),
+                        i18n.t("shop.alerts.secretAlreadyClaimed")
+                    );
                 }
                 return;
             }
@@ -123,9 +142,12 @@ export function useShopController() {
             await refreshStats();
             await AsyncStorage.setItem("userSecret", "true");
             if (Platform.OS === "android") {
-                ToastAndroid.show("10,000 Coins Added!", ToastAndroid.SHORT);
+                ToastAndroid.show(i18n.t("shop.alerts.secretAdded"), ToastAndroid.SHORT);
             } else {
-                Alert.alert("Secret Unlocked", "10,000 Coins Added!");
+                Alert.alert(
+                    i18n.t("shop.alerts.secretUnlockedTitle"),
+                    i18n.t("shop.alerts.secretAdded")
+                );
             }
         } catch (e) {
             console.error("Failed to add coins:", e);

@@ -5,8 +5,10 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 export default function DataManagement() {
+    const { t } = useTranslation();
     const { activeStyle, colors } = useTheme();
     const {
         isExporting,
@@ -23,16 +25,16 @@ export default function DataManagement() {
                     className="mr-4 w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center active:opacity-70 shadow-sm"
                     style={{ elevation: 2 }}
                     accessibilityRole="button"
-                    accessibilityLabel="Go back"
+                    accessibilityLabel={t("common.actions.goBack")}
                 >
                     <Ionicons name="chevron-back" size={20} color={colors.text} />
                 </Pressable>
-                <Text className="text-text text-3xl font-black tracking-tight">Data Management</Text>
+                <Text className="text-text text-3xl font-black tracking-tight">{t("settings.dataManagement.pageTitle")}</Text>
             </View>
 
             <ScrollView className="flex-1" contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
                 <Text className="text-textSecondary text-base leading-relaxed mb-6 font-medium">
-                    Create your backup and restore if you decided to uninstall the app.
+                    {t("settings.dataManagement.pageDescription")}
                 </Text>
 
                 <BackupRestoreCard

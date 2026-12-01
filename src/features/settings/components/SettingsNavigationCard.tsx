@@ -1,11 +1,14 @@
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 export function SettingsNavigationCard() {
+    const { t } = useTranslation();
+
     return (
         <View className="px-6 mb-6">
             <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                Guides
+                {t("settings.guides.section")}
             </Text>
             
             <View
@@ -19,9 +22,9 @@ export function SettingsNavigationCard() {
                 }}
             >
                 <View className="mb-5">
-                    <Text className="text-text font-bold text-[16px] mb-1">Onboarding Guide</Text>
+                    <Text className="text-text font-bold text-[16px] mb-1">{t("settings.guides.onboardingTitle")}</Text>
                     <Text className="text-textSecondary text-sm leading-5">
-                        Review how Lockout works and learn about intentional focus.
+                        {t("settings.guides.onboardingDescription")}
                     </Text>
                 </View>
                 <Pressable
@@ -29,7 +32,7 @@ export function SettingsNavigationCard() {
                     className="bg-accent py-3 px-6 rounded-full items-center justify-center active:opacity-80 self-end"
                 >
                     <Text className="text-accentForeground font-bold text-[14px] tracking-wide">
-                        Revisit Guide
+                        {t("settings.guides.revisitButton")}
                     </Text>
                 </Pressable>
             </View>

@@ -6,6 +6,8 @@ import React from "react";
 import { Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ShopItem } from "../data/shopCatalog";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ShopActionBarProps {
     selectedStyle: ShopItem;
@@ -28,8 +30,13 @@ export function ShopActionBar({
     onEquip,
     onBuy,
 }: ShopActionBarProps) {
+    const { t } = useTranslation();
+    const { dateLocale } = useLanguage();
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
+    const localizedName = selectedStyle
+        ? t(`shop.items.${selectedStyle.id}.name`, { defaultValue: selectedStyle.name })
+        : "";
 
     return (
         <View
@@ -42,8 +49,13 @@ export function ShopActionBar({
             {!isSelectedOwned && selectedStyle ? (
                 <Text className="text-textSecondary text-[12.5px] font-medium text-center mb-1.5">
                     {canAffordSelected
-                        ? `You will have ${(totalCoins - selectedStyle.cost).toLocaleString()} coins left`
-                        : `${selectedStyle.name} costs ${selectedStyle.cost.toLocaleString()} coins`}
+                        ? t("shop.actionBar.remainingCoins", {
+                            count: (totalCoins - selectedStyle.cost).toLocaleString(dateLocale) as any,
+                        })
+                        : t("shop.actionBar.itemCost", {
+                            name: localizedName,
+                            cost: selectedStyle.cost.toLocaleString(dateLocale),
+                        })}
                 </Text>
             ) : null}
 
@@ -53,10 +65,10 @@ export function ShopActionBar({
                     style={{ backgroundColor: colors.surfaceElevated }}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: true }}
-                    accessibilityLabel="Equipped"
+                    accessibilityLabel={t("shop.actionBar.equipped")}
                 >
                     <Text style={{ color: colors.textSecondary }} className="font-bold text-[15px]">
-                        Equipped
+                        {t("shop.actionBar.equipped")}
                     </Text>
                 </View>
             ) : isSelectedOwned ? (
@@ -68,13 +80,13 @@ export function ShopActionBar({
                     className="w-full h-12 rounded-full items-center justify-center active:opacity-90"
                     style={{ backgroundColor: colors.accent }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Equip ${selectedStyle.name}`}
+                    accessibilityLabel={t("shop.actionBar.equipA11y", { name: localizedName })}
                 >
                     {isProcessing ? (
                         <GlobalLoader size="small" color={colors.accentForeground} />
                     ) : (
                         <Text className="text-accentForeground font-bold text-[15px]">
-                            Equip
+                            {t("shop.actionBar.equip")}
                         </Text>
                     )}
                 </AnimatedPressable>
@@ -87,7 +99,10 @@ export function ShopActionBar({
                     className="w-full h-12 rounded-full flex-row items-center justify-center active:opacity-90"
                     style={{ backgroundColor: colors.accent }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Buy ${selectedStyle.name} for ${selectedStyle.cost} coins`}
+                    accessibilityLabel={t("shop.actionBar.buyA11y", {
+                        name: localizedName,
+                        cost: selectedStyle.cost.toLocaleString(dateLocale),
+                    })}
                 >
                     {isProcessing ? (
                         <GlobalLoader size="small" color={colors.accentForeground} />
@@ -95,7 +110,9 @@ export function ShopActionBar({
                         <>
                             <CoinIcon size={17} />
                             <Text className="text-accentForeground font-bold text-[15px] ml-2">
-                                Buy for {selectedStyle.cost.toLocaleString()}
+                                {t("shop.actionBar.buyFor", {
+                                    cost: selectedStyle.cost.toLocaleString(dateLocale),
+                                })}
                             </Text>
                         </>
                     )}
@@ -106,10 +123,14 @@ export function ShopActionBar({
                     style={{ backgroundColor: colors.surfaceElevated }}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: true }}
-                    accessibilityLabel={`Need ${selectedStyle ? selectedStyle.cost - totalCoins : 0} more coins`}
+                    accessibilityLabel={t("shop.actionBar.needMoreCoins", {
+                        count: (selectedStyle ? selectedStyle.cost - totalCoins : 0).toLocaleString(dateLocale) as any,
+                    })}
                 >
                     <Text style={{ color: colors.textSecondary }} className="font-bold text-[15px]">
-                        Need {(selectedStyle ? selectedStyle.cost - totalCoins : 0).toLocaleString()} more coins
+                        {t("shop.actionBar.needMoreCoins", {
+                            count: (selectedStyle ? selectedStyle.cost - totalCoins : 0).toLocaleString(dateLocale) as any,
+                        })}
                     </Text>
                 </View>
             )}

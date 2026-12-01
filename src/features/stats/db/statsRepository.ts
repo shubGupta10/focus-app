@@ -278,7 +278,8 @@ export interface WeeklyAnalyticsResult {
 
 export async function getWeeklyAnalytics(
     db: SQLiteDatabase,
-    weekOffset: number = 0
+    weekOffset: number = 0,
+    locale: string = "en-US"
 ): Promise<WeeklyAnalyticsResult> {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -341,7 +342,7 @@ export async function getWeeklyAnalytics(
         const d = new Date(startDate);
         d.setDate(d.getDate() + i);
         const dateStr = formatDate(d);
-        const dayOfWeek = d.toLocaleDateString("en-US", { weekday: "short" });
+        const dayOfWeek = d.toLocaleDateString(locale, { weekday: "short" });
 
         const focusSeconds = focusMap.get(dateStr) || 0;
         const blockedCount = blockedMap.get(dateStr) || 0;

@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Text, View } from "react-native";
 import { FeedbackCategory } from "../types";
+import { useTranslation } from "react-i18next";
 
 interface FeedbackCategorySelectorProps {
     selectedType: FeedbackCategory;
@@ -13,12 +14,13 @@ export function FeedbackCategorySelector({
     selectedType,
     onSelect,
 }: FeedbackCategorySelectorProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     const categories: { key: FeedbackCategory; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-        { key: "feedback", label: "Feedback", icon: "chatbubble-outline" },
-        { key: "feature", label: "Idea", icon: "bulb-outline" },
-        { key: "bug", label: "Bug", icon: "bug-outline" },
+        { key: "feedback", label: t("feedback.categories.feedback"), icon: "chatbubble-outline" },
+        { key: "feature", label: t("feedback.categories.feature"), icon: "bulb-outline" },
+        { key: "bug", label: t("feedback.categories.bug"), icon: "bug-outline" },
     ];
 
     return (

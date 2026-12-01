@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { ReactNode, useEffect, useRef, useState } from "react";
 import { Animated, Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 interface InfoSheetProps {
     title: string;
@@ -12,6 +13,7 @@ interface InfoSheetProps {
 }
 
 export function InfoSheet({ title, description, children }: InfoSheetProps) {
+    const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const insets = useSafeAreaInsets();
     const [isVisible, setIsVisible] = useState(false);
@@ -44,7 +46,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                 className="w-8 h-8 rounded-full bg-surfaceElevated items-center justify-center border border-border shadow-sm"
                 style={{ elevation: 1 }}
                 accessibilityRole="button"
-                accessibilityLabel={`More information about ${title}`}
+                accessibilityLabel={t("common.a11y.moreInfo", { title })}
             >
                 <Ionicons name="information-circle-outline" size={18} color={colors.textSecondary} />
             </AnimatedPressable>
@@ -84,9 +86,9 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                             scaleTo={0.96}
                             className="mt-2 bg-accent py-4 rounded-full items-center"
                             accessibilityRole="button"
-                            accessibilityLabel="Dismiss sheet"
+                            accessibilityLabel={t("common.a11y.dismissSheet")}
                         >
-                            <Text className="text-accentForeground font-bold text-base uppercase tracking-wider">Got it</Text>
+                            <Text className="text-accentForeground font-bold text-base uppercase tracking-wider">{t("common.actions.gotIt")}</Text>
                         </AnimatedPressable>
                     </Animated.View>
                 </View>

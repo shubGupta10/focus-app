@@ -9,8 +9,10 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRoutinesController } from "../../features/routines/hooks/useRoutinesController";
+import { useTranslation } from "react-i18next";
 
 export default function RoutinesTab() {
+    const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const {
         engine,
@@ -31,16 +33,19 @@ export default function RoutinesTab() {
             <View className="flex-row items-center justify-between px-6 pt-5 pb-2">
                 <View className="flex-1">
                     <View className="flex-row justify-between items-center gap-3">
-                        <Text className="text-text font-black text-3xl tracking-tight">Routines</Text>
+                        <Text className="text-text font-black text-3xl tracking-tight">{t("routines.title")}</Text>
                         <InfoSheet
-                            title="How Routines Work"
-                            description={"Routines are schedules you create so you do not have to start timers yourself.\n\nFor example, you can set a routine for 'Work' from 9 AM to 5 PM. When the time comes, the app will automatically lock your distracting apps for you so you can focus."}
+                            title={t("routines.infoTitle")}
+                            description={t("routines.infoDescription")}
                         />
                     </View>
                     <Text className="text-textSecondary text-sm font-medium mt-0.5">
                         {routines.length === 0
-                            ? "Automated schedules"
-                            : `${routines.filter((r) => r.is_enabled).length} of ${routines.length} active`}
+                            ? t("routines.subtitleEmpty")
+                            : t("routines.subtitleCount", {
+                                active: routines.filter((r) => r.is_enabled).length,
+                                total: routines.length,
+                            })}
                     </Text>
                 </View>
             </View>
@@ -50,7 +55,7 @@ export default function RoutinesTab() {
                     <View className="bg-warningMuted border border-warning rounded-[24px] p-5 flex-row items-center">
                         <Ionicons name="lock-closed" size={20} color={colors.warning} style={{ marginRight: 16 }} />
                         <Text className="text-warning font-bold text-sm flex-1">
-                            {engine.isStrictSession ? "Routines are locked during a strict session" : "End your current session to modify routines"}
+                            {engine.isStrictSession ? t("routines.lockedStrict") : t("routines.lockedActiveSession")}
                         </Text>
                     </View>
                 </View>
@@ -73,7 +78,7 @@ export default function RoutinesTab() {
                     contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 10, paddingBottom: 96 }}
                     ListHeaderComponent={
                         <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                            Your Schedules
+                            {t("routines.yourSchedules")}
                         </Text>
                     }
                     renderItem={({ item }) => (
@@ -102,7 +107,7 @@ export default function RoutinesTab() {
                         shadowRadius: 8,
                     }}
                     accessibilityRole="button"
-                    accessibilityLabel="Create new routine"
+                    accessibilityLabel={t("routines.createFabA11y")}
                 >
                     <Ionicons name="add" size={28} color={colors.accentForeground} />
                 </AnimatedPressable>

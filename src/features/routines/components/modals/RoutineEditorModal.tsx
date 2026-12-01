@@ -17,6 +17,7 @@ import FocusBlocker from "../../../../../modules/focus-blocker/src/FocusBlockerM
 import { RoutineDaySelector } from "../RoutineDaySelector";
 import { RoutineTimePickerCard } from "../RoutineTimePickerCard";
 import { RoutineAppSelectionModal } from "./RoutineAppSelectionModal";
+import { useTranslation } from "react-i18next";
 
 interface RoutineEditorModalProps {
     visible: boolean;
@@ -33,7 +34,13 @@ export function RoutineEditorModal({
     onSave,
     routineToEdit
 }: RoutineEditorModalProps) {
+    const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
+    const presetNames = [
+        t("routines.editor.presets.workday"),
+        t("routines.editor.presets.study"),
+        t("routines.editor.presets.evening"),
+    ];
 
     const [name, setName] = useState("");
     const [startHour, setStartHour] = useState("09");
@@ -107,7 +114,7 @@ export function RoutineEditorModal({
 
     const handleSave = () => {
         if (!name.trim()) {
-            setErrorText("Please enter a routine name.");
+            setErrorText(t("routines.editor.errors.missingName"));
             return;
         }
 
@@ -115,12 +122,12 @@ export function RoutineEditorModal({
         const endTime = `${endHour.padStart(2, "0")}:${endMinute.padStart(2, "0")}`;
 
         if (startTime === endTime) {
-            setErrorText("Start time and end time cannot be the same.");
+            setErrorText(t("routines.editor.errors.sameTime"));
             return;
         }
 
         if (selectedDays.size === 0) {
-            setErrorText("Please select at least one active day.");
+            setErrorText(t("routines.editor.errors.noDays"));
             return;
         }
 
@@ -148,8 +155,8 @@ export function RoutineEditorModal({
     const diffHours = Math.floor(diffMins / 60);
     const remainingMins = diffMins % 60;
     const durationLabel = diffHours > 0 && remainingMins > 0
-        ? `${diffHours}h ${remainingMins}m`
-        : (diffHours > 0 ? `${diffHours}h` : `${remainingMins}m`);
+        ? t("common.time.hoursMinutesShort", { hours: diffHours, minutes: remainingMins })
+        : (diffHours > 0 ? t("common.time.hoursShort", { hours: diffHours }) : t("common.time.minutesShort", { minutes: remainingMins }));
 
     return (
         <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
@@ -162,12 +169,12 @@ export function RoutineEditorModal({
                         hapticMode="light"
                         className="w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center"
                         accessibilityRole="button"
-                        accessibilityLabel="Close routine editor"
+                        accessibilityLabel={t("routines.editor.closeA11y")}
                     >
                         <Ionicons name="close" size={20} color={colors.textSecondary} />
                     </AnimatedPressable>
                     <Text className="text-text font-black text-lg">
-                        {routineToEdit ? "Edit Routine" : "New Routine"}
+                        {routineToEdit ? t("routines.editor.editTitle") : t("routines.editor.newTitle")}
                     </Text>
                     <AnimatedPressable
                         onPress={handleSave}
@@ -176,10 +183,10 @@ export function RoutineEditorModal({
                         className="bg-accent px-5 py-2 rounded-full"
                         style={{ elevation: 1 }}
                         accessibilityRole="button"
-                        accessibilityLabel="Save routine"
+                        accessibilityLabel={t("routines.editor.saveA11y")}
                     >
                         <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
-                            Save
+                            {t("common.actions.save")}
                         </Text>
                     </AnimatedPressable>
                 </View>
@@ -193,21 +200,21 @@ export function RoutineEditorModal({
 
                     <View className="mb-7">
                         <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider mb-2.5 px-1">
-                            Routine Name
+                            {t("routines.editor.nameLabel")}
                         </Text>
                         <TextInput
                             value={name}
-                            onChangeText={(t) => {
-                                setName(t);
+                            onChangeText={(txt) => {
+                                setName(txt);
                                 setErrorText("");
                             }}
-                            placeholder="e.g. Workday Focus"
+                            placeholder={t("routines.editor.namePlaceholder")}
                             placeholderTextColor={colors.textMuted}
                             className="bg-surfaceElevated border border-border rounded-2xl px-5 py-4 text-text font-bold text-base mb-3"
                         />
 
                         <View className="flex-row flex-wrap gap-2 px-1">
-                            {PRESET_NAMES.map((preset) => {
+                            {presetNames.map((preset) => {
                                 const isSelected = name.trim() === preset;
                                 return (
                                     <AnimatedPressable
@@ -220,7 +227,7 @@ export function RoutineEditorModal({
                                                 : "bg-surfaceElevated border border-border"
                                             }`}
                                         accessibilityRole="button"
-                                        accessibilityLabel={`Set preset name to ${preset}`}
+                                        accessibilityLabel={t("routines.editor.setPresetA11y", { preset })}
                                     >
                                         <Text
                                             className={`text-xs ${isSelected
@@ -261,13 +268,13 @@ export function RoutineEditorModal({
                     >
                         <View className="flex-1 pr-4">
                             <View className="flex-row items-center mb-1">
-                                <Text className="text-text font-bold text-base mr-2">Strict Mode</Text>
+                                <Text className="text-text font-bold text-base mr-2">{t("routines.editor.strictTitle")}</Text>
                                 <View className="bg-accent px-2 py-0.5 rounded-md">
-                                    <Text className="text-accentForeground text-[10px] font-bold uppercase">1.5x Coins</Text>
+                                    <Text className="text-accentForeground text-[10px] font-bold uppercase">{t("routines.editor.strictBadge")}</Text>
                                 </View>
                             </View>
                             <Text className="text-textSecondary text-xs leading-4">
-                                Requires weekly emergency skip to end early. System settings and app stores will be guarded.
+                                {t("routines.editor.strictDescription")}
                             </Text>
                         </View>
                         <Material3Switch value={isStrict} onValueChange={setIsStrict} />
@@ -293,12 +300,12 @@ export function RoutineEditorModal({
 
                             <View>
                                 <Text className="text-text font-bold text-base mb-0.5">
-                                    Apps to Block
+                                    {t("routines.editor.appsToBlock")}
                                 </Text>
                                 <Text className="text-textSecondary text-xs">
-                                    {selectedApps.length > 0 ?
-                                        `${selectedApps.length} Custom Apps Selected` : "Using Global Blocklist"
-                                    }
+                                    {selectedApps.length > 0
+                                        ? t("routines.editor.customAppsSelected", { count: selectedApps.length })
+                                        : t("routines.editor.usingGlobalBlocklist")}
                                 </Text>
                             </View>
                         </View>

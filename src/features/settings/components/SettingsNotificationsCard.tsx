@@ -5,8 +5,10 @@ import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModu
 import * as Haptics from "expo-haptics";
 import { useEffect, useRef, useState } from "react";
 import { Alert, AppState, Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 export function SettingNotificationCard() {
+    const { t } = useTranslation();
     const { getSetting, setSetting } = useSettings();
     const [hapticsEnabled, setHapticsEnabled] = useState(true);
     const [silenceNotifications, setSilenceNotifications] = useState(false);
@@ -66,12 +68,12 @@ export function SettingNotificationCard() {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => { });
             } else {
                 Alert.alert(
-                    "Notification Access Required",
-                    "To silence incoming notifications from blocked apps during a focus session, Lockout requires Notification Access.\n\nLockout only dismisses notifications from apps in your active session blocklist.",
+                    t("settings.notifications.accessRequiredTitle"),
+                    t("settings.notifications.accessRequiredBody"),
                     [
-                        { text: "Cancel", style: "cancel" },
+                        { text: t("common.actions.cancel"), style: "cancel" },
                         {
-                            text: "Open Settings",
+                            text: t("common.actions.openSettings"),
                             onPress: () => {
                                 waitingForPermission.current = true;
                                 FocusBlocker.requestNotificationListenerPermission();
@@ -91,7 +93,7 @@ export function SettingNotificationCard() {
     return (
         <View className="px-6 mb-6">
             <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                Notification & Sounds
+                {t("settings.notifications.section")}
             </Text>
 
             <View
@@ -109,14 +111,14 @@ export function SettingNotificationCard() {
                     className="flex-row items-center justify-between p-5 active:opacity-80"
                     accessibilityRole="switch"
                     accessibilityState={{ checked: hapticsEnabled }}
-                    accessibilityLabel="Toggle Haptic Feedback"
+                    accessibilityLabel={t("settings.notifications.hapticsA11y")}
                 >
                     <View className="flex-1 pr-4">
                         <Text className="text-text font-bold text-[16px] mb-1">
-                            Haptic Feedback
+                            {t("settings.notifications.hapticsTitle")}
                         </Text>
                         <Text className="text-textSecondary text-sm leading-5">
-                            Feel gentle vibrations when starting, stopping, or pausing sessions.
+                            {t("settings.notifications.hapticsDescription")}
                         </Text>
                     </View>
                     <View pointerEvents="none">
@@ -135,14 +137,14 @@ export function SettingNotificationCard() {
                     className="flex-row items-center justify-between p-5 active:opacity-80"
                     accessibilityRole="switch"
                     accessibilityState={{ checked: silenceNotifications }}
-                    accessibilityLabel="Toggle Silence Blocked App Notifications"
+                    accessibilityLabel={t("settings.notifications.silenceA11y")}
                 >
                     <View className="flex-1 pr-4">
                         <Text className="text-text font-bold text-[16px] mb-1">
-                            Silence Blocked App Notifications
+                            {t("settings.notifications.silenceTitle")}
                         </Text>
                         <Text className="text-textSecondary text-sm leading-5">
-                            Automatically dismiss notifications from blocked apps while a focus session is active.
+                            {t("settings.notifications.silenceDescription")}
                         </Text>
                     </View>
                     <View pointerEvents="none">

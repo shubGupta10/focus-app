@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FocusBlocker from "../../../../../modules/focus-blocker/src/FocusBlockerModule";
+import { useTranslation } from "react-i18next";
 
 interface RoutineAppSelectionModalProps {
     visible: boolean;
@@ -22,6 +23,7 @@ export function RoutineAppSelectionModal({
     onClose,
     onSave
 }: RoutineAppSelectionModalProps) {
+    const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const [installedApps, setInstalledApps] = useState<any[]>([]);
     const [selectedApps, setSelectedApps] = useState<string[]>([]);
@@ -79,13 +81,13 @@ export function RoutineAppSelectionModal({
                         hapticMode="light"
                         className="w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center"
                         accessibilityRole="button"
-                        accessibilityLabel="Close app selection"
+                        accessibilityLabel={t("routines.appSelection.closeA11y")}
                     >
                         <Ionicons name="close" size={20} color={colors.textSecondary} />
                     </AnimatedPressable>
 
                     <Text className="text-text font-black text-lg">
-                        Select Apps
+                        {t("routines.appSelection.title")}
                     </Text>
                     <AnimatedPressable
                         onPress={() => onSave(selectedApps)}
@@ -94,17 +96,17 @@ export function RoutineAppSelectionModal({
                         className="bg-accent px-5 py-2 rounded-full"
                         style={{ elevation: 1 }}
                         accessibilityRole="button"
-                        accessibilityLabel="Save app selections"
+                        accessibilityLabel={t("routines.appSelection.saveA11y")}
                     >
                         <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
-                            Save
+                            {t("common.actions.save")}
                         </Text>
                     </AnimatedPressable>
                 </View>
 
                 <View className="px-6 pb-2">
                     <Text className="text-textSecondary text-sm">
-                        {selectedApps.length} {selectedApps.length === 1 ? "app" : "apps"} selected to be blocked.
+                        {t("routines.appSelection.selectedCount", { count: selectedApps.length })}
                     </Text>
                 </View>
 

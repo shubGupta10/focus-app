@@ -1,18 +1,25 @@
 import * as Updates from "expo-updates";
 import { useState } from "react";
 import { Alert } from "react-native";
+import i18n from "@/i18n";
 
 export function useAppUpdate() {
     const [isChecking, setIsChecking] = useState(false);
 
     const checkForUpdates = async () => {
         if (__DEV__) {
-            Alert.alert("Development Mode", "OTA Updates are not available in development builds.");
+            Alert.alert(
+                i18n.t("updates.alerts.devModeTitle"),
+                i18n.t("updates.alerts.devModeBody")
+            );
             return;
         }
 
         if (!Updates.isEnabled) {
-            Alert.alert("OTA Unavailable", "Quick updates are not enabled for this build.");
+            Alert.alert(
+                i18n.t("updates.alerts.otaUnavailableTitle"),
+                i18n.t("updates.alerts.otaUnavailableBody")
+            );
             return;
         }
 
@@ -25,26 +32,32 @@ export function useAppUpdate() {
 
                 if (fetchUpdate.isNew) {
                     Alert.alert(
-                        "Update Downloaded",
-                        "A new version of the app has been downloaded. Restart the app to apply the changes.",
+                        i18n.t("updates.alerts.downloadedTitle"),
+                        i18n.t("updates.alerts.downloadedBody"),
                         [
                             {
-                                text: "Restart Later",
+                                text: i18n.t("updates.alerts.restartLater"),
                                 style: "cancel"
                             },
                             {
-                                text: "Restart Now",
+                                text: i18n.t("updates.alerts.restartNow"),
                                 onPress: () => Updates.reloadAsync()
                             }
                         ]
                     );
                 }
             } else {
-                Alert.alert("Up to Date", "You are already running the latest version.");
+                Alert.alert(
+                    i18n.t("updates.alerts.upToDateTitle"),
+                    i18n.t("updates.alerts.upToDateBody")
+                );
             }
         } catch (error) {
             console.error("Failed to check for updates:", error);
-            Alert.alert("Check Failed", "Could not check for OTA updates right now. Please check your internet connection.");
+            Alert.alert(
+                i18n.t("updates.alerts.checkFailedTitle"),
+                i18n.t("updates.alerts.checkFailedBody")
+            );
         } finally {
             setIsChecking(false);
         }

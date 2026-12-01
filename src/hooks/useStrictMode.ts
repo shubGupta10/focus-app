@@ -1,6 +1,8 @@
 import { useSettings } from "@/hooks/useSettings";
 import { useCallback, useEffect, useState } from "react";
 import { AppState } from "react-native";
+import { useTranslation } from "react-i18next";
+import i18n from "@/i18n";
 
 export function getNextMondayMidnight(): number {
     const now = new Date();
@@ -18,19 +20,20 @@ export function getNextMondayMidnight(): number {
     return nextMonday.getTime();
 }
 
-export function formatResetCountdown(resetTimestamp: number): string {
+export function formatResetCountdown(resetTimestamp: number, translate: (key: string, opts?: any) => string = (k, o) => i18n.t(k, o) as string): string {
     const now = Date.now();
     const diffMs = resetTimestamp - now;
 
-    if (diffMs <= 0) return "Renews today";
+    if (diffMs <= 0) return translate("common.time.renewsToday");
 
     const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-    if (days === 1) return "Renews tomorrow";
-    if (days <= 6) return `Renews in ${days} days`;
-    return "Renews Monday";
+    if (days === 1) return translate("common.time.renewsTomorrow");
+    if (days <= 6) return translate("common.time.renewsInDays", { count: days });
+    return translate("common.time.renewsMonday");
 }
 
 export function useStrictMode() {
+    const { t } = useTranslation();
     const { getSetting, setSetting } = useSettings();
     const [skipsRemaining, setSkipsRemaining] = useState<number>(1);
     const [nextResetTimestamp, setNextResetTimestamp] = useState<number>(0);
@@ -85,7 +88,7 @@ export function useStrictMode() {
         return true;
     }, [skipsRemaining, setSetting]);
 
-    const resetCountdownText = formatResetCountdown(nextResetTimestamp);
+    const resetCountdownText = formatResetCountdown(nextResetTimestamp, (k, o) => t(k, o) as string);
 
     return {
         skipsRemaining,

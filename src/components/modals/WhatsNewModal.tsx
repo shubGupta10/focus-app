@@ -3,6 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { WhatsNewData } from "@/hooks/useAutoUpdateCheck";
 import { useEffect, useRef } from "react";
 import { Animated, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface WhatsNewModalProps {
     visible: boolean;
@@ -94,6 +95,7 @@ function renderMarkdownBody(body: string) {
 }
 
 export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const { height, width } = useWindowDimensions();
 
@@ -180,7 +182,7 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
                         style={{ color: colors.accent }}
                         className="text-xs font-bold tracking-widest uppercase mb-1"
                     >
-                        RELEASE NOTES · v{data.version}
+                        {t("home.whatsNewModal.releaseNotes", { version: data.version })}
                     </Text>
 
                     <Text className="text-text text-2xl font-black tracking-tight leading-tight mb-4">
@@ -207,13 +209,13 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
                         scaleTo={0.97}
                         className="w-full py-4 rounded-full items-center justify-center bg-accent"
                         accessibilityRole="button"
-                        accessibilityLabel="Got it"
+                        accessibilityLabel={t("common.actions.gotIt")}
                     >
                         <Text
                             className="font-bold text-base tracking-wider uppercase"
                             style={{ color: colors.accentForeground }}
                         >
-                            Got it
+                            {t("common.actions.gotIt")}
                         </Text>
                     </AnimatedPressable>
                 </Animated.View>

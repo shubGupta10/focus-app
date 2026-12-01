@@ -8,6 +8,7 @@ import { Alert } from "react-native";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
 import { StarterTemplate } from "../components/RoutineEmptyState";
 import { analytics } from "@/utils/analytics";
+import i18n from "@/i18n";
 
 export function useRoutinesController() {
     const engine = useFocusEngine();
@@ -34,11 +35,11 @@ export function useRoutinesController() {
     const checkExactAlarm = (): boolean => {
         if (!FocusBlocker.hasExactAlarmPermission()) {
             Alert.alert(
-                "Exact Alarms Required",
-                "To start your sessions automatically at the exact time you schedule them, Lockout needs the Alarms & Reminders permission.",
+                i18n.t("routines.alerts.exactAlarmTitle"),
+                i18n.t("routines.alerts.exactAlarmBody"),
                 [
-                    { text: "Cancel", style: "cancel" },
-                    { text: "Open Settings", onPress: () => FocusBlocker.requestExactAlarmPermission() }
+                    { text: i18n.t("common.actions.cancel"), style: "cancel" },
+                    { text: i18n.t("common.actions.openSettings"), onPress: () => FocusBlocker.requestExactAlarmPermission() }
                 ]
             );
             return false;
@@ -77,10 +78,10 @@ export function useRoutinesController() {
         if (engine.isSessionActive) return;
         if (selectedRoutine && selectedRoutine.id > 0) {
             await editRoutine(selectedRoutine.id, input);
-            showToast(`"${input.name}" updated`);
+            showToast(i18n.t("routines.toasts.updated", { name: input.name }));
         } else {
             await addRoutine(input);
-            showToast(`"${input.name}" routine created`);
+            showToast(i18n.t("routines.toasts.created", { name: input.name }));
             analytics.track("routine_created", {
                 has_repeat: Boolean(input.days_of_week && input.days_of_week.length > 0)
             });
@@ -90,13 +91,13 @@ export function useRoutinesController() {
     const handleDeleteRoutine = useCallback((id: number, name: string) => {
         if (engine.isSessionActive) return;
         Alert.alert(
-            "Delete Routine",
-            `Are you sure you want to delete "${name}"?`,
+            i18n.t("routines.alerts.deleteTitle"),
+            i18n.t("routines.alerts.deleteBody", { name }),
             [
-                { text: "Cancel", style: "cancel" },
+                { text: i18n.t("common.actions.cancel"), style: "cancel" },
                 {
-                    text: "Delete", style: "destructive", onPress: () => {
-                        showToast(`${name} routine deleted`)
+                    text: i18n.t("common.actions.delete"), style: "destructive", onPress: () => {
+                        showToast(i18n.t("routines.toasts.deleted", { name }))
                         removeRoutine(id)
                     }
                 }

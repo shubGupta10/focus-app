@@ -10,6 +10,7 @@ import { useTheme } from "../../../../contexts/ThemeContext";
 import { InfoSheet } from "@/components/InfoSheet";
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useAppStore } from "@/store/useAppStore";
+import { useTranslation } from "react-i18next";
 
 interface TimerSelectionModalProps {
     visible: boolean
@@ -21,6 +22,7 @@ interface TimerSelectionModalProps {
 const PRESET_TIMES = [5, 15, 25, 30, 45, 60, 90, 120];
 
 export default function TimerSelectionModal({ visible, onClose, onStartSession }: TimerSelectionModalProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode, activeStyle } = useTheme();
     const { skipsRemaining, resetCountdownText, refreshStrictMode } = useStrictMode();
     const { getSetting } = useSettings();
@@ -62,10 +64,10 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
 
                     <View className="flex-row justify-between items-center mb-6">
                         <View className="flex-row items-center gap-3">
-                            <Text className="text-text text-xl font-black tracking-tight">Start a Session</Text>
+                            <Text className="text-text text-xl font-black tracking-tight">{t("home.timerModal.title")}</Text>
                             <InfoSheet
-                                title="Focus Modes"
-                                description={"- Stopwatch\nA free-flowing timer that counts up. This is great when you want to focus, but aren't sure how long it will take. You can stop it whenever you're done.\n\n- Timed Focus\nYou pick a specific amount of time (like 25 minutes) and the timer counts down. Perfect if you want to commit to a solid block of work.\n\n- Strict Mode (Timed Only)\nIf you turn this on, your phone will be completely locked down until the time is up. You get exactly 1 Emergency Skip just in case, but if you don't use it and successfully finish, you earn 1.5x bonus coins!"}
+                                title={t("home.timerModal.infoTitle")}
+                                description={t("home.timerModal.infoDescription")}
                             />
                         </View>
 
@@ -76,7 +78,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                             onPress={onClose}
                             hitSlop={12}
                             accessibilityRole="button"
-                            accessibilityLabel="Close modal"
+                            accessibilityLabel={t("common.actions.closeModal")}
                         >
                             <Ionicons name="close" size={20} color={colors.textSecondary} />
                         </AnimatedPressable>
@@ -84,7 +86,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
 
 
                     <View className="mb-6">
-                        <Text className="text-textSecondary font-bold mb-2.5 tracking-wider text-xs uppercase">No Timer</Text>
+                        <Text className="text-textSecondary font-bold mb-2.5 tracking-wider text-xs uppercase">{t("home.timerModal.noTimerSection")}</Text>
                         <Pressable
                             onPress={() => {
                                 if (useAppStore.getState().hapticsEnabled) {
@@ -97,17 +99,17 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                 : "bg-surface"
                                 }`}
                             accessibilityRole="button"
-                            accessibilityLabel="Select stopwatch mode — counts up until you stop"
+                            accessibilityLabel={t("home.timerModal.stopwatchA11y")}
                             accessibilityState={{ selected: selectedMinutes === -1 }}
                         >
                             <View className="flex-1 mr-3">
                                 <Text className={`font-black text-lg mb-0.5 ${selectedMinutes === -1 ? "text-accentForeground" : "text-text"
                                     }`}>
-                                    Stopwatch Mode
+                                    {t("home.timerModal.stopwatchTitle")}
                                 </Text>
                                 <Text className={`text-sm font-medium ${selectedMinutes === -1 ? "text-accentForeground" : "text-textSecondary"
                                     }`}>
-                                    Counts up until you stop
+                                    {t("home.timerModal.stopwatchSubtitle")}
                                 </Text>
                             </View>
                             <Ionicons
@@ -118,7 +120,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                         </Pressable>
                     </View>
 
-                    <Text className="text-textSecondary font-bold mb-2.5 tracking-wider text-xs uppercase">Timed Focus</Text>
+                    <Text className="text-textSecondary font-bold mb-2.5 tracking-wider text-xs uppercase">{t("home.timerModal.timedFocusSection")}</Text>
                     <ScrollView
                         horizontal
                         showsHorizontalScrollIndicator={false}
@@ -141,11 +143,11 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                         : "bg-surface active:opacity-80"
                                         }`}
                                     accessibilityRole="button"
-                                    accessibilityLabel={`${mins} minutes`}
+                                    accessibilityLabel={t("common.time.minutes", { count: mins })}
                                     accessibilityState={{ selected: isSelected }}
                                 >
                                     <Text className={`font-black text-lg ${isSelected ? "text-accentForeground" : "text-textSecondary"}`}>
-                                        {mins}m
+                                        {t("common.time.minuteShort", { count: mins })}
                                     </Text>
                                 </Pressable>
                             );
@@ -166,15 +168,15 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                 </View>
                                 <View className="flex-1">
                                     <View className="flex-row items-center">
-                                        <Text className="text-text font-bold text-base mr-2">Strict Mode</Text>
+                                        <Text className="text-text font-bold text-base mr-2">{t("home.timerModal.strictModeTitle")}</Text>
                                         <View className="bg-accentMuted px-2 py-0.5 rounded-md">
-                                            <Text className="text-accent text-[10px] font-bold tracking-wider uppercase">1.5x Coins</Text>
+                                            <Text className="text-accent text-[10px] font-bold tracking-wider uppercase">{t("home.timerModal.strictBonusBadge")}</Text>
                                         </View>
                                     </View>
                                     <Text className="text-textSecondary text-xs font-medium mt-0.5">
                                         {selectedMinutes === -1
-                                            ? "Requires a timed session"
-                                            : "Timer cannot be ended early"}
+                                            ? t("home.timerModal.strictRequiresTimed")
+                                            : t("home.timerModal.strictCannotEndEarly")}
                                     </Text>
                                 </View>
                             </View>
@@ -204,8 +206,8 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                 />
                                 <Text className="text-textSecondary text-xs font-medium flex-1">
                                     {hasSkipAvailable
-                                        ? `1 Emergency Skip Available (${resetCountdownText})`
-                                        : `0 Skips left (${resetCountdownText}) · Full lockout`}
+                                        ? t("home.timerModal.skipAvailable", { resetCountdown: resetCountdownText })
+                                        : t("home.timerModal.noSkipsLeft", { resetCountdown: resetCountdownText })}
                                 </Text>
                             </View>
                         )}
@@ -225,8 +227,8 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                         accessibilityRole="button"
                         accessibilityLabel={
                             selectedMinutes === -1
-                                ? "Start stopwatch focus session"
-                                : `Start ${selectedMinutes} minute focus session`
+                                ? t("home.timerModal.startStopwatchA11y")
+                                : t("home.timerModal.startTimedA11y", { minutes: selectedMinutes })
                         }
                     >
                         {selectedMinutes !== -1 && isStrict && (
@@ -239,10 +241,10 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                         )}
                         <Text className="text-accentForeground font-bold text-base uppercase tracking-wider">
                             {selectedMinutes === -1
-                                ? "Start stopwatch Session"
+                                ? t("home.timerModal.startStopwatch")
                                 : isStrict
-                                    ? `Start ${selectedMinutes}m Strict Session`
-                                    : `Start ${selectedMinutes}m Session`}
+                                    ? t("home.timerModal.startStrictTimed", { minutes: selectedMinutes })
+                                    : t("home.timerModal.startTimed", { minutes: selectedMinutes })}
                         </Text>
                     </AnimatedPressable>
                 </View>
