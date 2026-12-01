@@ -90,7 +90,7 @@ function Layout() {
   }, [])
 
   useEffect(() => {
-    if (__DEV__) return;
+    if (__DEV__ || !Updates.isEnabled) return;
 
     if (isUpdatePending) {
       Alert.alert(
@@ -105,7 +105,7 @@ function Layout() {
   }, [isUpdatePending])
 
   useEffect(() => {
-    if (__DEV__) return;
+    if (__DEV__ || !Updates.isEnabled) return;
 
     async function checkSilently() {
       try {
