@@ -11,8 +11,10 @@ import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { isNewerVersion } from "@/utils/versionUtils";
+import { useTranslation } from "react-i18next";
 
 export default function UpdatesScreen() {
+    const { t } = useTranslation();
     const { activeStyle, colors } = useTheme();
     const { isChecking, checkForUpdates } = useAppUpdate();
     const [hasOTAUpdateAvailable, setHasOTAUpdateAvailable] = useState(false);
@@ -68,7 +70,10 @@ export default function UpdatesScreen() {
             const remoteTag = data.tag_name;
 
             if (!remoteTag || !isNewerVersion(remoteTag, currentVersion)) {
-                Alert.alert("Up to Date", `You already have the latest version installed (v${currentVersion}).`);
+                Alert.alert(
+                    t("updates.alerts.upToDateTitle"),
+                    t("updates.alerts.upToDateVersionBody", { version: currentVersion })
+                );
                 return;
             }
 
@@ -95,18 +100,18 @@ export default function UpdatesScreen() {
                     className="mr-4 w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm"
                     style={{ elevation: 2 }}
                     accessibilityRole="button"
-                    accessibilityLabel="Go back"
+                    accessibilityLabel={t("common.actions.goBack")}
                 >
                     <Ionicons name="chevron-back" size={20} color={colors.text} />
                 </AnimatedPressable>
-                <Text className="text-text text-3xl font-black tracking-tight">App Updates</Text>
+                <Text className="text-text text-3xl font-black tracking-tight">{t("updates.title")}</Text>
             </View>
 
             <ScrollView className="flex-1" contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
                 <View className="flex-row items-center justify-between bg-surfaceElevated border border-border rounded-2xl px-4 py-3 mb-6">
                     <View className="flex-row items-center">
                         <Ionicons name="information-circle-outline" size={18} color={colors.textSecondary} style={{ marginRight: 8 }} />
-                        <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider">Installed Version</Text>
+                        <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider">{t("updates.installedVersion")}</Text>
                     </View>
                     <View className="bg-surface px-2.5 py-1 rounded-full border border-border">
                         <Text className="text-text font-bold text-xs">v{currentVersion}</Text>
@@ -114,7 +119,7 @@ export default function UpdatesScreen() {
                 </View>
 
                 <Text className="text-textSecondary text-sm leading-relaxed mb-6 font-medium">
-                    Keep your app running smoothly with the latest features, improvements, and fixes.
+                    {t("updates.description")}
                 </Text>
 
                 <View
@@ -147,20 +152,20 @@ export default function UpdatesScreen() {
                                     />
                                 )}
                                 <Text className="text-text font-bold text-base">
-                                    {isChecking ? "Checking for updates..." : "Quick Update"}
+                                    {isChecking ? t("updates.checking") : t("updates.quickUpdate")}
                                 </Text>
                             </View>
                             <View className="flex-row items-center">
                                 {hasOTAUpdateAvailable && (
                                     <View className="bg-accent px-2 py-0.5 rounded-full mr-2">
-                                        <Text className="text-accentForeground text-[10px] font-bold">Update Ready</Text>
+                                        <Text className="text-accentForeground text-[10px] font-bold">{t("updates.updateReady")}</Text>
                                     </View>
                                 )}
                                 <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
                             </View>
                         </View>
                         <Text className="text-textSecondary text-xs leading-relaxed ml-9">
-                            Applies the latest interface improvements and fixes instantly without reinstalling.
+                            {t("updates.quickUpdateDescription")}
                         </Text>
                     </Pressable>
 
@@ -184,19 +189,19 @@ export default function UpdatesScreen() {
                                     />
                                 )}
                                 <Text className="text-text font-bold text-base">
-                                    {isFetchingRelease ? "Finding latest release..." : "Full App Release"}
+                                    {isFetchingRelease ? t("updates.findingRelease") : t("updates.fullRelease")}
                                 </Text>
                             </View>
                             <View className="flex-row items-center">
                                 {hasFullUpdateAvailable && latestVersionTag && (
                                     <View className="bg-accent px-2 py-0.5 rounded-full mr-2">
-                                        <Text className="text-accentForeground text-[10px] font-bold">Update Available {latestVersionTag}</Text>
+                                        <Text className="text-accentForeground text-[10px] font-bold">{t("updates.updateAvailable", { tag: latestVersionTag })}</Text>
                                     </View>
                                 )}
                             </View>
                         </View>
                         <Text className="text-textSecondary text-xs leading-relaxed ml-9">
-                            Download the newest standalone release directly from GitHub with all core system upgrades.
+                            {t("updates.fullReleaseDescription")}
                         </Text>
                     </Pressable>
                 </View>

@@ -25,8 +25,10 @@ import { formatCoinBalance } from "@/features/stats/utils/stats_utils";
 import { useFeedbackTrigger } from "@/hooks/useFeedbackTrigger";
 import { FeedbackMilestoneModal } from "@/features/feedback/components/FeedbackMilestoneModal";
 import { useObserve } from "expo-observe";
+import { useTranslation } from "react-i18next";
 
 export default function Index() {
+    const { t } = useTranslation();
     const { width, height } = useWindowDimensions();
     const isSmallDevice = width < 380 || height < 740;
     const { getSetting } = useSettings();
@@ -131,14 +133,24 @@ export default function Index() {
     );
 
     const { hours: todayHours, minutes: todayMinutes } = secondsToHoursAndMinutes(todayStats.today_focus_seconds);
-    const todayTimeString = todayStats.today_focus_seconds === 0 ? "0h" : (todayHours > 0 ? `${todayHours}h ${todayMinutes}m` : `${todayMinutes}m`);
+    const todayTimeString =
+        todayStats.today_focus_seconds === 0
+            ? t("common.time.hoursShort", { hours: 0 })
+            : todayHours > 0
+                ? t("common.time.hoursMinutesShort", { hours: todayHours, minutes: todayMinutes })
+                : t("common.time.minutesShort", { minutes: todayMinutes });
 
     if (isCheckingOnboarding) {
         return <SafeAreaView className="flex-1 bg-background" style={activeStyle} />;
     }
 
     const hour = new Date().getHours();
-    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    const greeting =
+        hour < 12
+            ? t("home.greetings.morning")
+            : hour < 18
+                ? t("home.greetings.afternoon")
+                : t("home.greetings.evening");
 
     return (
         <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={['top', 'left', 'right']}>
@@ -149,7 +161,7 @@ export default function Index() {
                     className={`flex-row justify-between items-center px-6 ${isSmallDevice ? "pt-2 pb-1" : "pt-5 pb-2"} w-full z-10`}
                 >
                     <View>
-                        <Text className={`text-text font-black ${isSmallDevice ? "text-2xl" : "text-3xl"} tracking-tight leading-none`}>Lockout</Text>
+                        <Text className={`text-text font-black ${isSmallDevice ? "text-2xl" : "text-3xl"} tracking-tight leading-none`}>{t("common.appName")}</Text>
                     </View>
 
                     <View className="flex-row items-center">
@@ -160,7 +172,7 @@ export default function Index() {
                             className={`${isSmallDevice ? "w-9 h-9 mr-2" : "w-10 h-10 mr-3"} rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm`}
                             style={{ elevation: 2 }}
                             accessibilityRole="button"
-                            accessibilityLabel="Open Notifications"
+                            accessibilityLabel={t("home.header.openNotifications")}
                         >
                             <Ionicons name="notifications-outline" size={isSmallDevice ? 18 : 20} color={colors.textSecondary} />
 
@@ -182,7 +194,7 @@ export default function Index() {
                             }`}
                             style={{ elevation: 2 }}
                             accessibilityRole="button"
-                            accessibilityLabel={`Shop, balance ${formatCoinBalance(totalCoins)} coins`}
+                            accessibilityLabel={t("home.header.openShop", { balance: formatCoinBalance(totalCoins) })}
                         >
                             <Text style={{ fontSize: 16, marginRight: 6 }}>🪙</Text>
                             <Text className="text-text font-bold text-base">{formatCoinBalance(totalCoins)}</Text>
@@ -195,7 +207,7 @@ export default function Index() {
                             className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm`}
                             style={{ elevation: 2 }}
                             accessibilityRole="button"
-                            accessibilityLabel="Open Settings"
+                            accessibilityLabel={t("home.header.openSettings")}
                         >
                             <Ionicons name="settings-outline" size={isSmallDevice ? 18 : 20} color={colors.textSecondary} />
                         </AnimatedPressable>
@@ -239,16 +251,23 @@ export default function Index() {
                                         style={{ marginRight: 8 }}
                                     />
                                     <Text className="text-text font-bold text-[15px] mr-2">
-                                        {!hasSelectedApps ? "1. Choose apps to guard" : "2. Enable permissions"}
+                                        {!hasSelectedApps ? t("home.setup.chooseAppsStep") : t("home.setup.enablePermissionsStep")}
                                     </Text>
                                     <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
                                 </AnimatedPressable>
                             </View>
                         ) : (
-                            <View className={`items-center ${isSmallDevice ? "mt-2 mb-1" : "mt-6 mb-2"}`}>
-                                <Text className={`text-text font-black ${isSmallDevice ? "text-xl" : "text-2xl"} tracking-tight mb-1`}>{greeting}</Text>
-                                <Text className={`text-textSecondary ${isSmallDevice ? "text-[13px]" : "text-[15px]"} font-medium`}>
-                                    <Text className="text-accent font-bold">{todayTimeString}</Text> focused today · <Text className="text-accent font-bold">{todayStats.today_sessions}</Text> {todayStats.today_sessions === 1 ? "session" : "sessions"}
+                            <View className={`w-full items-center ${isSmallDevice ? "mt-2 mb-1" : "mt-6 mb-2"}`}>
+                                <Text
+                                    className={`w-full text-center text-text font-black ${isSmallDevice ? "text-xl" : "text-2xl"} tracking-tight mb-1`}
+                                    numberOfLines={1}
+                                    adjustsFontSizeToFit
+                                    minimumFontScale={0.85}
+                                >
+                                    {greeting}
+                                </Text>
+                                <Text className={`w-full text-center text-textSecondary ${isSmallDevice ? "text-[13px]" : "text-[15px]"} font-medium`}>
+                                    <Text className="text-accent font-bold">{todayTimeString}</Text> {t("home.stats.focusedToday")} · <Text className="text-accent font-bold">{todayStats.today_sessions}</Text> {t("home.stats.session", { count: todayStats.today_sessions })}
                                 </Text>
                             </View>
                         )}
@@ -257,7 +276,7 @@ export default function Index() {
                             <CentralFocusOrb isActive={false} onStartPress={handleFocusPress} />
                             {(!hasSelectedApps || !hasAllPermissions) && (
                                 <Text className={`text-textSecondary text-xs font-medium text-center ${isSmallDevice ? "mt-3" : "mt-6"}`}>
-                                    {!hasSelectedApps ? "Tap to choose apps" : "Tap to grant permissions"}
+                                    {!hasSelectedApps ? t("home.setup.tapToChooseApps") : t("home.setup.tapToGrantPermissions")}
                                 </Text>
                             )}
                         </View>
@@ -278,7 +297,7 @@ export default function Index() {
                             >
                                 <Ionicons name="shield-checkmark" size={16} color={colors.accent} style={{ marginRight: 8 }} />
                                 <Text className="text-text font-medium text-sm">
-                                    {engine.selectedApps.length} {engine.selectedApps.length === 1 ? "app blocked" : "apps blocked"}
+                                    {t("home.blockedPill.count", { count: engine.selectedApps.length })}
                                 </Text>
                                 <Ionicons name="chevron-forward" size={14} color={colors.textSecondary} style={{ marginLeft: 6, marginTop: 1 }} />
                             </AnimatedPressable>

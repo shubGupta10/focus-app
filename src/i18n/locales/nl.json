@@ -1,0 +1,792 @@
+{
+    "tabs": {
+        "home": "Home",
+        "routines": "Routines",
+        "apps": "Apps",
+        "progress": "Voortgang",
+        "a11y": {
+            "home": "Tabblad Home",
+            "routines": "Tabblad Routines",
+            "apps": "Tabblad Apps",
+            "progress": "Tabblad Voortgang"
+        }
+    },
+    "common": {
+        "appName": "Lockout",
+        "actions": {
+            "goBack": "Terug",
+            "close": "Sluiten",
+            "closeModal": "Venster sluiten",
+            "cancel": "Annuleren",
+            "save": "Opslaan",
+            "delete": "Verwijderen",
+            "done": "Klaar",
+            "continue": "Doorgaan",
+            "dismiss": "Sluiten",
+            "gotIt": "Begrepen",
+            "skip": "Overslaan",
+            "tryAgain": "Opnieuw proberen",
+            "openSettings": "Instellingen openen",
+            "restore": "Herstellen",
+            "clearAll": "Alles wissen"
+        },
+        "alerts": {
+            "error": "Fout",
+            "success": "Gelukt",
+            "done": "Klaar"
+        },
+        "time": {
+            "justNow": "Zojuist",
+            "minutesAgo": "{{count}}m geleden",
+            "hoursAgo": "{{count}}u geleden",
+            "daysAgo": "{{count}}d geleden",
+            "hoursShort": "{{hours}}u",
+            "minutesShort": "{{minutes}}m",
+            "hoursMinutesShort": "{{hours}}u {{minutes}}m",
+            "lessThanOneMin": "< 1 min",
+            "lessThanOneMinDay": "< 1m per dag",
+            "minutesPerDay": "{{minutes}}m per dag",
+            "hourUnit": "u",
+            "minuteUnit": "m",
+            "minuteShort": "{{count}}m",
+            "minutes": "{{count}} minuten",
+            "day_one": "dag",
+            "day_other": "dagen",
+            "renewsToday": "Vernieuwt vandaag",
+            "renewsTomorrow": "Vernieuwt morgen",
+            "renewsInDays": "Vernieuwt over {{count}} dagen",
+            "renewsMonday": "Vernieuwt maandag",
+            "am": "AM",
+            "pm": "PM"
+        },
+        "days": {
+            "short": {
+                "mo": "Ma",
+                "tu": "Di",
+                "we": "Wo",
+                "th": "Do",
+                "fr": "Vr",
+                "sa": "Za",
+                "su": "Zo"
+            },
+            "medium": {
+                "1": "Ma",
+                "2": "Di",
+                "3": "Wo",
+                "4": "Do",
+                "5": "Vr",
+                "6": "Za",
+                "7": "Zo"
+            },
+            "everyDay": "Elke dag",
+            "weekdays": "Werkdagen",
+            "weekends": "Weekenden",
+            "noDays": "Geen dagen",
+            "activeState": "actief",
+            "inactiveState": "inactief"
+        },
+        "a11y": {
+            "moreInfo": "Meer informatie over {{title}}",
+            "dismissSheet": "Paneel sluiten"
+        },
+        "errorBoundary": {
+            "title": "Er is iets misgegaan.",
+            "tryAgain": "Opnieuw proberen"
+        }
+    },
+    "permissions": {
+        "modalTitle": "Machtigingen vereist",
+        "modalDescription": "Lockout heeft enkele machtigingen nodig om afleidingen te blokkeren en de timer soepel te laten draaien.",
+        "closeA11y": "Machtigingenvenster sluiten",
+        "doneA11y": "Klaar en terug",
+        "statusGranted": "✓ Verleend",
+        "statusSetup": "→ Instellen",
+        "alreadyGrantedHint": "Al verleend",
+        "items": {
+            "usage": {
+                "label": "1. Gebruikstoegang",
+                "description": "Om te zien wanneer je een afleidende app opent",
+                "a11yLabel": "Machtiging gebruikstoegang",
+                "a11yHint": "Opent systeeminstellingen om gebruikstoegang te verlenen"
+            },
+            "overlay": {
+                "label": "2. Over andere apps weergeven",
+                "description": "Om het blokkeerscherm over apps te tonen",
+                "a11yLabel": "Machtiging over andere apps weergeven",
+                "a11yHint": "Opent systeeminstellingen om overlay toe te staan"
+            },
+            "battery": {
+                "label": "3. Batterijoptimalisatie negeren",
+                "description": "Om blokkeren op de achtergrond actief te houden",
+                "a11yLabel": "Machtiging batterijoptimalisatie negeren",
+                "a11yHint": "Opent systeeminstellingen om batterijoptimalisatie uit te schakelen"
+            },
+            "notifications": {
+                "label": "4. Meldingen",
+                "description": "Om je te waarschuwen als een sessie afloopt",
+                "a11yLabel": "Meldingsmachtiging",
+                "a11yHint": "Vraagt toestemming voor meldingen"
+            }
+        },
+        "notificationBgAlert": "Meldingsmachtiging is vereist om de focussessie op de achtergrond actief te houden."
+    },
+    "home": {
+        "greetings": {
+            "morning": "Goedemorgen",
+            "afternoon": "Goedemiddag",
+            "evening": "Goedenavond"
+        },
+        "header": {
+            "openNotifications": "Meldingen openen",
+            "openShop": "Winkel, saldo {{balance}} munten",
+            "openSettings": "Instellingen openen"
+        },
+        "setup": {
+            "chooseAppsStep": "1. Kies apps om te blokkeren",
+            "enablePermissionsStep": "2. Schakel machtigingen in",
+            "tapToChooseApps": "Tik om apps te kiezen",
+            "tapToGrantPermissions": "Tik om machtigingen te verlenen"
+        },
+        "stats": {
+            "focusedToday": "vandaag gefocust",
+            "session_one": "sessie",
+            "session_other": "sessies"
+        },
+        "blockedPill": {
+            "count_one": "{{count}} app geblokkeerd",
+            "count_other": "{{count}} apps geblokkeerd"
+        },
+        "orb": {
+            "startLabel": "Focussessie starten",
+            "startHint": "Dubbeltik om een focussessie in te stellen en te starten",
+            "activeLabel": "Actieve focussessie. Nog {{timeLeft}}. Houd ingedrukt om te stoppen.",
+            "holdingToEnd": "VASTHOUDEN...",
+            "noSkipsLeft": "GEEN SKIPS OVER",
+            "holdToSkip": "HOUD VAST = SKIP",
+            "holdToEnd": "HOUD VAST = STOP",
+            "active": "Actief",
+            "remaining": "Resterend"
+        },
+        "session": {
+            "strictModeBadge": "Strikte Modus",
+            "takingABreak": "Pauze",
+            "takeABreak": "Neem pauze",
+            "blockedAppsCount_one": "{{count}} app geblokkeerd",
+            "blockedAppsCount_other": "{{count}} apps geblokkeerd",
+            "noAppsBlocked": "Geen apps geblokkeerd",
+            "titleLockedIn": "Volledig Gefocust",
+            "titleFlowState": "Flowstatus",
+            "titleFocusSession": "Focussessie",
+            "subtitleBreak": "Geblokkeerde apps tijdelijk ontgrendeld",
+            "subtitleFlow": "Blijf in de flow",
+            "subtitleTimed": "Blijf op koers",
+            "coinsEarned_one": "+{{count}} munt verdiend",
+            "coinsEarned_other": "+{{count}} munten verdiend",
+            "lockedHint": "Sessie vergrendeld · Ontgrendelt om 00:00",
+            "emergencySkipHint_one": "Nog {{count}} nood-skip · Houd timer vast om te skippen",
+            "emergencySkipHint_other": "Nog {{count}} nood-skips · Houd timer vast om te skippen",
+            "holdToEndHint": "Houd de timer ingedrukt om te stoppen",
+            "strictActiveAlertTitle": "Strikte Modus Actief",
+            "strictActiveAlertBody": "Deze sessie is vergrendeld in de Strikte Modus en je hebt deze week 0 nood-skips over ({{resetCountdown}}). Hij ontgrendelt zodra de timer afloopt.",
+            "errorStarting": "Fout bij starten: {{message}}",
+            "errorStopping": "Fout bij stoppen: {{message}}"
+        },
+        "timerModal": {
+            "title": "Sessie Starten",
+            "infoTitle": "Focusmodi",
+            "infoDescription": "- Stopwatch\nEen vrije timer die optelt. Ideaal als je wilt focussen zonder vaste eindtijd. Je stopt wanneer je klaar bent.\n\n- Getimede Focus\nJe kiest een vaste duur (zoals 25 minuten) en de timer telt af. Perfect voor een vast werkblok.\n\n- Strikte Modus (Alleen met timer)\nJe telefoon blijft volledig vergrendeld tot de tijd om is. Je krijgt 1 nood-skip per week; maak je hem af zonder skip, dan verdien je 1,5x bonusmunten!",
+            "noTimerSection": "Geen Timer",
+            "stopwatchTitle": "Stopwatch-modus",
+            "stopwatchSubtitle": "Telt op totdat je stopt",
+            "stopwatchA11y": "Selecteer stopwatch-modus — telt op totdat je stopt",
+            "timedFocusSection": "Getimede Focus",
+            "strictModeTitle": "Strikte Modus",
+            "strictBonusBadge": "1.5x Munten",
+            "strictRequiresTimed": "Vereist een getimede sessie",
+            "strictCannotEndEarly": "Kan niet voortijdig worden beëindigd",
+            "skipAvailable": "1 Nood-skip beschikbaar ({{resetCountdown}})",
+            "noSkipsLeft": "0 skips over ({{resetCountdown}}) · Volledige blokkade",
+            "startStopwatch": "Stopwatch-sessie starten",
+            "startStopwatchA11y": "Stopwatch-focussessie starten",
+            "startTimed": "Start {{minutes}}m Sessie",
+            "startStrictTimed": "Start {{minutes}}m Strikte Sessie",
+            "startTimedA11y": "Start focussessie van {{minutes}} minuten"
+        },
+        "breakModal": {
+            "title": "Pauze Nemen",
+            "description": "Geblokkeerde apps worden tijdelijk ontgrendeld. De pauzetijd wordt bij je eindtijd opgeteld zodat je je volledige focusdoel haalt.",
+            "durationLabel": "Pauzeduur",
+            "startButton": "Start {{minutes}} min pauze"
+        },
+        "blockedAppsModal": {
+            "title": "Geblokkeerde Apps",
+            "strictSubtitle": "Strikte Modus · Vergrendeld tot 00:00",
+            "activeSubtitle": "Actieve sessie · Kan tijdens sessie niet deblokkeren",
+            "empty": "Er zijn momenteel geen apps geblokkeerd",
+            "badge": "Geblokkeerd",
+            "backButton": "Terug naar Focus"
+        },
+        "endSessionModal": {
+            "strictTitle": "Nood-skip gebruiken?",
+            "normalTitle": "Sessie beëindigen",
+            "strictBody": "Hiermee verbruik je je ENIGE nood-skip van deze week ({{resetCountdown}}). Nieuwe strikte sessies deze week kunnen niet eerder stoppen.",
+            "normalBody": "Je focussessie stopt vroegtijdig en je ontvangt geen beloning voor deze sessie.",
+            "keepFocusing": "Blijf gefocust",
+            "endSession": "Sessie beëindigen",
+            "useEmergencySkip": "Nood-skip gebruiken",
+            "emergencySkipCountdown": "Nood-skip ({{seconds}}s)"
+        },
+        "resultModal": {
+            "completedTitle": "Sessie Voltooid",
+            "canceledTitle": "Sessie Beëindigd",
+            "completedBody_one": "Je bleef {{count}} minuut volledig gefocust. Goed werk!",
+            "completedBody_other": "Je bleef {{count}} minuten volledig gefocust. Goed werk!",
+            "canceledBody_one": "Je hebt {{count}} minuut gefocust. Elke minuut telt!",
+            "canceledBody_other": "Je hebt {{count}} minuten gefocust. Elke minuut telt!",
+            "rewardEarned": "Beloning Verdiend",
+            "strictBonus": "Inclusief 1,5x Strikte Modus-bonus",
+            "continue": "DOORGAAN",
+            "dismiss": "SLUITEN"
+        },
+        "whatsNewModal": {
+            "releaseNotes": "RELEASE-OPMERKINGEN · v{{version}}"
+        },
+        "feedbackMilestoneModal": {
+            "title": "Hoe bevalt Lockout?",
+            "body": "Je hebt {{count}} sessies voltooid. Laat ons weten wat goed werkt en wat beter kan.",
+            "notNow": "Niet nu",
+            "giveFeedback": "Feedback geven"
+        }
+    },
+    "routines": {
+        "title": "Routines",
+        "infoTitle": "Hoe Routines Werken",
+        "infoDescription": "Routines zijn schema's zodat je niet zelf steeds een timer hoeft te starten.\n\nStel bijvoorbeeld een routine 'Werk' in van 9:00 tot 17:00. Zodra het tijd is, blokkeert de app automatisch je afleidende apps.",
+        "subtitleEmpty": "Automatische schema's",
+        "subtitleCount": "{{active}} van {{total}} actief",
+        "lockedStrict": "Routines zijn vergrendeld tijdens een strikte sessie",
+        "lockedActiveSession": "Beëindig je huidige sessie om routines aan te passen",
+        "yourSchedules": "Jouw Schema's",
+        "createFabA11y": "Nieuwe routine maken",
+        "card": {
+            "a11y": "Routine {{name}}",
+            "strictBadge": "Strikt",
+            "deleteA11y": "Routine verwijderen"
+        },
+        "empty": {
+            "title": "Automatiseer je Schema",
+            "description": "Terugkerende focusblokken starten automatisch en beschermen je gekozen apps op tijd.",
+            "createButton": "Routine Maken",
+            "createA11y": "Aangepaste routine maken",
+            "suggestedTemplates": "Aanbevolen Sjablonen",
+            "useTemplateA11y": "Gebruik sjabloon {{name}}",
+            "useButton": "Gebruik",
+            "templates": {
+                "workday": "Werkdag Focus",
+                "bedtime": "Avondrust"
+            }
+        },
+        "editor": {
+            "editTitle": "Routine Bewerken",
+            "newTitle": "Nieuwe Routine",
+            "closeA11y": "Routine-editor sluiten",
+            "saveA11y": "Routine opslaan",
+            "nameLabel": "Naam van Routine",
+            "namePlaceholder": "bijv. Werkdag Focus",
+            "presets": {
+                "workday": "Werkdag Focus",
+                "study": "Diepe Studie",
+                "evening": "Avondontspanning"
+            },
+            "setPresetA11y": "Naam instellen op {{preset}}",
+            "timeWindow": "Tijdvak",
+            "durationLabel": "{{duration}} duur",
+            "starts": "Start",
+            "ends": "Eind",
+            "selectStartA11y": "Starttijd kiezen",
+            "selectEndA11y": "Eindtijd kiezen",
+            "activeDays": "Actieve Dagen",
+            "strictTitle": "Strikte Modus",
+            "strictBadge": "1.5x Munten",
+            "strictDescription": "Vereist wekelijkse nood-skip om eerder te stoppen. Systeeminstellingen en appstores worden geblokkeerd.",
+            "appsToBlock": "Te Blokkeren Apps",
+            "customAppsSelected_one": "{{count}} eigen app geselecteerd",
+            "customAppsSelected_other": "{{count}} eigen apps geselecteerd",
+            "usingGlobalBlocklist": "Gebruikt Globale Blokkeerlijst",
+            "errors": {
+                "missingName": "Vul een naam voor de routine in.",
+                "sameTime": "Starttijd en eindtijd mogen niet gelijk zijn.",
+                "noDays": "Selecteer minimaal één actieve dag."
+            }
+        },
+        "appSelection": {
+            "title": "Apps Selecteren",
+            "closeA11y": "Appselectie sluiten",
+            "saveA11y": "Appselectie opslaan",
+            "selectedCount_one": "{{count}} app geselecteerd om te blokkeren.",
+            "selectedCount_other": "{{count}} apps geselecteerd om te blokkeren."
+        },
+        "alerts": {
+            "exactAlarmTitle": "Exacte Wekkers Vereist",
+            "exactAlarmBody": "Om sessies precies op het geplande tijdstip te starten, heeft Lockout de machtiging Wekkers en herinneringen nodig.",
+            "deleteTitle": "Routine Verwijderen",
+            "deleteBody": "Weet je zeker dat je \"{{name}}\" wilt verwijderen?"
+        },
+        "toasts": {
+            "updated": "\"{{name}}\" bijgewerkt",
+            "created": "Routine \"{{name}}\" aangemaakt",
+            "deleted": "Routine {{name}} verwijderd"
+        }
+    },
+    "apps": {
+        "title": "Globale Blokkeerlijst",
+        "infoTitle": "Wat is de Blokkeerlijst?",
+        "infoDescription": "Hier kies je welke apps jou het meeste afleiden.\n\nElke geselecteerde app wordt volledig geblokkeerd terwijl de timer loopt. Open je er toch een, dan sluiten we die meteen.",
+        "banners": {
+            "lockedStrict": "De blokkeerlijst is vergrendeld tijdens een strikte sessie.",
+            "lockedActive": "Beëindig je huidige sessie om de blokkeerlijst aan te passen."
+        },
+        "search": {
+            "placeholder": "Apps zoeken...",
+            "clearA11y": "Zoektekst wissen",
+            "allFilter": "Alles ({{count}})",
+            "allFilterA11y": "Alle apps tonen",
+            "blockedFilter": "Geblokkeerd ({{count}})",
+            "blockedFilterA11y": "Alleen geblokkeerde apps tonen"
+        },
+        "list": {
+            "loading": "Geïnstalleerde apps laden...",
+            "emptySearchTitle": "Geen apps gevonden",
+            "emptySearchBody": "Geen resultaten voor \"{{query}}\"",
+            "emptyBlockedTitle": "Blokkeerlijst is leeg",
+            "emptyBlockedBody": "Je hebt nog geen apps geblokkeerd. Schakel naar 'Alles' om afleidende apps te selecteren.",
+            "noAppsDetected": "Geen geïnstalleerde apps gevonden",
+            "clearSearch": "Zoekopdracht wissen",
+            "clearSearchA11y": "Zoekopdracht wissen en alle apps tonen",
+            "itemSelectedA11y": "geselecteerd om te blokkeren",
+            "itemNotBlockedA11y": "niet geblokkeerd",
+            "itemHintA11y": "Dubbeltik om blokkeren te wisselen"
+        },
+        "toasts": {
+            "removed": "App verwijderd uit blokkeerlijst",
+            "added": "App toegevoegd aan blokkeerlijst"
+        }
+    },
+    "progress": {
+        "title": "Voortgang",
+        "focusedToday": "Vandaag Gefocust",
+        "coinsInfo": {
+            "title": "Hoe Munten Werken",
+            "description": "Je verdient 1 munt voor elke minuut diepe focus. Besteed je munten in de Winkel voor nieuwe animaties en kleuren!"
+        },
+        "todaySummary": "uit {{count}} {{sessionLabel}} vandaag",
+        "session_one": "sessie",
+        "session_other": "sessies",
+        "noFocusToday": "Vandaag nog geen focus geregistreerd",
+        "metrics": {
+            "coinBalance": "muntensaldo",
+            "dayStreak": "dagenreeks",
+            "bestStreak": "beste reeks",
+            "day_one": "dag",
+            "day_other": "dagen"
+        },
+        "weekly": {
+            "title": "Weekritme",
+            "prevWeekA11y": "Vorige week",
+            "nextWeekA11y": "Volgende week",
+            "dateRange": "{{start}} t/m {{end}}",
+            "totalPrefix": "totaal, ong. {{avg}}",
+            "barA11yLabel": "{{day}}: {{minutes}} minuten focus",
+            "barA11yHint": "Tik om details van deze dag te bekijken"
+        },
+        "interceptions": {
+            "title": "Vandaag Meest Geblokkeerd",
+            "count_one": "{{count}} blokkade",
+            "count_other": "{{count}} blokkades",
+            "appBlockedCount": "{{count}}x geblokkeerd",
+            "emptyTitle": "Geen Afleidingen Geblokkeerd",
+            "emptySubtitle": "Vandaag nul onderbrekingen gemeten."
+        },
+        "streakCard": {
+            "dayStreak": "Dagenreeks",
+            "best": "Beste: {{count}}",
+            "appsBlocked": "Geblokkeerde Apps",
+            "thisWeek": "Deze week"
+        },
+        "allTime": {
+            "title": "Statistieken Totaal",
+            "totalFocus": "Totale Focus",
+            "sessions": "Sessies",
+            "coins": "Munten"
+        },
+        "dayDetails": {
+            "prevDayA11y": "Vorige dag",
+            "nextDayA11y": "Volgende dag",
+            "focused": "Gefocust",
+            "coinsEarned": "Munten Verdiend",
+            "focusTimeline": "Focustijdlijn",
+            "timelineMarkers": {
+                "midnight": "00:00",
+                "sixAm": "06:00",
+                "noon": "12:00",
+                "sixPm": "18:00"
+            },
+            "timeRangeSamePeriod": "{{start}} tot {{end}} {{period}}",
+            "timeRangeDiffPeriod": "{{start}} {{startPeriod}} tot {{end}} {{endPeriod}}",
+            "sessionDurationMin": "sessie van {{minutes}} min",
+            "coinsDelta": "+{{count}} munten",
+            "strictBadge": "Strikt",
+            "noSessionsTitle": "Geen Focussessies",
+            "noSessionsBody": "Er zijn deze dag geen sessies vastgelegd.",
+            "distractionsBlocked": "Afleidingen Geblokkeerd",
+            "appBlockedCount": "{{count}}x geblokkeerd",
+            "noDistractionsTitle": "Geen Afleidingen Geblokkeerd",
+            "noDistractionsBody": "Er zijn deze dag geen apps onderschept tijdens focus."
+        }
+    },
+    "settings": {
+        "title": "Instellingen",
+        "goBackHomeA11y": "Terug naar Home",
+        "appearance": {
+            "section": "Uiterlijk",
+            "title": "Thema",
+            "description": "Kies hoe Lockout eruitziet.",
+            "modes": {
+                "system": "Systeem",
+                "light": "Licht",
+                "dark": "Donker"
+            },
+            "dynamicColorsTitle": "Dynamische Kleuren",
+            "dynamicColorsA11y": "Dynamische Kleuren (Material You) wisselen",
+            "dynamicColorsSupported": "Stem app-kleuren af op de achtergrond en het kleurenpalet van je telefoon.",
+            "dynamicColorsUnsupported": "Vereist Android 12 of nieuwer."
+        },
+        "language": {
+            "section": "Taal",
+            "title": "App-taal",
+            "description": "Kies de taal die Lockout gebruikt.",
+            "modalSubtitle": "Wijzigingen worden direct toegepast.",
+            "systemDefault": "Systeemstandaard",
+            "systemDescription": "Telefoontaal gebruiken ({{language}})",
+            "missingLanguage": "Ontbreekt jouw taal? Laat het ons weten"
+        },
+        "session": {
+            "section": "Sessie-instellingen",
+            "defaultTimerTitle": "Standaard Timer",
+            "defaultTimerDescription": "Vooraf gekozen duur bij het starten van een nieuwe sessie.",
+            "defaultTimerValue": "{{minutes}} min",
+            "defaultTimerA11y": "Standaard timer: {{minutes}} minuten. Tik om te wijzigen.",
+            "modal": {
+                "title": "Standaardduur",
+                "selectDefault": "Standaard Kiezen",
+                "saveButton": "Als Standaard Instellen"
+            }
+        },
+        "notifications": {
+            "section": "Meldingen & Geluiden",
+            "hapticsTitle": "Haptische Feedback",
+            "hapticsDescription": "Voel lichte trillingen bij het starten, stoppen of pauzeren van sessies.",
+            "hapticsA11y": "Haptische feedback in-/uitschakelen",
+            "silenceTitle": "Meldingen van Geblokkeerde Apps Dempen",
+            "silenceDescription": "Verberg meldingen van geblokkeerde apps automatisch tijdens een actieve sessie.",
+            "silenceA11y": "Dempen van meldingen van geblokkeerde apps wisselen",
+            "accessRequiredTitle": "Meldingstoegang Vereist",
+            "accessRequiredBody": "Om inkomende meldingen van geblokkeerde apps te dempen tijdens een sessie heeft Lockout meldingstoegang nodig.\n\nLockout verwijdert alleen meldingen van apps in je actieve blokkeerlijst."
+        },
+        "device": {
+            "section": "Apparaat",
+            "permissionsTitle": "Systeemrechten",
+            "allActive": "Alles Actief",
+            "setupNeeded": "Instellen",
+            "permissionsDescription": "Vereist voor appdetectie, blokkeerscherm, achtergrondwerking en meldingen.",
+            "reviewButton": "Rechten Bekijken",
+            "grantButton": "Rechten Verlenen"
+        },
+        "guides": {
+            "section": "Handleidingen",
+            "onboardingTitle": "Introductiegids",
+            "onboardingDescription": "Bekijk opnieuw hoe Lockout werkt en lees meer over bewuste focus.",
+            "revisitButton": "Gids Bekijken"
+        },
+        "dataManagement": {
+            "section": "Gegevensbeheer",
+            "backupAndRestore": "Back-up en Herstel",
+            "backupAndRestoreA11y": "Back-up en Herstel openen",
+            "pageTitle": "Gegevensbeheer",
+            "pageDescription": "Maak een back-up om je gegevens te herstellen als je de app verwijdert.",
+            "createTitle": "Back-up Maken",
+            "creatingTitle": "Back-up maken...",
+            "createDescription": "Exporteer routines, geblokkeerde apps, focusgeschiedenis en statistieken.",
+            "restoreTitle": "Back-up Herstellen",
+            "restoringTitle": "Herstellen...",
+            "restoreDescription": "Importeer en herstel routines, statistieken en blokkeerlijst uit een back-up.",
+            "alerts": {
+                "backupSavedTitle": "Back-up Opgeslagen",
+                "backupSavedBody": "Je back-upbestand \"{{fileName}}\" is opgeslagen in {{folder}}",
+                "selectedFolderFallback": "de gekozen map",
+                "backupFailedTitle": "Back-up Mislukt",
+                "backupFailedFallback": "Er is een fout opgetreden bij het maken van de back-up.",
+                "restoreSuccessTitle": "Gelukt",
+                "restoreSuccessBody": "Je back-up is succesvol hersteld!",
+                "restoreFailedTitle": "Herstel Mislukt",
+                "restoreFailedFallback": "Gegevens herstellen uit de back-up is mislukt.",
+                "invalidFileTitle": "Ongeldig Bestand",
+                "invalidFileBody": "Het gekozen bestand is geen geldig JSON-document.",
+                "invalidBackupTitle": "Ongeldige Back-up",
+                "invalidBackupBody": "Dit is geen geldig Lockout back-upbestand.",
+                "confirmRestoreTitle": "Back-up Herstellen",
+                "confirmRestoreBody": "Back-updatum: {{date}}\n\nHerstellen vervangt je huidige routines, statistieken en blokkeerlijst. Wil je doorgaan?",
+                "unknownDate": "Onbekende datum",
+                "readErrorFallback": "Kon het back-upbestand niet lezen."
+            }
+        },
+        "dangerZone": {
+            "section": "Gevarenzone",
+            "resetTitle": "Alle Gegevens Wissen",
+            "resetDescription": "Verwijdert alle sessies, statistieken, munten en cachegegevens. Dit kan niet ongedaan worden gemaakt.",
+            "deleteButton": "Gegevens Wissen",
+            "deleteA11y": "Alle gegevens wissen",
+            "confirmTitle": "Alle Gegevens Wissen",
+            "confirmBody": "Dit verwijdert permanent alle sessies, statistieken, munten en cachegegevens. Dit kan niet ongedaan worden gemaakt.",
+            "confirmButton": "Alles Wissen",
+            "resetDoneBody": "Alle gegevens zijn gewist."
+        },
+        "about": {
+            "section": "Over & Support",
+            "appUpdates": "App-updates",
+            "sendFeedback": "Feedback Sturen",
+            "contactSupport": "Contact Support",
+            "privacyPolicy": "Privacybeleid",
+            "transparency": "Transparantie",
+            "website": "Website",
+            "analyticsTitle": "Anonieme Gebruiksgegevens",
+            "analyticsDescription": "Deel statistieken om Lockout te verbeteren. Geen persoonlijke gegevens.",
+            "versionLabel": "Lockout v{{version}}"
+        }
+    },
+    "updates": {
+        "title": "App-updates",
+        "installedVersion": "Geïnstalleerde Versie",
+        "description": "Houd de app soepel werkend met de nieuwste functies, verbeteringen en fixes.",
+        "quickUpdate": "Snelle Update",
+        "checking": "Controleren op updates...",
+        "updateReady": "Klaar",
+        "quickUpdateDescription": "Past de nieuwste interface-verbeteringen direct toe zonder opnieuw te installeren.",
+        "fullRelease": "Volledige App-release",
+        "findingRelease": "Nieuwste versie zoeken...",
+        "updateAvailable": "Beschikbaar {{tag}}",
+        "fullReleaseDescription": "Download de nieuwste volledige release rechtstreeks van GitHub met alle systeemupgrades.",
+        "alerts": {
+            "devModeTitle": "Ontwikkelmodus",
+            "devModeBody": "OTA-updates zijn niet beschikbaar in ontwikkelbuilds.",
+            "otaUnavailableTitle": "OTA Niet Beschikbaar",
+            "otaUnavailableBody": "Snelle updates zijn niet ingeschakeld voor deze build.",
+            "downloadedTitle": "Update Gedownload",
+            "downloadedBody": "Er is een nieuwe versie gedownload. Herstart de app om de wijzigingen toe te passen.",
+            "restartLater": "Later Herstarten",
+            "restartNow": "Nu Herstarten",
+            "upToDateTitle": "Up-to-date",
+            "upToDateBody": "Je gebruikt al de nieuwste versie.",
+            "upToDateVersionBody": "Je hebt al de nieuwste versie geïnstalleerd (v{{version}}).",
+            "checkFailedTitle": "Controle Mislukt",
+            "checkFailedBody": "Kan nu niet controleren op updates. Controleer je internetverbinding."
+        }
+    },
+    "notifications": {
+        "title": "Meldingen",
+        "clearAllA11y": "Alle meldingen wissen",
+        "emptyTitle": "Helemaal bij",
+        "emptySubtitle": "Momenteel geen meldingen.",
+        "sections": {
+            "today": "Vandaag",
+            "yesterday": "Gisteren",
+            "earlier": "Eerder"
+        },
+        "clearDialog": {
+            "title": "Meldingen Wissen",
+            "body": "Weet je zeker dat je alle meldingen wilt wissen?"
+        },
+        "generated": {
+            "sessionStrictTitle": "Strikte sessie voltooid",
+            "sessionNormalTitle": "Sessie voltooid",
+            "sessionDescription_one": "Je hebt {{minutes}} min gefocust en +{{coins}} munten verdiend.",
+            "sessionDescription_other": "Je hebt {{minutes}} min gefocust en +{{coins}} munten verdiend.",
+            "defenseTitle_one": "{{count}} app-opening geblokkeerd",
+            "defenseTitle_other": "{{count}} app-openingen geblokkeerd",
+            "defenseDescription_one": "Lockout heeft {{count}} poging geblokkeerd om afleidende apps te openen tijdens je sessie.",
+            "defenseDescription_other": "Lockout heeft {{count}} pogingen geblokkeerd om afleidende apps te openen tijdens je sessie.",
+            "updatedTitle": "Bijgewerkt naar v{{version}}",
+            "updatedDescription": "Je bent helemaal klaar op versie {{version}} met de nieuwste verbeteringen.",
+            "fullUpdateTitle": "Volledige update beschikbaar (v{{version}})",
+            "fullUpdateFallbackDesc": "Een nieuwe update met fixes en verbeteringen staat klaar.",
+            "viewUpdate": "Update bekijken"
+        }
+    },
+    "feedback": {
+        "title": "Feedback",
+        "categories": {
+            "feedback": "Feedback",
+            "feature": "Idee",
+            "bug": "Bug"
+        },
+        "prompts": {
+            "bug": "Wat is er gebeurd?",
+            "feature": "Wat is je idee?",
+            "feedback": "Wat wil je delen?"
+        },
+        "messagePlaceholder": "Schrijf je bericht...",
+        "emailTitle": "E-mail",
+        "optional": "Optioneel",
+        "emailPlaceholder": "naam@voorbeeld.nl",
+        "emailHelper": "Wordt alleen gebruikt als we je moeten antwoorden.",
+        "includeDeviceInfo": "Apparaatinfo meesturen",
+        "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
+        "submitButton": "Feedback Versturen",
+        "success": {
+            "title": "Feedback Ontvangen",
+            "body": "Bedankt voor het verbeteren van Lockout. We lezen elk bericht persoonlijk.",
+            "done": "Klaar"
+        },
+        "errors": {
+            "tooShort": "Vul minimaal 5 tekens in",
+            "submitFailed": "Versturen van feedback mislukt",
+            "networkError": "Kon niet verzenden. Controleer je internetverbinding."
+        }
+    },
+    "onboarding": {
+        "skipA11y": "Intro overslaan",
+        "step1": {
+            "title": "Welkom bij Lockout",
+            "subtitle": "Bouw een muur tussen jou en afleidingen zodat je gefocust blijft op wat echt telt.",
+            "feature1Title": "Getimede Focus & Strikte Modus",
+            "feature1Body": "Kies een snelle afteller of een vrije stopwatch. Schakel de Strikte Modus in voor nul uitvluchten.",
+            "feature2Title": "Direct Appschild",
+            "feature2Body": "Zodra je uit gewoonte een afleidende app opent, grijpt Lockout in en brengt je terug naar je focus.",
+            "feature3Title": "100% Offline & Privé",
+            "feature3Body": "Geen account, geen advertenties en geen tracking. Je focusgeschiedenis en apps blijven privé op je telefoon.",
+            "cta": "Aan de slag"
+        },
+        "step2": {
+            "title": "Blokkeer Afleidingen",
+            "subtitle": "Kies de apps die je afleiden tijdens werk of studie. Je kunt dit altijd aanpassen.",
+            "searchPlaceholder": "Apps zoeken...",
+            "installedAppsLabel": "Geïnstalleerde Apps",
+            "selectedCount": "{{count}} geselecteerd",
+            "continueButton": "Doorgaan",
+            "continueA11y": "Doorgaan naar machtigingen"
+        },
+        "step3": {
+            "title": "Lockout-bescherming Inschakelen",
+            "subtitle": "Android heeft deze systeemrechten nodig om afleidingen te detecteren en het blokkeerscherm te tonen.",
+            "analyticsTitle": "Anonieme Gebruiksgegevens",
+            "analyticsBody": "Deel anonieme statistieken zoals voltooide sessies om de app te verbeteren. Geen persoonlijke gegevens verzameld.",
+            "startFocusing": "Begin met Focussen",
+            "completeSetup": "Instelling Voltooien",
+            "finishA11y": "Voltooien en beginnen met focussen"
+        }
+    },
+    "shop": {
+        "tabs": {
+            "animations": "Animatiestijlen",
+            "themes": "Kleuren"
+        },
+        "hero": {
+            "coinBalanceA11y": "Muntensaldo: {{coins}}"
+        },
+        "status": {
+            "equipped": "Actief",
+            "owned": "In Bezit",
+            "coinsA11y": "{{cost}} munten",
+            "lockedA11y": "Vergrendeld, kost {{cost}} munten"
+        },
+        "actionBar": {
+            "remainingCoins": "Je houdt {{count}} munten over",
+            "itemCost": "{{name}} kost {{cost}} munten",
+            "equipped": "Actief",
+            "equip": "Activeren",
+            "equipA11y": "{{name}} activeren",
+            "buyFor": "Koop voor {{cost}}",
+            "buyA11y": "Koop {{name}} voor {{cost}} munten",
+            "needMoreCoins": "Nog {{count}} munten nodig",
+            "unlockTheme": "Thema Ontgrendelen"
+        },
+        "alerts": {
+            "notEnoughCoinsTitle": "Niet genoeg munten",
+            "notEnoughCoinsBody": "Je hebt nog {{count}} munten nodig om {{name}} te ontgrendelen",
+            "unlockTitle": "Thema Ontgrendelen",
+            "unlockBody": "{{name}} kopen voor {{cost}} munten?",
+            "unlockButton": "Ontgrendelen",
+            "transactionFailed": "Transactie mislukt, probeer het opnieuw",
+            "secretAlreadyClaimedTitle": "Geheime Bonus",
+            "secretAlreadyClaimed": "Geheime bonus al opgeëist!",
+            "secretUnlockedTitle": "Geheim Ontgrendeld",
+            "secretAdded": "10.000 munten toegevoegd!"
+        },
+        "items": {
+            "theme_default": {
+                "name": "Klassiek Blauw",
+                "description": "De originele blauwe Lockout-stijl."
+            },
+            "theme_ocean": {
+                "name": "Diepe Oceaan",
+                "description": "Een kalm, diepblauw kleurverloop voor intense focus."
+            },
+            "theme_forest": {
+                "name": "Bos Zen",
+                "description": "Aardse groentinten om je geest tot rust te brengen."
+            },
+            "theme_sunset": {
+                "name": "Gouden Zonsondergang",
+                "description": "Warme, energieke kleuren voor productieve avonden."
+            },
+            "theme_crimson": {
+                "name": "Karmozijn Focus",
+                "description": "Een intens rood thema voor diep werk."
+            },
+            "theme_monochrome": {
+                "name": "Monochroom Minimaal",
+                "description": "Een strakke, afleidingsvrije grijstinten-stijl."
+            },
+            "theme_cyberpunk": {
+                "name": "Neon Cyberpunk",
+                "description": "Een levendig neon-magenta met hoog contrast."
+            },
+            "animation_solar": {
+                "name": "Zonnestelsel",
+                "description": "De standaard ronddraaiende planetaire ringen."
+            },
+            "animation_classic": {
+                "name": "Klassieke Voortgang",
+                "description": "Een strakke, minimalistische voortgangsring."
+            },
+            "animation_prismatic_core": {
+                "name": "Prismakern",
+                "description": "Langzaam draaiende geometrische vlakken voor innerlijke rust."
+            },
+            "animation_zen_ripples": {
+                "name": "Zen Rimpelingen",
+                "description": "Eindeloos uitdijende ringen voor diepe meditatie."
+            },
+            "animation_eclipse": {
+                "name": "Zonsverduistering",
+                "description": "Een contrastrijke zonsverduistering. Pure stilte."
+            },
+            "animation_particle_drift": {
+                "name": "Deeltjesstroom",
+                "description": "Zwevende deeltjes voor een kalme sfeer."
+            },
+            "animation_constellation": {
+                "name": "Sterrenbeeld",
+                "description": "Een sterrenveld dat zachtjes schittert rond je focusbol."
+            },
+            "animation_waveform_pulse": {
+                "name": "Golfslagpuls",
+                "description": "Ritmische balken die kloppen als een rustige hartslag."
+            },
+            "animation_helix_orbit": {
+                "name": "Helix-baan",
+                "description": "Een dubbele helix die rond je focusbol weeft."
+            }
+        }
+    }
+}

@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 import { StyleSheet, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 function TabIcon({
     focused,
@@ -50,6 +51,8 @@ export default function TabLayout() {
     const engine = useFocusEngine(true);
     const { colors, isDarkMode } = useTheme();
     const insets = useSafeAreaInsets();
+    const { t } = useTranslation();
+
 
     return (
         <Tabs
@@ -93,8 +96,8 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="index"
                 options={{
-                    title: "Home",
-                    tabBarAccessibilityLabel: "Home tab",
+                    title: t("tabs.home"),
+                    tabBarAccessibilityLabel: t("tabs.a11y.home"),
                     tabBarIcon: ({ focused }) => (
                         <TabIcon
                             focused={focused}
@@ -109,8 +112,8 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="routines"
                 options={{
-                    title: "Routines",
-                    tabBarAccessibilityLabel: "Routines tab",
+                    title: t("tabs.routines"),
+                    tabBarAccessibilityLabel: t("tabs.a11y.routines"),
                     tabBarIcon: ({ focused }) => (
                         <TabIcon
                             focused={focused}
@@ -125,8 +128,8 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="apps"
                 options={{
-                    title: "Apps",
-                    tabBarAccessibilityLabel: "Apps tab",
+                    title: t("tabs.apps"),
+                    tabBarAccessibilityLabel: t("tabs.a11y.apps"),
                     tabBarIcon: ({ focused }) => (
                         <TabIcon
                             focused={focused}
@@ -142,8 +145,8 @@ export default function TabLayout() {
             <Tabs.Screen
                 name="progress"
                 options={{
-                    title: "Progress",
-                    tabBarAccessibilityLabel: "Progress tab",
+                    title: t("tabs.progress"),
+                    tabBarAccessibilityLabel: t("tabs.a11y.progress"),
                     tabBarIcon: ({ focused }) => (
                         <TabIcon
                             focused={focused}

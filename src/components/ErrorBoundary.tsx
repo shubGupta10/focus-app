@@ -2,6 +2,7 @@ import React, { ErrorInfo, ReactNode } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { analytics } from '@/utils/analytics';
 import { Colors } from '@/constants/Colors';
+import i18n from '@/i18n';
 
 interface Props {
   children: ReactNode;
@@ -36,13 +37,13 @@ export class ErrorBoundary extends React.Component<Props, State> {
       }
       return (
         <View style={styles.container}>
-          <Text style={styles.title}>Something went wrong.</Text>
+          <Text style={styles.title}>{i18n.t("common.errorBoundary.title")}</Text>
           <Text style={styles.subtitle}>{this.state.error?.message}</Text>
           <TouchableOpacity
             style={styles.button}
             onPress={() => this.setState({ hasError: false, error: null })}
           >
-            <Text style={styles.buttonText}>Try Again</Text>
+            <Text style={styles.buttonText}>{i18n.t("common.errorBoundary.tryAgain")}</Text>
           </TouchableOpacity>
         </View>
       );

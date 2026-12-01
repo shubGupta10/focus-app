@@ -1,14 +1,15 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 const DAYS = [
-    { label: "Mo", value: 1 },
-    { label: "Tu", value: 2 },
-    { label: "We", value: 3 },
-    { label: "Th", value: 4 },
-    { label: "Fr", value: 5 },
-    { label: "Sa", value: 6 },
-    { label: "Su", value: 7 }
+    { key: "mo", value: 1 },
+    { key: "tu", value: 2 },
+    { key: "we", value: 3 },
+    { key: "th", value: 4 },
+    { key: "fr", value: 5 },
+    { key: "sa", value: 6 },
+    { key: "su", value: 7 }
 ];
 
 interface RoutineDaySelectorProps {
@@ -20,14 +21,17 @@ export function RoutineDaySelector({
     selectedDays,
     onToggleDay
 }: RoutineDaySelectorProps) {
+    const { t } = useTranslation();
+
     return (
         <View className="mb-7">
             <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider mb-2.5 px-1">
-                Active Days
+                {t("routines.editor.activeDays")}
             </Text>
             <View className="flex-row justify-between">
                 {DAYS.map((day) => {
                     const isSelected = selectedDays.has(day.value);
+                    const label = t(`common.days.short.${day.key}`);
                     return (
                         <AnimatedPressable
                             key={day.value}
@@ -38,13 +42,13 @@ export function RoutineDaySelector({
                                 }`}
                             accessibilityRole="checkbox"
                             accessibilityState={{ checked: isSelected }}
-                            accessibilityLabel={`${day.label}, ${isSelected ? "active" : "inactive"}`}
+                            accessibilityLabel={`${label}, ${isSelected ? t("common.days.activeState") : t("common.days.inactiveState")}`}
                         >
                             <Text
                                 className={`font-black text-sm ${isSelected ? "text-accentForeground" : "text-textSecondary"
                                     }`}
                             >
-                                {day.label}
+                                {label}
                             </Text>
                         </AnimatedPressable>
                     );

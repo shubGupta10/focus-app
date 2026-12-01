@@ -4,6 +4,7 @@ import { ActivityIndicator, Pressable, Text, View } from "react-native";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { ShopItem } from "../data/shopCatalog";
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { useTranslation } from "react-i18next";
 
 interface ShopItemCardProps {
     item: ShopItem;
@@ -15,7 +16,10 @@ interface ShopItemCardProps {
 }
 
 export function ShopItemCard({ item, isOwned, isEquipped, isProcessing, onBuy, onEquip }: ShopItemCardProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
+    const localizedName = t(`shop.items.${item.id}.name`, { defaultValue: item.name });
+    const localizedDescription = t(`shop.items.${item.id}.description`, { defaultValue: item.description });
 
     return (
         <View className='bg-surfaceElevated rounded-2xl p-4 mb-4 border border-border'>
@@ -27,7 +31,7 @@ export function ShopItemCard({ item, isOwned, isEquipped, isProcessing, onBuy, o
                         <Ionicons name={item.icon} size={24} color={colors.accent} />
                     </View>
                     <View className='flex-1'>
-                        <Text className="text-text font-bold text-lg">{item.name}</Text>
+                        <Text className="text-text font-bold text-lg">{localizedName}</Text>
                         <Text className="text-textSecondary text-xs font-semibold uppercase tracking-wider mt-0.5">
                             {item.type}
                         </Text>
@@ -43,11 +47,11 @@ export function ShopItemCard({ item, isOwned, isEquipped, isProcessing, onBuy, o
             </View>
 
             <Text className="text-textSecondary text-sm mb-4 leading-relaxed">
-                {item.description}
+                {localizedDescription}
             </Text>
             {isEquipped ? (
                 <View className="bg-surface py-3 rounded-xl items-center border border-accent/30">
-                    <Text className="text-accent font-bold text-sm">Equipped</Text>
+                    <Text className="text-accent font-bold text-sm">{t("shop.actionBar.equipped")}</Text>
                 </View>
             ) : isOwned ? (
                 <AnimatedPressable
@@ -56,7 +60,7 @@ export function ShopItemCard({ item, isOwned, isEquipped, isProcessing, onBuy, o
                     disabled={isProcessing}
                     className="bg-surface py-3 rounded-xl items-center border border-border"
                 >
-                    <Text className="text-text font-bold text-sm">Equip</Text>
+                    <Text className="text-text font-bold text-sm">{t("shop.actionBar.equip")}</Text>
                 </AnimatedPressable>
             ) : (
                 <AnimatedPressable
@@ -69,7 +73,7 @@ export function ShopItemCard({ item, isOwned, isEquipped, isProcessing, onBuy, o
                     {isProcessing ? (
                         <GlobalLoader color="#fff" size="small" />
                     ) : (
-                        <Text className="text-accentForeground font-bold text-sm">Unlock Theme</Text>
+                        <Text className="text-accentForeground font-bold text-sm">{t("shop.actionBar.unlockTheme")}</Text>
                     )}
                 </AnimatedPressable>
             )}

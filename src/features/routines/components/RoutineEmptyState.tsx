@@ -4,6 +4,7 @@ import { RoutineInput } from "@/types/routine";
 import { formatRoutineDays, formatTime12Hour } from "@/utils/routineScheduler";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ScrollView, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 export type StarterTemplate = RoutineInput & {
     icon: keyof typeof Ionicons.glyphMap;
@@ -37,7 +38,27 @@ export function RoutineEmptyState({
     onCreateCustom,
     onSelectTemplate
 }: RoutineEmptyStateProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
+
+    const templates: StarterTemplate[] = [
+        {
+            name: t("routines.empty.templates.workday"),
+            start_time: "09:00",
+            end_time: "17:00",
+            days_of_week: "1,2,3,4,5",
+            is_strict: false,
+            icon: "briefcase-outline"
+        },
+        {
+            name: t("routines.empty.templates.bedtime"),
+            start_time: "22:00",
+            end_time: "06:00",
+            days_of_week: "1,2,3,4,5,6,7",
+            is_strict: false,
+            icon: "moon-outline"
+        }
+    ];
 
     return (
         <ScrollView
@@ -50,10 +71,10 @@ export function RoutineEmptyState({
                     <Ionicons name="calendar-outline" size={28} color={colors.accent} />
                 </View>
                 <Text className="text-text font-black text-2xl text-center tracking-tight mb-2">
-                    Automate Your Schedule
+                    {t("routines.empty.title")}
                 </Text>
                 <Text className="text-textSecondary text-sm text-center leading-relaxed px-4 max-w-xs">
-                    Recurring focus blocks start automatically and guard your selected apps on cue.
+                    {t("routines.empty.description")}
                 </Text>
 
                 <AnimatedPressable
@@ -62,23 +83,23 @@ export function RoutineEmptyState({
                     scaleTo={0.92}
                     className="mt-6 flex-row items-center bg-accent px-7 py-3.5 rounded-full"
                     accessibilityRole="button"
-                    accessibilityLabel="Create Custom Routine"
+                    accessibilityLabel={t("routines.empty.createA11y")}
                 >
                     <Ionicons name="add" size={20} color={colors.accentForeground} style={{ marginRight: 6 }} />
                     <Text className="text-accentForeground font-bold text-sm">
-                        Create Routine
+                        {t("routines.empty.createButton")}
                     </Text>
                 </AnimatedPressable>
             </View>
 
             <View className="mt-4 mb-1">
                 <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                    Suggested Templates
+                    {t("routines.empty.suggestedTemplates")}
                 </Text>
             </View>
 
             <View className="space-y-3">
-                {STARTER_TEMPLATES.map((template) => (
+                {templates.map((template) => (
                     <AnimatedPressable
                         key={template.name}
                         onPress={() => onSelectTemplate(template)}
@@ -93,7 +114,7 @@ export function RoutineEmptyState({
                             shadowRadius: 10,
                         }}
                         accessibilityRole="button"
-                        accessibilityLabel={`Use template ${template.name}`}
+                        accessibilityLabel={t("routines.empty.useTemplateA11y", { name: template.name })}
                     >
                         <View className="flex-row items-center justify-between">
                             <View className="flex-row items-center flex-1 mr-3">
@@ -112,7 +133,7 @@ export function RoutineEmptyState({
 
                             <View className="bg-accent px-3.5 py-1.5 rounded-full">
                                 <Text className="text-accentForeground font-bold text-xs">
-                                    Use
+                                    {t("routines.empty.useButton")}
                                 </Text>
                             </View>
                         </View>

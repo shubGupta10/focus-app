@@ -7,6 +7,7 @@ import { Image } from "expo-image";
 import { useMemo } from "react";
 import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 interface BlockedAppsModalProps {
     visible: boolean;
@@ -15,6 +16,7 @@ interface BlockedAppsModalProps {
 }
 
 export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModalProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode, activeStyle } = useTheme();
     const insets = useSafeAreaInsets();
     const { height } = useWindowDimensions();
@@ -57,7 +59,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                             <View>
                                 <View className="flex-row items-center gap-2">
                                     <Text className="text-text text-lg font-black tracking-tight">
-                                        Blocked Apps
+                                        {t("home.blockedAppsModal.title")}
                                     </Text>
                                     <View className="bg-surface px-2 py-0.5 rounded-full border border-border">
                                         <Text className="text-textSecondary text-[11px] font-bold">
@@ -67,7 +69,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                                 </View>
 
                                 <Text className="text-textSecondary text-xs font-medium mt-0.5">
-                                    {isStrict ? "Strict Mode · Locked until 00:00" : "Active Session · Cannot unblock while running"}
+                                    {isStrict ? t("home.blockedAppsModal.strictSubtitle") : t("home.blockedAppsModal.activeSubtitle")}
                                 </Text>
                             </View>
                         </View>
@@ -79,7 +81,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                             onPress={onClose}
                             hitSlop={12}
                             accessibilityRole="button"
-                            accessibilityLabel="Close modal"
+                            accessibilityLabel={t("common.actions.closeModal")}
                         >
                             <Ionicons name="close" size={18} color={colors.textSecondary} />
                         </AnimatedPressable>
@@ -97,7 +99,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                                     <Ionicons name="apps-outline" size={24} color={colors.textMuted} />
                                 </View>
                                 <Text className="text-textSecondary text-sm font-medium">
-                                    No apps are currently blocked
+                                    {t("home.blockedAppsModal.empty")}
                                 </Text>
                             </View>
                         ) : (
@@ -126,7 +128,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                                     <View className="flex-row items-center bg-accentMuted px-2 py-0.5 rounded-full">
                                         <Ionicons name="lock-closed" size={10} color={colors.accent} style={{ marginRight: 3 }} />
                                         <Text className="text-accent text-[10px] font-bold uppercase tracking-wider">
-                                            Blocked
+                                            {t("home.blockedAppsModal.badge")}
                                         </Text>
                                     </View>
                                 </View>
@@ -141,7 +143,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                         className="w-full bg-accent py-3.5 rounded-2xl items-center justify-center mt-3 shadow-sm"
                     >
                         <Text className="text-accentForeground font-bold text-sm tracking-wider uppercase">
-                            Back to Focus
+                            {t("home.blockedAppsModal.backButton")}
                         </Text>
                     </AnimatedPressable>
                 </View>

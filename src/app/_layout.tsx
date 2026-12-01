@@ -17,10 +17,12 @@ import { SQLiteProvider } from "expo-sqlite";
 import { useEffect } from "react";
 import { Alert } from "react-native";
 import "../global.css";
+import "@/i18n";
 import * as Updates from "expo-updates";
 import { initAnalytics, analytics } from "@/utils/analytics";
 import { configureTextDefaults } from "@/utils/configureTextDefaults";
 import { ObserveRoot } from "expo-observe";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 
 initAnalytics();
 configureTextDefaults();
@@ -63,6 +65,12 @@ function RootNavigator() {
         />
         <Stack.Screen
           name="settings"
+          options={{
+            presentation: "modal",
+          }}
+        />
+        <Stack.Screen
+          name="feedback"
           options={{
             presentation: "modal",
           }}
@@ -136,11 +144,13 @@ function Layout() {
         databaseName="focus.db"
         onInit={migrateDbIfNeeded}
       >
-        <ThemeProvider>
-          <ToastProvider>
-            <RootNavigator />
-          </ToastProvider>
-        </ThemeProvider>
+        <LanguageProvider>
+          <ThemeProvider>
+            <ToastProvider>
+              <RootNavigator />
+            </ToastProvider>
+          </ThemeProvider>
+        </LanguageProvider>
       </SQLiteProvider>
     </ErrorBoundary>
   );

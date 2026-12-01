@@ -5,6 +5,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { addNotification } from "./useNotifications";
 import FocusBlocker from "../../modules/focus-blocker/src/FocusBlockerModule";
 import { isNewerVersion } from "@/utils/versionUtils";
+import i18n from "@/i18n";
 
 export type AppNotification = {
     id: string;
@@ -55,8 +56,8 @@ export async function checkForUpdates(
             await addNotification(db, {
                 id: `ota_celebrate_${currentVersion}`,
                 type: "update",
-                title: `Updated to v${currentVersion}`,
-                description: `You're all set on version ${currentVersion} with the latest improvements.`,
+                title: i18n.t("notifications.generated.updatedTitle", { version: currentVersion }),
+                description: i18n.t("notifications.generated.updatedDescription", { version: currentVersion }),
                 timestamp: Date.now(),
                 action_label: null,
                 action_url: null,
@@ -71,20 +72,18 @@ export async function checkForUpdates(
             const apkAsset = data.assets?.find((asset: any) => asset.name.endsWith('.apk'));
             const downloadUrl = apkAsset?.browser_download_url || "https://github.com/shubGupta10/focus-app/releases/latest";
 
-            const updateTitle = `Full update available (v${latest})`;
+            const updateTitle = i18n.t("notifications.generated.fullUpdateTitle", { version: latest });
             const updateDesc =
                 data.body?.slice(0, 120)?.replace(/[#*`]/g, "")?.trim() ||
-                "A new update is ready for you with fixes and improvements.";
+                i18n.t("notifications.generated.fullUpdateFallbackDesc");
 
             await addNotification(db, {
                 id: `update_${latest}`,
                 type: "update",
-                title: `Full update available (v${latest})`,
-                description:
-                    data.body?.slice(0, 120)?.replace(/[#*`]/g, "")?.trim() ||
-                    "A new update is ready for you with fixes and improvements.",
+                title: updateTitle,
+                description: updateDesc,
                 timestamp: Date.now(),
-                action_label: "View update",
+                action_label: i18n.t("notifications.generated.viewUpdate"),
                 action_url: "/updates",
             });
 

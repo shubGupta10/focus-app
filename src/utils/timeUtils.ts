@@ -1,3 +1,5 @@
+import i18n from "@/i18n";
+
 /**
  * Safely calculates duration in seconds between two JS timestamps (in ms).
  * Uses Math.round to account for React Native bridge delays.
@@ -36,15 +38,15 @@ export function formatExactTime(timestampMs: number): string {
  */
 export function formatTimeAgo(timestampMs: number): string {
     const diffInSeconds = Math.floor((Date.now() - timestampMs) / 1000);
-    if (diffInSeconds < 60) return "Just now";
+    if (diffInSeconds < 60) return i18n.t("common.time.justNow");
     
     const diffInMinutes = Math.floor(diffInSeconds / 60);
-    if (diffInMinutes < 60) return `${diffInMinutes}m ago`;
+    if (diffInMinutes < 60) return i18n.t("common.time.minutesAgo", { count: diffInMinutes });
     
     const diffInHours = Math.floor(diffInMinutes / 60);
-    if (diffInHours < 24) return `${diffInHours}h ago`;
+    if (diffInHours < 24) return i18n.t("common.time.hoursAgo", { count: diffInHours });
     
-    return `${Math.floor(diffInHours / 24)}d ago`;
+    return i18n.t("common.time.daysAgo", { count: Math.floor(diffInHours / 24) });
 }
 
 /**

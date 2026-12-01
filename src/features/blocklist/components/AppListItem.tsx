@@ -5,6 +5,7 @@ import { Image } from "expo-image";
 import { memo } from "react";
 import { Pressable, Text, View } from "react-native";
 import { AppInfo } from "../../../../modules/focus-blocker/src/FocusBlockerModule";
+import { useTranslation } from "react-i18next";
 
 interface AppListItemProps {
     app: AppInfo;
@@ -14,6 +15,7 @@ interface AppListItemProps {
 }
 
 export function AppListItemInner({ app, isSelected, onToggle, disabled }: AppListItemProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
@@ -30,8 +32,8 @@ export function AppListItemInner({ app, isSelected, onToggle, disabled }: AppLis
             }}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: isSelected }}
-            accessibilityLabel={`${app.name}, ${isSelected ? "selected to block" : "not blocked"}`}
-            accessibilityHint="Double tap to toggle blocking"
+            accessibilityLabel={`${app.name}, ${isSelected ? t("apps.list.itemSelectedA11y") : t("apps.list.itemNotBlockedA11y")}`}
+            accessibilityHint={t("apps.list.itemHintA11y")}
         >
             <View className="flex-row items-center flex-1 mr-3">
                 {app.icon ? (

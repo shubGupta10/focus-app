@@ -5,6 +5,7 @@ import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
 import { Modal, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 interface TakeBreakModelProps {
     visible: boolean;
@@ -14,6 +15,7 @@ interface TakeBreakModelProps {
 }
 
 export function TakeBreakModal({ visible, onClose, onStartBreak, availablePresets }: TakeBreakModelProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode, activeStyle } = useTheme();
     const presets = availablePresets && availablePresets.length > 0 ? availablePresets : [];
     const [selectedMinutes, setSelectedMinutes] = useState(presets[0] ?? 5);
@@ -55,7 +57,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                                 ☕
                             </Text>
                             <Text className="text-text text-xl font-black tracking-tight">
-                                Take a Break
+                                {t("home.breakModal.title")}
                             </Text>
                         </View>
 
@@ -65,18 +67,18 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                             scaleTo={0.88}
                             onPress={onClose}
                             accessibilityRole="button"
-                            accessibilityLabel="Close"
+                            accessibilityLabel={t("common.actions.close")}
                         >
                             <Ionicons name="close" size={18} color={colors.text} />
                         </AnimatedPressable>
                     </View>
 
                     <Text className="text-textSecondary text-sm leading-5 mb-5">
-                        Guarded apps will be temporarily unlocked. Your break time is added to your target so you still complete your full focus goal.
+                        {t("home.breakModal.description")}
                     </Text>
 
                     <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-3">
-                        Break Duration
+                        {t("home.breakModal.durationLabel")}
                     </Text>
 
                     <View className="flex-row gap-2.5 mb-6">
@@ -99,7 +101,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                                             : "text-textSecondary"
                                             }`}
                                     >
-                                        {m}m
+                                        {t("common.time.minuteShort", { count: m })}
                                     </Text>
                                 </AnimatedPressable>
                             );
@@ -114,7 +116,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                         style={{ elevation: 2 }}
                     >
                         <Text className="text-accentForeground font-black text-base">
-                            Start {selectedMinutes} Min Break
+                            {t("home.breakModal.startButton", { minutes: selectedMinutes })}
                         </Text>
                     </AnimatedPressable>
                 </View>

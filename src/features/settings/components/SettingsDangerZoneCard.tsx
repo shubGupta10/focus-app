@@ -1,18 +1,20 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface SettingsDangerZoneCardProps {
     resetAllData: () => void;
 }
 
 export function SettingsDangerZoneCard({ resetAllData }: SettingsDangerZoneCardProps) {
+    const { t } = useTranslation();
     const { isDarkMode } = useTheme();
 
     return (
         <View className="px-6 mb-6 mt-2">
             <Text className="text-destructive font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                Danger Zone
+                {t("settings.dangerZone.section")}
             </Text>
 
             <View
@@ -26,9 +28,9 @@ export function SettingsDangerZoneCard({ resetAllData }: SettingsDangerZoneCardP
                 }}
             >
                 <View className="mb-5">
-                    <Text className="text-text font-bold text-[16px] mb-1">Reset All Data</Text>
+                    <Text className="text-text font-bold text-[16px] mb-1">{t("settings.dangerZone.resetTitle")}</Text>
                     <Text className="text-textSecondary text-sm leading-5">
-                        Delete all sessions, stats, coins, and cached data. This action cannot be undone.
+                        {t("settings.dangerZone.resetDescription")}
                     </Text>
                 </View>
 
@@ -38,13 +40,13 @@ export function SettingsDangerZoneCard({ resetAllData }: SettingsDangerZoneCardP
                     hapticMode="heavy"
                     className="bg-destructive py-3 px-6 rounded-full items-center justify-center self-end"
                     accessibilityRole="button"
-                    accessibilityLabel="Delete all data"
+                    accessibilityLabel={t("settings.dangerZone.deleteA11y")}
                 >
                     <Text
                         className="font-bold text-[14px] tracking-wide"
                         style={{ color: isDarkMode ? "#410002" : "#FFFFFF" }}
                     >
-                        Delete Data
+                        {t("settings.dangerZone.deleteButton")}
                     </Text>
                 </AnimatedPressable>
             </View>

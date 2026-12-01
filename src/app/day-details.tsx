@@ -10,26 +10,37 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-function formatSessionTimeRange(startMs: number, endMs: number): string {
+function formatSessionTimeRange(
+    startMs: number,
+    endMs: number,
+    t: (key: string, opts?: any) => string
+): string {
     const startDate = new Date(startMs);
     const endDate = new Date(endMs);
 
     const startHour12 = startDate.getHours() % 12 || 12;
     const startMin = String(startDate.getMinutes()).padStart(2, "0");
-    const startPeriod = startDate.getHours() >= 12 ? "PM" : "AM";
+    const startPeriod = startDate.getHours() >= 12 ? t("common.time.pm") : t("common.time.am");
 
     const endHour12 = endDate.getHours() % 12 || 12;
     const endMin = String(endDate.getMinutes()).padStart(2, "0");
-    const endPeriod = endDate.getHours() >= 12 ? "PM" : "AM";
+    const endPeriod = endDate.getHours() >= 12 ? t("common.time.pm") : t("common.time.am");
+
+    const start = `${startHour12}:${startMin}`;
+    const end = `${endHour12}:${endMin}`;
 
     if (startPeriod === endPeriod) {
-        return `${startHour12}:${startMin} to ${endHour12}:${endMin} ${endPeriod}`;
+        return t("progress.dayDetails.timeRangeSamePeriod", { start, end, period: endPeriod });
     }
-    return `${startHour12}:${startMin} ${startPeriod} to ${endHour12}:${endMin} ${endPeriod}`;
+    return t("progress.dayDetails.timeRangeDiffPeriod", { start, startPeriod, end, endPeriod });
 }
 
 export default function DayDetailsScreen() {
+    const { t } = useTranslation();
+    const { dateLocale } = useLanguage();
     const { activeStyle, colors } = useTheme();
     const { dateStr } = useLocalSearchParams<{ dateStr: string }>();
     const { installedApps } = useFocusEngine();
@@ -63,7 +74,7 @@ export default function DayDetailsScreen() {
     const formatHeaderDate = (dateString: string) => {
         const [year, month, day] = dateString.split("-").map(Number);
         const d = new Date(year, month - 1, day);
-        return d.toLocaleDateString("en-US", {
+        return d.toLocaleDateString(dateLocale, {
             weekday: "long",
             month: "short",
             day: "numeric",
@@ -95,7 +106,7 @@ export default function DayDetailsScreen() {
                         className="w-12 h-12 rounded-full bg-surfaceElevated items-center justify-center mr-4 border border-border shadow-sm"
                         style={{ elevation: 2 }}
                         accessibilityRole="button"
-                        accessibilityLabel="Go back"
+                        accessibilityLabel={t("common.actions.goBack")}
                     >
                         <Ionicons name="chevron-back" size={22} color={colors.text} />
                     </AnimatedPressable>
@@ -110,7 +121,7 @@ export default function DayDetailsScreen() {
                         onPress={handlePrevDay}
                         hitSlop={8}
                         className="w-11 h-11 rounded-full bg-surfaceElevated border border-border items-center justify-center active:opacity-60"
-                        accessibilityLabel="Previous day"
+                        accessibilityLabel={t("progress.dayDetails.prevDayA11y")}
                     >
                         <Ionicons name="chevron-back" size={18} color={colors.text} />
                     </Pressable>
@@ -120,7 +131,7 @@ export default function DayDetailsScreen() {
                         disabled={isNextDisabled}
                         hitSlop={8}
                         className={`w-11 h-11 rounded-full bg-surfaceElevated border border-border items-center justify-center active:opacity-60 ${isNextDisabled ? "opacity-25" : ""}`}
-                        accessibilityLabel="Next day"
+                        accessibilityLabel={t("progress.dayDetails.nextDayA11y")}
                     >
                         <Ionicons name="chevron-forward" size={18} color={colors.text} />
                     </Pressable>
@@ -136,7 +147,7 @@ export default function DayDetailsScreen() {
                     <View className="flex-row items-center justify-between">
                         <View className="flex-1 pr-4">
                             <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-2">
-                                Focused
+                                {t("progress.dayDetails.focused")}
                             </Text>
                             <View className="flex-row items-baseline">
                                 {hours > 0 ? (
@@ -144,18 +155,18 @@ export default function DayDetailsScreen() {
                                         <Text className="text-text font-black text-5xl tabular-nums tracking-tighter mr-1.5 leading-none">
                                             {hours}
                                         </Text>
-                                        <Text className="text-xl text-textSecondary font-bold mr-3">h</Text>
+                                        <Text className="text-xl text-textSecondary font-bold mr-3">{t("common.time.hourUnit")}</Text>
                                         <Text className="text-text font-black text-5xl tabular-nums tracking-tighter mr-1.5 leading-none">
                                             {minutes}
                                         </Text>
-                                        <Text className="text-xl text-textSecondary font-bold">m</Text>
+                                        <Text className="text-xl text-textSecondary font-bold">{t("common.time.minuteUnit")}</Text>
                                     </>
                                 ) : (
                                     <>
                                         <Text className="text-text font-black text-5xl tabular-nums tracking-tighter mr-1.5 leading-none">
                                             {minutes}
                                         </Text>
-                                        <Text className="text-xl text-textSecondary font-bold">m</Text>
+                                        <Text className="text-xl text-textSecondary font-bold">{t("common.time.minuteUnit")}</Text>
                                     </>
                                 )}
                             </View>
@@ -165,7 +176,7 @@ export default function DayDetailsScreen() {
 
                         <View className="flex-1 pl-6">
                             <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-2">
-                                Coins Earned
+                                {t("progress.dayDetails.coinsEarned")}
                             </Text>
                             <Text className="text-accent font-black text-5xl tabular-nums tracking-tighter leading-none">
                                 +{totalCoins}
@@ -176,7 +187,7 @@ export default function DayDetailsScreen() {
 
                 <View className="mb-2.5 px-1">
                     <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider">
-                        Focus Timeline
+                        {t("progress.dayDetails.focusTimeline")}
                     </Text>
                 </View>
 
@@ -213,11 +224,11 @@ export default function DayDetailsScreen() {
                     </View>
 
                     <View className="flex-row justify-between px-1 mt-3">
-                        <Text className="text-textMuted text-xs font-semibold">12 AM</Text>
-                        <Text className="text-textMuted text-xs font-semibold">6 AM</Text>
-                        <Text className="text-textMuted text-xs font-semibold">12 PM</Text>
-                        <Text className="text-textMuted text-xs font-semibold">6 PM</Text>
-                        <Text className="text-textMuted text-xs font-semibold">12 AM</Text>
+                        <Text className="text-textMuted text-xs font-semibold">{t("progress.dayDetails.timelineMarkers.midnight")}</Text>
+                        <Text className="text-textMuted text-xs font-semibold">{t("progress.dayDetails.timelineMarkers.sixAm")}</Text>
+                        <Text className="text-textMuted text-xs font-semibold">{t("progress.dayDetails.timelineMarkers.noon")}</Text>
+                        <Text className="text-textMuted text-xs font-semibold">{t("progress.dayDetails.timelineMarkers.sixPm")}</Text>
+                        <Text className="text-textMuted text-xs font-semibold">{t("progress.dayDetails.timelineMarkers.midnight")}</Text>
                     </View>
                 </View>
 
@@ -229,7 +240,10 @@ export default function DayDetailsScreen() {
                     <View className="mb-2">
                         {sessions.map((session: any) => {
                             const durationMins = Math.round(session.duration_seconds / 60);
-                            const durationLabel = durationMins < 1 ? "< 1 min" : `${durationMins} min session`;
+                            const durationLabel =
+                                durationMins < 1
+                                    ? t("common.time.lessThanOneMin")
+                                    : t("progress.dayDetails.sessionDurationMin", { minutes: durationMins });
                             const endTimeMs = session.start_time + session.duration_seconds * 1000;
 
                             return (
@@ -240,11 +254,11 @@ export default function DayDetailsScreen() {
                                 >
                                     <View className="flex-row items-center justify-between mb-2">
                                         <Text className="text-text font-black text-lg tracking-tight">
-                                            {formatSessionTimeRange(session.start_time, endTimeMs)}
+                                            {formatSessionTimeRange(session.start_time, endTimeMs, (k, o) => t(k, o) as string)}
                                         </Text>
 
                                         <Text className="text-accent font-bold text-base tabular-nums">
-                                            +{session.coins_earned} coins
+                                            {t("progress.dayDetails.coinsDelta", { count: session.coins_earned })}
                                         </Text>
                                     </View>
 
@@ -257,7 +271,7 @@ export default function DayDetailsScreen() {
                                             <View className="flex-row items-center bg-surface border border-border px-2.5 py-1 rounded-full ml-3">
                                                 <Ionicons name="lock-closed" size={11} color={colors.accent} style={{ marginRight: 4 }} />
                                                 <Text className="text-accent font-bold text-[10px] uppercase tracking-wider">
-                                                    Strict
+                                                    {t("progress.dayDetails.strictBadge")}
                                                 </Text>
                                             </View>
                                         ) : null}
@@ -275,17 +289,17 @@ export default function DayDetailsScreen() {
                             style={{ marginBottom: 8 }}
                         />
                         <Text className="text-text font-bold text-base text-center mb-1">
-                            No Focus Sessions
+                            {t("progress.dayDetails.noSessionsTitle")}
                         </Text>
                         <Text className="text-textMuted text-xs text-center">
-                            No sessions were recorded on this day.
+                            {t("progress.dayDetails.noSessionsBody")}
                         </Text>
                     </View>
                 )}
 
                 <View className="mt-4 mb-2.5 px-1">
                     <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider">
-                        Distractions Blocked
+                        {t("progress.dayDetails.distractionsBlocked")}
                     </Text>
                 </View>
 
@@ -324,7 +338,7 @@ export default function DayDetailsScreen() {
                                             </Text>
 
                                             <Text className="text-textSecondary text-xs font-medium tabular-nums">
-                                                {item.count} {item.count === 1 ? "blocked" : "blocked"}
+                                                {t("progress.dayDetails.appBlockedCount", { count: item.count })}
                                             </Text>
                                         </View>
 
@@ -347,10 +361,10 @@ export default function DayDetailsScreen() {
                                 style={{ marginBottom: 8 }}
                             />
                             <Text className="text-text font-bold text-base text-center mb-1">
-                                No Distractions Blocked
+                                {t("progress.dayDetails.noDistractionsTitle")}
                             </Text>
                             <Text className="text-textMuted text-xs text-center">
-                                No apps were intercepted during focus on this day.
+                                {t("progress.dayDetails.noDistractionsBody")}
                             </Text>
                         </View>
                     )}

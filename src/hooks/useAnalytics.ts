@@ -1,6 +1,7 @@
 import { useFocusEffect } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useState } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import {
     BlockedAttemptItem,
     DailyAnalytics,
@@ -17,6 +18,7 @@ export { DailyAnalytics };
 
 export function useAnalytics(weekOffset: number = 0) {
     const db = useSQLiteContext();
+    const { dateLocale } = useLanguage();
     const [analytics, setAnalytics] = useState<WeeklyAnalyticsResult>({
         weeklyData: [],
         totalWeeklyFocusSeconds: 0,
@@ -34,7 +36,7 @@ export function useAnalytics(weekOffset: number = 0) {
         setIsLoading(true);
         try {
             const [weeklyResult, recentAttempts, allTimeBlocked, todayAttempts, todayCount, todayApps] = await Promise.all([
-                getWeeklyAnalytics(db, weekOffset),
+                getWeeklyAnalytics(db, weekOffset, dateLocale),
                 getRecentBlockedAttempts(db, 5),
                 db.getFirstAsync<{ count: number }>(`SELECT COUNT(id) as count FROM blocked_attempts`),
                 getTodayBlockedAttempts(db, 10),
@@ -53,7 +55,7 @@ export function useAnalytics(weekOffset: number = 0) {
         } finally {
             setIsLoading(false);
         }
-    }, [db, weekOffset]);
+    }, [db, weekOffset, dateLocale]);
 
     useFocusEffect(
         useCallback(() => {

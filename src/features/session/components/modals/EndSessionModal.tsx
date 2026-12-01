@@ -4,6 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface EndSessionModalProps {
     visible: boolean;
@@ -13,9 +14,11 @@ interface EndSessionModalProps {
     resetCountdownText?: string;
 }
 
-export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = false, resetCountdownText = "Renews Monday" }: EndSessionModalProps) {
+export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = false, resetCountdownText }: EndSessionModalProps) {
+    const { t } = useTranslation();
     const { colors, isDarkMode } = useTheme();
     const [countdown, setCountdown] = useState<number>(5);
+    const resolvedCountdownText = resetCountdownText ?? t("common.time.renewsMonday");
 
     useEffect(() => {
         if (!visible || !isStrict) {
@@ -66,14 +69,14 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
                             />
                         </View>
                         <Text className="text-text font-black text-xl tracking-tight flex-1">
-                            {isStrict ? "Use Emergency Skip?" : "End Session"}
+                            {isStrict ? t("home.endSessionModal.strictTitle") : t("home.endSessionModal.normalTitle")}
                         </Text>
                     </View>
 
                     <Text className="text-textSecondary text-sm leading-5 mb-6 font-medium">
                         {isStrict
-                            ? `This will consume your ONLY emergency skip this week (${resetCountdownText}). Any future strict sessions this week cannot be ended early.`
-                            : "Your focus session will end early and you won't earn the completion reward for this session."}
+                            ? t("home.endSessionModal.strictBody", { resetCountdown: resolvedCountdownText })
+                            : t("home.endSessionModal.normalBody")}
                     </Text>
                     <View className="flex-col gap-3">
                         {/* M3 Filled Button (Primary Emphasis) */}
@@ -83,13 +86,13 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
                             scaleTo={0.97}
                             className="w-full bg-accent py-4 rounded-full items-center justify-center"
                             accessibilityRole="button"
-                            accessibilityLabel="Keep focusing"
+                            accessibilityLabel={t("home.endSessionModal.keepFocusing")}
                         >
                             <Text
                                 className="text-accentForeground font-bold text-sm tracking-wider uppercase text-center"
                                 numberOfLines={1}
                             >
-                                Keep focusing
+                                {t("home.endSessionModal.keepFocusing")}
                             </Text>
                         </AnimatedPressable>
 
@@ -104,7 +107,7 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
                                 : "bg-destructiveMuted border border-transparent"
                                 }`}
                             accessibilityRole="button"
-                            accessibilityLabel={isStrict ? "Use Emergency Skip" : "End session"}
+                            accessibilityLabel={isStrict ? t("home.endSessionModal.useEmergencySkip") : t("home.endSessionModal.endSession")}
                         >
                             <Text
                                 className={`font-bold text-sm tracking-wider uppercase text-center ${isButtonDisabled ? "text-textMuted" : "text-destructive"
@@ -113,9 +116,9 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
                             >
                                 {isStrict
                                     ? isButtonDisabled
-                                        ? `Emergency Skip (${countdown}s)`
-                                        : "Use Emergency Skip"
-                                    : "End session"}
+                                        ? t("home.endSessionModal.emergencySkipCountdown", { seconds: countdown })
+                                        : t("home.endSessionModal.useEmergencySkip")
+                                    : t("home.endSessionModal.endSession")}
                             </Text>
                         </AnimatedPressable>
                     </View>

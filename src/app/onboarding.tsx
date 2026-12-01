@@ -7,8 +7,10 @@ import { useOnboardingController } from "../features/onboarding/hooks/useOnboard
 import { OnboardingStep1Intro } from "../features/onboarding/components/OnboardingStep1Intro";
 import { OnboardingStep2Apps } from "../features/onboarding/components/OnboardingStep2Apps";
 import { OnboardingStep3Permissions } from "../features/onboarding/components/OnboardingStep3Permissions";
+import { useTranslation } from "react-i18next";
 
 export default function OnboardingScreen() {
+    const { t } = useTranslation();
     const { activeStyle } = useTheme();
     const {
         engine,
@@ -52,10 +54,10 @@ export default function OnboardingScreen() {
                         onPress={handleCompleteOnboarding}
                         className="py-1 px-3 active:opacity-60"
                         accessibilityRole="button"
-                        accessibilityLabel="Skip onboarding"
+                        accessibilityLabel={t("onboarding.skipA11y")}
                     >
                         <Text className="text-textSecondary text-xs font-bold tracking-wider uppercase">
-                            Skip
+                            {t("common.actions.skip")}
                         </Text>
                     </Pressable>
                 )}

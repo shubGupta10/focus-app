@@ -1,6 +1,7 @@
 import { useTheme } from "@/contexts/ThemeContext";
 import { Text, TextInput, View } from "react-native";
 import { FeedbackCategory } from "../types";
+import { useTranslation } from "react-i18next";
 
 interface FeedbackMessageInputProps {
     selectedType: FeedbackCategory;
@@ -13,12 +14,13 @@ export function FeedbackMessageInput({
     message,
     onChangeMessage,
 }: FeedbackMessageInputProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     const getPromptLabel = () => {
-        if (selectedType === "bug") return "What happened?";
-        if (selectedType === "feature") return "What's your idea?";
-        return "What's on your mind?";
+        if (selectedType === "bug") return t("feedback.prompts.bug");
+        if (selectedType === "feature") return t("feedback.prompts.feature");
+        return t("feedback.prompts.feedback");
     };
 
     return (
@@ -41,7 +43,7 @@ export function FeedbackMessageInput({
                     onChangeText={onChangeMessage}
                     multiline
                     textAlignVertical="top"
-                    placeholder="Write your thoughts..."
+                    placeholder={t("feedback.messagePlaceholder")}
                     placeholderTextColor={colors.textMuted}
                     style={{
                         color: colors.text,

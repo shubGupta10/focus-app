@@ -7,6 +7,7 @@ import { Animated, Pressable, Text, Vibration, View, useWindowDimensions } from 
 import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
 import { getOrbBackground } from "./orb-themes";
 import { useAppStore } from "@/store/useAppStore";
+import { useTranslation } from "react-i18next";
 
 interface CentralFocusOrbProps {
     isActive?: boolean;
@@ -43,6 +44,7 @@ export function CentralFocusOrb({
     previewOnly = false,
     disabled = false,
 }: CentralFocusOrbProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const { getSetting } = useSettings();
     const [orbTheme, setOrbTheme] = useState("theme_default");
@@ -263,9 +265,9 @@ export function CentralFocusOrb({
                                     elevation: 2,
                                 }}
                                 accessibilityRole="button"
-                                accessibilityLabel={`Active focus session. ${timeLeft} remaining. Press and hold to stop.`}
+                                accessibilityLabel={t("home.orb.activeLabel", { timeLeft })}
                             >
-                                <View className="flex-row items-center justify-center h-4 mb-2">
+                                <View className="w-full px-7 items-center justify-center h-5 mb-1.5">
                                     <Text
                                         style={{
                                             color: isStrict && skipsRemaining <= 0
@@ -274,16 +276,19 @@ export function CentralFocusOrb({
                                                     ? colors.accentForeground
                                                     : colors.accent,
                                         }}
-                                        className="font-black text-[12px] tracking-widest uppercase"
+                                        className="w-full font-black text-[11px] tracking-wider uppercase text-center"
+                                        numberOfLines={1}
+                                        adjustsFontSizeToFit
+                                        minimumFontScale={0.65}
                                     >
                                         {isHolding
-                                            ? "HOLDING TO END..."
+                                            ? t("home.orb.holdingToEnd")
                                             : showHoldHint
                                                 ? isStrict
                                                     ? skipsRemaining <= 0
-                                                        ? "NO SKIPS LEFT"
-                                                        : "HOLD TO SKIP"
-                                                    : "HOLD TO END"
+                                                        ? t("home.orb.noSkipsLeft")
+                                                        : t("home.orb.holdToSkip")
+                                                    : t("home.orb.holdToEnd")
                                                 : ""}
                                     </Text>
                                 </View>
@@ -305,9 +310,12 @@ export function CentralFocusOrb({
                                         color: isHolding ? colors.accentForeground : colors.textSecondary,
                                         opacity: isHolding ? 0.8 : 1,
                                     }}
-                                    className="text-xs font-bold tracking-widest uppercase mt-2"
+                                    className="w-full px-7 text-xs font-bold tracking-widest uppercase mt-2 text-center"
+                                    numberOfLines={1}
+                                    adjustsFontSizeToFit
+                                    minimumFontScale={0.75}
                                 >
-                                    {isInfinite ? "Active" : "Remaining"}
+                                    {isInfinite ? t("home.orb.active") : t("home.orb.remaining")}
                                 </Text>
                             </Pressable>
                         </Animated.View>
@@ -364,8 +372,8 @@ export function CentralFocusOrb({
                             borderColor: colors.border,
                         }}
                         accessibilityRole="button"
-                        accessibilityLabel="Start focus session"
-                        accessibilityHint="Double tap to configure and begin a focus session"
+                        accessibilityLabel={t("home.orb.startLabel")}
+                        accessibilityHint={t("home.orb.startHint")}
                     >
                         <View className="w-40 h-40 rounded-full items-center justify-center">
                             <Ionicons

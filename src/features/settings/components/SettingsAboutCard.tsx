@@ -6,8 +6,10 @@ import { Pressable, Text, View } from "react-native";
 import { Material3Switch } from "@/components/Material3Switch";
 import { getAnalyticsEnabled, setAnalyticsEnabled } from "@/utils/analytics";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 export function SettingsAboutCard() {
+    const { t } = useTranslation();
     const [analyticsAllowed, setAnalyticsAllowed] = useState(true);
 
     useEffect(() => {
@@ -42,7 +44,7 @@ export function SettingsAboutCard() {
     return (
         <View className="px-6 mb-10">
             <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
-                About & Support
+                {t("settings.about.section")}
             </Text>
 
             <View
@@ -64,7 +66,7 @@ export function SettingsAboutCard() {
                             <Ionicons name="cloud-download" size={16} color="#3b82f6" />
                         </View>
                         <Text className="text-text font-bold text-[16px]">
-                            App Updates
+                            {t("settings.about.appUpdates")}
                         </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
@@ -78,7 +80,7 @@ export function SettingsAboutCard() {
                         <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
                             <Ionicons name="chatbubble-ellipses" size={16} color="#f43f5e" />
                         </View>
-                        <Text className="text-text font-bold text-[16px]">Send Feedback</Text>
+                        <Text className="text-text font-bold text-[16px]">{t("settings.about.sendFeedback")}</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
                 </Pressable>
@@ -91,7 +93,7 @@ export function SettingsAboutCard() {
                         <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
                             <Ionicons name="mail" size={16} color="#3b82f6" />
                         </View>
-                        <Text className="text-text font-bold text-[16px]">Contact Support</Text>
+                        <Text className="text-text font-bold text-[16px]">{t("settings.about.contactSupport")}</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
                 </Pressable>
@@ -104,7 +106,7 @@ export function SettingsAboutCard() {
                         <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
                             <Ionicons name="shield-checkmark" size={16} color="#10b981" />
                         </View>
-                        <Text className="text-text font-bold text-[16px]">Privacy Policy</Text>
+                        <Text className="text-text font-bold text-[16px]">{t("settings.about.privacyPolicy")}</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
                 </Pressable>
@@ -117,7 +119,7 @@ export function SettingsAboutCard() {
                         <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
                             <Ionicons name="eye" size={16} color="#f43f5e" />
                         </View>
-                        <Text className="text-text font-bold text-[16px]">Transparency</Text>
+                        <Text className="text-text font-bold text-[16px]">{t("settings.about.transparency")}</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
                 </Pressable>
@@ -130,7 +132,7 @@ export function SettingsAboutCard() {
                         <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
                             <Ionicons name="globe" size={16} color="#8b5cf6" />
                         </View>
-                        <Text className="text-text font-bold text-[16px]">Website</Text>
+                        <Text className="text-text font-bold text-[16px]">{t("settings.about.website")}</Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
                 </Pressable>
@@ -142,10 +144,10 @@ export function SettingsAboutCard() {
                         </View>
                         <View className="flex-1">
                             <Text className="text-text font-bold text-[16px]">
-                                Anonymous Usage Data
+                                {t("settings.about.analyticsTitle")}
                             </Text>
                             <Text className="text-textSecondary text-xs leading-4 mt-0.5">
-                                Share stats to help improve Lockout. No personal info.
+                                {t("settings.about.analyticsDescription")}
                             </Text>
                         </View>
                     </View>
@@ -158,7 +160,7 @@ export function SettingsAboutCard() {
 
             <View className="items-center mt-6">
                 <Text className="text-textMuted text-[11px] font-medium tracking-widest uppercase">
-                    Lockout v{Constants.expoConfig?.version ?? '1.0.0'}
+                    {t("settings.about.versionLabel", { version: Constants.expoConfig?.version ?? "1.0.0" })}
                 </Text>
             </View>
         </View>

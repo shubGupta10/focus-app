@@ -6,6 +6,7 @@ import { AppState, PermissionsAndroid, Platform } from "react-native";
 import * as Haptics from "expo-haptics";
 import FocusBlocker, { AppInfo } from '../../modules/focus-blocker/src/FocusBlockerModule';
 import { analytics } from "@/utils/analytics";
+import i18n from "@/i18n";
 
 
 
@@ -103,7 +104,7 @@ export function useFocusEngine(isRoot: boolean = false) {
             clearSession();
             notifyEngineListeners();
         } catch (error: any) {
-            alert("Error, stopping:" + error.message);
+            alert(i18n.t("home.session.errorStopping", { message: error.message }));
         }
     }, [clearSession]);
 
@@ -118,7 +119,7 @@ export function useFocusEngine(isRoot: boolean = false) {
                         PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
                     );
                     if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-                        alert("Notification permission is required to keep the Focus session running in the background.");
+                        alert(i18n.t("permissions.notificationBgAlert"));
                         return;
                     }
                 }
@@ -178,7 +179,7 @@ export function useFocusEngine(isRoot: boolean = false) {
                 is_strict: isStrict
             });
         } catch (error: any) {
-            alert("Error Starting:" + error.message);
+            alert(i18n.t("home.session.errorStarting", { message: error.message }));
         } finally {
             isStartingSession = false;
         }

@@ -1,0 +1,792 @@
+{
+    "tabs": {
+        "home": "होम",
+        "routines": "रूटीन",
+        "apps": "ऐप्स",
+        "progress": "प्रगति",
+        "a11y": {
+            "home": "होम टैब",
+            "routines": "रूटीन टैब",
+            "apps": "ऐप्स टैब",
+            "progress": "प्रगति टैब"
+        }
+    },
+    "common": {
+        "appName": "Lockout",
+        "actions": {
+            "goBack": "वापस जाएं",
+            "close": "बंद करें",
+            "closeModal": "विंडो बंद करें",
+            "cancel": "रद्द करें",
+            "save": "सेव करें",
+            "delete": "हटाएं",
+            "done": "हो गया",
+            "continue": "जारी रखें",
+            "dismiss": "बंद करें",
+            "gotIt": "समझ गया",
+            "skip": "छोड़ें",
+            "tryAgain": "फिर से कोशिश करें",
+            "openSettings": "सेटिंग्स खोलें",
+            "restore": "रिस्टोर करें",
+            "clearAll": "सभी साफ करें"
+        },
+        "alerts": {
+            "error": "त्रुटि",
+            "success": "सफल",
+            "done": "हो गया"
+        },
+        "time": {
+            "justNow": "अभी-अभी",
+            "minutesAgo": "{{count}}मि पहले",
+            "hoursAgo": "{{count}}घं पहले",
+            "daysAgo": "{{count}}दि पहले",
+            "hoursShort": "{{hours}}घं",
+            "minutesShort": "{{minutes}}मि",
+            "hoursMinutesShort": "{{hours}}घं {{minutes}}मि",
+            "lessThanOneMin": "< 1 मि",
+            "lessThanOneMinDay": "< 1मि प्रति दिन",
+            "minutesPerDay": "{{minutes}}मि प्रति दिन",
+            "hourUnit": "घं",
+            "minuteUnit": "मि",
+            "minuteShort": "{{count}}मि",
+            "minutes": "{{count}} मिनट",
+            "day_one": "दिन",
+            "day_other": "दिन",
+            "renewsToday": "आज रीसेट होगा",
+            "renewsTomorrow": "कल रीसेट होगा",
+            "renewsInDays": "{{count}} दिनों में रीसेट होगा",
+            "renewsMonday": "सोमवार को रीसेट होगा",
+            "am": "AM",
+            "pm": "PM"
+        },
+        "days": {
+            "short": {
+                "mo": "सो",
+                "tu": "मं",
+                "we": "बु",
+                "th": "गु",
+                "fr": "शु",
+                "sa": "श",
+                "su": "र"
+            },
+            "medium": {
+                "1": "सोम",
+                "2": "मंगल",
+                "3": "बुध",
+                "4": "गुरु",
+                "5": "शुक्र",
+                "6": "शनि",
+                "7": "रवि"
+            },
+            "everyDay": "हर दिन",
+            "weekdays": "सप्ताह के दिन",
+            "weekends": "सप्ताहांत",
+            "noDays": "कोई दिन नहीं",
+            "activeState": "सक्रिय",
+            "inactiveState": "निष्क्रिय"
+        },
+        "a11y": {
+            "moreInfo": "{{title}} के बारे में अधिक जानकारी",
+            "dismissSheet": "शीट बंद करें"
+        },
+        "errorBoundary": {
+            "title": "कुछ गलत हो गया।",
+            "tryAgain": "फिर से कोशिश करें"
+        }
+    },
+    "permissions": {
+        "modalTitle": "अनुमतियाँ आवश्यक हैं",
+        "modalDescription": "ध्यान भटकाने वाले ऐप्स को ब्लॉक करने और टाइमर को सुचारू रूप से चलाने के लिए Lockout को कुछ अनुमतियों की आवश्यकता है।",
+        "closeA11y": "अनुमतियाँ विंडो बंद करें",
+        "doneA11y": "पूर्ण करें और वापस जाएं",
+        "statusGranted": "✓ स्वीकृत",
+        "statusSetup": "→ सेटअप",
+        "alreadyGrantedHint": "पहले से स्वीकृत",
+        "items": {
+            "usage": {
+                "label": "1. उपयोग एक्सेस",
+                "description": "यह जानने के लिए कि आपने ध्यान भटकाने वाला ऐप कब खोला",
+                "a11yLabel": "उपयोग एक्सेस अनुमति",
+                "a11yHint": "उपयोग एक्सेस देने के लिए सिस्टम सेटिंग्स खोलता है"
+            },
+            "overlay": {
+                "label": "2. अन्य ऐप्स के ऊपर दिखाएं",
+                "description": "ऐप्स के ऊपर ब्लॉक स्क्रीन दिखाने के लिए",
+                "a11yLabel": "अन्य ऐप्स के ऊपर डिस्प्ले अनुमति",
+                "a11yHint": "ओवरले अनुमति देने के लिए सिस्टम सेटिंग्स खोलता है"
+            },
+            "battery": {
+                "label": "3. बैटरी ऑप्टिमाइज़ेशन अनदेखा करें",
+                "description": "बैकग्राउंड में ब्लॉकिंग चालू रखने के लिए",
+                "a11yLabel": "बैटरी ऑप्टिमाइज़ेशन अनदेखा करने की अनुमति",
+                "a11yHint": "बैटरी ऑप्टिमाइज़ेशन बंद करने के लिए सिस्टम सेटिंग्स खोलता है"
+            },
+            "notifications": {
+                "label": "4. सूचनाएँ",
+                "description": "सेशन समाप्त होने पर आपको सूचित करने के लिए",
+                "a11yLabel": "सूचना अनुमति",
+                "a11yHint": "सूचनाओं की अनुमति मांगने के लिए संकेत दिखाता है"
+            }
+        },
+        "notificationBgAlert": "फोकस सेशन को बैकग्राउंड में चालू रखने के लिए सूचना अनुमति आवश्यक है।"
+    },
+    "home": {
+        "greetings": {
+            "morning": "सुप्रभात",
+            "afternoon": "शुभ दोपहर",
+            "evening": "शुभ संध्या"
+        },
+        "header": {
+            "openNotifications": "सूचनाएँ खोलें",
+            "openShop": "शॉप, बैलेंस {{balance}} कॉइन्स",
+            "openSettings": "सेटिंग्स खोलें"
+        },
+        "setup": {
+            "chooseAppsStep": "1. ब्लॉक करने के लिए ऐप्स चुनें",
+            "enablePermissionsStep": "2. अनुमतियाँ चालू करें",
+            "tapToChooseApps": "ऐप्स चुनने के लिए टैप करें",
+            "tapToGrantPermissions": "अनुमतियाँ देने के लिए टैप करें"
+        },
+        "stats": {
+            "focusedToday": "आज फोकस किया",
+            "session_one": "सेशन",
+            "session_other": "सेशन"
+        },
+        "blockedPill": {
+            "count_one": "{{count}} ऐप ब्लॉक",
+            "count_other": "{{count}} ऐप्स ब्लॉक"
+        },
+        "orb": {
+            "startLabel": "फोकस सेशन शुरू करें",
+            "startHint": "फोकस सेशन सेट करने और शुरू करने के लिए दो बार टैप करें",
+            "activeLabel": "सक्रिय फोकस सेशन। {{timeLeft}} शेष। रोकने के लिए दबाकर रखें।",
+            "holdingToEnd": "दबाए रखें...",
+            "noSkipsLeft": "कोई स्किप नहीं",
+            "holdToSkip": "स्किप को दबाएं",
+            "holdToEnd": "रोकने को दबाएं",
+            "active": "सक्रिय",
+            "remaining": "शेष"
+        },
+        "session": {
+            "strictModeBadge": "स्ट्रिक्ट मोड",
+            "takingABreak": "ब्रेक पर हैं",
+            "takeABreak": "ब्रेक लें",
+            "blockedAppsCount_one": "{{count}} ऐप ब्लॉक",
+            "blockedAppsCount_other": "{{count}} ऐप्स ब्लॉक",
+            "noAppsBlocked": "कोई ऐप ब्लॉक नहीं",
+            "titleLockedIn": "पूर्ण फोकस",
+            "titleFlowState": "फ्लो स्टेट",
+            "titleFocusSession": "फोकस सेशन",
+            "subtitleBreak": "ब्लॉक किए गए ऐप्स अस्थायी रूप से अनलॉक हैं",
+            "subtitleFlow": "फ्लो में बने रहें",
+            "subtitleTimed": "लक्ष्य पर बने रहें",
+            "coinsEarned_one": "+{{count}} कॉइन अर्जित",
+            "coinsEarned_other": "+{{count}} कॉइन्स अर्जित",
+            "lockedHint": "सेशन लॉक है · 00:00 पर अनलॉक होगा",
+            "emergencySkipHint_one": "{{count}} आपातकालीन स्किप शेष · स्किप करने के लिए टाइमर दबाए रखें",
+            "emergencySkipHint_other": "{{count}} आपातकालीन स्किप शेष · स्किप करने के लिए टाइमर दबाए रखें",
+            "holdToEndHint": "सेशन समाप्त करने के लिए टाइमर को दबाकर रखें",
+            "strictActiveAlertTitle": "स्ट्रिक्ट मोड सक्रिय है",
+            "strictActiveAlertBody": "यह सेशन स्ट्रिक्ट मोड में लॉक है और इस सप्ताह आपके पास 0 आपातकालीन स्किप बचे हैं ({{resetCountdown}})। टाइमर समाप्त होने पर यह अनलॉक हो जाएगा।",
+            "errorStarting": "शुरू करने में त्रुटि: {{message}}",
+            "errorStopping": "रोकने में त्रुटि: {{message}}"
+        },
+        "timerModal": {
+            "title": "सेशन शुरू करें",
+            "infoTitle": "फोकस मोड",
+            "infoDescription": "- स्टॉपवॉच\nएक फ्री-फ्लो टाइमर जो ऊपर की ओर गिनती करता है। यह तब बेहतरीन है जब आप फोकस करना चाहते हैं लेकिन समय निश्चित नहीं है। आप जब चाहें इसे रोक सकते हैं।\n\n- टाइम्ड फोकस\nआप एक निश्चित समय (जैसे 25 मिनट) चुनते हैं और उल्टी गिनती चलती है। काम के ठोस ब्लॉक के लिए एकदम सही।\n\n- स्ट्रिक्ट मोड (केवल टाइमर के साथ)\nइसे चालू करने पर समय पूरा होने तक आपका फ़ोन पूरी तरह लॉक रहता है। आपको सिर्फ 1 आपातकालीन स्किप मिलता है, लेकिन बिना स्किप किए पूरा करने पर 1.5x बोनस कॉइन्स मिलते हैं!",
+            "noTimerSection": "बिना टाइमर",
+            "stopwatchTitle": "स्टॉपवॉच मोड",
+            "stopwatchSubtitle": "जब तक आप न रोकें तब तक समय गिनता है",
+            "stopwatchA11y": "स्टॉपवॉच मोड चुनें — रोकने तक गिनता है",
+            "timedFocusSection": "टाइम्ड फोकस",
+            "strictModeTitle": "स्ट्रिक्ट मोड",
+            "strictBonusBadge": "1.5x कॉइन्स",
+            "strictRequiresTimed": "टाइमर वाले सेशन की आवश्यकता है",
+            "strictCannotEndEarly": "टाइमर को समय से पहले समाप्त नहीं किया जा सकता",
+            "skipAvailable": "1 आपातकालीन स्किप उपलब्ध ({{resetCountdown}})",
+            "noSkipsLeft": "0 स्किप शेष ({{resetCountdown}}) · पूर्ण लॉकआउट",
+            "startStopwatch": "स्टॉपवॉच सेशन शुरू करें",
+            "startStopwatchA11y": "स्टॉपवॉच फोकस सेशन शुरू करें",
+            "startTimed": "{{minutes}}मि सेशन शुरू करें",
+            "startStrictTimed": "{{minutes}}मि स्ट्रिक्ट सेशन शुरू करें",
+            "startTimedA11y": "{{minutes}} मिनट का फोकस सेशन शुरू करें"
+        },
+        "breakModal": {
+            "title": "ब्रेक लें",
+            "description": "ब्लॉक किए गए ऐप्स अस्थायी रूप से अनलॉक हो जाएंगे। आपका ब्रेक समय लक्ष्य में जोड़ दिया जाएगा ताकि आपका पूरा फोकस लक्ष्य पूरा हो सके।",
+            "durationLabel": "ब्रेक की अवधि",
+            "startButton": "{{minutes}} मिनट का ब्रेक शुरू करें"
+        },
+        "blockedAppsModal": {
+            "title": "ब्लॉक किए गए ऐप्स",
+            "strictSubtitle": "स्ट्रिक्ट मोड · 00:00 तक लॉक",
+            "activeSubtitle": "सक्रिय सेशन · चलते समय अनब्लॉक नहीं कर सकते",
+            "empty": "फिलहाल कोई भी ऐप ब्लॉक नहीं है",
+            "badge": "ब्लॉक",
+            "backButton": "फोकस पर लौटें"
+        },
+        "endSessionModal": {
+            "strictTitle": "आपातकालीन स्किप उपयोग करें?",
+            "normalTitle": "सेशन समाप्त करें",
+            "strictBody": "इससे इस सप्ताह का आपका एकमात्र आपातकालीन स्किप खर्च हो जाएगा ({{resetCountdown}})। इस सप्ताह के आगे के स्ट्रिक्ट सेशन समय से पहले समाप्त नहीं हो सकेंगे।",
+            "normalBody": "आपका फोकस सेशन समय से पहले समाप्त हो जाएगा और आपको इस सेशन का पूर्णता इनाम नहीं मिलेगा।",
+            "keepFocusing": "फोकस जारी रखें",
+            "endSession": "सेशन समाप्त करें",
+            "useEmergencySkip": "आपातकालीन स्किप उपयोग करें",
+            "emergencySkipCountdown": "आपातकालीन स्किप ({{seconds}}s)"
+        },
+        "resultModal": {
+            "completedTitle": "सेशन पूरा हुआ",
+            "canceledTitle": "सेशन समाप्त हुआ",
+            "completedBody_one": "आप {{count}} मिनट तक पूरी तरह फोकस रहे। शानदार काम!",
+            "completedBody_other": "आप {{count}} मिनट तक पूरी तरह फोकस रहे। शानदार काम!",
+            "canceledBody_one": "आपने {{count}} मिनट फोकस किया। हर मिनट मायने रखता है!",
+            "canceledBody_other": "आपने {{count}} मिनट फोकस किया। हर मिनट मायने रखता है!",
+            "rewardEarned": "अर्जित इनाम",
+            "strictBonus": "1.5x स्ट्रिक्ट बोनस शामिल",
+            "continue": "जारी रखें",
+            "dismiss": "बंद करें"
+        },
+        "whatsNewModal": {
+            "releaseNotes": "रिलीज़ नोट्स · v{{version}}"
+        },
+        "feedbackMilestoneModal": {
+            "title": "Lockout कैसा लग रहा है?",
+            "body": "आपने {{count}} सेशन पूरे कर लिए हैं। हमें बताएं क्या अच्छा है और क्या बेहतर हो सकता है।",
+            "notNow": "अभी नहीं",
+            "giveFeedback": "फ़ीडबैक दें"
+        }
+    },
+    "routines": {
+        "title": "रूटीन",
+        "infoTitle": "रूटीन कैसे काम करते हैं",
+        "infoDescription": "रूटीन ऐसे शेड्यूल हैं जिन्हें आप बनाते हैं ताकि आपको हर बार खुद टाइमर न चलाना पड़े।\n\nउदाहरण के लिए, आप सुबह 9 से शाम 5 बजे तक 'काम' का रूटीन सेट कर सकते हैं। समय होने पर ऐप अपने आप आपके ध्यान भटकाने वाले ऐप्स को लॉक कर देगा।",
+        "subtitleEmpty": "स्वचालित शेड्यूल",
+        "subtitleCount": "{{total}} में से {{active}} सक्रिय",
+        "lockedStrict": "स्ट्रिक्ट सेशन के दौरान रूटीन लॉक रहते हैं",
+        "lockedActiveSession": "रूटीन बदलने के लिए अपना वर्तमान सेशन समाप्त करें",
+        "yourSchedules": "आपके शेड्यूल",
+        "createFabA11y": "नया रूटीन बनाएं",
+        "card": {
+            "a11y": "रूटीन {{name}}",
+            "strictBadge": "स्ट्रिक्ट",
+            "deleteA11y": "रूटीन हटाएं"
+        },
+        "empty": {
+            "title": "अपना शेड्यूल स्वचालित करें",
+            "description": "दोहराए जाने वाले फोकस ब्लॉक अपने आप शुरू होते हैं और सही समय पर आपके चुने हुए ऐप्स को ब्लॉक करते हैं।",
+            "createButton": "रूटीन बनाएं",
+            "createA11y": "कस्टम रूटीन बनाएं",
+            "suggestedTemplates": "सुझाए गए टेम्पलेट",
+            "useTemplateA11y": "टेम्पलेट {{name}} उपयोग करें",
+            "useButton": "उपयोग करें",
+            "templates": {
+                "workday": "कार्यदिवस फोकस",
+                "bedtime": "सोने से पहले का आराम"
+            }
+        },
+        "editor": {
+            "editTitle": "रूटीन संपादित करें",
+            "newTitle": "नया रूटीन",
+            "closeA11y": "रूटीन एडिटर बंद करें",
+            "saveA11y": "रूटीन सेव करें",
+            "nameLabel": "रूटीन का नाम",
+            "namePlaceholder": "जैसे: कार्यदिवस फोकस",
+            "presets": {
+                "workday": "कार्यदिवस फोकस",
+                "study": "गहन अध्ययन",
+                "evening": "शाम का आराम"
+            },
+            "setPresetA11y": "नाम {{preset}} सेट करें",
+            "timeWindow": "समय अवधि",
+            "durationLabel": "{{duration}} अवधि",
+            "starts": "शुरू",
+            "ends": "समाप्त",
+            "selectStartA11y": "शुरू होने का समय चुनें",
+            "selectEndA11y": "समाप्त होने का समय चुनें",
+            "activeDays": "सक्रिय दिन",
+            "strictTitle": "स्ट्रिक्ट मोड",
+            "strictBadge": "1.5x कॉइन्स",
+            "strictDescription": "समय से पहले रोकने के लिए साप्ताहिक आपातकालीन स्किप आवश्यक है। सिस्टम सेटिंग्स और ऐप स्टोर ब्लॉक रहेंगे।",
+            "appsToBlock": "ब्लॉक करने के लिए ऐप्स",
+            "customAppsSelected_one": "{{count}} कस्टम ऐप चयनित",
+            "customAppsSelected_other": "{{count}} कस्टम ऐप्स चयनित",
+            "usingGlobalBlocklist": "ग्लोबल ब्लॉकलिस्ट का उपयोग हो रहा है",
+            "errors": {
+                "missingName": "कृपया रूटीन का नाम दर्ज करें।",
+                "sameTime": "शुरू और समाप्त होने का समय एक जैसा नहीं हो सकता।",
+                "noDays": "कृपया कम से कम एक सक्रिय दिन चुनें।"
+            }
+        },
+        "appSelection": {
+            "title": "ऐप्स चुनें",
+            "closeA11y": "ऐप चयन बंद करें",
+            "saveA11y": "ऐप चयन सेव करें",
+            "selectedCount_one": "ब्लॉक करने के लिए {{count}} ऐप चुना गया।",
+            "selectedCount_other": "ब्लॉक करने के लिए {{count}} ऐप्स चुने गए।"
+        },
+        "alerts": {
+            "exactAlarmTitle": "सटीक अलार्म आवश्यक है",
+            "exactAlarmBody": "तय समय पर अपने आप सेशन शुरू करने के लिए Lockout को अलार्म और रिमाइंडर अनुमति की आवश्यकता है।",
+            "deleteTitle": "रूटीन हटाएं",
+            "deleteBody": "क्या आप वाकई \"{{name}}\" को हटाना चाहते हैं?"
+        },
+        "toasts": {
+            "updated": "\"{{name}}\" अपडेट हो गया",
+            "created": "\"{{name}}\" रूटीन बन गया",
+            "deleted": "{{name}} रूटीन हटा दिया गया"
+        }
+    },
+    "apps": {
+        "title": "ग्लोबल ब्लॉकलिस्ट",
+        "infoTitle": "ब्लॉक लिस्ट क्या है?",
+        "infoDescription": "यहाँ आप चुनते हैं कि कौन से ऐप्स आपका ध्यान सबसे ज़्यादा भटकाते हैं।\n\nयहाँ चुना गया कोई भी ऐप टाइमर चलने के दौरान पूरी तरह लॉक रहेगा। यदि आप इसे खोलने की कोशिश करेंगे, तो हम इसे तुरंत बंद कर देंगे।",
+        "banners": {
+            "lockedStrict": "स्ट्रिक्ट सेशन के दौरान ब्लॉक लिस्ट लॉक रहती है।",
+            "lockedActive": "ब्लॉक लिस्ट बदलने के लिए वर्तमान सेशन समाप्त करें।"
+        },
+        "search": {
+            "placeholder": "ऐप्स खोजें...",
+            "clearA11y": "खोज टेक्स्ट साफ करें",
+            "allFilter": "सभी ({{count}})",
+            "allFilterA11y": "सभी ऐप्स दिखाएं",
+            "blockedFilter": "ब्लॉक ({{count}})",
+            "blockedFilterA11y": "केवल ब्लॉक किए गए ऐप्स दिखाएं"
+        },
+        "list": {
+            "loading": "इंस्टॉल किए गए ऐप्स लोड हो रहे हैं...",
+            "emptySearchTitle": "कोई ऐप नहीं मिला",
+            "emptySearchBody": "\"{{query}}\" से मेल खाने वाला कोई परिणाम नहीं",
+            "emptyBlockedTitle": "ब्लॉक लिस्ट खाली है",
+            "emptyBlockedBody": "आपने अभी तक कोई ऐप ब्लॉक नहीं किया है। ध्यान भटकाने वाले ऐप्स चुनने के लिए 'सभी' पर स्विच करें।",
+            "noAppsDetected": "कोई इंस्टॉल किया गया ऐप नहीं मिला",
+            "clearSearch": "खोज साफ करें",
+            "clearSearchA11y": "खोज साफ करें और सभी ऐप्स दिखाएं",
+            "itemSelectedA11y": "ब्लॉक करने के लिए चयनित",
+            "itemNotBlockedA11y": "ब्लॉक नहीं",
+            "itemHintA11y": "ब्लॉकिंग बदलने के लिए दो बार टैप करें"
+        },
+        "toasts": {
+            "removed": "ऐप को ब्लॉक लिस्ट से हटा दिया गया",
+            "added": "ऐप को ब्लॉक लिस्ट में जोड़ा गया"
+        }
+    },
+    "progress": {
+        "title": "प्रगति",
+        "focusedToday": "आज का फोकस",
+        "coinsInfo": {
+            "title": "कॉइन्स कैसे काम करते हैं",
+            "description": "गहरे फोकस के हर मिनट पर आपको 1 कॉइन मिलता है। नए एनिमेशन और थीम अनलॉक करने के लिए शॉप में कॉइन्स खर्च करें!"
+        },
+        "todaySummary": "आज {{count}} {{sessionLabel}} से",
+        "session_one": "सेशन",
+        "session_other": "सेशन",
+        "noFocusToday": "आज अभी तक कोई फोकस दर्ज नहीं हुआ",
+        "metrics": {
+            "coinBalance": "कॉइन बैलेंस",
+            "dayStreak": "दिन की स्ट्रीक",
+            "bestStreak": "सर्वश्रेष्ठ स्ट्रीक",
+            "day_one": "दिन",
+            "day_other": "दिन"
+        },
+        "weekly": {
+            "title": "साप्ताहिक लय",
+            "prevWeekA11y": "पिछला सप्ताह",
+            "nextWeekA11y": "अगला सप्ताह",
+            "dateRange": "{{start}} से {{end}}",
+            "totalPrefix": "कुल, लगभग {{avg}}",
+            "barA11yLabel": "{{day}}: {{minutes}} मिनट का फोकस",
+            "barA11yHint": "इस दिन का विवरण देखने के लिए टैप करें"
+        },
+        "interceptions": {
+            "title": "आज सबसे ज़्यादा ब्लॉक",
+            "count_one": "{{count}} ब्लॉक",
+            "count_other": "{{count}} ब्लॉक",
+            "appBlockedCount": "{{count}} बार ब्लॉक",
+            "emptyTitle": "कोई डिस्ट्रैक्शन ब्लॉक नहीं",
+            "emptySubtitle": "आज शून्य रुकावटें दर्ज हुईं।"
+        },
+        "streakCard": {
+            "dayStreak": "दिन की स्ट्रीक",
+            "best": "सर्वश्रेष्ठ: {{count}}",
+            "appsBlocked": "ब्लॉक ऐप्स",
+            "thisWeek": "इस सप्ताह"
+        },
+        "allTime": {
+            "title": "कुल आँकड़े",
+            "totalFocus": "कुल फोकस",
+            "sessions": "सेशन",
+            "coins": "कॉइन्स"
+        },
+        "dayDetails": {
+            "prevDayA11y": "पिछला दिन",
+            "nextDayA11y": "अगला दिन",
+            "focused": "फोकस समय",
+            "coinsEarned": "अर्जित कॉइन्स",
+            "focusTimeline": "फोकस टाइमलाइन",
+            "timelineMarkers": {
+                "midnight": "12 AM",
+                "sixAm": "6 AM",
+                "noon": "12 PM",
+                "sixPm": "6 PM"
+            },
+            "timeRangeSamePeriod": "{{start}} से {{end}} {{period}}",
+            "timeRangeDiffPeriod": "{{start}} {{startPeriod}} से {{end}} {{endPeriod}}",
+            "sessionDurationMin": "{{minutes}} मि सेशन",
+            "coinsDelta": "+{{count}} कॉइन्स",
+            "strictBadge": "स्ट्रिक्ट",
+            "noSessionsTitle": "कोई फोकस सेशन नहीं",
+            "noSessionsBody": "इस दिन कोई सेशन दर्ज नहीं किया गया।",
+            "distractionsBlocked": "रोके गए डिस्ट्रैक्शन",
+            "appBlockedCount": "{{count}} बार ब्लॉक",
+            "noDistractionsTitle": "कोई डिस्ट्रैक्शन ब्लॉक नहीं",
+            "noDistractionsBody": "इस दिन फोकस के दौरान किसी ऐप को नहीं रोका गया।"
+        }
+    },
+    "settings": {
+        "title": "सेटिंग्स",
+        "goBackHomeA11y": "होम पर वापस जाएं",
+        "appearance": {
+            "section": "दिखावट",
+            "title": "थीम",
+            "description": "चुनें कि Lockout कैसा दिखे।",
+            "modes": {
+                "system": "सिस्टम",
+                "light": "लाइट",
+                "dark": "डार्क"
+            },
+            "dynamicColorsTitle": "डायनामिक रंग",
+            "dynamicColorsA11y": "डायनामिक रंग (Material You) बदलें",
+            "dynamicColorsSupported": "अपने फ़ोन के वॉलपेपर और पैलेट के अनुसार ऐप के रंग मिलाएं।",
+            "dynamicColorsUnsupported": "Android 12 या नया वर्ज़न आवश्यक है।"
+        },
+        "language": {
+            "section": "भाषा",
+            "title": "ऐप की भाषा",
+            "description": "वह भाषा चुनें जिसका Lockout उपयोग करता है।",
+            "modalSubtitle": "बदलाव तुरंत लागू होते हैं।",
+            "systemDefault": "सिस्टम डिफ़ॉल्ट",
+            "systemDescription": "फ़ोन की भाषा उपयोग करें ({{language}})",
+            "missingLanguage": "आपकी भाषा नहीं है? हमें बताएं"
+        },
+        "session": {
+            "section": "सेशन प्राथमिकताएँ",
+            "defaultTimerTitle": "डिफ़ॉल्ट टाइमर",
+            "defaultTimerDescription": "नया सेशन शुरू करते समय पहले से चुनी गई अवधि।",
+            "defaultTimerValue": "{{minutes}} मि",
+            "defaultTimerA11y": "डिफ़ॉल्ट टाइमर: {{minutes}} मिनट। बदलने के लिए टैप करें।",
+            "modal": {
+                "title": "डिफ़ॉल्ट अवधि",
+                "selectDefault": "डिफ़ॉल्ट चुनें",
+                "saveButton": "डिफ़ॉल्ट सेट करें"
+            }
+        },
+        "notifications": {
+            "section": "सूचना और ध्वनि",
+            "hapticsTitle": "हैप्टिक फीडबैक",
+            "hapticsDescription": "सेशन शुरू, बंद या पॉज़ करते समय हल्का कंपन महसूस करें।",
+            "hapticsA11y": "हैप्टिक फीडबैक बदलें",
+            "silenceTitle": "ब्लॉक ऐप्स की सूचनाएँ शांत करें",
+            "silenceDescription": "फोकस सेशन के दौरान ब्लॉक किए गए ऐप्स की सूचनाएँ अपने आप हटाएं।",
+            "silenceA11y": "ब्लॉक ऐप्स की सूचनाएँ शांत करना बदलें",
+            "accessRequiredTitle": "सूचना एक्सेस आवश्यक",
+            "accessRequiredBody": "फोकस सेशन के दौरान ब्लॉक ऐप्स की सूचनाएँ शांत करने के लिए Lockout को सूचना एक्सेस चाहिए।\n\nLockout केवल आपकी सक्रिय ब्लॉकलिस्ट के ऐप्स की सूचनाएँ ही हटाता है।"
+        },
+        "device": {
+            "section": "डिवाइस",
+            "permissionsTitle": "सिस्टम अनुमतियाँ",
+            "allActive": "सभी सक्रिय",
+            "setupNeeded": "सेटअप आवश्यक",
+            "permissionsDescription": "फोरग्राउंड ऐप पहचान, ब्लॉकिंग ओवरले, बैकग्राउंड ट्रैकिंग और सूचनाओं के लिए आवश्यक।",
+            "reviewButton": "अनुमतियाँ देखें",
+            "grantButton": "अनुमतियाँ दें"
+        },
+        "guides": {
+            "section": "गाइड",
+            "onboardingTitle": "ऑनबोर्डिंग गाइड",
+            "onboardingDescription": "देखें कि Lockout कैसे काम करता है और उद्देश्यपूर्ण फोकस के बारे में जानें।",
+            "revisitButton": "गाइड फिर देखें"
+        },
+        "dataManagement": {
+            "section": "डेटा प्रबंधन",
+            "backupAndRestore": "बैकअप और रिस्टोर",
+            "backupAndRestoreA11y": "बैकअप और रिस्टोर खोलें",
+            "pageTitle": "डेटा प्रबंधन",
+            "pageDescription": "यदि आप ऐप अनइंस्टॉल करते हैं तो डेटा वापस पाने के लिए बैकअप बनाएं और रिस्टोर करें।",
+            "createTitle": "बैकअप बनाएं",
+            "creatingTitle": "बैकअप बन रहा है...",
+            "createDescription": "अपने रूटीन, ब्लॉक ऐप्स, फोकस इतिहास और आँकड़े बैकअप फ़ाइल में एक्सपोर्ट करें।",
+            "restoreTitle": "बैकअप रिस्टोर करें",
+            "restoringTitle": "रिस्टोर हो रहा है...",
+            "restoreDescription": "बैकअप फ़ाइल से अपने रूटीन, आँकड़े और ब्लॉकलिस्ट वापस लाएं।",
+            "alerts": {
+                "backupSavedTitle": "बैकअप सेव हो गया",
+                "backupSavedBody": "आपकी बैकअप फ़ाइल \"{{fileName}}\" सफलतापूर्वक {{folder}} में सेव हो गई",
+                "selectedFolderFallback": "आपके चुने हुए फ़ोल्डर",
+                "backupFailedTitle": "बैकअप विफल",
+                "backupFailedFallback": "बैकअप बनाते समय कोई त्रुटि हुई।",
+                "restoreSuccessTitle": "सफल",
+                "restoreSuccessBody": "आपका बैकअप सफलतापूर्वक रिस्टोर हो गया है!",
+                "restoreFailedTitle": "रिस्टोर विफल",
+                "restoreFailedFallback": "बैकअप से डेटा रिस्टोर करने में विफल।",
+                "invalidFileTitle": "अमान्य फ़ाइल",
+                "invalidFileBody": "चुनी गई फ़ाइल एक मान्य JSON दस्तावेज़ नहीं है।",
+                "invalidBackupTitle": "अमान्य बैकअप",
+                "invalidBackupBody": "यह फ़ाइल एक मान्य Lockout बैकअप फ़ाइल नहीं है।",
+                "confirmRestoreTitle": "बैकअप रिस्टोर करें",
+                "confirmRestoreBody": "बैकअप तिथि: {{date}}\n\nरिस्टोर करने पर आपके वर्तमान रूटीन, आँकड़े और ब्लॉकलिस्ट इस बैकअप के डेटा से बदल जाएंगे। क्या आप जारी रखना चाहते हैं?",
+                "unknownDate": "अज्ञात तिथि",
+                "readErrorFallback": "बैकअप फ़ाइल पढ़ने में विफल।"
+            }
+        },
+        "dangerZone": {
+            "section": "खतरनाक क्षेत्र",
+            "resetTitle": "सारा डेटा रीसेट करें",
+            "resetDescription": "सभी सेशन, आँकड़े, कॉइन्स और कैश्ड डेटा हटाएं। यह क्रिया वापस नहीं ली जा सकती।",
+            "deleteButton": "डेटा हटाएं",
+            "deleteA11y": "सारा डेटा हटाएं",
+            "confirmTitle": "सारा डेटा रीसेट करें",
+            "confirmBody": "इससे सभी सेशन, आँकड़े, कॉइन्स और कैश्ड डेटा स्थायी रूप से हट जाएंगे। इसे पूर्ववत नहीं किया जा सकता।",
+            "confirmButton": "सब कुछ रीसेट करें",
+            "resetDoneBody": "सारा डेटा रीसेट कर दिया गया है।"
+        },
+        "about": {
+            "section": "परिचय और सहायता",
+            "appUpdates": "ऐप अपडेट्स",
+            "sendFeedback": "फ़ीडबैक भेजें",
+            "contactSupport": "सहायता से संपर्क करें",
+            "privacyPolicy": "गोपनीयता नीति",
+            "transparency": "पारदर्शिता",
+            "website": "वेबसाइट",
+            "analyticsTitle": "अनाम उपयोग डेटा",
+            "analyticsDescription": "Lockout को बेहतर बनाने के लिए आँकड़े साझा करें। कोई व्यक्तिगत जानकारी नहीं।",
+            "versionLabel": "Lockout v{{version}}"
+        }
+    },
+    "updates": {
+        "title": "ऐप अपडेट्स",
+        "installedVersion": "इंस्टॉल वर्ज़न",
+        "description": "नवीनतम सुविधाओं, सुधारों और बग फ़िक्स के साथ अपने ऐप को सुचारू रूप से चलाते रहें।",
+        "quickUpdate": "त्वरित अपडेट",
+        "checking": "अपडेट की जाँच हो रही है...",
+        "updateReady": "अपडेट तैयार है",
+        "quickUpdateDescription": "बिना दोबारा इंस्टॉल किए नवीनतम इंटरफ़ेस सुधार और फ़िक्स तुरंत लागू करता है।",
+        "fullRelease": "पूर्ण ऐप रिलीज़",
+        "findingRelease": "नवीनतम रिलीज़ खोजा जा रहा है...",
+        "updateAvailable": "अपडेट उपलब्ध {{tag}}",
+        "fullReleaseDescription": "सभी मुख्य सिस्टम अपग्रेड के साथ सीधे GitHub से नवीनतम रिलीज़ डाउनलोड करें।",
+        "alerts": {
+            "devModeTitle": "डेवलपमेंट मोड",
+            "devModeBody": "डेवलपमेंट बिल्ड में OTA अपडेट उपलब्ध नहीं हैं।",
+            "otaUnavailableTitle": "OTA अनुपलब्ध",
+            "otaUnavailableBody": "इस बिल्ड के लिए त्वरित अपडेट सक्षम नहीं हैं।",
+            "downloadedTitle": "अपडेट डाउनलोड हो गया",
+            "downloadedBody": "ऐप का नया वर्ज़न डाउनलोड हो गया है। बदलाव लागू करने के लिए ऐप रीस्टार्ट करें।",
+            "restartLater": "बाद में रीस्टार्ट करें",
+            "restartNow": "अभी रीस्टार्ट करें",
+            "upToDateTitle": "अप टू डेट",
+            "upToDateBody": "आप पहले से ही नवीनतम वर्ज़न चला रहे हैं।",
+            "upToDateVersionBody": "आपके पास पहले से ही नवीनतम वर्ज़न इंस्टॉल है (v{{version}})।",
+            "checkFailedTitle": "जाँच विफल",
+            "checkFailedBody": "अभी OTA अपडेट की जाँच नहीं हो सकी। कृपया अपना इंटरनेट कनेक्शन जांचें।"
+        }
+    },
+    "notifications": {
+        "title": "सूचनाएँ",
+        "clearAllA11y": "सभी सूचनाएँ साफ करें",
+        "emptyTitle": "सब अपडेट है",
+        "emptySubtitle": "अभी कोई सूचना नहीं है।",
+        "sections": {
+            "today": "आज",
+            "yesterday": "कल",
+            "earlier": "पहले"
+        },
+        "clearDialog": {
+            "title": "सूचनाएँ साफ करें",
+            "body": "क्या आप वाकई सभी सूचनाएँ साफ करना चाहते हैं?"
+        },
+        "generated": {
+            "sessionStrictTitle": "स्ट्रिक्ट सेशन पूरा हुआ",
+            "sessionNormalTitle": "सेशन पूरा हुआ",
+            "sessionDescription_one": "आपने {{minutes}} मिनट फोकस किया और +{{coins}} कॉइन्स कमाए।",
+            "sessionDescription_other": "आपने {{minutes}} मिनट फोकस किया और +{{coins}} कॉइन्स कमाए।",
+            "defenseTitle_one": "{{count}} ऐप खोलना रोका गया",
+            "defenseTitle_other": "{{count}} ऐप खोलना रोके गए",
+            "defenseDescription_one": "Lockout ने आपके सेशन के दौरान ध्यान भटकाने वाले ऐप्स खोलने का {{count}} प्रयास रोका।",
+            "defenseDescription_other": "Lockout ने आपके सेशन के दौरान ध्यान भटकाने वाले ऐप्स खोलने के {{count}} प्रयास रोके।",
+            "updatedTitle": "v{{version}} पर अपडेट हुआ",
+            "updatedDescription": "नवीनतम सुधारों के साथ आप वर्ज़न {{version}} पर तैयार हैं।",
+            "fullUpdateTitle": "पूर्ण अपडेट उपलब्ध (v{{version}})",
+            "fullUpdateFallbackDesc": "सुधारों और बग फ़िक्स के साथ नया अपडेट तैयार है।",
+            "viewUpdate": "अपडेट देखें"
+        }
+    },
+    "feedback": {
+        "title": "फ़ीडबैक",
+        "categories": {
+            "feedback": "फ़ीडबैक",
+            "feature": "सुझाव",
+            "bug": "बग"
+        },
+        "prompts": {
+            "bug": "क्या समस्या हुई?",
+            "feature": "आपका क्या सुझाव है?",
+            "feedback": "आपके मन में क्या है?"
+        },
+        "messagePlaceholder": "अपने विचार लिखें...",
+        "emailTitle": "ईमेल",
+        "optional": "वैकल्पिक",
+        "emailPlaceholder": "name@example.com",
+        "emailHelper": "केवल तभी उपयोग किया जाएगा जब हमें आपको उत्तर देना हो।",
+        "includeDeviceInfo": "डिवाइस जानकारी शामिल करें",
+        "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
+        "submitButton": "फ़ीडबैक भेजें",
+        "success": {
+            "title": "फ़ीडबैक प्राप्त हुआ",
+            "body": "Lockout को बेहतर बनाने में मदद करने के लिए धन्यवाद। हम हर संदेश को सीधे पढ़ते हैं।",
+            "done": "हो गया"
+        },
+        "errors": {
+            "tooShort": "कृपया कम से कम 5 अक्षर दर्ज करें",
+            "submitFailed": "फ़ीडबैक भेजने में विफल",
+            "networkError": "भेजा नहीं जा सका। कृपया अपना इंटरनेट कनेक्शन जांचें।"
+        }
+    },
+    "onboarding": {
+        "skipA11y": "ऑनबोर्डिंग छोड़ें",
+        "step1": {
+            "title": "Lockout में आपका स्वागत है",
+            "subtitle": "अपने और अपनी बाधाओं के बीच एक दीवार खड़ी करें ताकि आप ज़रूरी काम पर ध्यान केंद्रित रख सकें।",
+            "feature1Title": "टाइम्ड फोकस और स्ट्रिक्ट मोड",
+            "feature1Body": "तेज़ काउंटडाउन या फ्री-फ्लो स्टॉपवॉच सेट करें। जब कोई ढील नहीं चाहिए हो तो स्ट्रिक्ट मोड चालू करें।",
+            "feature2Title": "तुरंत ऐप शील्ड",
+            "feature2Body": "जैसे ही आप आदतन कोई ध्यान भटकाने वाला ऐप खोलते हैं, Lockout बीच में आकर आपको फोकस पर वापस भेज देता है।",
+            "feature3Title": "100% ऑफ़लाइन और निजी",
+            "feature3Body": "कोई साइन-अप नहीं, कोई विज्ञापन नहीं और कोई ट्रैकिंग नहीं। आपका फोकस इतिहास और ब्लॉक ऐप्स आपके फ़ोन पर निजी रहते हैं।",
+            "cta": "शुरू करें"
+        },
+        "step2": {
+            "title": "बाधाओं को ब्लॉक करें",
+            "subtitle": "वे ऐप्स चुनें जो काम या पढ़ाई के दौरान आपका ध्यान भटकाते हैं। आप इन्हें कभी भी बदल सकते हैं।",
+            "searchPlaceholder": "ऐप्स खोजें...",
+            "installedAppsLabel": "इंस्टॉल किए गए ऐप्स",
+            "selectedCount": "{{count}} चयनित",
+            "continueButton": "जारी रखें",
+            "continueA11y": "अनुमतियों पर आगे बढ़ें"
+        },
+        "step3": {
+            "title": "Lockout सुरक्षा सक्रिय करें",
+            "subtitle": "बाधाओं का पता लगाने और ब्लॉकिंग स्क्रीन दिखाने के लिए Android को इन सिस्टम क्षमताओं की आवश्यकता है।",
+            "analyticsTitle": "अनाम उपयोग डेटा",
+            "analyticsBody": "ऐप को बेहतर बनाने के लिए सेशन पूर्णता जैसे अनाम आँकड़े साझा करें। कोई भी व्यक्तिगत डेटा एकत्र नहीं किया जाता।",
+            "startFocusing": "फोकस शुरू करें",
+            "completeSetup": "सेटअप पूरा करें",
+            "finishA11y": "पूरा करें और फोकस शुरू करें"
+        }
+    },
+    "shop": {
+        "tabs": {
+            "animations": "एनिमेशन स्टाइल",
+            "themes": "रंग"
+        },
+        "hero": {
+            "coinBalanceA11y": "कॉइन बैलेंस: {{coins}}"
+        },
+        "status": {
+            "equipped": "लगा हुआ",
+            "owned": "स्वामित्व",
+            "coinsA11y": "{{cost}} कॉइन्स",
+            "lockedA11y": "लॉक है, कीमत {{cost}} कॉइन्स"
+        },
+        "actionBar": {
+            "remainingCoins": "आपके पास {{count}} कॉइन्स बचेंगे",
+            "itemCost": "{{name}} की कीमत {{cost}} कॉइन्स है",
+            "equipped": "लगा हुआ",
+            "equip": "लगाएं",
+            "equipA11y": "{{name}} लगाएं",
+            "buyFor": "{{cost}} में खरीदें",
+            "buyA11y": "{{cost}} कॉइन्स में {{name}} खरीदें",
+            "needMoreCoins": "{{count}} और कॉइन्स चाहिए",
+            "unlockTheme": "थीम अनलॉक करें"
+        },
+        "alerts": {
+            "notEnoughCoinsTitle": "पर्याप्त कॉइन्स नहीं हैं",
+            "notEnoughCoinsBody": "{{name}} अनलॉक करने के लिए आपको {{count}} और कॉइन्स की आवश्यकता है",
+            "unlockTitle": "थीम अनलॉक करें",
+            "unlockBody": "{{cost}} कॉइन्स में {{name}} खरीदें?",
+            "unlockButton": "अनलॉक करें",
+            "transactionFailed": "लेन-देन विफल, कृपया फिर से प्रयास करें",
+            "secretAlreadyClaimedTitle": "सीक्रेट बोनस",
+            "secretAlreadyClaimed": "सीक्रेट बोनस पहले ही लिया जा चुका है!",
+            "secretUnlockedTitle": "सीक्रेट अनलॉक",
+            "secretAdded": "10,000 कॉइन्स जोड़े गए!"
+        },
+        "items": {
+            "theme_default": {
+                "name": "क्लासिक ब्लू",
+                "description": "Lockout का मूल नीला रंग और अंदाज़।"
+            },
+            "theme_ocean": {
+                "name": "डीप ओशन",
+                "description": "गहरे फोकस के लिए शांत, गहरा नीला ग्रेडिएंट।"
+            },
+            "theme_forest": {
+                "name": "फ़ॉरेस्ट ज़ेन",
+                "description": "मन को शांत करने के लिए प्राकृतिक हरे रंग।"
+            },
+            "theme_sunset": {
+                "name": "गोल्डन सनसेट",
+                "description": "उत्पादक शाम के लिए गर्म, ऊर्जावान रंग।"
+            },
+            "theme_crimson": {
+                "name": "क्रिमसन फोकस",
+                "description": "गहन कार्य के लिए तेज़, ऊर्जावान लाल रंग।"
+            },
+            "theme_monochrome": {
+                "name": "मोनोक्रोम मिनिमल",
+                "description": "बिना किसी विकर्षण के साफ़ ग्रेस्केल लुक।"
+            },
+            "theme_cyberpunk": {
+                "name": "नियॉन साइबरपंक",
+                "description": "चमकीला, हाई-कंट्रास्ट नियॉन मैजेंटा।"
+            },
+            "animation_solar": {
+                "name": "सोलर सिस्टम",
+                "description": "डिफ़ॉल्ट परिक्रमा करते ग्रहीय वलय।"
+            },
+            "animation_classic": {
+                "name": "क्लासिक प्रोग्रेस",
+                "description": "एक साफ़, मिनिमलिस्ट गोलाकार प्रगति रिंग।"
+            },
+            "animation_prismatic_core": {
+                "name": "प्रिज़्मैटिक कोर",
+                "description": "धीमे घूमते ज्यामितीय पहलू जो आपके मन को केंद्रित रखते हैं।"
+            },
+            "animation_zen_ripples": {
+                "name": "ज़ेन रिपल्स",
+                "description": "गहन ध्यान अवस्था के लिए बाहर की ओर फैलती अनंत लहरें।"
+            },
+            "animation_eclipse": {
+                "name": "ग्रहण (Eclipse)",
+                "description": "अत्यधिक शांत और हाई-कंट्रास्ट सूर्य ग्रहण प्रभाव।"
+            },
+            "animation_particle_drift": {
+                "name": "पार्टिकल ड्रिफ्ट",
+                "description": "शांत वातावरण के लिए धीरे तैरते सूक्ष्म कण।"
+            },
+            "animation_constellation": {
+                "name": "नक्षत्र (Constellation)",
+                "description": "आपके फोकस ऑर्ब के चारों ओर धीरे झिलमिलाता तारामंडल।"
+            },
+            "animation_waveform_pulse": {
+                "name": "वेवफ़ॉर्म पल्स",
+                "description": "लयबद्ध बार जो शांत धड़कन की तरह स्पंदित होते हैं।"
+            },
+            "animation_helix_orbit": {
+                "name": "हेलिक्स ऑर्बिट",
+                "description": "आपके फोकस ऑर्ब के चारों ओर घूमती दोहरी हेलिक्स संरचना।"
+            }
+        }
+    }
+}

@@ -8,6 +8,7 @@ import { Pressable, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ShopItem } from "../data/shopCatalog";
 import { formatCoinBalance } from "@/features/stats/utils/stats_utils";
+import { useTranslation } from "react-i18next";
 
 interface ShopHeroPreviewProps {
     selectedStyle: ShopItem;
@@ -28,6 +29,7 @@ export function ShopHeroPreview({
     onBack,
     onSecretBoost,
 }: ShopHeroPreviewProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
     const { width, height } = useWindowDimensions();
@@ -54,7 +56,7 @@ export function ShopHeroPreview({
                     className="w-11 h-11 rounded-full items-center justify-center border border-border"
                     style={{ backgroundColor: colors.surfaceElevated, elevation: 1 }}
                     accessibilityRole="button"
-                    accessibilityLabel="Go back"
+                    accessibilityLabel={t("common.actions.goBack")}
                 >
                     <Ionicons name="chevron-back" size={20} color={colors.text} />
                 </AnimatedPressable>
@@ -65,7 +67,7 @@ export function ShopHeroPreview({
                     className="h-11 px-4 rounded-full flex-row items-center border border-border active:opacity-85"
                     style={{ backgroundColor: colors.surfaceElevated, elevation: 1 }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Coin balance: ${totalCoins}`}
+                    accessibilityLabel={t("shop.hero.coinBalanceA11y", { coins: totalCoins })}
                 >
                     <CoinIcon size={18} />
                     <Text className="text-text font-bold text-base ml-2">
@@ -111,14 +113,14 @@ export function ShopHeroPreview({
                     className="text-text font-black text-2xl text-center tracking-tight"
                     numberOfLines={1}
                 >
-                    {selectedStyle?.name}
+                    {selectedStyle ? t(`shop.items.${selectedStyle.id}.name`, { defaultValue: selectedStyle.name }) : ""}
                 </Text>
                 <View style={{ height: 38 }} className="justify-center px-6 mt-1">
                     <Text
                         className="text-textSecondary text-[13px] font-normal text-center leading-[18px]"
                         numberOfLines={2}
                     >
-                        {selectedStyle?.description}
+                        {selectedStyle ? t(`shop.items.${selectedStyle.id}.description`, { defaultValue: selectedStyle.description }) : ""}
                     </Text>
                 </View>
             </View>

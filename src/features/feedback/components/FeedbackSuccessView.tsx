@@ -3,12 +3,14 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 interface FeedbackSuccessViewProps {
     onDone: () => void;
 }
 
 export function FeedbackSuccessView({ onDone }: FeedbackSuccessViewProps) {
+    const { t } = useTranslation();
     const { activeStyle, colors } = useTheme();
 
     return (
@@ -22,11 +24,11 @@ export function FeedbackSuccessView({ onDone }: FeedbackSuccessViewProps) {
                 </View>
 
                 <Text className="text-text text-3xl font-black text-center tracking-tight mb-3">
-                    Feedback Received
+                    {t("feedback.success.title")}
                 </Text>
 
                 <Text className="text-textSecondary text-base text-center leading-6 mb-8 max-w-xs">
-                    Thank you for helping us improve Lockout. We review every note directly.
+                    {t("feedback.success.body")}
                 </Text>
 
                 <AnimatedPressable
@@ -37,7 +39,7 @@ export function FeedbackSuccessView({ onDone }: FeedbackSuccessViewProps) {
                     style={{ elevation: 3 }}
                 >
                     <Text className="text-accentForeground font-bold text-base">
-                        Done
+                        {t("feedback.success.done")}
                     </Text>
                 </AnimatedPressable>
             </View>

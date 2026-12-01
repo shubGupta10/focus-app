@@ -8,8 +8,10 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { Alert, Linking, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 export default function NotificationScreen() {
+    const { t } = useTranslation();
     const { activeStyle, colors, isDarkMode } = useTheme();
     const { notifications, grouped, markAllAsRead, clearAll } = useNotification();
 
@@ -21,11 +23,11 @@ export default function NotificationScreen() {
         if (notifications.length === 0) return;
 
         Alert.alert(
-            "Clear Notifications",
-            "Are you sure you want to clear all notifications?",
+            t("notifications.clearDialog.title"),
+            t("notifications.clearDialog.body"),
             [
-                { text: "Cancel", style: "cancel" },
-                { text: "Clear All", style: "destructive", onPress: () => clearAll() }
+                { text: t("common.actions.cancel"), style: "cancel" },
+                { text: t("common.actions.clearAll"), style: "destructive", onPress: () => clearAll() }
             ]
         );
     };
@@ -142,7 +144,7 @@ export default function NotificationScreen() {
                     className="w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm"
                     style={{ elevation: 2 }}
                     accessibilityRole="button"
-                    accessibilityLabel="Go back"
+                    accessibilityLabel={t("common.actions.goBack")}
                 >
                     <Ionicons name="chevron-back" size={24} color={colors.text} />
                 </AnimatedPressable>
@@ -153,14 +155,14 @@ export default function NotificationScreen() {
                         }`}
                     style={{ elevation: 2 }}
                     accessibilityRole="button"
-                    accessibilityLabel="Clear all notifications"
+                    accessibilityLabel={t("notifications.clearAllA11y")}
                 >
                     <Ionicons name="trash-outline" size={20} color={colors.textSecondary} />
                 </AnimatedPressable>
             </View>
 
             <View className="px-6 pt-2 pb-4">
-                <Text className="text-text text-3xl font-black tracking-tight">Notifications</Text>
+                <Text className="text-text text-3xl font-black tracking-tight">{t("notifications.title")}</Text>
             </View>
 
             <ScrollView
@@ -180,16 +182,16 @@ export default function NotificationScreen() {
                                 color={colors.textSecondary}
                             />
                         </View>
-                        <Text className="text-text font-bold text-lg">All caught up</Text>
+                        <Text className="text-text font-bold text-lg">{t("notifications.emptyTitle")}</Text>
                         <Text className="text-textSecondary text-sm mt-1">
-                            No notifications right now.
+                            {t("notifications.emptySubtitle")}
                         </Text>
                     </View>
                 ) : (
                     <>
-                        {renderSection("Today", grouped.today)}
-                        {renderSection("Yesterday", grouped.yesterday)}
-                        {renderSection("Earlier", grouped.earlier)}
+                        {renderSection(t("notifications.sections.today"), grouped.today)}
+                        {renderSection(t("notifications.sections.yesterday"), grouped.yesterday)}
+                        {renderSection(t("notifications.sections.earlier"), grouped.earlier)}
                     </>
                 )}
             </ScrollView>

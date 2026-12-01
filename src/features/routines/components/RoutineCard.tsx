@@ -11,6 +11,7 @@ import {
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { memo } from "react";
 import { Image, Pressable, Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface RoutineCardProps {
     routine: Routine;
@@ -25,6 +26,7 @@ export function RoutineCardInner({
     onPress,
     onDelete
 }: RoutineCardProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const isEnabled = Boolean(routine.is_enabled);
     const { installedApps } = useAppStore()
@@ -41,9 +43,9 @@ export function RoutineCardInner({
         const mins = getRoutineDurationMinutes(start, end);
         const hours = Math.floor(mins / 60);
         const remainingMins = mins % 60;
-        if (hours > 0 && remainingMins > 0) return `${hours}h ${remainingMins}m`;
-        if (hours > 0) return `${hours}h`;
-        return `${remainingMins}m`;
+        if (hours > 0 && remainingMins > 0) return t("common.time.hoursMinutesShort", { hours, minutes: remainingMins });
+        if (hours > 0) return t("common.time.hoursShort", { hours });
+        return t("common.time.minutesShort", { minutes: remainingMins });
     };
 
     return (
@@ -60,7 +62,7 @@ export function RoutineCardInner({
                 shadowRadius: 10,
             }}
             accessibilityRole="button"
-            accessibilityLabel={`Routine ${routine.name}`}
+            accessibilityLabel={t("routines.card.a11y", { name: routine.name })}
         >
             <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center flex-1 mr-3">
@@ -70,7 +72,7 @@ export function RoutineCardInner({
                     {Boolean(routine.is_strict) && (
                         <View className="bg-accent px-2 py-0.5 rounded-md">
                             <Text className="text-accentForeground text-[10px] font-bold uppercase tracking-wider">
-                                Strict
+                                {t("routines.card.strictBadge")}
                             </Text>
                         </View>
                     )}
@@ -124,7 +126,7 @@ export function RoutineCardInner({
                     hitSlop={12}
                     className="p-2 active:opacity-60"
                     accessibilityRole="button"
-                    accessibilityLabel="Delete routine"
+                    accessibilityLabel={t("routines.card.deleteA11y")}
                 >
                     <Ionicons name="trash-outline" size={18} color={colors.textMuted} />
                 </Pressable>

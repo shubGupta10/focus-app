@@ -12,6 +12,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useFocusEngine } from "@/hooks/useFocusEngine";
 import { TakeBreakModal } from "./modals/TakeBreakModal";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
+import { useTranslation } from "react-i18next";
 
 interface ActiveSessionUIProps {
     onStopPress: () => void;
@@ -23,6 +24,7 @@ interface ActiveSessionUIProps {
 }
 
 export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCount, isStrict, skipsRemaining }: ActiveSessionUIProps) {
+    const { t } = useTranslation();
     const { width, height } = useWindowDimensions();
     const isSmallDevice = width < 380 || height < 740;
     const isBreakActive = useAppStore(state => state.isBreakActive);
@@ -123,7 +125,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                         <View className={`flex-row items-center bg-accent ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full`}>
                             <Ionicons name="shield-checkmark" size={isSmallDevice ? 14 : 16} color={colors.accentForeground} style={{ marginRight: 6 }} />
                             <Text className={`text-accentForeground ${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold tracking-widest uppercase`}>
-                                Strict Mode
+                                {t("home.session.strictModeBadge")}
                             </Text>
                         </View>
                     )}
@@ -141,7 +143,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                             <Text
                                 className={`${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold text-textSecondary`}
                             >
-                                Taking a Break
+                                {t("home.session.takingABreak")}
                             </Text>
                         </View>
                     )}
@@ -162,7 +164,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                             <Text
                                 className={`${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold text-textSecondary`}
                             >
-                                Take a Break
+                                {t("home.session.takeABreak")}
                             </Text>
                         </AnimatedPressable>
                     )}
@@ -176,18 +178,28 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                         <Ionicons name="apps-outline" size={isSmallDevice ? 14 : 16} color={colors.textSecondary} style={{ marginRight: 6 }} />
                         <Text className={`text-textSecondary ${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold`}>
                             {blockedAppsCount && blockedAppsCount > 0
-                                ? `${blockedAppsCount} ${blockedAppsCount === 1 ? "App" : "Apps"} Blocked`
-                                : "No Apps Blocked"}
+                                ? t("home.session.blockedAppsCount", { count: blockedAppsCount })
+                                : t("home.session.noAppsBlocked")}
                         </Text>
                         <Ionicons name="chevron-forward" size={12} color={colors.textSecondary} style={{ marginLeft: 4 }} />
                     </AnimatedPressable>
                 </View>
 
                 <Text className={`text-text ${isSmallDevice ? "text-2xl" : "text-4xl"} font-black tracking-tight text-center mb-1`}>
-                    {isBreakActive ? "Taking a Break" : isStrict ? "Locked In" : isInfinite ? "Flow State" : "Focus Session"}
+                    {isBreakActive
+                        ? t("home.session.takingABreak")
+                        : isStrict
+                            ? t("home.session.titleLockedIn")
+                            : isInfinite
+                                ? t("home.session.titleFlowState")
+                                : t("home.session.titleFocusSession")}
                 </Text>
                 <Text className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-bold tracking-widest uppercase text-center`}>
-                    {isBreakActive ? "Guarded apps temporarily unlocked" : isInfinite ? "Stay in the zone" : "Stay on track"}
+                    {isBreakActive
+                        ? t("home.session.subtitleBreak")
+                        : isInfinite
+                            ? t("home.session.subtitleFlow")
+                            : t("home.session.subtitleTimed")}
                 </Text>
             </Animated.View>
 
@@ -209,7 +221,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                         <View className="flex-row items-center justify-center">
                             <Text className={`${isSmallDevice ? "text-xl" : "text-2xl"} mr-2`}>🪙</Text>
                             <Text className={`text-text font-black ${isSmallDevice ? "text-base" : "text-xl"}`}>
-                                +{earnedCoins} {earnedCoins === 1 ? "coin" : "coins"} earned
+                                {t("home.session.coinsEarned", { count: earnedCoins })}
                             </Text>
                         </View>
                     )}
@@ -219,21 +231,21 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                             <>
                                 <Ionicons name="lock-closed" size={isSmallDevice ? 14 : 16} color={colors.warning} style={{ marginRight: 6 }} />
                                 <Text className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-medium text-center`}>
-                                    Session locked · Unlocks at 00:00
+                                    {t("home.session.lockedHint")}
                                 </Text>
                             </>
                         ) : isStrict && (skipsRemaining ?? 1) > 0 ? (
                             <>
                                 <Ionicons name="alert-circle-outline" size={isSmallDevice ? 14 : 16} color={colors.warning} style={{ marginRight: 6 }} />
                                 <Text className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-medium text-center`}>
-                                    {(skipsRemaining ?? 1)} emergency {(skipsRemaining ?? 1) === 1 ? 'skip' : 'skips'} left · Hold timer to skip
+                                    {t("home.session.emergencySkipHint", { count: skipsRemaining ?? 1 })}
                                 </Text>
                             </>
                         ) : (
                             <>
                                 <Ionicons name="finger-print-outline" size={isSmallDevice ? 14 : 16} color={colors.textSecondary} style={{ marginRight: 6 }} />
                                 <Text className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-medium text-center`}>
-                                    Press and hold timer to end session
+                                    {t("home.session.holdToEndHint")}
                                 </Text>
                             </>
                         )}

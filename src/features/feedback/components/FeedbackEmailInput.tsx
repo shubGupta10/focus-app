@@ -1,5 +1,6 @@
 import { useTheme } from "@/contexts/ThemeContext";
 import { Text, TextInput, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface FeedbackEmailInputProps {
     email: string;
@@ -7,13 +8,14 @@ interface FeedbackEmailInputProps {
 }
 
 export function FeedbackEmailInput({ email, onChangeEmail }: FeedbackEmailInputProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
         <View className="mb-6">
             <View className="flex-row justify-between items-center mb-3">
-                <Text className="text-text font-bold text-base">Email</Text>
-                <Text className="text-textMuted text-xs font-medium">Optional</Text>
+                <Text className="text-text font-bold text-base">{t("feedback.emailTitle")}</Text>
+                <Text className="text-textMuted text-xs font-medium">{t("feedback.optional")}</Text>
             </View>
             <View
                 className="bg-surfaceElevated border border-border rounded-2xl px-5 py-4 mb-2 shadow-sm"
@@ -31,7 +33,7 @@ export function FeedbackEmailInput({ email, onChangeEmail }: FeedbackEmailInputP
                     keyboardType="email-address"
                     autoCapitalize="none"
                     autoCorrect={false}
-                    placeholder="name@example.com"
+                    placeholder={t("feedback.emailPlaceholder")}
                     placeholderTextColor={colors.textMuted}
                     style={{
                         color: colors.text,
@@ -41,7 +43,7 @@ export function FeedbackEmailInput({ email, onChangeEmail }: FeedbackEmailInputP
                 />
             </View>
             <Text className="text-xs text-textMuted px-1 leading-4">
-                Only used if we need to reply to you.
+                {t("feedback.emailHelper")}
             </Text>
         </View>
     );

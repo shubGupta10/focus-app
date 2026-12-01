@@ -1,0 +1,792 @@
+{
+    "tabs": {
+        "home": "Accueil",
+        "routines": "Routines",
+        "apps": "Apps",
+        "progress": "Progrès",
+        "a11y": {
+            "home": "Onglet Accueil",
+            "routines": "Onglet Routines",
+            "apps": "Onglet Apps",
+            "progress": "Onglet Progrès"
+        }
+    },
+    "common": {
+        "appName": "Lockout",
+        "actions": {
+            "goBack": "Retour",
+            "close": "Fermer",
+            "closeModal": "Fermer la fenêtre",
+            "cancel": "Annuler",
+            "save": "Enregistrer",
+            "delete": "Supprimer",
+            "done": "Terminé",
+            "continue": "Continuer",
+            "dismiss": "Fermer",
+            "gotIt": "Compris",
+            "skip": "Ignorer",
+            "tryAgain": "Réessayer",
+            "openSettings": "Ouvrir les paramètres",
+            "restore": "Restaurer",
+            "clearAll": "Tout effacer"
+        },
+        "alerts": {
+            "error": "Erreur",
+            "success": "Succès",
+            "done": "Terminé"
+        },
+        "time": {
+            "justNow": "À l'instant",
+            "minutesAgo": "il y a {{count}}m",
+            "hoursAgo": "il y a {{count}}h",
+            "daysAgo": "il y a {{count}}j",
+            "hoursShort": "{{hours}}h",
+            "minutesShort": "{{minutes}}m",
+            "hoursMinutesShort": "{{hours}}h {{minutes}}m",
+            "lessThanOneMin": "< 1 min",
+            "lessThanOneMinDay": "< 1m par jour",
+            "minutesPerDay": "{{minutes}}m par jour",
+            "hourUnit": "h",
+            "minuteUnit": "m",
+            "minuteShort": "{{count}}m",
+            "minutes": "{{count}} minutes",
+            "day_one": "jour",
+            "day_other": "jours",
+            "renewsToday": "Renouvellement aujourd'hui",
+            "renewsTomorrow": "Renouvellement demain",
+            "renewsInDays": "Renouvellement dans {{count}} jours",
+            "renewsMonday": "Renouvellement lundi",
+            "am": "AM",
+            "pm": "PM"
+        },
+        "days": {
+            "short": {
+                "mo": "Lu",
+                "tu": "Ma",
+                "we": "Me",
+                "th": "Je",
+                "fr": "Ve",
+                "sa": "Sa",
+                "su": "Di"
+            },
+            "medium": {
+                "1": "Lun",
+                "2": "Mar",
+                "3": "Mer",
+                "4": "Jeu",
+                "5": "Ven",
+                "6": "Sam",
+                "7": "Dim"
+            },
+            "everyDay": "Tous les jours",
+            "weekdays": "Jours ouvrés",
+            "weekends": "Week-ends",
+            "noDays": "Aucun jour",
+            "activeState": "actif",
+            "inactiveState": "inactif"
+        },
+        "a11y": {
+            "moreInfo": "Plus d'informations sur {{title}}",
+            "dismissSheet": "Fermer le panneau"
+        },
+        "errorBoundary": {
+            "title": "Une erreur est survenue.",
+            "tryAgain": "Réessayer"
+        }
+    },
+    "permissions": {
+        "modalTitle": "Autorisations requises",
+        "modalDescription": "Lockout a besoin de quelques autorisations pour bloquer les distractions et garder le minuteur actif.",
+        "closeA11y": "Fermer la fenêtre des autorisations",
+        "doneA11y": "Terminer et revenir",
+        "statusGranted": "✓ Accordée",
+        "statusSetup": "→ Configurer",
+        "alreadyGrantedHint": "Déjà accordée",
+        "items": {
+            "usage": {
+                "label": "1. Accès à l'utilisation",
+                "description": "Pour détecter l'ouverture d'une app distrayante",
+                "a11yLabel": "Autorisation d'accès à l'utilisation",
+                "a11yHint": "Ouvre les paramètres système pour accorder l'accès à l'utilisation"
+            },
+            "overlay": {
+                "label": "2. Superposition d'écran",
+                "description": "Pour afficher l'écran de blocage par-dessus les apps",
+                "a11yLabel": "Autorisation de superposition d'écran",
+                "a11yHint": "Ouvre les paramètres système pour autoriser la superposition"
+            },
+            "battery": {
+                "label": "3. Ignorer l'optimisation batterie",
+                "description": "Pour maintenir le blocage actif en arrière-plan",
+                "a11yLabel": "Autorisation d'ignorer l'optimisation de la batterie",
+                "a11yHint": "Ouvre les paramètres système pour désactiver l'optimisation de la batterie"
+            },
+            "notifications": {
+                "label": "4. Notifications",
+                "description": "Pour vous avertir lorsqu'une session se termine",
+                "a11yLabel": "Autorisation de notifications",
+                "a11yHint": "Demande l'autorisation d'envoyer des notifications"
+            }
+        },
+        "notificationBgAlert": "L'autorisation de notifications est requise pour maintenir la session de concentration en arrière-plan."
+    },
+    "home": {
+        "greetings": {
+            "morning": "Bonjour",
+            "afternoon": "Bon après-midi",
+            "evening": "Bonsoir"
+        },
+        "header": {
+            "openNotifications": "Ouvrir les notifications",
+            "openShop": "Boutique, solde {{balance}} pièces",
+            "openSettings": "Ouvrir les paramètres"
+        },
+        "setup": {
+            "chooseAppsStep": "1. Choisir les apps à bloquer",
+            "enablePermissionsStep": "2. Activer les autorisations",
+            "tapToChooseApps": "Appuyez pour choisir les apps",
+            "tapToGrantPermissions": "Appuyez pour accorder les autorisations"
+        },
+        "stats": {
+            "focusedToday": "de focus aujourd'hui",
+            "session_one": "session",
+            "session_other": "sessions"
+        },
+        "blockedPill": {
+            "count_one": "{{count}} app bloquée",
+            "count_other": "{{count}} apps bloquées"
+        },
+        "orb": {
+            "startLabel": "Démarrer une session de focus",
+            "startHint": "Appuyez deux fois pour configurer et lancer une session",
+            "activeLabel": "Session active. {{timeLeft}} restantes. Maintenez pour arrêter.",
+            "holdingToEnd": "ARRÊT EN COURS...",
+            "noSkipsLeft": "AUCUN SAUT RESTANT",
+            "holdToSkip": "MAINTENIR POUR PASSER",
+            "holdToEnd": "MAINTENIR POUR FINIR",
+            "active": "Actif",
+            "remaining": "Restant"
+        },
+        "session": {
+            "strictModeBadge": "Mode Strict",
+            "takingABreak": "En pause",
+            "takeABreak": "Faire une pause",
+            "blockedAppsCount_one": "{{count}} app bloquée",
+            "blockedAppsCount_other": "{{count}} apps bloquées",
+            "noAppsBlocked": "Aucune app bloquée",
+            "titleLockedIn": "Focus Total",
+            "titleFlowState": "État de Flow",
+            "titleFocusSession": "Session de Focus",
+            "subtitleBreak": "Apps bloquées temporairement déverrouillées",
+            "subtitleFlow": "Restez dans votre bulle",
+            "subtitleTimed": "Gardez le cap",
+            "coinsEarned_one": "+{{count}} pièce gagnée",
+            "coinsEarned_other": "+{{count}} pièces gagnées",
+            "lockedHint": "Session verrouillée · Déblocage à 00:00",
+            "emergencySkipHint_one": "{{count}} saut d'urgence restant · Maintenez le timer pour passer",
+            "emergencySkipHint_other": "{{count}} sauts d'urgence restants · Maintenez le timer pour passer",
+            "holdToEndHint": "Maintenez le minuteur pour terminer la session",
+            "strictActiveAlertTitle": "Mode Strict Actif",
+            "strictActiveAlertBody": "Cette session est verrouillée en Mode Strict et vous avez 0 saut d'urgence restant cette semaine ({{resetCountdown}}). Elle se débloquera à la fin du minuteur.",
+            "errorStarting": "Erreur au démarrage : {{message}}",
+            "errorStopping": "Erreur à l'arrêt : {{message}}"
+        },
+        "timerModal": {
+            "title": "Démarrer une Session",
+            "infoTitle": "Modes de Focus",
+            "infoDescription": "- Chronomètre\nUn minuteur libre qui compte le temps écoulé. Idéal lorsque vous voulez vous concentrer sans durée fixe. Arrêtez-le quand vous avez fini.\n\n- Focus Chronométré\nVous choisissez une durée précise (comme 25 minutes) et le compte à rebours démarre. Parfait pour un bloc de travail défini.\n\n- Mode Strict (Minuteur uniquement)\nVotre téléphone est entièrement verrouillé jusqu'à la fin. Vous disposez d'un seul Saut d'Urgence par semaine ; si vous terminez sans l'utiliser, vous gagnez 1.5x de pièces bonus !",
+            "noTimerSection": "Sans Minuteur",
+            "stopwatchTitle": "Mode Chronomètre",
+            "stopwatchSubtitle": "Compte jusqu'à ce que vous arrêtiez",
+            "stopwatchA11y": "Sélectionner le mode chronomètre — compte jusqu'à l'arrêt",
+            "timedFocusSection": "Focus Chronométré",
+            "strictModeTitle": "Mode Strict",
+            "strictBonusBadge": "1.5x Pièces",
+            "strictRequiresTimed": "Nécessite une session chronométrée",
+            "strictCannotEndEarly": "Impossible de terminer avant la fin",
+            "skipAvailable": "1 Saut d'Urgence disponible ({{resetCountdown}})",
+            "noSkipsLeft": "0 saut restant ({{resetCountdown}}) · Verrouillage complet",
+            "startStopwatch": "Démarrer en Mode Chronomètre",
+            "startStopwatchA11y": "Démarrer une session en mode chronomètre",
+            "startTimed": "Démarrer Session {{minutes}}m",
+            "startStrictTimed": "Démarrer Session Stricte {{minutes}}m",
+            "startTimedA11y": "Démarrer une session de focus de {{minutes}} minutes"
+        },
+        "breakModal": {
+            "title": "Faire une Pause",
+            "description": "Les apps bloquées seront temporairement déverrouillées. La durée de la pause est ajoutée à votre objectif afin de terminer votre session complète.",
+            "durationLabel": "Durée de la Pause",
+            "startButton": "Lancer une Pause de {{minutes}} min"
+        },
+        "blockedAppsModal": {
+            "title": "Apps Bloquées",
+            "strictSubtitle": "Mode Strict · Verrouillé jusqu'à 00:00",
+            "activeSubtitle": "Session Active · Déblocage impossible en cours",
+            "empty": "Aucune app n'est bloquée actuellement",
+            "badge": "Bloquée",
+            "backButton": "Retour au Focus"
+        },
+        "endSessionModal": {
+            "strictTitle": "Utiliser le Saut d'Urgence ?",
+            "normalTitle": "Terminer la Session",
+            "strictBody": "Cela utilisera votre UNIQUE saut d'urgence de la semaine ({{resetCountdown}}). Les prochaines sessions strictes cette semaine ne pourront pas être arrêtées avant la fin.",
+            "normalBody": "Votre session se terminera plus tôt et vous ne gagnerez pas la récompense de fin.",
+            "keepFocusing": "Rester concentré",
+            "endSession": "Terminer la session",
+            "useEmergencySkip": "Utiliser le Saut d'Urgence",
+            "emergencySkipCountdown": "Saut d'Urgence ({{seconds}}s)"
+        },
+        "resultModal": {
+            "completedTitle": "Session Terminée",
+            "canceledTitle": "Session Arrêtée",
+            "completedBody_one": "Vous êtes resté concentré pendant {{count}} minute. Bravo !",
+            "completedBody_other": "Vous êtes resté concentré pendant {{count}} minutes. Bravo !",
+            "canceledBody_one": "Vous vous êtes concentré pendant {{count}} minute. Chaque minute compte !",
+            "canceledBody_other": "Vous vous êtes concentré pendant {{count}} minutes. Chaque minute compte !",
+            "rewardEarned": "Récompense Obtenue",
+            "strictBonus": "Inclut le bonus 1.5x Mode Strict",
+            "continue": "CONTINUER",
+            "dismiss": "FERMER"
+        },
+        "whatsNewModal": {
+            "releaseNotes": "NOTES DE VERSION · v{{version}}"
+        },
+        "feedbackMilestoneModal": {
+            "title": "Que pensez-vous de Lockout ?",
+            "body": "Vous avez terminé {{count}} sessions. Dites-nous ce qui fonctionne bien et ce qui peut être amélioré.",
+            "notNow": "Plus tard",
+            "giveFeedback": "Donner un avis"
+        }
+    },
+    "routines": {
+        "title": "Routines",
+        "infoTitle": "Fonctionnement des Routines",
+        "infoDescription": "Les routines sont des horaires automatiques pour ne pas lancer vos minuteurs manuellement.\n\nPar exemple, vous pouvez créer une routine 'Travail' de 9h à 17h. À l'heure prévue, l'app verrouillera automatiquement vos distractions.",
+        "subtitleEmpty": "Horaires automatisés",
+        "subtitleCount": "{{active}} sur {{total}} actives",
+        "lockedStrict": "Les routines sont verrouillées pendant une session stricte",
+        "lockedActiveSession": "Terminez votre session actuelle pour modifier les routines",
+        "yourSchedules": "Vos Horaires",
+        "createFabA11y": "Créer une nouvelle routine",
+        "card": {
+            "a11y": "Routine {{name}}",
+            "strictBadge": "Strict",
+            "deleteA11y": "Supprimer la routine"
+        },
+        "empty": {
+            "title": "Automatisez votre Emploi du Temps",
+            "description": "Les blocs récurrents démarrent automatiquement et bloquent vos apps choisies à l'heure exacte.",
+            "createButton": "Créer une Routine",
+            "createA11y": "Créer une Routine Personnalisée",
+            "suggestedTemplates": "Modèles Suggérés",
+            "useTemplateA11y": "Utiliser le modèle {{name}}",
+            "useButton": "Utiliser",
+            "templates": {
+                "workday": "Focus Travail",
+                "bedtime": "Détente du Soir"
+            }
+        },
+        "editor": {
+            "editTitle": "Modifier la Routine",
+            "newTitle": "Nouvelle Routine",
+            "closeA11y": "Fermer l'éditeur de routine",
+            "saveA11y": "Enregistrer la routine",
+            "nameLabel": "Nom de la Routine",
+            "namePlaceholder": "ex. Focus Travail",
+            "presets": {
+                "workday": "Focus Travail",
+                "study": "Étude Intense",
+                "evening": "Détente du Soir"
+            },
+            "setPresetA11y": "Définir le nom sur {{preset}}",
+            "timeWindow": "Plage Horaire",
+            "durationLabel": "durée de {{duration}}",
+            "starts": "Début",
+            "ends": "Fin",
+            "selectStartA11y": "Sélectionner l'heure de début",
+            "selectEndA11y": "Sélectionner l'heure de fin",
+            "activeDays": "Jours Actifs",
+            "strictTitle": "Mode Strict",
+            "strictBadge": "1.5x Pièces",
+            "strictDescription": "Nécessite le saut d'urgence hebdomadaire pour arrêter tôt. Paramètres et boutiques d'apps bloqués.",
+            "appsToBlock": "Apps à Bloquer",
+            "customAppsSelected_one": "{{count}} app personnalisée sélectionnée",
+            "customAppsSelected_other": "{{count}} apps personnalisées sélectionnées",
+            "usingGlobalBlocklist": "Liste de Blocage Globale utilisée",
+            "errors": {
+                "missingName": "Veuillez saisir un nom de routine.",
+                "sameTime": "L'heure de début et de fin ne peuvent pas être identiques.",
+                "noDays": "Sélectionnez au moins un jour actif."
+            }
+        },
+        "appSelection": {
+            "title": "Sélectionner des Apps",
+            "closeA11y": "Fermer la sélection d'apps",
+            "saveA11y": "Enregistrer la sélection d'apps",
+            "selectedCount_one": "{{count}} app sélectionnée à bloquer.",
+            "selectedCount_other": "{{count}} apps sélectionnées à bloquer."
+        },
+        "alerts": {
+            "exactAlarmTitle": "Alarmes Exactes Requises",
+            "exactAlarmBody": "Pour démarrer vos sessions automatiquement à l'heure exacte, Lockout a besoin de l'autorisation Alarmes et Rappels.",
+            "deleteTitle": "Supprimer la Routine",
+            "deleteBody": "Voulez-vous vraiment supprimer « {{name}} » ?"
+        },
+        "toasts": {
+            "updated": "« {{name}} » mise à jour",
+            "created": "Routine « {{name}} » créée",
+            "deleted": "Routine {{name}} supprimée"
+        }
+    },
+    "apps": {
+        "title": "Blocage Global",
+        "infoTitle": "Qu'est-ce que la Liste de Blocage ?",
+        "infoDescription": "C'est ici que vous choisissez les apps qui vous distraient le plus.\n\nToute app sélectionnée ici sera bloquée pendant le minuteur. Si vous essayez de l'ouvrir, nous la fermerons immédiatement.",
+        "banners": {
+            "lockedStrict": "La liste est verrouillée pendant une session stricte.",
+            "lockedActive": "Terminez la session en cours pour modifier la liste."
+        },
+        "search": {
+            "placeholder": "Rechercher des apps...",
+            "clearA11y": "Effacer la recherche",
+            "allFilter": "Toutes ({{count}})",
+            "allFilterA11y": "Afficher toutes les apps",
+            "blockedFilter": "Bloquées ({{count}})",
+            "blockedFilterA11y": "Afficher uniquement les apps bloquées"
+        },
+        "list": {
+            "loading": "Chargement des apps installées...",
+            "emptySearchTitle": "Aucune app trouvée",
+            "emptySearchBody": "Aucun résultat pour « {{query}} »",
+            "emptyBlockedTitle": "Liste de blocage vide",
+            "emptyBlockedBody": "Vous n'avez encore bloqué aucune app. Passez sur « Toutes » pour choisir vos distractions.",
+            "noAppsDetected": "Aucune app installée détectée",
+            "clearSearch": "Effacer la recherche",
+            "clearSearchA11y": "Effacer la recherche et tout afficher",
+            "itemSelectedA11y": "sélectionnée pour blocage",
+            "itemNotBlockedA11y": "non bloquée",
+            "itemHintA11y": "Appuyez deux fois pour activer ou désactiver le blocage"
+        },
+        "toasts": {
+            "removed": "App retirée de la liste de blocage",
+            "added": "App ajoutée à la liste de blocage"
+        }
+    },
+    "progress": {
+        "title": "Progrès",
+        "focusedToday": "Focus aujourd'hui",
+        "coinsInfo": {
+            "title": "Fonctionnement des Pièces",
+            "description": "Vous gagnez 1 pièce par minute de focus profond. Dépensez vos pièces dans la Boutique pour débloquer animations et couleurs !"
+        },
+        "todaySummary": "sur {{count}} {{sessionLabel}} aujourd'hui",
+        "session_one": "session",
+        "session_other": "sessions",
+        "noFocusToday": "Aucun focus enregistré aujourd'hui",
+        "metrics": {
+            "coinBalance": "solde pièces",
+            "dayStreak": "série actuelle",
+            "bestStreak": "meilleure série",
+            "day_one": "jour",
+            "day_other": "jours"
+        },
+        "weekly": {
+            "title": "Rythme Hebdomadaire",
+            "prevWeekA11y": "Semaine précédente",
+            "nextWeekA11y": "Semaine suivante",
+            "dateRange": "{{start}} au {{end}}",
+            "totalPrefix": "total, env. {{avg}}",
+            "barA11yLabel": "{{day}} : {{minutes}} minutes de focus",
+            "barA11yHint": "Appuyez pour voir les détails de ce jour"
+        },
+        "interceptions": {
+            "title": "Plus Bloquées Aujourd'hui",
+            "count_one": "{{count}} blocage",
+            "count_other": "{{count}} blocages",
+            "appBlockedCount": "{{count}} blocages",
+            "emptyTitle": "Aucune Distraction Bloquée",
+            "emptySubtitle": "Zéro interruption enregistrée aujourd'hui."
+        },
+        "streakCard": {
+            "dayStreak": "Série de Jours",
+            "best": "Record : {{count}}",
+            "appsBlocked": "Apps Bloquées",
+            "thisWeek": "Cette semaine"
+        },
+        "allTime": {
+            "title": "Statistiques Globales",
+            "totalFocus": "Focus Total",
+            "sessions": "Sessions",
+            "coins": "Pièces"
+        },
+        "dayDetails": {
+            "prevDayA11y": "Jour précédent",
+            "nextDayA11y": "Jour suivant",
+            "focused": "Concentré",
+            "coinsEarned": "Pièces Gagnées",
+            "focusTimeline": "Chronologie",
+            "timelineMarkers": {
+                "midnight": "00h",
+                "sixAm": "06h",
+                "noon": "12h",
+                "sixPm": "18h"
+            },
+            "timeRangeSamePeriod": "{{start}} à {{end}} {{period}}",
+            "timeRangeDiffPeriod": "{{start}} {{startPeriod}} à {{end}} {{endPeriod}}",
+            "sessionDurationMin": "session de {{minutes}} min",
+            "coinsDelta": "+{{count}} pièces",
+            "strictBadge": "Strict",
+            "noSessionsTitle": "Aucune Session de Focus",
+            "noSessionsBody": "Aucune session enregistrée ce jour-là.",
+            "distractionsBlocked": "Distractions Bloquées",
+            "appBlockedCount": "{{count}} blocages",
+            "noDistractionsTitle": "Aucune Distraction Bloquée",
+            "noDistractionsBody": "Aucune app n'a été interceptée durant le focus ce jour-là."
+        }
+    },
+    "settings": {
+        "title": "Paramètres",
+        "goBackHomeA11y": "Retour à l'Accueil",
+        "appearance": {
+            "section": "Apparence",
+            "title": "Thème",
+            "description": "Choisissez l'apparence de Lockout.",
+            "modes": {
+                "system": "Système",
+                "light": "Clair",
+                "dark": "Sombre"
+            },
+            "dynamicColorsTitle": "Couleurs Dynamiques",
+            "dynamicColorsA11y": "Activer les Couleurs Dynamiques (Material You)",
+            "dynamicColorsSupported": "Adaptez les couleurs de l'app à votre fond d'écran et palette.",
+            "dynamicColorsUnsupported": "Nécessite Android 12 ou plus récent."
+        },
+        "language": {
+            "section": "Langue",
+            "title": "Langue de l'app",
+            "description": "Choisissez la langue utilisée par Lockout.",
+            "modalSubtitle": "Les changements s'appliquent immédiatement.",
+            "systemDefault": "Par défaut du système",
+            "systemDescription": "Utiliser la langue du téléphone ({{language}})",
+            "missingLanguage": "Votre langue manque ? Dites-le nous"
+        },
+        "session": {
+            "section": "Préférences de Session",
+            "defaultTimerTitle": "Minuteur par Défaut",
+            "defaultTimerDescription": "Durée présélectionnée au lancement d'une session.",
+            "defaultTimerValue": "{{minutes}} min",
+            "defaultTimerA11y": "Minuteur par défaut : {{minutes}} minutes. Appuyez pour changer.",
+            "modal": {
+                "title": "Durée par Défaut",
+                "selectDefault": "Choisir par Défaut",
+                "saveButton": "Définir par Défaut"
+            }
+        },
+        "notifications": {
+            "section": "Notifications et Sons",
+            "hapticsTitle": "Retour Haptique",
+            "hapticsDescription": "Ressentez de légères vibrations au démarrage, à l'arrêt ou en pause.",
+            "hapticsA11y": "Activer/désactiver le retour haptique",
+            "silenceTitle": "Couper les Notifications des Apps Bloquées",
+            "silenceDescription": "Masquer automatiquement les notifications des apps bloquées pendant une session active.",
+            "silenceA11y": "Couper les notifications des apps bloquées",
+            "accessRequiredTitle": "Accès aux Notifications Requis",
+            "accessRequiredBody": "Pour couper les notifications des apps bloquées pendant une session, Lockout a besoin de l'accès aux notifications.\n\nLockout ne masque que les notifications des apps de votre liste active."
+        },
+        "device": {
+            "section": "Appareil",
+            "permissionsTitle": "Autorisations Système",
+            "allActive": "Tout est Actif",
+            "setupNeeded": "Configuration Requise",
+            "permissionsDescription": "Requis pour détecter les apps au premier plan, afficher l'écran de blocage, fonctionner en arrière-plan et envoyer des notifications.",
+            "reviewButton": "Vérifier",
+            "grantButton": "Autoriser"
+        },
+        "guides": {
+            "section": "Guides",
+            "onboardingTitle": "Guide de Bienvenue",
+            "onboardingDescription": "Revoyez le fonctionnement de Lockout et les bases du focus intentionnel.",
+            "revisitButton": "Revoir le Guide"
+        },
+        "dataManagement": {
+            "section": "Gestion des Données",
+            "backupAndRestore": "Sauvegarde et Restauration",
+            "backupAndRestoreA11y": "Ouvrir Sauvegarde et Restauration",
+            "pageTitle": "Gestion des Données",
+            "pageDescription": "Créez une sauvegarde pour restaurer vos données si vous désinstallez l'app.",
+            "createTitle": "Créer une Sauvegarde",
+            "creatingTitle": "Création en cours...",
+            "createDescription": "Exportez vos routines, apps bloquées, historique et statistiques.",
+            "restoreTitle": "Restaurer une Sauvegarde",
+            "restoringTitle": "Restauration...",
+            "restoreDescription": "Importez et restaurez vos routines, statistiques et liste de blocage.",
+            "alerts": {
+                "backupSavedTitle": "Sauvegarde Enregistrée",
+                "backupSavedBody": "Votre fichier « {{fileName}} » a bien été enregistré dans {{folder}}",
+                "selectedFolderFallback": "le dossier sélectionné",
+                "backupFailedTitle": "Échec de Sauvegarde",
+                "backupFailedFallback": "Une erreur s'est produite lors de la sauvegarde.",
+                "restoreSuccessTitle": "Succès",
+                "restoreSuccessBody": "Votre sauvegarde a été restaurée avec succès !",
+                "restoreFailedTitle": "Échec de Restauration",
+                "restoreFailedFallback": "Impossible de restaurer les données de la sauvegarde.",
+                "invalidFileTitle": "Fichier Invalide",
+                "invalidFileBody": "Le fichier sélectionné n'est pas un document JSON valide.",
+                "invalidBackupTitle": "Sauvegarde Invalide",
+                "invalidBackupBody": "Ce fichier n'est pas une sauvegarde Lockout valide.",
+                "confirmRestoreTitle": "Restaurer la Sauvegarde",
+                "confirmRestoreBody": "Date de sauvegarde : {{date}}\n\nLa restauration remplacera vos routines, statistiques et liste actuelles. Continuer ?",
+                "unknownDate": "Date inconnue",
+                "readErrorFallback": "Impossible de lire le fichier de sauvegarde."
+            }
+        },
+        "dangerZone": {
+            "section": "Zone de Danger",
+            "resetTitle": "Réinitialiser Toutes les Données",
+            "resetDescription": "Supprime toutes les sessions, statistiques, pièces et caches. Action irréversible.",
+            "deleteButton": "Supprimer",
+            "deleteA11y": "Supprimer toutes les données",
+            "confirmTitle": "Réinitialiser Toutes les Données",
+            "confirmBody": "Cela supprimera définitivement toutes les sessions, statistiques, pièces et données en cache. Action irréversible.",
+            "confirmButton": "Tout Réinitialiser",
+            "resetDoneBody": "Toutes les données ont été réinitialisées."
+        },
+        "about": {
+            "section": "À propos et Support",
+            "appUpdates": "Mises à Jour",
+            "sendFeedback": "Envoyer un Avis",
+            "contactSupport": "Contacter le Support",
+            "privacyPolicy": "Confidentialité",
+            "transparency": "Transparence",
+            "website": "Site Web",
+            "analyticsTitle": "Données d'Utilisation Anonymes",
+            "analyticsDescription": "Partagez des stats anonymes pour améliorer Lockout. Aucune donnée personnelle.",
+            "versionLabel": "Lockout v{{version}}"
+        }
+    },
+    "updates": {
+        "title": "Mises à Jour",
+        "installedVersion": "Version Installée",
+        "description": "Gardez l'app fluide avec les dernières fonctionnalités, améliorations et correctifs.",
+        "quickUpdate": "Mise à Jour Rapide",
+        "checking": "Recherche de mises à jour...",
+        "updateReady": "Prête",
+        "quickUpdateDescription": "Applique instantanément les dernières améliorations d'interface sans réinstaller.",
+        "fullRelease": "Version Complète",
+        "findingRelease": "Recherche de la dernière version...",
+        "updateAvailable": "Disponible {{tag}}",
+        "fullReleaseDescription": "Téléchargez la dernière version autonome depuis GitHub avec toutes les améliorations système.",
+        "alerts": {
+            "devModeTitle": "Mode Développement",
+            "devModeBody": "Les mises à jour OTA ne sont pas disponibles en version de développement.",
+            "otaUnavailableTitle": "OTA Indisponible",
+            "otaUnavailableBody": "Les mises à jour rapides ne sont pas activées sur cette version.",
+            "downloadedTitle": "Mise à Jour Téléchargée",
+            "downloadedBody": "Une nouvelle version a été téléchargée. Redémarrez l'app pour appliquer les changements.",
+            "restartLater": "Plus tard",
+            "restartNow": "Redémarrer",
+            "upToDateTitle": "À Jour",
+            "upToDateBody": "Vous utilisez déjà la dernière version.",
+            "upToDateVersionBody": "Vous avez déjà la dernière version installée (v{{version}}).",
+            "checkFailedTitle": "Échec de Vérification",
+            "checkFailedBody": "Impossible de vérifier les mises à jour pour l'instant. Vérifiez votre connexion Internet."
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "clearAllA11y": "Effacer toutes les notifications",
+        "emptyTitle": "Tout est à jour",
+        "emptySubtitle": "Aucune notification pour le moment.",
+        "sections": {
+            "today": "Aujourd'hui",
+            "yesterday": "Hier",
+            "earlier": "Plus tôt"
+        },
+        "clearDialog": {
+            "title": "Effacer les Notifications",
+            "body": "Voulez-vous vraiment effacer toutes les notifications ?"
+        },
+        "generated": {
+            "sessionStrictTitle": "Session stricte terminée",
+            "sessionNormalTitle": "Session terminée",
+            "sessionDescription_one": "Vous êtes resté concentré {{minutes}} min et avez gagné +{{coins}} pièces.",
+            "sessionDescription_other": "Vous êtes resté concentré {{minutes}} min et avez gagné +{{coins}} pièces.",
+            "defenseTitle_one": "{{count}} ouverture d'app bloquée",
+            "defenseTitle_other": "{{count}} ouvertures d'apps bloquées",
+            "defenseDescription_one": "Lockout a bloqué {{count}} tentative d'ouvrir des apps distrayantes durant votre session.",
+            "defenseDescription_other": "Lockout a bloqué {{count}} tentatives d'ouvrir des apps distrayantes durant votre session.",
+            "updatedTitle": "Mis à jour vers v{{version}}",
+            "updatedDescription": "Vous êtes prêt sur la version {{version}} avec les dernières améliorations.",
+            "fullUpdateTitle": "Mise à jour complète disponible (v{{version}})",
+            "fullUpdateFallbackDesc": "Une nouvelle mise à jour avec correctifs et améliorations est prête.",
+            "viewUpdate": "Voir la mise à jour"
+        }
+    },
+    "feedback": {
+        "title": "Votre Avis",
+        "categories": {
+            "feedback": "Avis",
+            "feature": "Idée",
+            "bug": "Bug"
+        },
+        "prompts": {
+            "bug": "Que s'est-il passé ?",
+            "feature": "Quelle est votre idée ?",
+            "feedback": "À quoi pensez-vous ?"
+        },
+        "messagePlaceholder": "Écrivez votre message...",
+        "emailTitle": "E-mail",
+        "optional": "Optionnel",
+        "emailPlaceholder": "nom@exemple.com",
+        "emailHelper": "Utilisé uniquement si nous devons vous répondre.",
+        "includeDeviceInfo": "Inclure infos de l'appareil",
+        "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
+        "submitButton": "Envoyer l'Avis",
+        "success": {
+            "title": "Avis Reçu",
+            "body": "Merci de nous aider à améliorer Lockout. Nous lisons chaque message directement.",
+            "done": "Terminé"
+        },
+        "errors": {
+            "tooShort": "Veuillez saisir au moins 5 caractères",
+            "submitFailed": "Échec de l'envoi",
+            "networkError": "Envoi impossible. Vérifiez votre connexion Internet."
+        }
+    },
+    "onboarding": {
+        "skipA11y": "Passer l'introduction",
+        "step1": {
+            "title": "Bienvenue sur Lockout",
+            "subtitle": "Élevez une barrière face aux distractions pour rester concentré sur ce qui compte.",
+            "feature1Title": "Focus Chronométré et Mode Strict",
+            "feature1Body": "Lancez un compte à rebours ou un chronomètre libre. Activez le Mode Strict pour ne laisser aucune faille.",
+            "feature2Title": "Bouclier Instantané",
+            "feature2Body": "Dès que vous ouvrez une app distrayante par réflexe, Lockout intervient et vous ramène au focus.",
+            "feature3Title": "100% Hors Ligne et Privé",
+            "feature3Body": "Sans inscription, sans pub et sans suivi. Votre historique et vos apps restent privés sur votre téléphone.",
+            "cta": "Commencer"
+        },
+        "step2": {
+            "title": "Bloquez les Distractions",
+            "subtitle": "Sélectionnez les apps qui vous déconcentrent au travail ou aux études. Modifiable à tout moment.",
+            "searchPlaceholder": "Rechercher des apps...",
+            "installedAppsLabel": "Applications Installées",
+            "selectedCount": "{{count}} sélectionnées",
+            "continueButton": "Continuer",
+            "continueA11y": "Continuer vers les autorisations"
+        },
+        "step3": {
+            "title": "Activez la Protection Lockout",
+            "subtitle": "Android requiert ces autorisations pour détecter les distractions et afficher l'écran de blocage.",
+            "analyticsTitle": "Données d'Utilisation Anonymes",
+            "analyticsBody": "Partagez des statistiques anonymes pour aider à améliorer l'app. Aucune donnée personnelle n'est collectée.",
+            "startFocusing": "Commencer à se Concentrer",
+            "completeSetup": "Terminer la Configuration",
+            "finishA11y": "Terminer et commencer"
+        }
+    },
+    "shop": {
+        "tabs": {
+            "animations": "Styles d'Animation",
+            "themes": "Couleurs"
+        },
+        "hero": {
+            "coinBalanceA11y": "Solde de pièces : {{coins}}"
+        },
+        "status": {
+            "equipped": "Équipé",
+            "owned": "Acquis",
+            "coinsA11y": "{{cost}} pièces",
+            "lockedA11y": "Verrouillé, coûte {{cost}} pièces"
+        },
+        "actionBar": {
+            "remainingCoins": "Il vous restera {{count}} pièces",
+            "itemCost": "{{name}} coûte {{cost}} pièces",
+            "equipped": "Équipé",
+            "equip": "Équiper",
+            "equipA11y": "Équiper {{name}}",
+            "buyFor": "Acheter pour {{cost}}",
+            "buyA11y": "Acheter {{name}} pour {{cost}} pièces",
+            "needMoreCoins": "Il manque {{count}} pièces",
+            "unlockTheme": "Débloquer le Thème"
+        },
+        "alerts": {
+            "notEnoughCoinsTitle": "Pas assez de pièces",
+            "notEnoughCoinsBody": "Il vous faut {{count}} pièces de plus pour débloquer {{name}}",
+            "unlockTitle": "Débloquer le Thème",
+            "unlockBody": "Acheter {{name}} pour {{cost}} pièces ?",
+            "unlockButton": "Débloquer",
+            "transactionFailed": "Échec de la transaction, veuillez réessayer",
+            "secretAlreadyClaimedTitle": "Bonus Secret",
+            "secretAlreadyClaimed": "Bonus secret déjà réclamé !",
+            "secretUnlockedTitle": "Secret Débloqué",
+            "secretAdded": "10 000 pièces ajoutées !"
+        },
+        "items": {
+            "theme_default": {
+                "name": "Bleu Classique",
+                "description": "L'esthétique bleue originale de Lockout."
+            },
+            "theme_ocean": {
+                "name": "Océan Profond",
+                "description": "Un dégradé bleu serein pour une concentration intense."
+            },
+            "theme_forest": {
+                "name": "Forêt Zen",
+                "description": "Des tons verts apaisants pour ancrer votre esprit."
+            },
+            "theme_sunset": {
+                "name": "Coucher de Soleil",
+                "description": "Des couleurs chaudes et dynamiques pour vos soirées productives."
+            },
+            "theme_crimson": {
+                "name": "Focus Pourpre",
+                "description": "Un rouge intense et énergique pour le travail profond."
+            },
+            "theme_monochrome": {
+                "name": "Monochrome Minimal",
+                "description": "Une esthétique sobre en nuances de gris sans distractions."
+            },
+            "theme_cyberpunk": {
+                "name": "Néon Cyberpunk",
+                "description": "Un magenta néon vibrant à fort contraste."
+            },
+            "animation_solar": {
+                "name": "Système Solaire",
+                "description": "Les anneaux planétaires en orbite par défaut."
+            },
+            "animation_classic": {
+                "name": "Progrès Classique",
+                "description": "Un anneau de progression circulaire épuré."
+            },
+            "animation_prismatic_core": {
+                "name": "Noyau Prismatique",
+                "description": "Des facettes géométriques qui tournent lentement pour recentrer l'esprit."
+            },
+            "animation_zen_ripples": {
+                "name": "Ondes Zen",
+                "description": "Des cercles en expansion infinie pour un état méditatif profond."
+            },
+            "animation_eclipse": {
+                "name": "Éclipse",
+                "description": "Une éclipse solaire saisissante à fort contraste. Calme absolu."
+            },
+            "animation_particle_drift": {
+                "name": "Dérive de Particules",
+                "description": "Des particules flottantes pour une atmosphère apaisante."
+            },
+            "animation_constellation": {
+                "name": "Constellation",
+                "description": "Un champ d'étoiles scintillant doucement autour de votre orbe."
+            },
+            "animation_waveform_pulse": {
+                "name": "Onde Pulsée",
+                "description": "Des barres rythmiques battant comme un cœur serein."
+            },
+            "animation_helix_orbit": {
+                "name": "Orbite Hélice",
+                "description": "Une double hélice tissée autour de votre orbe de concentration."
+            }
+        }
+    }
+}
