@@ -30,11 +30,12 @@ export default function OnboardingScreen() {
     const { markInteractive } = useObserve();
 
     useEffect(() => {
+        console.warn("[BOOT] 6: OnboardingScreen mounted");
         markInteractive();
     }, [markInteractive]);
 
     return (
-        <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={["top", "bottom"]}>
+        <SafeAreaView className="flex-1 bg-background" style={[{ flex: 1 }, activeStyle]} edges={["top", "bottom"]}>
             <View className="px-6 pt-4 pb-2 flex-row items-center justify-between">
                 <View className="flex-row items-center gap-2">
                     {[1, 2, 3].map((s) => (

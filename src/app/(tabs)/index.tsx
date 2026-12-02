@@ -8,7 +8,7 @@ import { SessionResultModal } from "@/features/session/components/modals/Session
 import TimerSelectionModal from "@/features/session/components/modals/TimerSelectionModal";
 import { useSettings } from "@/hooks/useSettings";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { Redirect, router, useFocusEffect, useLocalSearchParams } from "expo-router";
 
 import { useCallback, useEffect, useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
@@ -34,6 +34,7 @@ export default function Index() {
     const { getSetting } = useSettings();
     const { activeStyle, colors } = useTheme();
     const [isCheckingOnboarding, setIsCheckingOnboarding] = useState(true);
+    const [needsOnboarding, setNeedsOnboarding] = useState(false);
     const { unreadCount } = useNotification();
     const reducedMotion = useDynamicReducedMotion();
     const { whatsNew, dismissWhatsNew } = useAutoUpdateCheck();
@@ -103,10 +104,13 @@ export default function Index() {
         });
 
         const checkFirstRun = async () => {
-            const completed = await getSetting("has_completed_onboarding");
-            if (completed !== "true") {
-                router.replace("/onboarding");
-            } else {
+            try {
+                const completed = await getSetting("has_completed_onboarding");
+                console.warn("[BOOT] 5: Index checkFirstRun =", completed);
+                if (completed !== "true") {
+                    setNeedsOnboarding(true);
+                }
+            } finally {
                 setIsCheckingOnboarding(false);
             }
         };
@@ -140,8 +144,12 @@ export default function Index() {
                 ? t("common.time.hoursMinutesShort", { hours: todayHours, minutes: todayMinutes })
                 : t("common.time.minutesShort", { minutes: todayMinutes });
 
+    if (needsOnboarding) {
+        return <Redirect href="/onboarding" />;
+    }
+
     if (isCheckingOnboarding) {
-        return <SafeAreaView className="flex-1 bg-background" style={activeStyle} />;
+        return <SafeAreaView className="flex-1 bg-background" style={[{ flex: 1, backgroundColor: colors.background }, activeStyle]} />;
     }
 
     const hour = new Date().getHours();

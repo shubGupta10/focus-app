@@ -285,6 +285,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }, [colors.background]);
 
     useEffect(() => {
+        console.warn("[BOOT] 3b: ThemeProvider effect");
         try {
             setWidgetTheme(colors, {
                 themeMode,
@@ -323,7 +324,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                 dynamicPalette,
             }}
         >
-            <View className="flex-1" style={[{ backgroundColor: colors.background }, activeStyle]}>
+            <View className="flex-1" style={[{ flex: 1, backgroundColor: colors.background }, activeStyle]}>
                 <StatusBar style={isDarkMode ? "light" : "dark"} />
                 {children}
             </View>

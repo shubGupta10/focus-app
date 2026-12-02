@@ -33,6 +33,14 @@ SplashScreen.preventAutoHideAsync();
 function RootNavigator() {
   const { colors, isDarkMode } = useTheme();
 
+  useEffect(() => {
+    console.warn("[BOOT] 4: RootNavigator mounted, hiding splash");
+    const frameId = requestAnimationFrame(() => {
+      SplashScreen.hideAsync().catch(() => {});
+    });
+    return () => cancelAnimationFrame(frameId);
+  }, []);
+
   const navTheme = {
     ...(isDarkMode ? DarkTheme : DefaultTheme),
     colors: {
@@ -131,7 +139,7 @@ function Layout() {
 
   useEffect(() => {
     if (loaded || error) {
-      SplashScreen.hideAsync();
+      console.warn("[BOOT] 1: Fonts ready", error ? error.message : "ok");
     }
   }, [loaded, error])
 
@@ -139,21 +147,36 @@ function Layout() {
     return null;
   }
   return (
-    <ErrorBoundary>
-      <SQLiteProvider
-        databaseName="focus.db"
-        onInit={migrateDbIfNeeded}
-      >
-        <LanguageProvider>
-          <ThemeProvider>
-            <ToastProvider>
-              <RootNavigator />
-            </ToastProvider>
-          </ThemeProvider>
-        </LanguageProvider>
-      </SQLiteProvider>
-    </ErrorBoundary>
+    <SQLiteProvider
+      databaseName="focus.db"
+      onInit={async (db) => {
+        console.warn("[BOOT] 2: SQLite onInit start");
+        try {
+          await migrateDbIfNeeded(db);
+          console.warn("[BOOT] 3: SQLite onInit done");
+        } catch (err) {
+          console.error("[BOOT] SQLite onInit failed:", err);
+          throw err;
+        }
+      }}
+    >
+      <LanguageProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <RootNavigator />
+          </ToastProvider>
+        </ThemeProvider>
+      </LanguageProvider>
+    </SQLiteProvider>
   );
 }
 
-export default ObserveRoot.wrap(Layout);
+const ObservedLayout = ObserveRoot.wrap(Layout);
+
+export default function RootLayout() {
+  return (
+    <ErrorBoundary>
+      <ObservedLayout />
+    </ErrorBoundary>
+  );
+}
