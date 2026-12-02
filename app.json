@@ -74,12 +74,11 @@
       "expo-status-bar",
       "./plugins/withWidgetStartAction",
       "./plugins/withReleaseSigning",
-      "expo-localization",
-      "expo-observe"
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,
-      "reactCompiler": true
+      "reactCompiler": false
     },
     "extra": {
       "router": {},
