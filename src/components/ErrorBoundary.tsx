@@ -1,5 +1,6 @@
 import React, { ErrorInfo, ReactNode } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import * as SplashScreen from 'expo-splash-screen';
 import { analytics } from '@/utils/analytics';
 import { Colors } from '@/constants/Colors';
 import i18n from '@/i18n';
@@ -21,12 +22,18 @@ export class ErrorBoundary extends React.Component<Props, State> {
   };
 
   public static getDerivedStateFromError(error: Error): State {
+    SplashScreen.hideAsync().catch(() => {});
     return { hasError: true, error };
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    console.warn("[BOOT] ErrorBoundary caught:", error?.message, errorInfo?.componentStack);
     console.error("Uncaught error:", error, errorInfo);
-    analytics.error(error);
+    SplashScreen.hideAsync().catch(() => {});
+    try {
+      analytics.error(error);
+    } catch {
+    }
     // Ideally, send this to Sentry/Crashlytics
   }
 
@@ -35,15 +42,22 @@ export class ErrorBoundary extends React.Component<Props, State> {
       if (this.props.fallback) {
         return this.props.fallback;
       }
+      let title = "Something went wrong";
+      let tryAgain = "Try Again";
+      try {
+        title = i18n.t("common.errorBoundary.title") || title;
+        tryAgain = i18n.t("common.errorBoundary.tryAgain") || tryAgain;
+      } catch {
+      }
       return (
         <View style={styles.container}>
-          <Text style={styles.title}>{i18n.t("common.errorBoundary.title")}</Text>
-          <Text style={styles.subtitle}>{this.state.error?.message}</Text>
+          <Text style={styles.title}>{title}</Text>
+          <Text style={styles.subtitle}>{this.state.error?.message ?? "Unknown error"}</Text>
           <TouchableOpacity
             style={styles.button}
             onPress={() => this.setState({ hasError: false, error: null })}
           >
-            <Text style={styles.buttonText}>{i18n.t("common.errorBoundary.tryAgain")}</Text>
+            <Text style={styles.buttonText}>{tryAgain}</Text>
           </TouchableOpacity>
         </View>
       );

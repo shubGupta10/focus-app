@@ -13,8 +13,8 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFonts } from "expo-font";
 import { Stack, DarkTheme, DefaultTheme, ThemeProvider as NavThemeProvider } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
-import { SQLiteProvider } from "expo-sqlite";
-import { useEffect } from "react";
+import { SQLiteDatabase, SQLiteProvider } from "expo-sqlite";
+import { useEffect, useRef } from "react";
 import { Alert } from "react-native";
 import "../global.css";
 import "@/i18n";
@@ -29,9 +29,24 @@ configureTextDefaults();
 
 SplashScreen.preventAutoHideAsync();
 
+async function handleDbInit(db: SQLiteDatabase) {
+  console.warn("[BOOT] 2: SQLite onInit start");
+  try {
+    await migrateDbIfNeeded(db);
+    console.warn("[BOOT] 3: SQLite onInit done");
+  } catch (err) {
+    console.error("[BOOT] SQLite onInit failed:", err);
+    throw err;
+  }
+}
 
 function RootNavigator() {
   const { colors, isDarkMode } = useTheme();
+  const loggedRender = useRef(false);
+  if (!loggedRender.current) {
+    loggedRender.current = true;
+    console.warn("[BOOT] 3d: RootNavigator render");
+  }
 
   useEffect(() => {
     console.warn("[BOOT] 4: RootNavigator mounted, hiding splash");
@@ -143,22 +158,21 @@ function Layout() {
     }
   }, [loaded, error])
 
+  useEffect(() => {
+    const fallbackTimer = setTimeout(() => {
+      console.warn("[BOOT] FALLBACK: 3s splash timeout reached, forcing hideAsync");
+      SplashScreen.hideAsync().catch(() => {});
+    }, 3000);
+    return () => clearTimeout(fallbackTimer);
+  }, []);
+
   if (!loaded && !error) {
     return null;
   }
   return (
     <SQLiteProvider
       databaseName="focus.db"
-      onInit={async (db) => {
-        console.warn("[BOOT] 2: SQLite onInit start");
-        try {
-          await migrateDbIfNeeded(db);
-          console.warn("[BOOT] 3: SQLite onInit done");
-        } catch (err) {
-          console.error("[BOOT] SQLite onInit failed:", err);
-          throw err;
-        }
-      }}
+      onInit={handleDbInit}
     >
       <LanguageProvider>
         <ThemeProvider>

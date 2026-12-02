@@ -10,7 +10,7 @@ import { useSettings } from "@/hooks/useSettings";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from "expo-router";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Text, View, useWindowDimensions } from "react-native";
 import Animated, { FadeIn, FadeOut } from "react-native-reanimated";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -28,6 +28,11 @@ import { useObserve } from "expo-observe";
 import { useTranslation } from "react-i18next";
 
 export default function Index() {
+    const loggedRender = useRef(false);
+    if (!loggedRender.current) {
+        loggedRender.current = true;
+        console.warn("[BOOT] 3f: Index render");
+    }
     const { t } = useTranslation();
     const { width, height } = useWindowDimensions();
     const isSmallDevice = width < 380 || height < 740;

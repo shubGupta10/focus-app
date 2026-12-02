@@ -134,6 +134,11 @@ function resolveThemeColors(
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
+    const loggedRender = useRef(false);
+    if (!loggedRender.current) {
+        loggedRender.current = true;
+        console.warn("[BOOT] 3b-render: ThemeProvider render");
+    }
     const { getSetting, setSetting } = useSettings();
     const rnColorScheme = useRNColorScheme();
     const [osColorScheme, setOsColorScheme] = useState<"light" | "dark">(() =>

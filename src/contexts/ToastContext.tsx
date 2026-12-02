@@ -11,6 +11,11 @@ interface ToastContextType {
 const ToastContext = createContext<ToastContextType | null>(null);
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
+    const loggedRender = useRef(false);
+    if (!loggedRender.current) {
+        loggedRender.current = true;
+        console.warn("[BOOT] 3c: ToastProvider render");
+    }
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
     const [message, setMessage] = useState("");

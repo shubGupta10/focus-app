@@ -3,6 +3,7 @@ import { useFocusEngine } from "@/hooks/useFocusEngine";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
 import { StyleSheet, View } from "react-native";
+import { useRef } from "react";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -48,6 +49,11 @@ function TabIcon({
 }
 
 export default function TabLayout() {
+    const loggedRender = useRef(false);
+    if (!loggedRender.current) {
+        loggedRender.current = true;
+        console.warn("[BOOT] 3e: TabLayout render");
+    }
     const engine = useFocusEngine(true);
     const { colors, isDarkMode } = useTheme();
     const insets = useSafeAreaInsets();

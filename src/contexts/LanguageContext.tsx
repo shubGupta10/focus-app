@@ -5,7 +5,7 @@ import i18n, {
     SupportedLanguage,
 } from "@/i18n";
 import { useSettings } from "@/hooks/useSettings";
-import { createContext, ReactNode, useContext, useEffect, useState } from "react";
+import { createContext, ReactNode, useContext, useEffect, useRef, useState } from "react";
 import { AppState } from "react-native";
 
 export type DateLocale = "en-US" | "hi-IN" | "bn-IN" | "ta-IN" | "es-ES" | "fr-FR" | "de-DE" | "nl-NL" | "pt-BR";
@@ -32,6 +32,11 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
+    const loggedRender = useRef(false);
+    if (!loggedRender.current) {
+        loggedRender.current = true;
+        console.warn("[BOOT] 3a: LanguageProvider render");
+    }
     const { getSetting, setSetting } = useSettings();
     const [languageMode, setLanguageModeState] = useState<LanguagePreference>("system");
     const [systemLanguage, setSystemLanguage] = useState<SupportedLanguage>(() =>
