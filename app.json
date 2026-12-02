@@ -74,7 +74,8 @@
       "expo-status-bar",
       "./plugins/withWidgetStartAction",
       "./plugins/withReleaseSigning",
-      "expo-localization"
+      "expo-localization",
+      "expo-observe"
     ],
     "experiments": {
       "typedRoutes": true,
