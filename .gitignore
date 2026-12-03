@@ -80,3 +80,5 @@ fixes.md
 modules/*/android/build
 modules/*/android/.cxx
 modules/*/android/.gradle
+
+fixes.md
