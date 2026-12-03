@@ -24,7 +24,6 @@ import { WhatsNewModal } from "@/components/modals/WhatsNewModal";
 import { formatCoinBalance } from "@/features/stats/utils/stats_utils";
 import { useFeedbackTrigger } from "@/hooks/useFeedbackTrigger";
 import { FeedbackMilestoneModal } from "@/features/feedback/components/FeedbackMilestoneModal";
-import { useObserve } from "expo-observe";
 import { useTranslation } from "react-i18next";
 
 export default function Index() {
@@ -44,7 +43,6 @@ export default function Index() {
         checkMilestone: checkFeedbackMilestone,
         dismissPrompt: dismissFeedbackPrompt,
     } = useFeedbackTrigger();
-    const { markInteractive } = useObserve();
 
     const { startTimer } = useLocalSearchParams<{ startTimer?: string }>();
     const [pendingWidgetStart, setPendingWidgetStart] = useState(false);
@@ -112,12 +110,6 @@ export default function Index() {
         };
         checkFirstRun();
     }, []);
-
-    useEffect(() => {
-        if (!isCheckingOnboarding) {
-            markInteractive();
-        }
-    }, [isCheckingOnboarding, markInteractive]);
 
     const { loadSelectedApps, checkPermissions: checkEnginePermissions, refreshSessionState } = engine;
 

@@ -21,7 +21,6 @@ import "@/i18n";
 import * as Updates from "expo-updates";
 import { initAnalytics, analytics } from "@/utils/analytics";
 import { configureTextDefaults } from "@/utils/configureTextDefaults";
-import { ObserveRoot } from "expo-observe";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
 initAnalytics();
@@ -156,4 +155,4 @@ function Layout() {
   );
 }
 
-export default ObserveRoot.wrap(Layout);
+export default Layout;
