@@ -24,6 +24,12 @@ function resolveInterFontFamily(fontWeight: TextStyle["fontWeight"]): string | u
     }
 }
 
+const CREATE_ELEMENT_KEY = "createElement" as const;
+// Bypass react-native-css-interop's babel-plugin rewrite (`React.createElement` ->
+// `createInteropElement`), which otherwise resolves `Text`/`TextInput` via
+// `interopComponents` back into `DefaultTextComponent` in an infinite loop on EAS.
+const rawCreateElement = React[CREATE_ELEMENT_KEY];
+
 function createDefaultTextComponent<
     P extends { allowFontScaling?: boolean; style?: StyleProp<TextStyle> }
 >(Component: React.ComponentType<P>, displayName: string) {
@@ -58,7 +64,7 @@ function createDefaultTextComponent<
             ? [DEFAULT_TEXT_STYLE, style, normalizedStyle]
             : [DEFAULT_TEXT_STYLE, style];
 
-        return React.createElement(Component as React.ComponentType<Record<string, unknown>>, {
+        return rawCreateElement(Component as React.ComponentType<Record<string, unknown>>, {
             ...rawProps,
             ref,
             allowFontScaling,
