@@ -74,6 +74,8 @@ example
 /android/build/
 /android/.gradle/
 
+fixes.md
+
 # local modules
 modules/*/android/build
 modules/*/android/.cxx
