@@ -1,11 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
 
 export function EclipseBackground({ isActive, colorAccent }: OrbBackgroundProps) {
-    const pulseAnim = useRef(new Animated.Value(0)).current;
-    const rotateAnim = useRef(new Animated.Value(0)).current;
+    const [pulseAnim] = useState(() => new Animated.Value(0));
+    const [rotateAnim] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
         if (!isActive) {

@@ -2,7 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -24,24 +24,25 @@ export function DefaultTimerModal({
 }: DefaultTimerModalProps) {
     const { t } = useTranslation();
     const { colors, isDarkMode, activeStyle } = useTheme();
-    const [tempMinutes, setTempMinutes] = useState(currentMinutes);
+    const [draftMinutes, setDraftMinutes] = useState<number | null>(null);
+    const tempMinutes = draftMinutes ?? currentMinutes;
     const insets = useSafeAreaInsets();
-
-    useEffect(() => {
-        if (visible) {
-            setTempMinutes(currentMinutes);
-        }
-    }, [visible, currentMinutes]);
 
     if (!visible) return null;
 
+    const handleClose = () => {
+        setDraftMinutes(null);
+        onClose();
+    };
+
     const handleSave = () => {
         onSelect(tempMinutes);
+        setDraftMinutes(null);
         onClose();
     };
 
     return (
-        <Modal transparent animationType="slide" visible={visible} onRequestClose={onClose}>
+        <Modal transparent animationType="slide" visible={visible} onRequestClose={handleClose}>
             <BlurView
                 intensity={isDarkMode ? 25 : 45}
                 tint={isDarkMode ? "dark" : "light"}
@@ -53,7 +54,7 @@ export function DefaultTimerModal({
             >
                 <Pressable
                     style={{ flex: 1 }}
-                    onPress={onClose}
+                    onPress={handleClose}
                     accessibilityRole="button"
                     accessibilityLabel={t("common.actions.closeModal")}
                 />
@@ -71,7 +72,7 @@ export function DefaultTimerModal({
                             className="w-9 h-9 rounded-full bg-surface items-center justify-center border border-border"
                             hapticMode="light"
                             scaleTo={0.88}
-                            onPress={onClose}
+                            onPress={handleClose}
                             accessibilityRole="button"
                             accessibilityLabel={t("common.actions.close")}
                         >
@@ -89,7 +90,7 @@ export function DefaultTimerModal({
                             return (
                                 <AnimatedPressable
                                     key={m}
-                                    onPress={() => setTempMinutes(m)}
+                                    onPress={() => setDraftMinutes(m)}
                                     hapticMode="light"
                                     scaleTo={0.92}
                                     className={`flex-1 min-w-[21%] h-14 rounded-2xl items-center justify-center border ${isSelected

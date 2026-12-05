@@ -1,10 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
 
 export function ZenRipplesBackground({ isActive, colorAccent }: OrbBackgroundProps) {
-    const anims = useRef([...Array(5)].map(() => new Animated.Value(0))).current;
+    const [anims] = useState(() => [...Array(5)].map(() => new Animated.Value(0)));
     const timeouts = useRef<ReturnType<typeof setTimeout>[]>([]);
 
     useEffect(() => {

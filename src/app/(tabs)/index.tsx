@@ -50,7 +50,6 @@ export default function Index() {
     const { markInteractive } = useObserve();
 
     const { startTimer } = useLocalSearchParams<{ startTimer?: string }>();
-    const [pendingWidgetStart, setPendingWidgetStart] = useState(false);
     const {
         engine,
         hasAllPermissions,
@@ -73,24 +72,17 @@ export default function Index() {
     } = useSessionController();
 
     useEffect(() => {
-        if (startTimer === "1") {
-            setPendingWidgetStart(true);
-            router.setParams({ startTimer: undefined });
-        }
-    }, [startTimer]);
-
-    useEffect(() => {
-        if (!pendingWidgetStart || isCheckingOnboarding) return;
+        if (startTimer !== "1" || isCheckingOnboarding) return;
         let cancelled = false;
         handleWidgetStartPress().then((handled) => {
             if (!cancelled && handled) {
-                setPendingWidgetStart(false);
+                router.setParams({ startTimer: undefined });
             }
         });
         return () => {
             cancelled = true;
         };
-    }, [pendingWidgetStart, isCheckingOnboarding, engine.selectedApps.length]);
+    }, [startTimer, isCheckingOnboarding, engine.selectedApps.length, handleWidgetStartPress]);
 
     useEffect(() => {
         getSetting("haptics_enabled").then((val) => {
@@ -114,7 +106,7 @@ export default function Index() {
             }
         };
         checkFirstRun();
-    }, []);
+    }, [getSetting]);
 
     useEffect(() => {
         if (!isCheckingOnboarding) {

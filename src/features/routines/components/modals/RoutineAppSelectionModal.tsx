@@ -4,7 +4,7 @@ import { AppList } from "@/features/blocklist/components/AppList";
 import { BlocklistSearchHeader } from "@/features/blocklist/components/BlocklistSearchHeader";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useMemo, useState } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import FocusBlocker from "../../../../../modules/focus-blocker/src/FocusBlockerModule";
 import { useTranslation } from "react-i18next";
@@ -26,27 +26,42 @@ export function RoutineAppSelectionModal({
     const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const [installedApps, setInstalledApps] = useState<any[]>([]);
-    const [selectedApps, setSelectedApps] = useState<string[]>([]);
+    const [draftSelectedApps, setDraftSelectedApps] = useState<string[] | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
-    const [filteredMode, setFilteredMode] = useState<"all" | "guarded">("all")
+    const [filteredMode, setFilteredMode] = useState<"all" | "guarded">("all");
+
+    const selectedApps = draftSelectedApps ?? initialSelectedApps;
 
     useEffect(() => {
-        if (visible) {
-            setSelectedApps(initialSelectedApps);
+        if (!visible) return;
+        let cancelled = false;
+        FocusBlocker.getInstalledApps().then((apps: any) => {
+            if (cancelled) return;
+            const sortedApps = [...(apps || [])].sort((a: any, b: any) =>
+                a.name.localeCompare(b.name, undefined, {
+                    sensitivity: "base",
+                })
+            );
+            setInstalledApps(sortedApps);
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [visible]);
 
-            FocusBlocker.getInstalledApps().then((apps: any) => {
-                const sortedApps = [...(apps || [])].sort((a: any, b: any) =>
-                    a.name.localeCompare(b.name, undefined, {
-                        sensitivity: "base",
-                    })
-                );
-                setInstalledApps(sortedApps);
-            });
-        } else {
-            setSearchQuery("");
-            setFilteredMode("all");
-        }
-    }, [visible, initialSelectedApps]);
+    const handleClose = () => {
+        setDraftSelectedApps(null);
+        setSearchQuery("");
+        setFilteredMode("all");
+        onClose();
+    };
+
+    const handleSave = () => {
+        onSave(selectedApps);
+        setDraftSelectedApps(null);
+        setSearchQuery("");
+        setFilteredMode("all");
+    };
 
 
     const filteredApps = useMemo(() => {
@@ -64,19 +79,20 @@ export function RoutineAppSelectionModal({
 
 
     const handleToggleApp = (packageName: string) => {
-        setSelectedApps((prev) =>
-            prev.includes(packageName)
-                ? prev.filter((p) => p !== packageName)
-                : [...prev, packageName]
-        );
+        setDraftSelectedApps((prev) => {
+            const current = prev ?? initialSelectedApps;
+            return current.includes(packageName)
+                ? current.filter((p) => p !== packageName)
+                : [...current, packageName];
+        });
     };
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={handleClose}>
             <SafeAreaView className="flex-1 bg-background" style={activeStyle}>
                 <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
                     <AnimatedPressable
-                        onPress={onClose}
+                        onPress={handleClose}
                         hitSlop={10}
                         scaleTo={0.88}
                         hapticMode="light"
@@ -91,7 +107,7 @@ export function RoutineAppSelectionModal({
                         {t("routines.appSelection.title")}
                     </Text>
                     <AnimatedPressable
-                        onPress={() => onSave(selectedApps)}
+                        onPress={handleSave}
                         scaleTo={0.92}
                         hapticMode="light"
                         className="bg-accent px-5 py-2 rounded-full"
@@ -116,7 +132,7 @@ export function RoutineAppSelectionModal({
 
                     {selectedApps.length > 0 && (
                         <AnimatedPressable
-                            onPress={() => setSelectedApps([])}
+                            onPress={() => setDraftSelectedApps([])}
                             scaleTo={0.94}
                             hapticMode="light"
                             hitSlop={8}

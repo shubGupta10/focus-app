@@ -1,12 +1,12 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, Easing, View } from "react-native";
-import Svg, { Polygon, G } from "react-native-svg";
+import Svg, { Polygon } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
 
 export function PrismaticCoreBackground({ isActive, colorAccent }: OrbBackgroundProps) {
-    const anim1 = useRef(new Animated.Value(0)).current;
-    const anim2 = useRef(new Animated.Value(0)).current;
-    const anim3 = useRef(new Animated.Value(0)).current;
+    const [anim1] = useState(() => new Animated.Value(0));
+    const [anim2] = useState(() => new Animated.Value(0));
+    const [anim3] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
         if (!isActive) {
@@ -37,8 +37,6 @@ export function PrismaticCoreBackground({ isActive, colorAccent }: OrbBackground
             anim3.stopAnimation();
         };
     }, [isActive, anim1, anim2, anim3]);
-
-    const AnimatedG = Animated.createAnimatedComponent(G);
 
     // Helper to generate a centered square polygon string
     // Radius of the circumscribed circle is roughly 135

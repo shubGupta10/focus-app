@@ -48,7 +48,7 @@ export function GlobalLoader({ color, size = 'medium', fullScreen = false }: Glo
             -1,
             true
         );
-    }, []);
+    }, [progress, rotation]);
 
     const animatedStyle = useAnimatedStyle(() => {
         return {

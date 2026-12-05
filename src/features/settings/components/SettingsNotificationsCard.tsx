@@ -3,35 +3,26 @@ import { useSettings } from "@/hooks/useSettings";
 import { useAppStore } from "@/store/useAppStore";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
 import * as Haptics from "expo-haptics";
-import { useEffect, useRef, useState } from "react";
-import { Alert, AppState, Pressable, Text, View } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { AppState, Pressable, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 export function SettingNotificationCard() {
     const { t } = useTranslation();
     const { getSetting, setSetting } = useSettings();
     const [hapticsEnabled, setHapticsEnabled] = useState(true);
-    const [silenceNotifications, setSilenceNotifications] = useState(false);
-    const waitingForPermission = useRef(false);
 
-    const checkSilenceSetting = async () => {
+    const checkSilenceSetting = useCallback(async () => {
         const val = await getSetting("silence_notifications_enabled");
         const hasPermission = FocusBlocker.hasNotificationListenerPermission();
 
-        if (hasPermission && (val === "true" || waitingForPermission.current)) {
-            waitingForPermission.current = false;
-            setSilenceNotifications(true);
-            await setSetting("silence_notifications_enabled", "true");
+        if (hasPermission && val === "true") {
             FocusBlocker.setSilenceNotifications(true);
-        } else {
-            waitingForPermission.current = false;
-            setSilenceNotifications(false);
-            if (val === "true" && !hasPermission) {
-                await setSetting("silence_notifications_enabled", "false");
-                FocusBlocker.setSilenceNotifications(false);
-            }
+        } else if (val === "true" && !hasPermission) {
+            await setSetting("silence_notifications_enabled", "false");
+            FocusBlocker.setSilenceNotifications(false);
         }
-    };
+    }, [getSetting, setSetting]);
 
     useEffect(() => {
         getSetting("haptics_enabled").then(val => {
@@ -47,7 +38,7 @@ export function SettingNotificationCard() {
             }
         });
         return () => sub.remove();
-    }, [getSetting]);
+    }, [checkSilenceSetting, getSetting]);
 
     const handleHapticsToggle = (val: boolean) => {
         setHapticsEnabled(val);
@@ -55,38 +46,6 @@ export function SettingNotificationCard() {
         useAppStore.getState().setHapticsEnabled(val);
         if (val) {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => { });
-        }
-    };
-
-    const handleSilenceToggle = async (val: boolean) => {
-        if (val) {
-            const hasPerm = FocusBlocker.hasNotificationListenerPermission();
-            if (hasPerm) {
-                setSilenceNotifications(true);
-                await setSetting("silence_notifications_enabled", "true");
-                FocusBlocker.setSilenceNotifications(true);
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => { });
-            } else {
-                Alert.alert(
-                    t("settings.notifications.accessRequiredTitle"),
-                    t("settings.notifications.accessRequiredBody"),
-                    [
-                        { text: t("common.actions.cancel"), style: "cancel" },
-                        {
-                            text: t("common.actions.openSettings"),
-                            onPress: () => {
-                                waitingForPermission.current = true;
-                                FocusBlocker.requestNotificationListenerPermission();
-                            }
-                        }
-                    ]
-                );
-            }
-        } else {
-            setSilenceNotifications(false);
-            await setSetting("silence_notifications_enabled", "false");
-            FocusBlocker.setSilenceNotifications(false);
-            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => { });
         }
     };
 

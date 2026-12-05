@@ -4,7 +4,6 @@ import { FlashList } from "@shopify/flash-list";
 import { Pressable, Text, View } from "react-native";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { AppListItem } from "./AppListItem";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
 interface AppListProps {
@@ -30,7 +29,6 @@ export function AppList({
 }: AppListProps) {
     const { t } = useTranslation();
     const { colors } = useTheme();
-    const insets = useSafeAreaInsets();
 
     if (installedAppsLength === 0) {
         return (

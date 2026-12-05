@@ -2,7 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -18,25 +18,29 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
     const { t } = useTranslation();
     const { colors, isDarkMode, activeStyle } = useTheme();
     const presets = availablePresets && availablePresets.length > 0 ? availablePresets : [];
-    const [selectedMinutes, setSelectedMinutes] = useState(presets[0] ?? 5);
+    const [pickedMinutes, setPickedMinutes] = useState<number | null>(null);
+    const selectedMinutes =
+        pickedMinutes !== null && presets.includes(pickedMinutes)
+            ? pickedMinutes
+            : (presets[0] ?? 5);
     const insets = useSafeAreaInsets();
-
-    useEffect(() => {
-        if (visible && presets.length > 0 && !presets.includes(selectedMinutes)) {
-            setSelectedMinutes(presets[0]);
-        }
-    }, [visible, availablePresets]);
 
     if (!visible || presets.length === 0) return null;
 
+    const handleClose = () => {
+        setPickedMinutes(null);
+        onClose();
+    };
+
     const handleConfirm = () => {
         onStartBreak(selectedMinutes);
+        setPickedMinutes(null);
         onClose();
     };
 
 
     return (
-        <Modal transparent animationType="slide" visible={visible} onRequestClose={onClose}>
+        <Modal transparent animationType="slide" visible={visible} onRequestClose={handleClose}>
             <BlurView
                 intensity={isDarkMode ? 25 : 45}
                 tint={isDarkMode ? "dark" : "light"}
@@ -48,7 +52,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
             >
                 <Pressable
                     style={{ flex: 1 }}
-                    onPress={onClose}
+                    onPress={handleClose}
                     accessibilityRole="button"
                     accessibilityLabel={t("common.actions.closeModal")}
                 />
@@ -72,7 +76,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                             hapticMode="light"
                             scaleTo={0.88}
                             hitSlop={12}
-                            onPress={onClose}
+                            onPress={handleClose}
                             accessibilityRole="button"
                             accessibilityLabel={t("common.actions.close")}
                         >
@@ -94,7 +98,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                             return (
                                 <AnimatedPressable
                                     key={m}
-                                    onPress={() => setSelectedMinutes(m)}
+                                    onPress={() => setPickedMinutes(m)}
                                     hapticMode="light"
                                     scaleTo={0.92}
                                     className={`flex-1 h-14 rounded-2xl items-center justify-center border ${isSelected

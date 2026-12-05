@@ -1,7 +1,5 @@
 import { PermissionRow } from "@/components/modals/PermissionModal";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { Pressable, Text, View } from "react-native";
-import { useTheme } from "@/contexts/ThemeContext";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
 import { Material3Switch } from "@/components/Material3Switch";
 import { getAnalyticsEnabled, setAnalyticsEnabled } from "@/utils/analytics";
@@ -28,7 +26,6 @@ export function OnboardingStep3Permissions({
     onComplete
 }: OnboardingStep3PermissionsProps) {
     const { t } = useTranslation();
-    const { colors } = useTheme();
     const [analyticsAllowed, setAnalyticsAllowed] = useState(true);
 
     useEffect(() => {

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Circle, Line } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
@@ -91,8 +91,8 @@ export function WaveformPulseBackground({
     isActive,
     colorAccent,
 }: OrbBackgroundProps) {
-    const primarySpin = useRef(new Animated.Value(0)).current;
-    const secondarySpin = useRef(new Animated.Value(0)).current;
+    const [primarySpin] = useState(() => new Animated.Value(0));
+    const [secondarySpin] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
         if (!isActive) {

@@ -25,23 +25,25 @@ export function useBlocklistController() {
         })
     }, [engine.installedApps, searchQuery, filterMode, engine.selectedApps]);
 
+    const { isSessionActive, selectedApps, toggleApp } = engine;
+
     const handleToggleApp = useCallback((packageName: string) => {
-        if (engine.isSessionActive) return;
-        const isCurrentlySelected = engine.selectedApps.includes(packageName);
+        if (isSessionActive) return;
+        const isCurrentlySelected = selectedApps.includes(packageName);
 
         if (useAppStore.getState().hapticsEnabled) {
             try {
                 Vibration.vibrate(8);
             } catch { }
         }
-        engine.toggleApp(packageName);
+        toggleApp(packageName);
 
         if (isCurrentlySelected) {
             showToast(i18n.t("apps.toasts.removed"))
         } else {
             showToast(i18n.t("apps.toasts.added"))
         }
-    }, [engine.isSessionActive, engine.selectedApps, showToast, engine.toggleApp]);
+    }, [isSessionActive, selectedApps, showToast, toggleApp]);
 
     return {
         engine,

@@ -20,7 +20,7 @@ export function Material3Switch({ value, onValueChange, disabled }: Material3Swi
             stiffness: 120,
             overshootClamping: false,
         });
-    }, [value]);
+    }, [progress, value]);
 
     const trackStyle = useAnimatedStyle(() => {
         return {

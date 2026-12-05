@@ -2,7 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
     Animated,
@@ -29,8 +29,8 @@ export function FeedbackMilestoneModal({
     const { width } = useWindowDimensions();
     const modalWidth = Math.min(width - 48, 360);
 
-    const fadeAnim = useRef(new Animated.Value(0)).current;
-    const scaleAnim = useRef(new Animated.Value(0.92)).current;
+    const [fadeAnim] = useState(() => new Animated.Value(0));
+    const [scaleAnim] = useState(() => new Animated.Value(0.92));
 
     useEffect(() => {
         if (visible) {
@@ -51,7 +51,7 @@ export function FeedbackMilestoneModal({
             fadeAnim.setValue(0);
             scaleAnim.setValue(0.92);
         }
-    }, [visible]);
+    }, [visible, fadeAnim, scaleAnim]);
 
     if (!visible) return null;
 

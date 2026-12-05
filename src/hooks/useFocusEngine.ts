@@ -4,7 +4,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useEffect, useMemo } from "react";
 import { AppState, PermissionsAndroid, Platform } from "react-native";
 import * as Haptics from "expo-haptics";
-import FocusBlocker, { AppInfo } from '../../modules/focus-blocker/src/FocusBlockerModule';
+import FocusBlocker from '../../modules/focus-blocker/src/FocusBlockerModule';
 import { analytics } from "@/utils/analytics";
 import i18n from "@/i18n";
 
@@ -150,7 +150,7 @@ export function useFocusEngine(isRoot: boolean = false) {
             try {
                 const silenceSetting = await db.getFirstAsync<{ value: string }>("SELECT value FROM settings WHERE key = 'silence_notifications_enabled'");
                 silenceNotification = silenceSetting?.value === "true" && FocusBlocker.hasNotificationListenerPermission();
-            } catch (error) { }
+            } catch { }
 
             await FocusBlocker.startService(appsToBlock, durationMs, isStrict, silenceNotification);
 
@@ -160,7 +160,7 @@ export function useFocusEngine(isRoot: boolean = false) {
                 if (setting?.value !== "false") {
                     await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
                 }
-            } catch (e) {
+            } catch {
                 await Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => { });
             }
 
@@ -190,7 +190,7 @@ export function useFocusEngine(isRoot: boolean = false) {
             let nativeSession = null;
             try {
                 nativeSession = FocusBlocker.getActiveSession();
-            } catch (e) {
+            } catch {
             }
 
             const now = Date.now();
@@ -237,7 +237,7 @@ export function useFocusEngine(isRoot: boolean = false) {
                         try {
                             const rows = await db.getAllAsync<{ package_name: string }>("SELECT package_name FROM selected_apps");
                             appsToBlock = rows.map(row => row.package_name);
-                        } catch (e) { }
+                        } catch { }
 
                         if (parsed.isStrict) {
                             const systemApps = ["com.android.settings", "com.android.vending", "com.google.android.packageinstaller"];
@@ -250,7 +250,7 @@ export function useFocusEngine(isRoot: boolean = false) {
                         try {
                             const silenceSetting = await db.getFirstAsync<{ value: string }>("SELECT value FROM settings WHERE key =  'silence_notifications_enabled'");
                             silenceNotifications = silenceSetting?.value === "true" && FocusBlocker.hasNotificationListenerPermission();
-                        } catch (error) { }
+                        } catch { }
 
                         const remainingMs = parsed.endTime !== -1 ? parsed.endTime - now : -1;
                         await FocusBlocker.startService(appsToBlock, remainingMs, parsed.isStrict, silenceNotifications);
@@ -406,7 +406,7 @@ export function useFocusEngine(isRoot: boolean = false) {
                     await AsyncStorage.setItem('active_session', JSON.stringify(parsed));
                 }
             }
-        } catch (e) {
+        } catch {
         }
 
         notifyEngineListeners();

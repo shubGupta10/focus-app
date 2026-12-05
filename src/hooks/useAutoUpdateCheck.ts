@@ -69,8 +69,6 @@ export async function checkForUpdates(
 
         if (data.tag_name && isNewerVersion(data.tag_name, currentVersion)) {
             const latest = data.tag_name.replace(/^v/i, "");
-            const apkAsset = data.assets?.find((asset: any) => asset.name.endsWith('.apk'));
-            const downloadUrl = apkAsset?.browser_download_url || "https://github.com/shubGupta10/focus-app/releases/latest";
 
             const updateTitle = i18n.t("notifications.generated.fullUpdateTitle", { version: latest });
             const updateDesc =
@@ -105,7 +103,7 @@ export async function checkForUpdates(
 
 export function useAutoUpdateCheck() {
     const db = useSQLiteContext();
-    const [notifications, setNotifications] = useState<AppNotification[]>([]);
+    const [notifications] = useState<AppNotification[]>([]);
     const [hasUnread, setHasUnread] = useState(false);
     const [whatsNew, setWhatsNew] = useState<WhatsNewData>(null);
 
@@ -120,7 +118,7 @@ export function useAutoUpdateCheck() {
     useEffect(() => {
         const currentVersion = Constants.expoConfig?.version ?? "1.0.0";
         checkForUpdates(db, currentVersion, setWhatsNew);
-    }, []);
+    }, [db]);
 
     const markAsRead = async () => {
         setHasUnread(false);

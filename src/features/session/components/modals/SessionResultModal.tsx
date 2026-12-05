@@ -3,7 +3,7 @@ import { CoinIcon } from "@/components/CoinIcon";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 interface SessionResultModalProps {
