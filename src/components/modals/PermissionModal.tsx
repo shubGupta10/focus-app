@@ -2,7 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { cssInterop } from "nativewind";
-import { Modal, Text, View } from "react-native";
+import { Modal, Pressable, Text, View } from "react-native";
 import FocusBlocker from "../../../modules/focus-blocker/src/FocusBlockerModule";
 import { useTheme } from "../../contexts/ThemeContext";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -96,7 +96,7 @@ export function PermissionModal({
     const requestNotification = propRequestNotification ?? permissions.requestNotification;
 
     return (
-        <Modal visible={visible} transparent animationType="fade">
+        <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
             <BlurView
                 intensity={isDarkMode ? 25 : 45}
                 tint={isDarkMode ? "dark" : "light"}
@@ -108,6 +108,12 @@ export function PermissionModal({
                     backgroundColor: colors.scrim,
                 }}
             >
+                <Pressable
+                    className="absolute inset-0"
+                    onPress={onClose}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("permissions.closeA11y")}
+                />
                 <View
                     className="bg-surfaceElevated border border-border w-full max-w-sm rounded-[28px] p-6"
                     style={{

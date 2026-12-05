@@ -57,6 +57,7 @@ export default function AppsTab() {
                     selectedApps={engine.selectedApps}
                     isSessionActive={engine.isSessionActive}
                     handleToggleApp={handleToggleApp}
+                    onShowAllApps={() => setFilterMode("all")}
                 />
             </View>
         </SafeAreaView>

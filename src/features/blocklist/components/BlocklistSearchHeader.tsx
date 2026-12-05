@@ -45,6 +45,8 @@ export function BlocklistSearchHeader({
                     onChangeText={setSearchQuery}
                     autoCorrect={false}
                     autoCapitalize="none"
+                    returnKeyType="search"
+                    accessibilityLabel={t("apps.search.placeholder")}
                 />
 
                 {searchQuery.length > 0 && (
@@ -70,6 +72,7 @@ export function BlocklistSearchHeader({
                         : "bg-surfaceElevated border-border"
                         }`}
                     accessibilityRole="button"
+                    accessibilityState={{ selected: filterMode === "all" }}
                     accessibilityLabel={t("apps.search.allFilterA11y")}
                 >
                     <Text
@@ -89,6 +92,7 @@ export function BlocklistSearchHeader({
                         : "bg-surfaceElevated border-border"
                         }`}
                     accessibilityRole="button"
+                    accessibilityState={{ selected: filterMode === "guarded" }}
                     accessibilityLabel={t("apps.search.blockedFilterA11y")}
                 >
                     <Text

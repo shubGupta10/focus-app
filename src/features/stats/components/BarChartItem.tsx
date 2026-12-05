@@ -62,9 +62,16 @@ export const BarChartItem = memo(function BarChartItem({
                     <Text
                         className="text-[11px] font-bold text-textSecondary"
                         numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.75}
                     >
                         {minutes >= 60
-                            ? t("common.time.hoursShort", { hours: Math.floor(minutes / 60) })
+                            ? minutes % 60 === 0
+                                ? t("common.time.hoursShort", { hours: minutes / 60 })
+                                : t("common.time.hoursMinutesShort", {
+                                    hours: Math.floor(minutes / 60),
+                                    minutes: minutes % 60,
+                                })
                             : t("common.time.minutesShort", { minutes })}
                     </Text>
                 ) : null}

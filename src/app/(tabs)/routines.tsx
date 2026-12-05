@@ -30,7 +30,7 @@ export default function RoutinesTab() {
 
     return (
         <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={['top', 'left', 'right']}>
-            <View className="flex-row items-center justify-between px-6 pt-5 pb-2">
+            <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
                 <View className="flex-1">
                     <View className="flex-row justify-between items-center gap-3">
                         <Text className="text-text font-black text-3xl tracking-tight">{t("routines.title")}</Text>
@@ -67,6 +67,7 @@ export default function RoutinesTab() {
                 </View>
             ) : routines.length === 0 ? (
                 <RoutineEmptyState
+                    disabled={engine.isSessionActive}
                     onCreateCustom={() => handleOpenCreate()}
                     onSelectTemplate={(template) => handleOpenCreate(template)}
                 />
@@ -84,6 +85,7 @@ export default function RoutinesTab() {
                     renderItem={({ item }) => (
                         <RoutineCard
                             routine={item}
+                            disabled={engine.isSessionActive}
                             onToggle={(val) => handleToggleRoutineState(item.id, val)}
                             onPress={() => handleOpenEdit(item)}
                             onDelete={() => handleDeleteRoutine(item.id, item.name)}
@@ -92,26 +94,29 @@ export default function RoutinesTab() {
                 />
             )}
 
-            <View className="absolute bottom-6 right-6">
-                <AnimatedPressable
-                    onPress={() => handleOpenCreate()}
-                    hapticMode="medium"
-                    scaleTo={0.92}
-                    disabled={engine.isSessionActive}
-                    className={`w-14 h-14 rounded-2xl bg-accent items-center justify-center shadow-lg ${engine.isSessionActive ? 'opacity-50' : ''}`}
-                    style={{
-                        elevation: 4,
-                        shadowColor: "#000",
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.25,
-                        shadowRadius: 8,
-                    }}
-                    accessibilityRole="button"
-                    accessibilityLabel={t("routines.createFabA11y")}
-                >
-                    <Ionicons name="add" size={28} color={colors.accentForeground} />
-                </AnimatedPressable>
-            </View>
+            {!isLoading && routines.length > 0 && (
+                <View className="absolute bottom-6 right-6">
+                    <AnimatedPressable
+                        onPress={() => handleOpenCreate()}
+                        hapticMode="medium"
+                        scaleTo={0.92}
+                        disabled={engine.isSessionActive}
+                        className={`w-14 h-14 rounded-2xl bg-accent items-center justify-center shadow-lg ${engine.isSessionActive ? 'opacity-50' : ''}`}
+                        style={{
+                            elevation: 4,
+                            shadowColor: "#000",
+                            shadowOffset: { width: 0, height: 4 },
+                            shadowOpacity: 0.25,
+                            shadowRadius: 8,
+                        }}
+                        accessibilityRole="button"
+                        accessibilityState={{ disabled: engine.isSessionActive }}
+                        accessibilityLabel={t("routines.createFabA11y")}
+                    >
+                        <Ionicons name="add" size={28} color={colors.accentForeground} />
+                    </AnimatedPressable>
+                </View>
+            )}
 
             <RoutineEditorModal
                 visible={isModalVisible}

@@ -247,6 +247,7 @@ export function RoutineEditorModal({
                         startTime={`${startHour}:${startMinute}`}
                         endTime={`${endHour}:${endMinute}`}
                         durationLabel={durationLabel}
+                        isNextDay={endTotal < startTotal}
                         onSelectStartTime={() => handlePickTime("start")}
                         onSelectEndTime={() => handlePickTime("end")}
                     />

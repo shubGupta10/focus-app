@@ -35,12 +35,13 @@ export function RoutineAppSelectionModal({
             setSelectedApps(initialSelectedApps);
 
             FocusBlocker.getInstalledApps().then((apps: any) => {
-                const sortedApps = apps.sort((a: any, b: any) => a.name.localeCompare(b.name, undefined, {
-                    sensivity: "base"
-                })
+                const sortedApps = [...(apps || [])].sort((a: any, b: any) =>
+                    a.name.localeCompare(b.name, undefined, {
+                        sensitivity: "base",
+                    })
                 );
                 setInstalledApps(sortedApps);
-            })
+            });
         } else {
             setSearchQuery("");
             setFilteredMode("all");
@@ -104,10 +105,34 @@ export function RoutineAppSelectionModal({
                     </AnimatedPressable>
                 </View>
 
-                <View className="px-6 pb-2">
-                    <Text className="text-textSecondary text-sm">
-                        {t("routines.appSelection.selectedCount", { count: selectedApps.length })}
+                <View className="flex-row items-center justify-between px-6 pb-3">
+                    <Text className="text-textSecondary text-sm flex-1 mr-3">
+                        {selectedApps.length === 0
+                            ? t("routines.appSelection.usingDefault", {
+                                defaultValue: "Using your default Blocked Apps.",
+                            })
+                            : t("routines.appSelection.selectedCount", { count: selectedApps.length })}
                     </Text>
+
+                    {selectedApps.length > 0 && (
+                        <AnimatedPressable
+                            onPress={() => setSelectedApps([])}
+                            scaleTo={0.94}
+                            hapticMode="light"
+                            hitSlop={8}
+                            className="px-3 py-1.5 rounded-full bg-surfaceElevated border border-border"
+                            accessibilityRole="button"
+                            accessibilityLabel={t("routines.appSelection.useDefaultA11y", {
+                                defaultValue: "Clear custom selection and use default Blocked Apps",
+                            })}
+                        >
+                            <Text className="text-textSecondary font-bold text-xs">
+                                {t("routines.appSelection.useDefaultAction", {
+                                    defaultValue: "Use Default",
+                                })}
+                            </Text>
+                        </AnimatedPressable>
+                    )}
                 </View>
 
                 <BlocklistSearchHeader
@@ -128,6 +153,7 @@ export function RoutineAppSelectionModal({
                         selectedApps={selectedApps}
                         isSessionActive={false}
                         handleToggleApp={handleToggleApp}
+                        onShowAllApps={() => setFilteredMode("all")}
                     />
                 </View>
             </SafeAreaView>

@@ -1,4 +1,4 @@
-import { InfoSheet } from "@/components/InfoSheet";
+import { CoinIcon } from "@/components/CoinIcon";
 import { useUserStats } from "@/hooks/useUserStats";
 import { secondsToHoursAndMinutes } from "@/utils/timeUtils";
 import { Text, View } from "react-native";
@@ -16,22 +16,6 @@ export function TodayFocusCard() {
 
     return (
         <View className="mb-9">
-            <View className="flex-row justify-between items-start mb-7">
-                <View>
-                    <Text className="text-text font-black text-3xl tracking-tight">
-                        {t("progress.title")}
-                    </Text>
-                    {/* <Text className="text-textSecondary font-medium text-sm mt-1">
-                        {todayDateFormatted}
-                    </Text> */}
-                </View>
-
-                <InfoSheet
-                    title={t("progress.coinsInfo.title")}
-                    description={t("progress.coinsInfo.description")}
-                />
-            </View>
-
             <View className="mb-8">
                 <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-2.5">
                     {t("progress.focusedToday")}
@@ -78,9 +62,9 @@ export function TodayFocusCard() {
             <View className="flex-row items-center justify-between px-1">
                 <View className="items-center flex-1 px-1.5">
                     <View className="flex-row items-center justify-center">
-                        <Text style={{ fontSize: 16, marginRight: 4 }}>🪙</Text>
+                        <CoinIcon size={16} />
                         <Text
-                            className="text-accent font-black text-2xl tracking-tight tabular-nums leading-none"
+                            className="text-accent font-black text-2xl tracking-tight tabular-nums leading-none ml-1.5"
                             numberOfLines={1}
                             adjustsFontSizeToFit
                             minimumFontScale={0.75}

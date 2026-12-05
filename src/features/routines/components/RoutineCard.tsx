@@ -15,6 +15,7 @@ import { useTranslation } from "react-i18next";
 
 interface RoutineCardProps {
     routine: Routine;
+    disabled?: boolean;
     onToggle: (val: boolean) => void;
     onPress: () => void;
     onDelete: () => void;
@@ -22,6 +23,7 @@ interface RoutineCardProps {
 
 export function RoutineCardInner({
     routine,
+    disabled = false,
     onToggle,
     onPress,
     onDelete
@@ -53,18 +55,20 @@ export function RoutineCardInner({
             onPress={onPress}
             scaleTo={0.98}
             hapticMode="light"
-            className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 ${isEnabled ? "" : "opacity-55"} border border-border`}
+            disabled={disabled}
+            className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 ${isEnabled && !disabled ? "" : "opacity-55"} border border-border`}
             style={{
-                elevation: isEnabled ? 2 : 0,
+                elevation: isEnabled && !disabled ? 2 : 0,
                 shadowColor: "#000",
                 shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: isEnabled ? 0.06 : 0,
+                shadowOpacity: isEnabled && !disabled ? 0.06 : 0,
                 shadowRadius: 10,
             }}
             accessibilityRole="button"
+            accessibilityState={{ disabled }}
             accessibilityLabel={t("routines.card.a11y", { name: routine.name })}
         >
-            <View className="flex-row items-center justify-between mb-3">
+            <View className="flex-row items-center justify-between mb-1.5">
                 <View className="flex-row items-center flex-1 mr-3">
                     <Text className="text-text font-bold text-lg mr-2" numberOfLines={1}>
                         {routine.name}
@@ -81,29 +85,38 @@ export function RoutineCardInner({
                 <Material3Switch
                     value={isEnabled}
                     onValueChange={onToggle}
+                    disabled={disabled}
                 />
             </View>
 
-            <View className="flex-row items-center justify-between pt-2">
-                <View className="flex-1 mr-3">
-                    <Text className="text-text font-semibold text-sm">
-                        {formatTime12Hour(routine.start_time)} – {formatTime12Hour(routine.end_time)}
-                    </Text>
-                    <Text className="text-textSecondary text-xs mt-1 font-medium">
-                        {formatRoutineDays(routine.days_of_week)} · {formatDurationText(routine.start_time, routine.end_time)}
-                    </Text>
+            <View>
+                <Text className="text-text font-semibold text-sm">
+                    {formatTime12Hour(routine.start_time)} – {formatTime12Hour(routine.end_time)}
+                </Text>
+                <Text className="text-textSecondary text-xs mt-0.5 font-medium">
+                    {formatRoutineDays(routine.days_of_week)} · {formatDurationText(routine.start_time, routine.end_time)}
+                </Text>
+            </View>
 
-                    {isCustomBlocklist && displayApps.length > 0 && (
-                        <View className="flex-row items-center mt-2.5">
+            <View className="flex-row items-center justify-between mt-3.5">
+                <View className="flex-1 mr-3">
+                    {isCustomBlocklist && displayApps.length > 0 ? (
+                        <View className="flex-row items-center">
                             {displayApps.map((app, index) => (
                                 <View key={app.packageName}
                                     className="w-6 h-6 rounded-full bg-surface border border-surfaceElevated overflow-hidden items-center justify-center"
                                     style={{ marginLeft: index > 0 ? -8 : 0, zIndex: 10 - index }}
                                 >
-                                    <Image
-                                        source={{ uri: `data:image/png;base64,${app.icon}` }}
-                                        className="w-full h-full rounded-full"
-                                    />
+                                    {app.icon ? (
+                                        <Image
+                                            source={{ uri: `data:image/png;base64,${app.icon}` }}
+                                            className="w-full h-full rounded-full"
+                                        />
+                                    ) : (
+                                        <Text className="text-textSecondary font-bold" style={{ fontSize: 10 }}>
+                                            {app.name?.charAt(0).toUpperCase() || "?"}
+                                        </Text>
+                                    )}
                                 </View>
                             ))}
                             {extraCount > 0 && (
@@ -117,14 +130,27 @@ export function RoutineCardInner({
                                 </View>
                             )}
                         </View>
+                    ) : (
+                        <View className="flex-row items-center">
+                            <Ionicons
+                                name="shield-checkmark-outline"
+                                size={13}
+                                color={colors.textSecondary}
+                                style={{ marginRight: 5 }}
+                            />
+                            <Text className="text-textSecondary text-xs font-medium">
+                                {t("routines.card.defaultBlocklist", { defaultValue: "Default Blocked Apps" })}
+                            </Text>
+                        </View>
                     )}
-
                 </View>
 
                 <Pressable
                     onPress={onDelete}
                     hitSlop={12}
-                    className="p-2 active:opacity-60"
+                    className="p-1.5 -mr-1.5 active:opacity-60"
+                    disabled={disabled}
+                    accessibilityState={{ disabled }}
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.card.deleteA11y")}
                 >
@@ -137,6 +163,7 @@ export function RoutineCardInner({
 
 export const RoutineCard = memo(RoutineCardInner, (prev, next) => {
     return (
+        prev.disabled === next.disabled &&
         prev.routine.id === next.routine.id && prev.routine.is_enabled === next.routine.is_enabled && prev.routine.name === next.routine.name && prev.routine.is_strict === next.routine.is_strict && prev.routine.start_time === next.routine.start_time && prev.routine.end_time === next.routine.end_time && prev.routine.days_of_week === next.routine.days_of_week && prev.routine.blocked_apps === next.routine.blocked_apps
     )
 })

@@ -4,12 +4,14 @@ import * as Linking from "expo-linking";
 import { router } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { Material3Switch } from "@/components/Material3Switch";
+import { useTheme } from "@/contexts/ThemeContext";
 import { getAnalyticsEnabled, setAnalyticsEnabled } from "@/utils/analytics";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 export function SettingsAboutCard() {
     const { t } = useTranslation();
+    const { colors } = useTheme();
     const [analyticsAllowed, setAnalyticsAllowed] = useState(true);
 
     useEffect(() => {
@@ -21,25 +23,38 @@ export function SettingsAboutCard() {
         setAnalyticsEnabled(val);
     };
 
-    const handleContactSupport = () => {
-        Linking.openURL("https://shubgupta.vercel.app");
-    };
-
-    const handleFeedback = () => {
-        router.push("/feedback");
-    };
-
-    const handlePrivacyPolicy = () => {
-        Linking.openURL("https://lockout-website.vercel.app/privacy");
-    };
-
-    const handleTransparency = () => {
-        Linking.openURL("https://lockout-website.vercel.app/transparency");
-    };
-
-    const handleWebsite = () => {
-        Linking.openURL("https://lockout-website.vercel.app/");
-    };
+    const aboutRows = [
+        {
+            icon: "cloud-download-outline" as const,
+            label: t("settings.about.appUpdates"),
+            onPress: () => router.push("/updates"),
+        },
+        {
+            icon: "chatbubble-ellipses-outline" as const,
+            label: t("settings.about.sendFeedback"),
+            onPress: () => router.push("/feedback"),
+        },
+        {
+            icon: "mail-outline" as const,
+            label: t("settings.about.contactSupport"),
+            onPress: () => Linking.openURL("https://shubgupta.vercel.app"),
+        },
+        {
+            icon: "shield-checkmark-outline" as const,
+            label: t("settings.about.privacyPolicy"),
+            onPress: () => Linking.openURL("https://lockout-website.vercel.app/privacy"),
+        },
+        {
+            icon: "eye-outline" as const,
+            label: t("settings.about.transparency"),
+            onPress: () => Linking.openURL("https://lockout-website.vercel.app/transparency"),
+        },
+        {
+            icon: "globe-outline" as const,
+            label: t("settings.about.website"),
+            onPress: () => Linking.openURL("https://lockout-website.vercel.app/"),
+        },
+    ];
 
     return (
         <View className="px-6 mb-10">
@@ -57,90 +72,30 @@ export function SettingsAboutCard() {
                     shadowRadius: 10,
                 }}
             >
-                <Pressable
-                    onPress={() => router.push("/updates")}
-                    className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="cloud-download" size={16} color="#3b82f6" />
+                {aboutRows.map((row) => (
+                    <Pressable
+                        key={row.label}
+                        onPress={row.onPress}
+                        className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
+                        accessibilityRole="button"
+                        accessibilityLabel={row.label}
+                    >
+                        <View className="flex-row items-center flex-1 mr-3">
+                            <View className="w-7 items-center justify-center mr-4">
+                                <Ionicons name={row.icon} size={22} color={colors.textSecondary} />
+                            </View>
+                            <Text className="text-text font-bold text-[16px]">
+                                {row.label}
+                            </Text>
                         </View>
-                        <Text className="text-text font-bold text-[16px]">
-                            {t("settings.about.appUpdates")}
-                        </Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
-                </Pressable>
-
-                <Pressable
-                    onPress={handleFeedback}
-                    className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="chatbubble-ellipses" size={16} color="#f43f5e" />
-                        </View>
-                        <Text className="text-text font-bold text-[16px]">{t("settings.about.sendFeedback")}</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
-                </Pressable>
-
-                <Pressable
-                    onPress={handleContactSupport}
-                    className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="mail" size={16} color="#3b82f6" />
-                        </View>
-                        <Text className="text-text font-bold text-[16px]">{t("settings.about.contactSupport")}</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
-                </Pressable>
-
-                <Pressable
-                    onPress={handlePrivacyPolicy}
-                    className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="shield-checkmark" size={16} color="#10b981" />
-                        </View>
-                        <Text className="text-text font-bold text-[16px]">{t("settings.about.privacyPolicy")}</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
-                </Pressable>
-
-                <Pressable
-                    onPress={handleTransparency}
-                    className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="eye" size={16} color="#f43f5e" />
-                        </View>
-                        <Text className="text-text font-bold text-[16px]">{t("settings.about.transparency")}</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
-                </Pressable>
-
-                <Pressable
-                    onPress={handleWebsite}
-                    className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="globe" size={16} color="#8b5cf6" />
-                        </View>
-                        <Text className="text-text font-bold text-[16px]">{t("settings.about.website")}</Text>
-                    </View>
-                    <Ionicons name="chevron-forward" size={18} color="#9ca3af" />
-                </Pressable>
+                        <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+                    </Pressable>
+                ))}
 
                 <View className="flex-row items-center justify-between px-5 py-4">
                     <View className="flex-row items-center flex-1 mr-3">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
-                            <Ionicons name="analytics" size={16} color="#10b981" />
+                        <View className="w-7 items-center justify-center mr-4">
+                            <Ionicons name="analytics-outline" size={22} color={colors.textSecondary} />
                         </View>
                         <View className="flex-1">
                             <Text className="text-text font-bold text-[16px]">
