@@ -9,6 +9,7 @@ interface RoutineTimePickerCardProps {
     startTime: string;
     endTime: string;
     durationLabel: string;
+    isNextDay?: boolean;
     onSelectStartTime: () => void;
     onSelectEndTime: () => void;
 }
@@ -17,6 +18,7 @@ export function RoutineTimePickerCard({
     startTime,
     endTime,
     durationLabel,
+    isNextDay = false,
     onSelectStartTime,
     onSelectEndTime
 }: RoutineTimePickerCardProps) {
@@ -50,7 +52,9 @@ export function RoutineTimePickerCard({
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.editor.selectStartA11y")}
                 >
-                    <Text className="text-textSecondary text-xs font-medium mb-1.5">{t("routines.editor.starts")}</Text>
+                    <View className="h-5 justify-center mb-1.5">
+                        <Text className="text-textSecondary text-xs font-medium">{t("routines.editor.starts")}</Text>
+                    </View>
                     <View className="flex-row items-center justify-between">
                         <Text className="text-text font-black text-xl tracking-tight">
                             {formatTime12Hour(startTime)}
@@ -74,7 +78,16 @@ export function RoutineTimePickerCard({
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.editor.selectEndA11y")}
                 >
-                    <Text className="text-textSecondary text-xs font-medium mb-1.5">{t("routines.editor.ends")}</Text>
+                    <View className="h-5 flex-row items-center justify-between mb-1.5">
+                        <Text className="text-textSecondary text-xs font-medium">{t("routines.editor.ends")}</Text>
+                        {isNextDay && (
+                            <View className="bg-accentMuted px-2 py-0.5 rounded-md">
+                                <Text className="text-accent text-[10px] font-bold uppercase">
+                                    {t("routines.editor.nextDay", { defaultValue: "Next day" })}
+                                </Text>
+                            </View>
+                        )}
+                    </View>
                     <View className="flex-row items-center justify-between">
                         <Text className="text-text font-black text-xl tracking-tight">
                             {formatTime12Hour(endTime)}

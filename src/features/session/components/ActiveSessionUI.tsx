@@ -9,6 +9,7 @@ import { formatTimerDisplay } from "@/utils/timeUtils";
 import { useAppStore } from "@/store/useAppStore";
 import { BlockedAppsModal } from "./modals/BlockedAppsModal";
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { CoinIcon } from "@/components/CoinIcon";
 import { useFocusEngine } from "@/hooks/useFocusEngine";
 import { TakeBreakModal } from "./modals/TakeBreakModal";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
@@ -219,8 +220,8 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                 <Animated.View entering={reducedMotion ? undefined : FadeInDown.duration(400).delay(250)} className={`items-center justify-center ${isSmallDevice ? "mt-4 gap-2" : "mt-12 gap-4"} w-full`}>
                     {!isBreakActive && (
                         <View className="flex-row items-center justify-center">
-                            <Text className={`${isSmallDevice ? "text-xl" : "text-2xl"} mr-2`}>🪙</Text>
-                            <Text className={`text-text font-black ${isSmallDevice ? "text-base" : "text-xl"}`}>
+                            <CoinIcon size={isSmallDevice ? 18 : 22} />
+                            <Text className={`text-text font-black ml-2 ${isSmallDevice ? "text-base" : "text-xl"}`}>
                                 {t("home.session.coinsEarned", { count: earnedCoins })}
                             </Text>
                         </View>

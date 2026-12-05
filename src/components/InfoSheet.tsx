@@ -43,6 +43,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                 onPress={() => setIsVisible(true)}
                 hapticMode="light"
                 scaleTo={0.88}
+                hitSlop={10}
                 className="w-8 h-8 rounded-full bg-surfaceElevated items-center justify-center border border-border shadow-sm"
                 style={{ elevation: 1 }}
                 accessibilityRole="button"

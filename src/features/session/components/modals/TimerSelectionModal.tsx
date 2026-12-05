@@ -58,6 +58,12 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                     backgroundColor: colors.scrim,
                 }}
             >
+                <Pressable
+                    style={{ flex: 1 }}
+                    onPress={onClose}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("common.actions.closeModal")}
+                />
                 <View className="bg-surfaceElevated rounded-t-[32px] border-t border-border px-6 pt-3" style={[{ paddingBottom: Math.max(insets.bottom + 12, 24) }, activeStyle]}>
                     {/* M3 Bottom Sheet Drag Handle */}
                     <View className="w-10 h-1 bg-border rounded-full self-center mb-5" />
@@ -107,8 +113,11 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                     }`}>
                                     {t("home.timerModal.stopwatchTitle")}
                                 </Text>
-                                <Text className={`text-sm font-medium ${selectedMinutes === -1 ? "text-accentForeground" : "text-textSecondary"
-                                    }`}>
+                                <Text
+                                    className={`text-sm font-medium ${selectedMinutes === -1 ? "text-accentForeground" : "text-textSecondary"
+                                        }`}
+                                    style={selectedMinutes === -1 ? { opacity: 0.8 } : undefined}
+                                >
                                     {t("home.timerModal.stopwatchSubtitle")}
                                 </Text>
                             </View>

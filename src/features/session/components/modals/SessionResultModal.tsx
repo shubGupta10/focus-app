@@ -1,4 +1,5 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { CoinIcon } from "@/components/CoinIcon";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
@@ -46,7 +47,11 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                 >
 
                     <View className="w-20 h-20 rounded-[24px] items-center justify-center mb-6 bg-surface">
-                        <Text className="text-5xl">{isSuccess ? "🎉" : "🔔"}</Text>
+                        <Ionicons
+                            name={isSuccess ? "checkmark-circle" : "stop-circle-outline"}
+                            size={44}
+                            color={isSuccess ? colors.accent : colors.textSecondary}
+                        />
                     </View>
 
                     <Text className="text-text text-2xl font-black tracking-tight text-center mb-3">
@@ -65,8 +70,8 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                                 {t("home.resultModal.rewardEarned")}
                             </Text>
                             <View className="flex-row items-center justify-center">
-                                <Text style={{ fontSize: 26, marginRight: 6 }}>🪙</Text>
-                                <Text className="text-accent text-4xl font-black tracking-tighter">+{result.coins}</Text>
+                                <CoinIcon size={26} />
+                                <Text className="text-accent text-4xl font-black tracking-tighter ml-2">+{result.coins}</Text>
                             </View>
                             {result.isStrict && (
                                 <View className="flex-row items-center mt-2">

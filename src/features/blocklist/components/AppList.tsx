@@ -15,6 +15,7 @@ interface AppListProps {
     selectedApps: string[];
     isSessionActive: boolean;
     handleToggleApp: (packageName: string) => void;
+    onShowAllApps?: () => void;
 }
 
 export function AppList({
@@ -24,7 +25,8 @@ export function AppList({
     setSearchQuery,
     selectedApps,
     isSessionActive,
-    handleToggleApp
+    handleToggleApp,
+    onShowAllApps
 }: AppListProps) {
     const { t } = useTranslation();
     const { colors } = useTheme();
@@ -61,16 +63,29 @@ export function AppList({
                             ? t("apps.list.emptyBlockedBody")
                             : t("apps.list.noAppsDetected")}
                 </Text>
-                {searchQuery.length > 0 && (
+                {searchQuery.length > 0 ? (
                     <Pressable
                         onPress={() => setSearchQuery("")}
+                        hitSlop={8}
                         className="mt-4 px-4 py-2 rounded-xl bg-surfaceElevated active:opacity-75"
                         accessibilityRole="button"
                         accessibilityLabel={t("apps.list.clearSearchA11y")}
                     >
                         <Text className="text-text font-bold text-xs">{t("apps.list.clearSearch")}</Text>
                     </Pressable>
-                )}
+                ) : installedAppsLength > 0 && onShowAllApps ? (
+                    <Pressable
+                        onPress={onShowAllApps}
+                        hitSlop={8}
+                        className="mt-4 px-5 py-2.5 rounded-full bg-accent active:opacity-85"
+                        accessibilityRole="button"
+                        accessibilityLabel={t("apps.list.showAllAppsA11y", { defaultValue: "Show all installed apps" })}
+                    >
+                        <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
+                            {t("apps.list.showAllApps", { defaultValue: "Show All Apps" })}
+                        </Text>
+                    </Pressable>
+                ) : null}
             </View>
         );
     }

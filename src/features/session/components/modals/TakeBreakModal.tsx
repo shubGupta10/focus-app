@@ -3,7 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
-import { Modal, Text, View } from "react-native";
+import { Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -46,6 +46,12 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                     backgroundColor: colors.scrim,
                 }}
             >
+                <Pressable
+                    style={{ flex: 1 }}
+                    onPress={onClose}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("common.actions.closeModal")}
+                />
                 <View className="bg-surfaceElevated rounded-t-[32px] border-t border-border px-6 pt-3"
                     style={[{ paddingBottom: Math.max(insets.bottom + 16, 24) }, activeStyle]}
                 >
@@ -53,23 +59,24 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
 
                     <View className="flex-row justify-between items-center mb-4">
                         <View className="flex-row items-center flex-1 mr-3">
-                            <Text style={{ fontSize: 20, marginRight: 8 }}>
-                                ☕
-                            </Text>
+                            <View className="w-9 h-9 rounded-xl bg-accentMuted items-center justify-center mr-3">
+                                <Ionicons name="cafe-outline" size={18} color={colors.accent} />
+                            </View>
                             <Text className="text-text text-xl font-black tracking-tight">
                                 {t("home.breakModal.title")}
                             </Text>
                         </View>
 
                         <AnimatedPressable
-                            className="w-9 h-9 rounded-full bg-surface items-center justify-center border border-border"
+                            className="w-10 h-10 rounded-full bg-surface items-center justify-center border border-border"
                             hapticMode="light"
                             scaleTo={0.88}
+                            hitSlop={12}
                             onPress={onClose}
                             accessibilityRole="button"
                             accessibilityLabel={t("common.actions.close")}
                         >
-                            <Ionicons name="close" size={18} color={colors.text} />
+                            <Ionicons name="close" size={20} color={colors.textSecondary} />
                         </AnimatedPressable>
                     </View>
 

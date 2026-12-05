@@ -218,10 +218,10 @@ export default function ShopScreen() {
             />
 
             <View
-                className="flex-1 rounded-t-[28px] border-t border-border overflow-hidden"
+                className="flex-1 rounded-t-[28px] overflow-hidden"
                 style={{ backgroundColor: colors.surface }}
             >
-                <View className="px-4 pt-3.5 pb-2.5">
+                <View className="px-4 pt-4 pb-2.5">
                     <View
                         className="w-full flex-row rounded-2xl p-1 border border-border"
                         style={{ backgroundColor: colors.surfaceElevated }}

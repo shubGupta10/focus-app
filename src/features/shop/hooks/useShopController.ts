@@ -69,7 +69,9 @@ export function useShopController() {
 
 
         Alert.alert(
-            i18n.t("shop.alerts.unlockTitle"),
+            item.type === "animation"
+                ? i18n.t("shop.alerts.unlockAnimationTitle", { defaultValue: "Unlock Animation" })
+                : i18n.t("shop.alerts.unlockTitle"),
             i18n.t("shop.alerts.unlockBody", {
                 name: localizedName,
                 cost: item.cost.toLocaleString(dateLocale),

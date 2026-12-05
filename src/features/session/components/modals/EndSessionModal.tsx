@@ -48,6 +48,12 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
                     className="absolute inset-0"
                 />
                 <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
+                <Pressable
+                    className="absolute inset-0"
+                    onPress={onClose}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("common.actions.closeModal")}
+                />
 
                 <View
                     className="bg-surfaceElevated border border-border w-[88%] max-w-sm rounded-[28px] p-6"

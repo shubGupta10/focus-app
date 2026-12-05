@@ -128,7 +128,7 @@
                 "a11yHint": "Prompts to allow notifications"
             }
         },
-        "notificationBgAlert": "Notification permission is required to keep the Focus session running in the background."
+        "notificationBgAlert": "Notification permission is required to keep Lockout running reliably in the background."
     },
     "home": {
         "greetings": {
@@ -142,21 +142,31 @@
             "openSettings": "Open Settings"
         },
         "setup": {
-            "chooseAppsStep": "1. Choose apps to guard",
+            "chooseAppsStep": "1. Choose apps to block",
             "enablePermissionsStep": "2. Enable permissions",
             "tapToChooseApps": "Tap to choose apps",
             "tapToGrantPermissions": "Tap to grant permissions"
         },
         "stats": {
             "focusedToday": "focused today",
+            "noFocusToday": "No focus yet today",
+            "dayStreak": "day streak",
             "session_one": "session",
             "session_other": "sessions"
         },
+        "presetPill": {
+            "timed": "Quick start {{minutes}}m",
+            "stopwatch": "Quick start Stopwatch",
+            "a11y": "Quick start session: {{label}}"
+        },
         "blockedPill": {
-            "count_one": "{{count}} app blocked",
-            "count_other": "{{count}} apps blocked"
+            "count_one": "Blocking {{count}} app",
+            "count_other": "Blocking {{count}} apps"
         },
         "orb": {
+            "startShort": "Start Focus",
+            "chooseApps": "Choose Apps",
+            "allowAccess": "Allow Access",
             "startLabel": "Start focus session",
             "startHint": "Double tap to configure and begin a focus session",
             "activeLabel": "Active focus session. {{timeLeft}} remaining. Press and hold to stop.",
@@ -177,12 +187,12 @@
             "titleLockedIn": "Locked In",
             "titleFlowState": "Flow State",
             "titleFocusSession": "Focus Session",
-            "subtitleBreak": "Guarded apps temporarily unlocked",
+            "subtitleBreak": "Blocked apps temporarily unlocked",
             "subtitleFlow": "Stay in the zone",
             "subtitleTimed": "Stay on track",
             "coinsEarned_one": "+{{count}} coin earned",
             "coinsEarned_other": "+{{count}} coins earned",
-            "lockedHint": "Session locked · Unlocks at 00:00",
+            "lockedHint": "Session locked · Unlocks when timer ends",
             "emergencySkipHint_one": "{{count}} emergency skip left · Hold timer to skip",
             "emergencySkipHint_other": "{{count}} emergency skips left · Hold timer to skip",
             "holdToEndHint": "Press and hold timer to end session",
@@ -214,13 +224,13 @@
         },
         "breakModal": {
             "title": "Take a Break",
-            "description": "Guarded apps will be temporarily unlocked. Your break time is added to your target so you still complete your full focus goal.",
+            "description": "Blocked apps will be temporarily unlocked. Your break time is added to your target so you still complete your full focus goal.",
             "durationLabel": "Break Duration",
             "startButton": "Start {{minutes}} Min Break"
         },
         "blockedAppsModal": {
             "title": "Blocked Apps",
-            "strictSubtitle": "Strict Mode · Locked until 00:00",
+            "strictSubtitle": "Strict Mode · Unlocks when timer ends",
             "activeSubtitle": "Active Session · Cannot unblock while running",
             "empty": "No apps are currently blocked",
             "badge": "Blocked",
@@ -271,6 +281,7 @@
         "card": {
             "a11y": "Routine {{name}}",
             "strictBadge": "Strict",
+            "defaultBlocklist": "Default Blocked Apps",
             "deleteA11y": "Delete routine"
         },
         "empty": {
@@ -303,6 +314,7 @@
             "durationLabel": "{{duration}} duration",
             "starts": "Starts",
             "ends": "Ends",
+            "nextDay": "Next day",
             "selectStartA11y": "Select start time",
             "selectEndA11y": "Select end time",
             "activeDays": "Active Days",
@@ -312,7 +324,7 @@
             "appsToBlock": "Apps to Block",
             "customAppsSelected_one": "{{count}} Custom App Selected",
             "customAppsSelected_other": "{{count}} Custom Apps Selected",
-            "usingGlobalBlocklist": "Using Global Blocklist",
+            "usingGlobalBlocklist": "Using Default Blocked Apps",
             "errors": {
                 "missingName": "Please enter a routine name.",
                 "sameTime": "Start time and end time cannot be the same.",
@@ -323,6 +335,9 @@
             "title": "Select Apps",
             "closeA11y": "Close app selection",
             "saveA11y": "Save app selections",
+            "usingDefault": "Using your default Blocked Apps.",
+            "useDefaultAction": "Use Default",
+            "useDefaultA11y": "Clear custom selection and use default Blocked Apps",
             "selectedCount_one": "{{count}} app selected to be blocked.",
             "selectedCount_other": "{{count}} apps selected to be blocked."
         },
@@ -339,8 +354,8 @@
         }
     },
     "apps": {
-        "title": "Global Blocklist",
-        "infoTitle": "What is the Block List?",
+        "title": "Blocked Apps",
+        "infoTitle": "How App Blocking Works",
         "infoDescription": "This is where you choose which apps distract you the most.\n\nAny app you select here will be completely locked while your timer is running. If you try to open one of these apps, we will immediately close it and send you back here.",
         "banners": {
             "lockedStrict": "Block list is locked during a strict session.",
@@ -352,7 +367,7 @@
             "allFilter": "All ({{count}})",
             "allFilterA11y": "Show all apps",
             "blockedFilter": "Blocked ({{count}})",
-            "blockedFilterA11y": "Show guarded apps only"
+            "blockedFilterA11y": "Show blocked apps only"
         },
         "list": {
             "loading": "Loading installed apps...",
@@ -363,6 +378,8 @@
             "noAppsDetected": "No installed apps detected",
             "clearSearch": "Clear Search",
             "clearSearchA11y": "Clear search and show all apps",
+            "showAllApps": "Show All Apps",
+            "showAllAppsA11y": "Show all installed apps",
             "itemSelectedA11y": "selected to block",
             "itemNotBlockedA11y": "not blocked",
             "itemHintA11y": "Double tap to toggle blocking"
@@ -663,7 +680,7 @@
             "feature2Title": "Instant App Shield",
             "feature2Body": "The moment you habitually open a distracting app, Lockout steps in and sends you back to focus.",
             "feature3Title": "100% Offline & Private",
-            "feature3Body": "No sign-up, no ads, and no tracking. Your focus history and guarded apps stay private on your phone.",
+            "feature3Body": "No sign-up, no ads, and no tracking. Your focus history and blocked apps stay private on your phone.",
             "cta": "Get Started"
         },
         "step2": {
@@ -713,10 +730,11 @@
         "alerts": {
             "notEnoughCoinsTitle": "Not enough coins",
             "notEnoughCoinsBody": "You need {{count}} more coins to unlock {{name}}",
+            "unlockAnimationTitle": "Unlock Animation",
             "unlockTitle": "Unlock Theme",
             "unlockBody": "Buy {{name}} for {{cost}} coins?",
             "unlockButton": "Unlock",
-            "transactionFailed": "Transaction failed, Please try again",
+            "transactionFailed": "Transaction failed. Please try again.",
             "secretAlreadyClaimedTitle": "Secret Bonus",
             "secretAlreadyClaimed": "Secret bonus already claimed!",
             "secretUnlockedTitle": "Secret Unlocked",

@@ -9,6 +9,8 @@ import { getOrbBackground } from "./orb-themes";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
 
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+
 interface CentralFocusOrbProps {
     isActive?: boolean;
     timeLeft?: string;
@@ -25,6 +27,9 @@ interface CentralFocusOrbProps {
     sizeOverride?: number;
     previewOnly?: boolean;
     disabled?: boolean;
+    idleLabel?: string;
+    idleIcon?: keyof typeof Ionicons.glyphMap;
+    idleAccessibilityLabel?: string;
 }
 
 export function CentralFocusOrb({
@@ -43,6 +48,9 @@ export function CentralFocusOrb({
     sizeOverride,
     previewOnly = false,
     disabled = false,
+    idleLabel,
+    idleIcon = "play",
+    idleAccessibilityLabel,
 }: CentralFocusOrbProps) {
     const { t } = useTranslation();
     const { colors } = useTheme();
@@ -73,7 +81,6 @@ export function CentralFocusOrb({
     )
 
     const breathAnim = useRef(new Animated.Value(1)).current;
-    const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
     const colorAccent = colors.accent;
     const colorTrack = colors.border;
@@ -81,6 +88,8 @@ export function CentralFocusOrb({
 
     const outerRadius = 156;
     const innerRadius = 126;
+    const holdRadius = 106;
+    const holdCircumference = 2 * Math.PI * holdRadius;
 
     useEffect(() => {
         if (!isActive || previewOnly) {
@@ -139,6 +148,8 @@ export function CentralFocusOrb({
         }
         setIsHolding(true);
 
+        holdProgress.stopAnimation();
+        holdProgress.setValue(0);
         Animated.timing(holdProgress, {
             toValue: 1,
             duration: 3500,
@@ -218,23 +229,34 @@ export function CentralFocusOrb({
                     })()}
                 </View>
 
-                {!previewOnly && isActive && (
+
+                {!previewOnly && isActive && isHolding && (
                     <View className="absolute inset-0 items-center justify-center pointer-events-none">
                         <Svg width="340" height="340" viewBox="0 0 340 340">
+                            <Circle
+                                cx="170"
+                                cy="170"
+                                r={holdRadius}
+                                stroke={colors.border}
+                                strokeWidth="12"
+                                fill="none"
+                                opacity={0.4}
+                            />
                             <AnimatedCircle
                                 cx="170"
                                 cy="170"
-                                r={coreRadius + 3}
+                                r={holdRadius}
                                 stroke={isStrict && skipsRemaining <= 0 ? colors.warning : colors.accent}
-                                strokeWidth="5"
+                                strokeWidth="12"
                                 fill="none"
-                                strokeDasharray={2 * Math.PI * (coreRadius + 3)}
+                                strokeDasharray={holdCircumference}
                                 strokeDashoffset={holdProgress.interpolate({
                                     inputRange: [0, 1],
-                                    outputRange: [2 * Math.PI * (coreRadius + 3), 0],
+                                    outputRange: [holdCircumference, 0],
                                 })}
                                 strokeLinecap="round"
-                                transform="rotate(-90 170 170)"
+                                origin="170, 170"
+                                rotation={-90}
                             />
                         </Svg>
                     </View>
@@ -319,37 +341,6 @@ export function CentralFocusOrb({
                                 </Text>
                             </Pressable>
                         </Animated.View>
-
-                        <View className="absolute inset-0 items-center justify-center pointer-events-none">
-                            <Svg width="340" height="340" viewBox="0 0 340 340">
-                                {isHolding && (
-                                    <Circle
-                                        cx="170"
-                                        cy="170"
-                                        r={104}
-                                        stroke={colors.border}
-                                        strokeWidth="6"
-                                        fill="none"
-                                        opacity={0.4}
-                                    />
-                                )}
-                                <AnimatedCircle
-                                    cx="170"
-                                    cy="170"
-                                    r={104}
-                                    stroke={isStrict && skipsRemaining <= 0 ? colors.warning : colors.accent}
-                                    strokeWidth="6"
-                                    fill="none"
-                                    strokeDasharray={2 * Math.PI * 104}
-                                    strokeDashoffset={holdProgress.interpolate({
-                                        inputRange: [0, 1],
-                                        outputRange: [2 * Math.PI * 104, 0],
-                                    })}
-                                    strokeLinecap="round"
-                                    transform="rotate(-90 170 170)"
-                                />
-                            </Svg>
-                        </View>
                     </View>
                 ) : (
                     <Pressable
@@ -372,16 +363,27 @@ export function CentralFocusOrb({
                             borderColor: colors.border,
                         }}
                         accessibilityRole="button"
-                        accessibilityLabel={t("home.orb.startLabel")}
+                        accessibilityLabel={idleAccessibilityLabel ?? t("home.orb.startLabel")}
                         accessibilityHint={t("home.orb.startHint")}
                     >
-                        <View className="w-40 h-40 rounded-full items-center justify-center">
+                        <View className="w-40 h-40 rounded-full items-center justify-center px-4">
                             <Ionicons
-                                name="play"
-                                size={48}
+                                name={idleIcon}
+                                size={36}
                                 color={colors.accentForeground}
-                                style={{ marginLeft: 5 }}
+                                style={idleIcon === "play" ? { marginLeft: 4 } : undefined}
                             />
+                            {!previewOnly && (
+                                <Text
+                                    className="font-extrabold text-[11px] tracking-widest uppercase text-center mt-2"
+                                    style={{ color: colors.accentForeground }}
+                                    numberOfLines={1}
+                                    adjustsFontSizeToFit
+                                    minimumFontScale={0.75}
+                                >
+                                    {idleLabel ?? t("home.orb.startShort", { defaultValue: "Start Focus" })}
+                                </Text>
+                            )}
                         </View>
                     </Pressable>
                 )}

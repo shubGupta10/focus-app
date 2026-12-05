@@ -3,7 +3,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
-import { Modal, Text, View } from "react-native";
+import { Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -51,6 +51,12 @@ export function DefaultTimerModal({
                     backgroundColor: colors.scrim,
                 }}
             >
+                <Pressable
+                    style={{ flex: 1 }}
+                    onPress={onClose}
+                    accessibilityRole="button"
+                    accessibilityLabel={t("common.actions.closeModal")}
+                />
                 <View
                     className="bg-surfaceElevated rounded-t-[32px] border-t border-border px-6 pt-3"
                     style={[{ paddingBottom: Math.max(insets.bottom + 16, 24) }, activeStyle]}

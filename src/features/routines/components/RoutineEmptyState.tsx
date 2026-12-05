@@ -30,11 +30,13 @@ export const STARTER_TEMPLATES: StarterTemplate[] = [
 ];
 
 interface RoutineEmptyStateProps {
+    disabled?: boolean;
     onCreateCustom: () => void;
     onSelectTemplate: (template: StarterTemplate) => void;
 }
 
 export function RoutineEmptyState({
+    disabled = false,
     onCreateCustom,
     onSelectTemplate
 }: RoutineEmptyStateProps) {
@@ -79,10 +81,12 @@ export function RoutineEmptyState({
 
                 <AnimatedPressable
                     onPress={onCreateCustom}
+                    disabled={disabled}
                     hapticMode="medium"
                     scaleTo={0.92}
-                    className="mt-6 flex-row items-center bg-accent px-7 py-3.5 rounded-full"
+                    className={`mt-6 flex-row items-center bg-accent px-7 py-3.5 rounded-full ${disabled ? "opacity-50" : ""}`}
                     accessibilityRole="button"
+                    accessibilityState={{ disabled }}
                     accessibilityLabel={t("routines.empty.createA11y")}
                 >
                     <Ionicons name="add" size={20} color={colors.accentForeground} style={{ marginRight: 6 }} />
@@ -103,9 +107,10 @@ export function RoutineEmptyState({
                     <AnimatedPressable
                         key={template.name}
                         onPress={() => onSelectTemplate(template)}
+                        disabled={disabled}
                         hapticMode="light"
                         scaleTo={0.98}
-                        className="bg-surfaceElevated rounded-[24px] p-5 mb-3 border border-border"
+                        className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 border border-border ${disabled ? "opacity-55" : ""}`}
                         style={{
                             elevation: 2,
                             shadowColor: "#000",
@@ -114,6 +119,7 @@ export function RoutineEmptyState({
                             shadowRadius: 10,
                         }}
                         accessibilityRole="button"
+                        accessibilityState={{ disabled }}
                         accessibilityLabel={t("routines.empty.useTemplateA11y", { name: template.name })}
                     >
                         <View className="flex-row items-center justify-between">

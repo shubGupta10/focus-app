@@ -30,19 +30,19 @@ export function SettingsDataManagementCard() {
                     accessibilityRole="button"
                     accessibilityLabel={t("settings.dataManagement.backupAndRestoreA11y")}
                 >
-                    <View className="flex-row items-center">
-                        <View className="w-8 h-8 rounded-full bg-surface items-center justify-center mr-4">
+                    <View className="flex-row items-center flex-1 mr-3">
+                        <View className="w-7 items-center justify-center mr-4">
                             <Ionicons
                                 name="file-tray-full-outline"
-                                size={16}
-                                color="#3b82f6"
+                                size={22}
+                                color={colors.textSecondary}
                             />
                         </View>
                         <Text className="text-text font-bold text-[16px]">
                             {t("settings.dataManagement.backupAndRestore")}
                         </Text>
                     </View>
-                    <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+                    <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
                 </Pressable>
             </View>
         </View>
