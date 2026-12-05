@@ -61,32 +61,45 @@ export function useNotification() {
     const [notifications, setNotifications] = useState<NotificationItem[]>([])
     const [isLoading, setIsLoading] = useState(true);
 
-    const loadNotification = useCallback(async () => {
+    const fetchNotifications = useCallback(async () => {
         try {
-            const rows = await db.getAllAsync<NotificationItem>(`
+            return await db.getAllAsync<NotificationItem>(`
                  SELECT * FROM notifications ORDER BY timestamp DESC
                 `);
-            setNotifications(rows);
         } catch (error) {
             console.error("Failed to load notifications:", error);
-        } finally {
-            setIsLoading(false);
+            return null;
         }
     }, [db]);
 
+    const loadNotification = useCallback(async () => {
+        const rows = await fetchNotifications();
+        if (rows) {
+            setNotifications(rows);
+        }
+        setIsLoading(false);
+    }, [fetchNotifications]);
 
     useEffect(() => {
-        loadNotification();
+        let cancelled = false;
+        fetchNotifications().then((rows) => {
+            if (cancelled) return;
+            if (rows) {
+                setNotifications(rows);
+            }
+            setIsLoading(false);
+        });
         const listener = () => {
-            loadNotification();
+            void loadNotification();
         };
         notificationListeners.add(listener);
         return () => {
+            cancelled = true;
             notificationListeners.delete(listener);
         };
-    }, [loadNotification]);
+    }, [fetchNotifications, loadNotification]);
 
-    const markAllAsRead = async () => {
+    const markAllAsRead = useCallback(async () => {
         try {
             await db.runAsync(
                 `UPDATE notifications SET is_read = 1 WHERE is_read = 0`);
@@ -95,9 +108,9 @@ export function useNotification() {
         } catch (error) {
             console.error("Failed to mark all as read:", error);
         }
-    }
+    }, [db]);
 
-    const clearAll = async () => {
+    const clearAll = useCallback(async () => {
         try {
             await db.runAsync(`DELETE FROM notifications`);
             setNotifications([]);
@@ -105,7 +118,7 @@ export function useNotification() {
         } catch (error) {
             console.error("Failed to clear notifications:", error);
         }
-    }
+    }, [db]);
 
     const now = new Date();
     const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();

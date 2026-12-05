@@ -1,4 +1,4 @@
-import Aptabase, { trackEvent, trackError } from "@aptabase/react-native";
+import { init as initAptabase, trackEvent, trackError } from "@aptabase/react-native";
 import Constants from "expo-constants";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
@@ -54,7 +54,7 @@ export function initAnalytics() {
 
   const appVersion = Constants.expoConfig?.version ?? "1.3.0";
 
-  Aptabase.init(appKey, {
+  initAptabase(appKey, {
     appVersion,
   });
 

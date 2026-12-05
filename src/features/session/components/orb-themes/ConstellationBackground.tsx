@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Circle, Line } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
@@ -115,8 +115,8 @@ export function ConstellationBackground({
     const steadyStars = useMemo(() => stars.filter((s) => s.group === 0), [stars]);
     const shimmerStars = useMemo(() => stars.filter((s) => s.group === 1), [stars]);
 
-    const drift = useRef(new Animated.Value(0)).current;
-    const shimmer = useRef(new Animated.Value(0)).current;
+    const [drift] = useState(() => new Animated.Value(0));
+    const [shimmer] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
         if (!isActive) {

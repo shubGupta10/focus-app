@@ -23,39 +23,53 @@ export default function UpdatesScreen() {
     const [isFetchingRelease, setIsFetchingRelease] = useState(false);
     const currentVersion = Constants.expoConfig?.version ?? "1.0.0";
 
-    const checkOTAUpdateAvailable = async () => {
-        if (__DEV__ || !Updates.isEnabled) return;
-        try {
-            const checkUpdate = await Updates.checkForUpdateAsync();
-            setHasOTAUpdateAvailable(Boolean(checkUpdate.isAvailable));
-        } catch (error) {
-            setHasOTAUpdateAvailable(false);
-        }
-    };
-
-    const checkFullUpdateAvailable = async () => {
-        try {
-            const response = await fetch("https://api.github.com/repos/shubGupta10/focus-app/releases/latest");
-            if (!response.ok) {
-                setHasFullUpdateAvailable(false);
-                return;
-            }
-            const data = await response.json();
-            if (data.tag_name && isNewerVersion(data.tag_name, currentVersion)) {
-                setHasFullUpdateAvailable(true);
-                setLatestVersionTag(data.tag_name);
-            } else {
-                setHasFullUpdateAvailable(false);
-            }
-        } catch (error) {
-            setHasFullUpdateAvailable(false);
-        }
-    };
-
     useEffect(() => {
+        let cancelled = false;
+
+        const checkOTAUpdateAvailable = async () => {
+            if (__DEV__ || !Updates.isEnabled) return;
+            try {
+                const checkUpdate = await Updates.checkForUpdateAsync();
+                if (!cancelled) {
+                    setHasOTAUpdateAvailable(Boolean(checkUpdate.isAvailable));
+                }
+            } catch {
+                if (!cancelled) {
+                    setHasOTAUpdateAvailable(false);
+                }
+            }
+        };
+
+        const checkFullUpdateAvailable = async () => {
+            try {
+                const response = await fetch("https://api.github.com/repos/shubGupta10/focus-app/releases/latest");
+                if (!response.ok) {
+                    if (!cancelled) setHasFullUpdateAvailable(false);
+                    return;
+                }
+                const data = await response.json();
+                if (cancelled) return;
+
+                if (data.tag_name && isNewerVersion(data.tag_name, currentVersion)) {
+                    setHasFullUpdateAvailable(true);
+                    setLatestVersionTag(data.tag_name);
+                } else {
+                    setHasFullUpdateAvailable(false);
+                }
+            } catch {
+                if (!cancelled) {
+                    setHasFullUpdateAvailable(false);
+                }
+            }
+        };
+
         checkOTAUpdateAvailable();
         checkFullUpdateAvailable();
-    }, []);
+
+        return () => {
+            cancelled = true;
+        };
+    }, [currentVersion]);
 
     const handleFullUpdate = async () => {
         if (isFetchingRelease) return;
@@ -83,7 +97,7 @@ export default function UpdatesScreen() {
             } else {
                 Linking.openURL("https://github.com/shubGupta10/focus-app/releases/latest");
             }
-        } catch (error) {
+        } catch {
             Linking.openURL("https://github.com/shubGupta10/focus-app/releases");
         } finally {
             setIsFetchingRelease(false);

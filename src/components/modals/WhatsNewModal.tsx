@@ -1,7 +1,7 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { WhatsNewData } from "@/hooks/useAutoUpdateCheck";
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -102,8 +102,8 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
     const modalHeight = Math.min(height * 0.82, 720);
     const modalWidth = Math.min(width - 32, 500);
 
-    const fadeAnim = useRef(new Animated.Value(0)).current;
-    const scaleAnim = useRef(new Animated.Value(0.95)).current;
+    const [fadeAnim] = useState(() => new Animated.Value(0));
+    const [scaleAnim] = useState(() => new Animated.Value(0.95));
 
     useEffect(() => {
         if (visible && data) {
@@ -124,7 +124,7 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
             fadeAnim.setValue(0);
             scaleAnim.setValue(0.95);
         }
-    }, [visible, data]);
+    }, [visible, data, fadeAnim, scaleAnim]);
 
     const handleDismiss = () => {
         Animated.parallel([

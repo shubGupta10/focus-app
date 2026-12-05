@@ -4,10 +4,9 @@ import { useStrictMode } from "@/hooks/useStrictMode";
 import { useUserStats } from "@/hooks/useUserStats";
 import * as Haptics from "expo-haptics";
 import { router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, AppState } from "react-native";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
-import { getDurationSeconds } from "../../../utils/timeUtils";
 import { useSQLiteContext } from "expo-sqlite";
 import { addNotification } from "@/hooks/useNotifications";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -21,7 +20,7 @@ export function useSessionController() {
     const db = useSQLiteContext();
     const engine = useFocusEngine();
     const { savedCompletedSession, todayStats, refreshStats } = useUserStats();
-    const { skipsRemaining, resetCountdownText, useEmergencySkip } = useStrictMode();
+    const { skipsRemaining, resetCountdownText, consumeEmergencySkip } = useStrictMode();
     const { getSetting } = useSettings();
     const { allPermissionsGranted, checkPermissions } = usePermissions();
 
@@ -38,7 +37,17 @@ export function useSessionController() {
     const isSavingSession = useRef(false);
     const lastProcessedEndTime = useRef<number | null>(null);
 
-    const playCompletionFeedback = async (isSuccess: boolean) => {
+    const {
+        sessionStartTime,
+        sessionEndTime,
+        isStrictSession,
+        stopSession,
+        selectedApps,
+        loadSelectedApps,
+        startSession,
+    } = engine;
+
+    const playCompletionFeedback = useCallback(async (isSuccess: boolean) => {
         try {
             const hapticsEnabled = await getSetting("haptics_enabled") !== "false";
 
@@ -52,9 +61,9 @@ export function useSessionController() {
         } catch (error) {
             console.error("Failed to play feedback", error);
         }
-    };
+    }, [getSetting]);
 
-    const handleCompleteSession = async () => {
+    const handleCompleteSession = useCallback(async () => {
         if (isSavingSession.current) return;
         isSavingSession.current = true;
 
@@ -70,23 +79,23 @@ export function useSessionController() {
                 wasStrict = completed.isStrict;
                 endTimeMs = completed.endTime;
             } else if (
-                engine.sessionStartTime &&
-                engine.sessionEndTime &&
-                engine.sessionEndTime > 0
+                sessionStartTime &&
+                sessionEndTime &&
+                sessionEndTime > 0
             ) {
                 const store = useAppStore.getState();
-                const effectiveEndTime = engine.sessionEndTime;
+                const effectiveEndTime = sessionEndTime;
                 if (Date.now() >= effectiveEndTime) {
-                    const pureFocusSeconds = Math.max(0, Math.floor(((engine.sessionEndTime - engine.sessionStartTime) - store.totalBreakMs) / 1000));
+                    const pureFocusSeconds = Math.max(0, Math.floor(((sessionEndTime - sessionStartTime) - store.totalBreakMs) / 1000));
                     durationSeconds = pureFocusSeconds;
-                    wasStrict = engine.isStrictSession;
+                    wasStrict = isStrictSession;
                     endTimeMs = effectiveEndTime;
                 }
             }
 
             if (durationSeconds > 0) {
                 if (endTimeMs && lastProcessedEndTime.current === endTimeMs) {
-                    await engine.stopSession();
+                    await stopSession();
                     return;
                 }
                 if (endTimeMs) {
@@ -153,7 +162,7 @@ export function useSessionController() {
                 const currentNative = FocusBlocker.getActiveSession();
 
                 if (!currentNative || !currentNative.isActive) {
-                    await engine.stopSession();
+                    await stopSession();
                 } else {
                     await AsyncStorage.removeItem("active_session");
                     useAppStore.getState().clearSession();
@@ -165,17 +174,20 @@ export function useSessionController() {
         } finally {
             isSavingSession.current = false;
         }
-    };
+    }, [db, isStrictSession, playCompletionFeedback, savedCompletedSession, sessionEndTime, sessionStartTime, stopSession]);
 
     const handleCompleteRef = useRef(handleCompleteSession);
-    handleCompleteRef.current = handleCompleteSession;
 
     useEffect(() => {
-        handleCompleteRef.current();
+        handleCompleteRef.current = handleCompleteSession;
+    }, [handleCompleteSession]);
+
+    useEffect(() => {
+        void Promise.resolve().then(() => handleCompleteRef.current());
 
         const subscription = AppState.addEventListener("change", (nextAppState) => {
             if (nextAppState === "active") {
-                handleCompleteRef.current();
+                void handleCompleteRef.current();
             }
         });
 
@@ -183,11 +195,11 @@ export function useSessionController() {
     }, []);
 
     useEffect(() => {
-        const effectiveEndTime = engine.sessionEndTime && engine.sessionEndTime > 0 ? engine.sessionEndTime : null;
-        if (!engine.isSessionActive && engine.sessionStartTime && effectiveEndTime && Date.now() >= effectiveEndTime) {
-            handleCompleteSession();
+        const effectiveEndTime = sessionEndTime && sessionEndTime > 0 ? sessionEndTime : null;
+        if (!engine.isSessionActive && sessionStartTime && effectiveEndTime && Date.now() >= effectiveEndTime) {
+            void Promise.resolve().then(() => handleCompleteSession());
         }
-    }, [engine.isSessionActive, engine.sessionStartTime, engine.sessionEndTime]);
+    }, [engine.isSessionActive, sessionStartTime, sessionEndTime, handleCompleteSession]);
 
     const confirmEndSession = async () => {
         if (isSavingSession.current) return;
@@ -210,7 +222,7 @@ export function useSessionController() {
 
                 if (isCountdown) {
                     if (wasStrict) {
-                        await useEmergencySkip();
+                        await consumeEmergencySkip();
                     }
 
                     const elaspedMinutes = Math.floor(durationSeconds / 60);
@@ -291,7 +303,7 @@ export function useSessionController() {
         }
     };
 
-    const handleWidgetStartPress = async (): Promise<boolean> => {
+    const handleWidgetStartPress = useCallback(async (): Promise<boolean> => {
         try {
             const store = useAppStore.getState();
             if (store.isSessionActive) return true;
@@ -305,8 +317,8 @@ export function useSessionController() {
                 return true;
             }
 
-            if (engine.selectedApps.length === 0) {
-                await engine.loadSelectedApps();
+            if (selectedApps.length === 0) {
+                await loadSelectedApps();
                 return false;
             }
 
@@ -324,13 +336,13 @@ export function useSessionController() {
             const durationMinutes =
                 Number.isFinite(parsed) && (parsed > 0 || parsed === -1) ? parsed : 25;
 
-            await engine.startSession(durationMinutes, false);
+            await startSession(durationMinutes, false);
             return true;
         } catch (error) {
             console.error("Failed to auto-start session from widget", error);
             return true;
         }
-    };
+    }, [db, selectedApps.length, loadSelectedApps, startSession, getSetting]);
 
     return {
         engine,

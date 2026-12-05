@@ -113,7 +113,7 @@ function Layout() {
         if (update.isAvailable) {
           await Updates.fetchUpdateAsync();
         }
-      } catch (error) {
+      } catch {
         //silently fails
       }
     }

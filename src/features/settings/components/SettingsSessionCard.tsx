@@ -1,7 +1,7 @@
 import { useSettings } from "@/hooks/useSettings";
 import { useAppStore } from "@/store/useAppStore";
 import { useEffect, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { DefaultTimerModal } from "./modals/DefaultTimerModal";
 import { useTheme } from "@/contexts/ThemeContext";
 import { AnimatedPressable } from "@/components/AnimatedPressable";

@@ -72,20 +72,11 @@ export default function ShopScreen() {
     const animationGridData = useMemo(() => padGridRows(allAnimations, 3), [allAnimations]);
     const themeGridData = useMemo(() => padGridRows(allThemes, 3), [allThemes]);
 
-    const [selectedAnimationId, setSelectedAnimationId] = useState<string>(equippedAnimation);
-    const [selectedThemeId, setSelectedThemeId] = useState<string>(equippedTheme);
+    const [customAnimationId, setSelectedAnimationId] = useState<string | null>(null);
+    const [customThemeId, setSelectedThemeId] = useState<string | null>(null);
 
-    useEffect(() => {
-        if (equippedAnimation) {
-            setSelectedAnimationId(equippedAnimation);
-        }
-    }, [equippedAnimation]);
-
-    useEffect(() => {
-        if (equippedTheme) {
-            setSelectedThemeId(equippedTheme);
-        }
-    }, [equippedTheme]);
+    const selectedAnimationId = customAnimationId ?? equippedAnimation;
+    const selectedThemeId = customThemeId ?? equippedTheme;
 
     useEffect(() => {
         const frameId = requestAnimationFrame(() => {

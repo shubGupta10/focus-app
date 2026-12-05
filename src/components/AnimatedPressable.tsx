@@ -66,22 +66,22 @@ export function AnimatedPressable({
             style={[style, animatedStyle]}
 
             onPressIn={(e) => {
-                scale.value = withSpring(scaleTo, {
+                scale.set(withSpring(scaleTo, {
                     damping: 15, stiffness: 300
-                });
-                opacity.value = withTiming(0.8, {
+                }));
+                opacity.set(withTiming(0.8, {
                     duration: 100
-                })
+                }));
                 if (onPressIn) onPressIn(e);
             }}
 
             onPressOut={(e) => {
-                scale.value = withSpring(1, {
+                scale.set(withSpring(1, {
                     damping: 15, stiffness: 300
-                })
-                opacity.value = withTiming(1, {
+                }));
+                opacity.set(withTiming(1, {
                     duration: 150
-                });
+                }));
                 if (onPressOut) onPressOut(e);
             }}
 

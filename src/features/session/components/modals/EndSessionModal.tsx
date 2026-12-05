@@ -15,17 +15,34 @@ interface EndSessionModalProps {
 }
 
 export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = false, resetCountdownText }: EndSessionModalProps) {
+    return (
+        <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
+            {visible && (
+                <EndSessionContent
+                    key={isStrict ? "strict" : "normal"}
+                    onClose={onClose}
+                    onConfirmEnd={onConfirmEnd}
+                    isStrict={isStrict}
+                    resetCountdownText={resetCountdownText}
+                />
+            )}
+        </Modal>
+    );
+}
+
+function EndSessionContent({
+    onClose,
+    onConfirmEnd,
+    isStrict,
+    resetCountdownText,
+}: Omit<EndSessionModalProps, "visible"> & { isStrict: boolean }) {
     const { t } = useTranslation();
     const { colors, isDarkMode } = useTheme();
     const [countdown, setCountdown] = useState<number>(5);
     const resolvedCountdownText = resetCountdownText ?? t("common.time.renewsMonday");
 
     useEffect(() => {
-        if (!visible || !isStrict) {
-            setCountdown(5);
-            return;
-        }
-        setCountdown(5);
+        if (!isStrict) return;
         const interval = setInterval(() => {
             setCountdown((prev) => {
                 if (prev <= 1) {
@@ -36,12 +53,11 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
             });
         }, 1000);
         return () => clearInterval(interval);
-    }, [visible, isStrict]);
+    }, [isStrict]);
     const isButtonDisabled = isStrict && countdown > 0;
 
     return (
-        <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-            <View className="flex-1 justify-center items-center">
+        <View className="flex-1 justify-center items-center">
                 <BlurView
                     intensity={isDarkMode ? 30 : 60}
                     tint={isDarkMode ? "dark" : "light"}
@@ -130,6 +146,5 @@ export function EndSessionModal({ visible, onClose, onConfirmEnd, isStrict = fal
                     </View>
                 </View>
             </View>
-        </Modal>
     );
 }

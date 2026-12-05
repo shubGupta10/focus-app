@@ -39,23 +39,28 @@ export function useStrictMode() {
     const [nextResetTimestamp, setNextResetTimestamp] = useState<number>(0);
     const [isLoading, setIsLoading] = useState<boolean>(true);
 
+    const fetchWeeklyResetState = useCallback(async () => {
+        const rawSkips = await getSetting("strict_skips_remaining");
+        const rawReset = await getSetting("strict_skips_reset_timestamp");
+        const now = Date.now();
+
+        let resetTime = rawReset ? parseInt(rawReset, 10) : 0;
+        let currentSkips = rawSkips !== null ? parseInt(rawSkips, 10) : 1;
+
+        if (!resetTime || now >= resetTime) {
+            currentSkips = 1;
+            resetTime = getNextMondayMidnight();
+
+            await setSetting("strict_skips_remaining", "1");
+            await setSetting("strict_skips_reset_timestamp", resetTime.toString());
+        }
+
+        return { currentSkips, resetTime };
+    }, [getSetting, setSetting]);
+
     const checkAndApplyWeeklyReset = useCallback(async () => {
         try {
-            const rawSkips = await getSetting("strict_skips_remaining");
-            const rawReset = await getSetting("strict_skips_reset_timestamp");
-            const now = Date.now();
-
-            let resetTime = rawReset ? parseInt(rawReset, 10) : 0;
-            let currentSkips = rawSkips !== null ? parseInt(rawSkips, 10) : 1;
-
-            if (!resetTime || now >= resetTime) {
-                currentSkips = 1;
-                resetTime = getNextMondayMidnight();
-
-                await setSetting("strict_skips_remaining", "1");
-                await setSetting("strict_skips_reset_timestamp", resetTime.toString());
-            }
-
+            const { currentSkips, resetTime } = await fetchWeeklyResetState();
             setSkipsRemaining(currentSkips);
             setNextResetTimestamp(resetTime);
         } catch (error) {
@@ -63,21 +68,38 @@ export function useStrictMode() {
         } finally {
             setIsLoading(false);
         }
-    }, [getSetting, setSetting]);
+    }, [fetchWeeklyResetState]);
 
     useEffect(() => {
-        checkAndApplyWeeklyReset();
+        let cancelled = false;
+        fetchWeeklyResetState()
+            .then(({ currentSkips, resetTime }) => {
+                if (cancelled) return;
+                setSkipsRemaining(currentSkips);
+                setNextResetTimestamp(resetTime);
+            })
+            .catch((error) => {
+                console.error("Error checking strict mode reset:", error);
+            })
+            .finally(() => {
+                if (!cancelled) {
+                    setIsLoading(false);
+                }
+            });
 
         const subscription = AppState.addEventListener("change", (state) => {
             if (state === "active") {
-                checkAndApplyWeeklyReset();
+                void checkAndApplyWeeklyReset();
             }
         });
 
-        return () => subscription.remove();
-    }, [checkAndApplyWeeklyReset]);
+        return () => {
+            cancelled = true;
+            subscription.remove();
+        };
+    }, [fetchWeeklyResetState, checkAndApplyWeeklyReset]);
 
-    const useEmergencySkip = useCallback(async (): Promise<boolean> => {
+    const consumeEmergencySkip = useCallback(async (): Promise<boolean> => {
         if (skipsRemaining <= 0) {
             return false;
         }
@@ -95,7 +117,7 @@ export function useStrictMode() {
         nextResetTimestamp,
         resetCountdownText,
         isLoading,
-        useEmergencySkip,
+        consumeEmergencySkip,
         refreshStrictMode: checkAndApplyWeeklyReset,
     };
 }

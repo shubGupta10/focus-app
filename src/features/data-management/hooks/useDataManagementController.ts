@@ -54,7 +54,7 @@ export function useDataManagementController() {
             let targetDirectory: Directory;
             try {
                 targetDirectory = await Directory.pickDirectoryAsync();
-            } catch (error) {
+            } catch {
                 return;
             }
 

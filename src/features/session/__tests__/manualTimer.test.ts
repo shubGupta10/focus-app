@@ -195,6 +195,7 @@ describe("Manual Timer Engine", () => {
 
             const firstAttempt = useEmergencySkip();
             expect(firstAttempt).toBe(true);
+            expect(emergencySkipUsed).toBe(true);
             expect(skipsRemaining).toBe(0);
 
             const secondAttempt = useEmergencySkip();

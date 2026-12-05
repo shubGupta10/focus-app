@@ -17,7 +17,7 @@ export default function NotificationScreen() {
 
     useEffect(() => {
         markAllAsRead();
-    }, []);
+    }, [markAllAsRead]);
 
     const handleClearAll = () => {
         if (notifications.length === 0) return;
