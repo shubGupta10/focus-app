@@ -377,7 +377,7 @@ export function syncWidget(
             lastWidgetSnapshotJson = serialized;
             FocusBlocker.syncWidgetState?.(serialized);
         }
-    } catch (error) {
+    } catch {
     }
 }
 

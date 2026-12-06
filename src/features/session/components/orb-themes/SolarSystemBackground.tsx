@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
@@ -13,8 +13,8 @@ export function SolarSystemBackground({
     sessionProgress,
     minuteProgress,
 }: OrbBackgroundProps) {
-    const outerAnim = useRef(new Animated.Value(0)).current;
-    const innerAnim = useRef(new Animated.Value(0)).current;
+    const [outerAnim] = useState(() => new Animated.Value(0));
+    const [innerAnim] = useState(() => new Animated.Value(0));
 
     useEffect(() => {
         if (!isActive) return;

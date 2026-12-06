@@ -1,7 +1,7 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { ReactNode, useEffect, useRef, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { Animated, Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
@@ -18,8 +18,8 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
     const insets = useSafeAreaInsets();
     const [isVisible, setIsVisible] = useState(false);
 
-    const fadeAnim = useRef(new Animated.Value(0)).current;
-    const slideAnim = useRef(new Animated.Value(500)).current;
+    const [fadeAnim] = useState(() => new Animated.Value(0));
+    const [slideAnim] = useState(() => new Animated.Value(500));
 
     useEffect(() => {
         if (isVisible) {
@@ -28,7 +28,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                 Animated.spring(slideAnim, { toValue: 0, friction: 8, tension: 65, useNativeDriver: true })
             ]).start();
         }
-    }, [isVisible]);
+    }, [isVisible, fadeAnim, slideAnim]);
 
     const closeSheet = () => {
         Animated.parallel([

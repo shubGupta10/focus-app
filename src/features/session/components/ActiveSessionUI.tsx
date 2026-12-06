@@ -32,7 +32,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
     const breakEndTime = useAppStore(state => state.breakEndTime);
     const [breakTimeLeft, setBreakTimeLeft] = useState("00:00");
     const [timeLeft, setTimeLeft] = useState("00:00");
-    const [isInfinite, setIsInfinite] = useState(false);
+    const isInfinite = endTime === -1;
     const [sessionProgress, setSessionProgress] = useState(1);
     const [minuteProgress, setMinuteProgress] = useState(1);
     const [earnedCoins, setEarnedCoins] = useState(0);
@@ -49,7 +49,6 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
         let isStopped = false;
 
         const infinite = endTime === -1;
-        setIsInfinite(infinite);
 
         const updateTimer = () => {
             const now = Date.now();
@@ -116,7 +115,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
         const interval = setInterval(updateTimer, 500);
 
         return () => clearInterval(interval);
-    }, [startTime, endTime, onStopPress, isBreakActive, breakEndTime]);
+    }, [startTime, endTime, onStopPress, isBreakActive, breakEndTime, isStrict]);
 
     return (
         <View className={`flex-1 items-center justify-between px-6 ${isSmallDevice ? "py-4" : "py-10"} w-full max-w-md mx-auto`}>

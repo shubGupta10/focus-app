@@ -32,8 +32,8 @@ export const BarChartItem = memo(function BarChartItem({
             const ratio = Math.min(focusSeconds / maxSeconds, 1);
             targetHeight = Math.max(Math.sqrt(ratio) * 100, 10);
         }
-        heightAnim.value = withSpring(targetHeight, { damping: 16, stiffness: 120 });
-    }, [focusSeconds, maxSeconds]);
+        heightAnim.set(withSpring(targetHeight, { damping: 16, stiffness: 120 }));
+    }, [focusSeconds, heightAnim, maxSeconds]);
 
     const animatedStyle = useAnimatedStyle(() => ({
         height: `${heightAnim.value}%`,

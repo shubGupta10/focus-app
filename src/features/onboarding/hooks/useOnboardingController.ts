@@ -12,8 +12,13 @@ export function useOnboardingController() {
 
     const [step, setStep] = useState<1 | 2 | 3>(1);
     const [searchQuery, setSearchQuery] = useState("");
-    const [selectedSet, setSelectedSet] = useState<Set<string>>(new Set(engine.selectedApps));
+    const [manualSelectedSet, setManualSelectedSet] = useState<Set<string> | null>(null);
     const hasRequestedAppsRef = useRef(false);
+
+    const selectedSet = useMemo(
+        () => manualSelectedSet ?? new Set(engine.selectedApps),
+        [manualSelectedSet, engine.selectedApps]
+    );
 
     useEffect(() => {
         analytics.track("onboarding_step_viewed", { step })
@@ -28,12 +33,6 @@ export function useOnboardingController() {
         }
     }, [installedApps.length, loadApps]);
 
-    useEffect(() => {
-        if (engine.selectedApps.length > 0 && selectedSet.size === 0) {
-            setSelectedSet(new Set(engine.selectedApps));
-        }
-    }, [engine.selectedApps]);
-
     const filteredApps = useMemo(() => {
         if (!searchQuery.trim()) {
             return engine.installedApps;
@@ -46,8 +45,8 @@ export function useOnboardingController() {
     }, [engine.installedApps, searchQuery]);
 
     const toggleAppSelection = useCallback((packageName: string) => {
-        setSelectedSet((prev) => {
-            const next = new Set(prev);
+        setManualSelectedSet((prev) => {
+            const next = new Set(prev ?? engine.selectedApps);
             if (next.has(packageName)) {
                 next.delete(packageName);
             } else {
@@ -55,7 +54,7 @@ export function useOnboardingController() {
             }
             return next;
         });
-    }, []);
+    }, [engine.selectedApps]);
 
     const handleSaveAppsAndContinue = async () => {
         const toSave = Array.from(selectedSet);

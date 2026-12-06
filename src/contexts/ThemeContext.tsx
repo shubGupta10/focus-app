@@ -162,19 +162,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         try {
             Appearance.setColorScheme(targetOverride);
         } catch { }
-        if (themeMode === "system") {
-            const liveScheme = Appearance.getColorScheme();
-            if (liveScheme === "dark" || liveScheme === "light") {
-                setOsColorScheme(liveScheme);
-            }
-        }
     }, [themeMode]);
-
-    useEffect(() => {
-        if (themeMode === "system" && (rnColorScheme === "dark" || rnColorScheme === "light")) {
-            setOsColorScheme(rnColorScheme);
-        }
-    }, [rnColorScheme, themeMode]);
 
     useEffect(() => {
         const refreshFromSystem = () => {
@@ -244,8 +232,11 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setSetting("use_dynamic_theme", val ? "true" : "false");
     };
 
+    const effectiveSystemScheme =
+        rnColorScheme === "dark" || rnColorScheme === "light" ? rnColorScheme : osColorScheme;
+
     const isDarkMode = themeMode === "system"
-        ? osColorScheme === "dark"
+        ? effectiveSystemScheme === "dark"
         : themeMode === "dark";
 
     const lightColors = resolveThemeColors(false, useDynamicTheme, dynamicPalette, orbTheme);

@@ -3,10 +3,9 @@ import { Material3Switch } from "@/components/Material3Switch";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Routine, RoutineInput } from "@/types/routine";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
     Modal,
-    Pressable,
     ScrollView,
     Text,
     TextInput,
@@ -26,14 +25,31 @@ interface RoutineEditorModalProps {
     routineToEdit?: Routine | null;
 }
 
-const PRESET_NAMES = ["Workday Focus", "Deep Study", "Evening Wind-down"];
-
 export function RoutineEditorModal({
     visible,
     onClose,
     onSave,
     routineToEdit
 }: RoutineEditorModalProps) {
+    return (
+        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+            {visible && (
+                <RoutineEditorForm
+                    key={routineToEdit?.id ?? "new"}
+                    onClose={onClose}
+                    onSave={onSave}
+                    routineToEdit={routineToEdit}
+                />
+            )}
+        </Modal>
+    );
+}
+
+function RoutineEditorForm({
+    onClose,
+    onSave,
+    routineToEdit
+}: Omit<RoutineEditorModalProps, "visible">) {
     const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const presetNames = [
@@ -42,41 +58,23 @@ export function RoutineEditorModal({
         t("routines.editor.presets.evening"),
     ];
 
-    const [name, setName] = useState("");
-    const [startHour, setStartHour] = useState("09");
-    const [startMinute, setStartMinute] = useState("00");
-    const [endHour, setEndHour] = useState("17");
-    const [endMinute, setEndMinute] = useState("00");
-    const [selectedDays, setSelectedDays] = useState<Set<number>>(new Set([1, 2, 3, 4, 5]));
-    const [isStrict, setIsStrict] = useState(false);
-    const [errorText, setErrorText] = useState("");
-    const [selectedApps, setSelectedApps] = useState<string[]>([]);
-    const [isAppSelectionVisible, setIsAppSelectionVisible] = useState(false);
+    const [initialStartH = "09", initialStartM = "00"] = routineToEdit ? routineToEdit.start_time.split(":") : [];
+    const [initialEndH = "17", initialEndM = "00"] = routineToEdit ? routineToEdit.end_time.split(":") : [];
 
-    useEffect(() => {
-        if (routineToEdit) {
-            setName(routineToEdit.name);
-            const [sH, sM] = routineToEdit.start_time.split(":");
-            const [eH, eM] = routineToEdit.end_time.split(":");
-            setStartHour(sH || "09");
-            setStartMinute(sM || "00");
-            setEndHour(eH || "17");
-            setEndMinute(eM || "00");
-            setSelectedDays(new Set(routineToEdit.days_of_week.split(",").map(Number)));
-            setIsStrict(Boolean(routineToEdit.is_strict));
-            setSelectedApps(routineToEdit.blocked_apps ? routineToEdit.blocked_apps.split(",") : []);
-        } else {
-            setName("");
-            setStartHour("09");
-            setStartMinute("00");
-            setEndHour("17");
-            setEndMinute("00");
-            setSelectedDays(new Set([1, 2, 3, 4, 5]));
-            setIsStrict(false);
-            setSelectedApps([]);
-        }
-        setErrorText("");
-    }, [routineToEdit, visible]);
+    const [name, setName] = useState(routineToEdit?.name ?? "");
+    const [startHour, setStartHour] = useState(initialStartH || "09");
+    const [startMinute, setStartMinute] = useState(initialStartM || "00");
+    const [endHour, setEndHour] = useState(initialEndH || "17");
+    const [endMinute, setEndMinute] = useState(initialEndM || "00");
+    const [selectedDays, setSelectedDays] = useState<Set<number>>(
+        () => new Set(routineToEdit ? routineToEdit.days_of_week.split(",").map(Number) : [1, 2, 3, 4, 5])
+    );
+    const [isStrict, setIsStrict] = useState(Boolean(routineToEdit?.is_strict));
+    const [errorText, setErrorText] = useState("");
+    const [selectedApps, setSelectedApps] = useState<string[]>(
+        () => (routineToEdit?.blocked_apps ? routineToEdit.blocked_apps.split(",") : [])
+    );
+    const [isAppSelectionVisible, setIsAppSelectionVisible] = useState(false);
 
     const toggleDay = (day: number) => {
         setSelectedDays((prev) => {
@@ -159,7 +157,7 @@ export function RoutineEditorModal({
         : (diffHours > 0 ? t("common.time.hoursShort", { hours: diffHours }) : t("common.time.minutesShort", { minutes: remainingMins }));
 
     return (
-        <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+        <>
             <SafeAreaView className="flex-1 bg-background" style={activeStyle}>
                 <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
                     <AnimatedPressable
@@ -323,6 +321,6 @@ export function RoutineEditorModal({
                     setIsAppSelectionVisible(false)
                 }}
             />
-        </Modal>
+        </>
     );
 }

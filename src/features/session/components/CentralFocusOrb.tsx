@@ -4,7 +4,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Animated, Pressable, Text, Vibration, View, useWindowDimensions } from "react-native";
-import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
+import Svg, { Circle } from "react-native-svg";
 import { getOrbBackground } from "./orb-themes";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
@@ -55,10 +55,9 @@ export function CentralFocusOrb({
     const { t } = useTranslation();
     const { colors } = useTheme();
     const { getSetting } = useSettings();
-    const [orbTheme, setOrbTheme] = useState("theme_default");
     const [orbAnimation, setOrbAnimation] = useState<string | null>(null);
     const activeAnimationKey = animationOverride || orbAnimation;
-    const holdProgress = useRef(new Animated.Value(0)).current;
+    const [holdProgress] = useState(() => new Animated.Value(0));
     const holdTimeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
     const latestOnStopPress = useRef(onStopPress);
     const [showHoldHint, setShowHoldHint] = useState(false);
@@ -71,16 +70,13 @@ export function CentralFocusOrb({
 
     useFocusEffect(
         useCallback(() => {
-            getSetting("equipped_orb_theme").then(val => {
-                if (val) setOrbTheme(val);
-            })
             getSetting("equipped_orb_animation").then(val => {
                 setOrbAnimation(val || "animation_solar");
-            })
+            });
         }, [getSetting])
-    )
+    );
 
-    const breathAnim = useRef(new Animated.Value(1)).current;
+    const [breathAnim] = useState(() => new Animated.Value(1));
 
     const colorAccent = colors.accent;
     const colorTrack = colors.border;
@@ -114,7 +110,7 @@ export function CentralFocusOrb({
         animation.start();
 
         return () => animation.stop();
-    }, [isActive]);
+    }, [breathAnim, isActive, previewOnly]);
 
     const holdIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -136,7 +132,7 @@ export function CentralFocusOrb({
             if (useAppStore.getState().hapticsEnabled) {
                 try {
                     Vibration.vibrate([0, 30, 40, 30]);
-                } catch (error) { }
+                } catch { }
             }
             setShowHoldHint(true);
             setTimeout(() => setShowHoldHint(false), 2500);
@@ -195,7 +191,6 @@ export function CentralFocusOrb({
         }).start();
     };
 
-    const coreRadius = 96;
     const { width, height } = useWindowDimensions();
     const isSmallDevice = width < 380 || height < 740;
     const scale = sizeOverride

@@ -25,3 +25,5 @@ const ORB_REGISTRY: Record<string, ComponentType<OrbBackgroundProps>> = {
 export function getOrbBackground(themeValue: string): ComponentType<OrbBackgroundProps> {
     return ORB_REGISTRY[themeValue] ?? SolarSystemBackground;
 }
+
+export { OrbBackground } from "./OrbBackground";

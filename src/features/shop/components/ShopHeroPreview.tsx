@@ -1,7 +1,7 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { CoinIcon } from "@/components/CoinIcon";
 import { useTheme } from "@/contexts/ThemeContext";
-import { getOrbBackground } from "@/features/session/components/orb-themes";
+import { OrbBackground } from "@/features/session/components/orb-themes";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import React from "react";
 import { Pressable, Text, View, useWindowDimensions } from "react-native";
@@ -34,7 +34,7 @@ export function ShopHeroPreview({
     const insets = useSafeAreaInsets();
     const { width, height } = useWindowDimensions();
 
-    const PreviewComponent = getOrbBackground(animationThemeValue || selectedStyle?.themeValue || "solar");
+    const orbThemeValue = animationThemeValue || selectedStyle?.themeValue || "solar";
     const previewAccent = accentColorOverride || colors.accent;
     const topLayoutHeight = Math.round(height * 0.49);
     const previewSize = Math.min(235, Math.round(width * 0.60));
@@ -94,7 +94,8 @@ export function ShopHeroPreview({
                             justifyContent: "center",
                         }}
                     >
-                        <PreviewComponent
+                        <OrbBackground
+                            themeValue={orbThemeValue}
                             isActive={isFocused}
                             colorAccent={previewAccent}
                             colorTrack={colors.textSecondary}

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Animated, Easing, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
@@ -57,7 +57,7 @@ export function ParticleDriftBackground({
         []
     );
 
-    const anims = useRef(GROUPS_CONFIG.map(() => new Animated.Value(0))).current;
+    const [anims] = useState(() => GROUPS_CONFIG.map(() => new Animated.Value(0)));
 
     useEffect(() => {
         if (!isActive) {

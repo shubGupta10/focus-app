@@ -15,8 +15,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     const insets = useSafeAreaInsets();
     const [message, setMessage] = useState("");
     const [visible, setVisible] = useState(false);
-    const opacity = useRef(new Animated.Value(0)).current;
-    const translateY = useRef(new Animated.Value(20)).current;
+    const [opacity] = useState(() => new Animated.Value(0));
+    const [translateY] = useState(() => new Animated.Value(20));
     const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
     const showToast = useCallback((msg: string) => {

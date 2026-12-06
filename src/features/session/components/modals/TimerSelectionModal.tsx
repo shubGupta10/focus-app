@@ -197,7 +197,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                     if (useAppStore.getState().hapticsEnabled) {
                                         try {
                                             Vibration.vibrate(8);
-                                        } catch (error) { }
+                                        } catch { }
                                     }
                                     setIsStrict(val);
                                 }}

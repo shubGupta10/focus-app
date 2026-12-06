@@ -7,68 +7,77 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import FocusBlocker from "../../modules/focus-blocker/src/FocusBlockerModule";
 import { notifyEngineListeners } from "./useFocusEngine";
 
+function filterInstalledRoutineApps(data: Routine[]): Routine[] {
+    const installedPackages = new Set(
+        useAppStore.getState().installedApps.map((a) => a.packageName)
+    );
+
+    return data.map((routine) => {
+        if (!routine.blocked_apps || installedPackages.size === 0) {
+            return routine;
+        }
+        const valid = routine.blocked_apps
+            .split(",")
+            .filter((pkg) => installedPackages.has(pkg));
+        return {
+            ...routine,
+            blocked_apps: valid.join(",")
+        };
+    });
+}
+
+async function syncAlarmForRoutine(routine: Routine) {
+    if (routine.is_enabled) {
+        const trigger = calculateNextTrigger(routine);
+        if (trigger) {
+            const durationMinutes = getRoutineDurationMinutes(routine.start_time, routine.end_time);
+
+            const apps = routine.blocked_apps && routine.blocked_apps.trim().length > 0
+                ? routine.blocked_apps.split(",")
+                : [];
+
+            FocusBlocker.scheduleRoutineAlarm(
+                routine.id,
+                trigger,
+                durationMinutes * 60 * 1000,
+                Boolean(routine.is_strict),
+                apps,
+                routine.days_of_week,
+                routine.start_time,
+                routine.end_time
+            );
+        }
+    } else {
+        FocusBlocker.cancelRoutineAlarm(routine.id);
+    }
+}
+
 export function useRoutine() {
     const db = useSQLiteContext();
     const [routines, setRoutines] = useState<Routine[]>([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    const syncAlarmForRoutine = async (routine: Routine) => {
-        if (routine.is_enabled) {
-            const trigger = calculateNextTrigger(routine);
-            if (trigger) {
-                const durationMinutes = getRoutineDurationMinutes(routine.start_time, routine.end_time);
-
-                const apps = routine.blocked_apps && routine.blocked_apps.trim().length > 0
-                    ? routine.blocked_apps.split(",")
-                    : [];
-
-                FocusBlocker.scheduleRoutineAlarm(
-                    routine.id,
-                    trigger,
-                    durationMinutes * 60 * 1000,
-                    Boolean(routine.is_strict),
-                    apps,
-                    routine.days_of_week,
-                    routine.start_time,
-                    routine.end_time
-                );
-            }
-        } else {
-            FocusBlocker.cancelRoutineAlarm(routine.id);
-        }
-    };
-
     const loadRoutines = useCallback(async () => {
         setIsLoading(true);
         const data = await getRoutines(db);
-        const installedPackages = new Set(
-            useAppStore.getState().installedApps.map((a) => a.packageName)
-        );
-
-        const cleanData = data.map((routine) => {
-            if (!routine.blocked_apps || installedPackages.size === 0) {
-                return routine;
-            }
-            const valid = routine.blocked_apps
-                .split(",")
-                .filter((pkg) => installedPackages.has(pkg));
-            return {
-                ...routine,
-                blocked_apps: valid.join(",")
-            };
-        });
-
-        setRoutines(cleanData);
+        setRoutines(filterInstalledRoutineApps(data));
         setIsLoading(false);
     }, [db]);
 
     useEffect(() => {
-        loadRoutines().then(async () => {
-            const data = await getRoutines(db);
+        let cancelled = false;
+        getRoutines(db).then(async (data) => {
+            if (cancelled) return;
+            setRoutines(filterInstalledRoutineApps(data));
+            setIsLoading(false);
             for (const r of data) {
+                if (cancelled) return;
                 await syncAlarmForRoutine(r);
             }
         });
+        return () => {
+            cancelled = true;
+        };
     }, [db]);
 
     const addRoutine = async (input: RoutineInput) => {
