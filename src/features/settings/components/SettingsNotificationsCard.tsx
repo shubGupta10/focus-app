@@ -1,4 +1,5 @@
 import { Material3Switch } from "@/components/Material3Switch";
+import { usePermissions } from "@/hooks/usePermissions";
 import { useSettings } from "@/hooks/useSettings";
 import { useAppStore } from "@/store/useAppStore";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
@@ -10,7 +11,9 @@ import { useTranslation } from "react-i18next";
 export function SettingNotificationCard() {
     const { t } = useTranslation();
     const { getSetting, setSetting } = useSettings();
+    const { hasNotification, requestNotification } = usePermissions();
     const [hapticsEnabled, setHapticsEnabled] = useState(true);
+    const [streakReminderEnabled, setStreakReminderEnabled] = useState(true);
 
     const checkSilenceSetting = useCallback(async () => {
         const val = await getSetting("silence_notifications_enabled");
@@ -30,6 +33,11 @@ export function SettingNotificationCard() {
             setHapticsEnabled(enabled);
             useAppStore.getState().setHapticsEnabled(enabled);
         });
+        getSetting("streak_reminder_enabled").then(val => {
+            const enabled = val !== "false";
+            setStreakReminderEnabled(enabled);
+            FocusBlocker.setStreakReminderEnabled?.(enabled, 20, 0);
+        });
         checkSilenceSetting();
 
         const sub = AppState.addEventListener("change", (state) => {
@@ -45,6 +53,24 @@ export function SettingNotificationCard() {
         setSetting("haptics_enabled", val.toString());
         useAppStore.getState().setHapticsEnabled(val);
         if (val) {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => { });
+        }
+    };
+
+    const handleStreakReminderToggle = async (val: boolean) => {
+        if (val && !hasNotification) {
+            const granted = await requestNotification();
+            if (!granted) {
+                setStreakReminderEnabled(false);
+                await setSetting("streak_reminder_enabled", "false");
+                FocusBlocker.setStreakReminderEnabled?.(false, 20, 0);
+                return;
+            }
+        }
+        setStreakReminderEnabled(val);
+        await setSetting("streak_reminder_enabled", val.toString());
+        FocusBlocker.setStreakReminderEnabled?.(val, 20, 0);
+        if (val && useAppStore.getState().hapticsEnabled) {
             Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => { });
         }
     };
@@ -84,6 +110,37 @@ export function SettingNotificationCard() {
                         <Material3Switch
                             value={hapticsEnabled}
                             onValueChange={handleHapticsToggle}
+                        />
+                    </View>
+                </Pressable>
+
+                <View className="h-[1px] bg-border/40 mx-5" />
+
+                <Pressable
+                    onPress={() => void handleStreakReminderToggle(!streakReminderEnabled)}
+                    className="flex-row items-center justify-between p-5 active:opacity-80"
+                    accessibilityRole="switch"
+                    accessibilityState={{ checked: streakReminderEnabled }}
+                    accessibilityLabel={t("settings.notifications.streakReminderA11y", {
+                        defaultValue: "Streak Reminder",
+                    })}
+                >
+                    <View className="flex-1 pr-4">
+                        <Text className="text-text font-bold text-[16px] mb-1">
+                            {t("settings.notifications.streakReminderTitle", {
+                                defaultValue: "Streak Reminder",
+                            })}
+                        </Text>
+                        <Text className="text-textSecondary text-sm leading-5">
+                            {t("settings.notifications.streakReminderDescription", {
+                                defaultValue: "Sends one evening reminder at 8:00 PM if your active streak is at risk today.",
+                            })}
+                        </Text>
+                    </View>
+                    <View pointerEvents="none">
+                        <Material3Switch
+                            value={streakReminderEnabled}
+                            onValueChange={(val) => void handleStreakReminderToggle(val)}
                         />
                     </View>
                 </Pressable>

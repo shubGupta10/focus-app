@@ -87,6 +87,7 @@ export declare class FocusBlockerModule {
   getDynamicColors(): DynamicPalette | null;
   syncWidgetState(snapshotJson: string): void;
   refreshWidgets(): void;
+  setStreakReminderEnabled?(enabled: boolean, hour: number, minute: number): void;
 }
 
 export default requireOptionalNativeModule<FocusBlockerModule>('FocusBlocker') ?? ({} as FocusBlockerModule);

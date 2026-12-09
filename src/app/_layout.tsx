@@ -77,6 +77,7 @@ function RootNavigator() {
         />
         <Stack.Screen name="day-details" />
         <Stack.Screen name="notifications" />
+        <Stack.Screen name="streak" />
       </Stack>
     </NavThemeProvider>
   );

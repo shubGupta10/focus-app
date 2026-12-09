@@ -1,7 +1,7 @@
 import { SQLiteDatabase } from "expo-sqlite";
 
 export async function migrateDbIfNeeded(db: SQLiteDatabase) {
-    const DATABASE_VERSION = 9;
+    const DATABASE_VERSION = 11;
 
     await db.execAsync(
         `PRAGMA journal_mode = "TRUNCATE";
@@ -40,7 +40,15 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
             current_streak INTEGER NOT NULL DEFAULT 0,
             longest_streak INTEGER NOT NULL DEFAULT 0,
             last_active_date TEXT,
-            total_focus_seconds INTEGER NOT NULL DEFAULT 0
+            total_focus_seconds INTEGER NOT NULL DEFAULT 0,
+            streak_shields INTEGER NOT NULL DEFAULT 0,
+            restorable_streak INTEGER NOT NULL DEFAULT 0,
+            restorable_until INTEGER NOT NULL DEFAULT 0
+        );
+
+        CREATE TABLE IF NOT EXISTS streak_claims (
+            milestone_id TEXT PRIMARY KEY,
+            claimed_at INTEGER NOT NULL
         );
 
         CREATE TABLE IF NOT EXISTS routines (
@@ -138,6 +146,37 @@ export async function migrateDbIfNeeded(db: SQLiteDatabase) {
         } catch (error: any) {
             if (!error.message.includes("duplicate column name")) {
                 console.error("Migration v8 failed for routines:", error);
+            }
+        }
+    }
+
+    if (currentVersion < 10) {
+        await db.execAsync(`
+            CREATE TABLE IF NOT EXISTS streak_claims (
+                milestone_id TEXT PRIMARY KEY,
+                claimed_at INTEGER NOT NULL
+            );
+        `);
+        try {
+            await db.execAsync("ALTER TABLE user_stats ADD COLUMN streak_shields INTEGER NOT NULL DEFAULT 0;");
+        } catch (error: any) {
+            if (!error.message.includes("duplicate column name")) {
+                console.error("Migration v10 failed for user_stats:", error);
+            }
+        }
+    }
+
+    if (currentVersion < 11) {
+        for (const colSql of [
+            "ALTER TABLE user_stats ADD COLUMN restorable_streak INTEGER NOT NULL DEFAULT 0;",
+            "ALTER TABLE user_stats ADD COLUMN restorable_until INTEGER NOT NULL DEFAULT 0;",
+        ]) {
+            try {
+                await db.execAsync(colSql);
+            } catch (error: any) {
+                if (!error.message.includes("duplicate column name")) {
+                    console.error("Migration v11 failed for user_stats:", error);
+                }
             }
         }
     }

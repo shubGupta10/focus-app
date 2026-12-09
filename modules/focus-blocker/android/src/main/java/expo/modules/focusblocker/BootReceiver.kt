@@ -125,6 +125,29 @@ class BootReceiver : BroadcastReceiver() {
                 }
             }
             cursor.close()
+
+            val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+            var reminderEnabled = prefs.getBoolean("streakReminderEnabled", true)
+            try {
+                val settingCursor = db.rawQuery(
+                    "SELECT value FROM settings WHERE key = ?",
+                    arrayOf("streak_reminder_enabled")
+                )
+                settingCursor.use { c ->
+                    if (c.moveToFirst()) {
+                        reminderEnabled = c.getString(0) != "false"
+                        prefs.edit().putBoolean("streakReminderEnabled", reminderEnabled).apply()
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e("BootReceiver", "Failed reading streak reminder setting on boot", e)
+            }
+
+            if (reminderEnabled) {
+                val hour = prefs.getInt("streakReminderHour", 20)
+                val minute = prefs.getInt("streakReminderMinute", 0)
+                StreakReminderReceiver.scheduleNext(context, hour, minute)
+            }
         } catch (e: Exception) {
             Log.e("BootReceiver", "Error restoring routine alarms", e)
         } finally {

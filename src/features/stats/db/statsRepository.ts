@@ -7,6 +7,9 @@ export type UserStats = {
     longest_streak: number;
     last_active_date: string | null;
     total_focus_seconds: number;
+    streak_shields?: number;
+    restorable_streak?: number;
+    restorable_until?: number;
 }
 
 export type TodayStats = {
@@ -39,6 +42,23 @@ export interface DayDetailsResult {
     blockedApps: DayBlockedApp[];
 }
 
+export interface Last7DayItem {
+    dateStr: string;
+    dayLabel: string;
+    completed: boolean;
+    isToday: boolean;
+}
+
+export interface StreakDetailsResult {
+    currentStreak: number;
+    longestStreak: number;
+    isCompletedToday: boolean;
+    streakShields: number;
+    restorableStreak: number;
+    restorableUntil: number;
+    last7Days: Last7DayItem[];
+}
+
 export async function getUserStats(db: SQLiteDatabase): Promise<UserStats> {
     const stats = await db.getFirstAsync<UserStats>("SELECT * FROM user_stats WHERE id = 1");
 
@@ -49,9 +69,60 @@ export async function getUserStats(db: SQLiteDatabase): Promise<UserStats> {
             longest_streak: 0,
             last_active_date: null,
             total_focus_seconds: 0,
+            streak_shields: 0,
+            restorable_streak: 0,
+            restorable_until: 0,
         };
     }
-    return stats
+
+    const todayStr = getTodayDateString();
+    const toLocalStr = (d: Date) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayStr = toLocalStr(yesterday);
+
+    const isStreakAlive = stats.last_active_date === todayStr || stats.last_active_date === yesterdayStr;
+    const now = Date.now();
+
+    if (stats.current_streak > 0 && !isStreakAlive) {
+        let restorableUntil = 0;
+        if (stats.last_active_date) {
+            const [y, m, d] = stats.last_active_date.split("-").map(Number);
+            restorableUntil = new Date(y, m - 1, d, 0, 0, 0, 0).getTime() + 8 * 86400000;
+        }
+
+        const canRestoreWithinWindow = restorableUntil > 0 && now <= restorableUntil;
+        const nextRestorableStreak = canRestoreWithinWindow ? stats.current_streak : 0;
+        const nextRestorableUntil = canRestoreWithinWindow ? restorableUntil : 0;
+
+        await db.runAsync(
+            "UPDATE user_stats SET current_streak = 0, restorable_streak = ?, restorable_until = ? WHERE id = 1",
+            [nextRestorableStreak, nextRestorableUntil]
+        );
+        return {
+            ...stats,
+            current_streak: 0,
+            restorable_streak: nextRestorableStreak,
+            restorable_until: nextRestorableUntil,
+        };
+    }
+
+    const existingRestorable = stats.restorable_streak ?? 0;
+    const existingUntil = stats.restorable_until ?? 0;
+    if (existingRestorable > 0 && (now > existingUntil || stats.current_streak >= existingRestorable)) {
+        await db.runAsync(
+            "UPDATE user_stats SET restorable_streak = 0, restorable_until = 0 WHERE id = 1"
+        );
+        return {
+            ...stats,
+            restorable_streak: 0,
+            restorable_until: 0,
+        };
+    }
+
+    return stats;
 }
 
 export async function recordSession(db: SQLiteDatabase, durationSeconds: number, isStrict: boolean = false, endTimeMs?: number): Promise<{ earnedCoins: number, newStreak: number }> {
@@ -260,6 +331,54 @@ export async function getDayDetails(db: SQLiteDatabase, dateStr: string): Promis
         sessions: sessions || [],
         blockedApps: blockedApps || [],
     }
+}
+
+export async function getStreakDetails(db: SQLiteDatabase): Promise<StreakDetailsResult> {
+    const stats = await getUserStats(db);
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const toStr = (d: Date) =>
+        `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+    const todayStr = toStr(today);
+    const start = new Date(today);
+    start.setDate(today.getDate() - 6);
+
+    const rows = await db.getAllAsync<{ session_date: string }>(
+        `SELECT DISTINCT session_date
+         FROM sessions
+         WHERE is_completed = 1 AND session_date BETWEEN ? AND ?`,
+        [toStr(start), todayStr]
+    );
+    const completedSet = new Set(rows.map((r) => r.session_date));
+
+    const dayLetters = ["S", "M", "T", "W", "T", "F", "S"];
+    const last7Days: Last7DayItem[] = [];
+
+    for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        const dateStr = toStr(d);
+
+        last7Days.push({
+            dateStr,
+            dayLabel: dayLetters[d.getDay()],
+            completed: completedSet.has(dateStr),
+            isToday: dateStr === todayStr,
+        });
+    }
+
+    return {
+        currentStreak: stats.current_streak,
+        longestStreak: stats.longest_streak,
+        isCompletedToday: stats.last_active_date === todayStr,
+        streakShields: stats.streak_shields ?? 0,
+        restorableStreak: (stats.restorable_until ?? 0) >= Date.now() ? (stats.restorable_streak ?? 0) : 0,
+        restorableUntil: stats.restorable_until ?? 0,
+        last7Days,
+    };
 }
 
 export interface DailyAnalytics {

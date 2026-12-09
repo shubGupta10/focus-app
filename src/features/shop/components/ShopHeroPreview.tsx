@@ -18,6 +18,7 @@ interface ShopHeroPreviewProps {
     isFocused: boolean;
     onBack: () => void;
     onSecretBoost?: () => void;
+    streakMilestoneDays?: number;
 }
 
 export function ShopHeroPreview({
@@ -28,6 +29,7 @@ export function ShopHeroPreview({
     isFocused,
     onBack,
     onSecretBoost,
+    streakMilestoneDays,
 }: ShopHeroPreviewProps) {
     const { t } = useTranslation();
     const { colors } = useTheme();
@@ -124,6 +126,14 @@ export function ShopHeroPreview({
                         {selectedStyle ? t(`shop.items.${selectedStyle.id}.description`, { defaultValue: selectedStyle.description }) : ""}
                     </Text>
                 </View>
+                {streakMilestoneDays ? (
+                    <Text
+                        className="text-[11px] font-semibold mt-0.5"
+                        style={{ color: colors.accent }}
+                    >
+                        Or unlock free at {streakMilestoneDays}-day streak
+                    </Text>
+                ) : null}
             </View>
         </View>
     );

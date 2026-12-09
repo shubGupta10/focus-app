@@ -1,12 +1,17 @@
+import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { CoinIcon } from "@/components/CoinIcon";
+import { useTheme } from "@/contexts/ThemeContext";
 import { useUserStats } from "@/hooks/useUserStats";
 import { secondsToHoursAndMinutes } from "@/utils/timeUtils";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { formatCoinBalance } from "../../utils/stats_utils";
 import { useTranslation } from "react-i18next";
 
 export function TodayFocusCard() {
     const { t } = useTranslation();
+    const { colors } = useTheme();
     const { todayStats, stats } = useUserStats();
     const { hours: todayHours, minutes: todayMinutes } = secondsToHoursAndMinutes(
         todayStats.today_focus_seconds
@@ -79,7 +84,14 @@ export function TodayFocusCard() {
 
                 <View className="w-px h-8 bg-border" />
 
-                <View className="items-center flex-1 px-1.5">
+                <AnimatedPressable
+                    onPress={() => router.push("/streak")}
+                    hapticMode="light"
+                    scaleTo={0.95}
+                    className="items-center flex-1 px-1.5"
+                    accessibilityRole="button"
+                    accessibilityLabel={t("progress.metrics.dayStreak")}
+                >
                     <View className="flex-row items-baseline justify-center">
                         <Text className="text-text font-black text-2xl tracking-tight tabular-nums leading-none">
                             {stats.current_streak}
@@ -88,26 +100,13 @@ export function TodayFocusCard() {
                             {t("common.time.day", { count: stats.current_streak })}
                         </Text>
                     </View>
-                    <Text className="text-textSecondary font-bold text-[11px] uppercase tracking-wider mt-2 text-center" numberOfLines={1}>
-                        {t("progress.metrics.dayStreak")}
-                    </Text>
-                </View>
-
-                <View className="w-px h-8 bg-border" />
-
-                <View className="items-center flex-1 px-1.5">
-                    <View className="flex-row items-baseline justify-center">
-                        <Text className="text-text font-black text-2xl tracking-tight tabular-nums leading-none">
-                            {stats.longest_streak}
+                    <View className="flex-row items-center justify-center mt-2">
+                        <Text className="text-textSecondary font-bold text-[11px] uppercase tracking-wider text-center" numberOfLines={1}>
+                            {t("progress.metrics.dayStreak")}
                         </Text>
-                        <Text className="text-textSecondary font-semibold text-xs ml-1">
-                            {t("common.time.day", { count: stats.longest_streak })}
-                        </Text>
+                        <Ionicons name="chevron-forward" size={11} color={colors.textSecondary} style={{ marginLeft: 3 }} />
                     </View>
-                    <Text className="text-textSecondary font-bold text-[11px] uppercase tracking-wider mt-2 text-center" numberOfLines={1}>
-                        {t("progress.metrics.bestStreak")}
-                    </Text>
-                </View>
+                </AnimatedPressable>
             </View>
         </View>
     );
