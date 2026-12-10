@@ -1,9 +1,14 @@
 package expo.modules.focusblocker
 
+import android.Manifest
 import android.app.AppOpsManager
+import android.app.NotificationChannel
+import android.app.NotificationManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.provider.Settings
+import androidx.core.content.ContextCompat
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 import android.graphics.Bitmap
@@ -521,55 +526,7 @@ class FocusBlockerModule : Module() {
 
         Function("sendNotification") { title: String, message: String, deepLink: String? ->
             val context = appContext.reactContext ?: return@Function
-            val notificationManager =
-                context.getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
-
-            val uri = if (!deepLink.isNullOrBlank()) {
-                if (deepLink.startsWith("/")) {
-                    android.net.Uri.parse("lockout://" + deepLink.removePrefix("/"))
-                } else {
-                    android.net.Uri.parse(deepLink)
-                }
-            } else null
-
-            val intent = if (uri != null) {
-                Intent(Intent.ACTION_VIEW, uri).apply {
-                    setPackage(context.packageName)
-                    flags =
-                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
-                }
-            } else {
-                context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
-                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                }
-            } ?: return@Function
-
-            val pendingIntent = PendingIntent.getActivity(
-                context,
-                (System.currentTimeMillis() % Int.MAX_VALUE).toInt(),
-                intent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-
-            val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                android.app.Notification.Builder(context, "FocusBlockerChannel_V2")
-                    .setContentTitle(title)
-                    .setContentText(message)
-                    .setSmallIcon(android.R.drawable.ic_dialog_info)
-                    .setContentIntent(pendingIntent)
-                    .setAutoCancel(true)
-                    .build()
-            } else {
-                android.app.Notification.Builder(context)
-                    .setContentTitle(title)
-                    .setContentText(message)
-                    .setSmallIcon(android.R.drawable.ic_dialog_info)
-                    .setContentIntent(pendingIntent)
-                    .setAutoCancel(true)
-                    .build()
-            }
-
-            notificationManager.notify((System.currentTimeMillis() % Int.MAX_VALUE).toInt(), notification)
+            sendNotification(context, title, message, deepLink)
         }
 
         Function("isDynamicColorSupported") {
@@ -644,5 +601,98 @@ class FocusBlockerModule : Module() {
             }
         }
 
+        Function("setStreakReminderEnabled") { enabled: Boolean, hour: Int, minute: Int ->
+            val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
+            if (context != null) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                prefs.edit()
+                    .putBoolean("streakReminderEnabled", enabled)
+                    .putInt("streakReminderHour", hour)
+                    .putInt("streakReminderMinute", minute)
+                    .apply()
+
+                if (enabled) {
+                    StreakReminderReceiver.scheduleNext(context, hour, minute)
+                } else {
+                    StreakReminderReceiver.cancel(context)
+                }
+            }
+        }
+
+    }
+
+    companion object {
+        private const val CHANNEL_ID = "FocusBlockerChannel_V2"
+
+        fun sendNotification(
+            context: Context,
+            title: String,
+            message: String,
+            deepLink: String? = null,
+            notificationId: Int? = null
+        ) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                val granted = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
+                if (!granted) return
+            }
+
+            val notificationManager =
+                context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                val channel = NotificationChannel(
+                    CHANNEL_ID,
+                    "Focus Reminders & Status",
+                    NotificationManager.IMPORTANCE_DEFAULT
+                )
+                notificationManager.createNotificationChannel(channel)
+            }
+
+            val uri = if (!deepLink.isNullOrBlank()) {
+                if (deepLink.startsWith("/")) {
+                    android.net.Uri.parse("lockout://" + deepLink.removePrefix("/"))
+                } else {
+                    android.net.Uri.parse(deepLink)
+                }
+            } else null
+
+            val intent = if (uri != null) {
+                Intent(Intent.ACTION_VIEW, uri).apply {
+                    setPackage(context.packageName)
+                    flags =
+                        Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                }
+            } else {
+                context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
+                    flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                }
+            } ?: return
+
+            val id = notificationId ?: (System.currentTimeMillis() % Int.MAX_VALUE).toInt()
+            val pendingIntent = PendingIntent.getActivity(
+                context,
+                id,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+
+            val notification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                android.app.Notification.Builder(context, CHANNEL_ID)
+            } else {
+                @Suppress("DEPRECATION")
+                android.app.Notification.Builder(context)
+            }
+                .setContentTitle(title)
+                .setContentText(message)
+                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setContentIntent(pendingIntent)
+                .setAutoCancel(true)
+                .build()
+
+            notificationManager.notify(id, notification)
+        }
     }
 }

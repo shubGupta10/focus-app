@@ -7,8 +7,9 @@ import { ShopHeroPreview } from "@/features/shop/components/ShopHeroPreview";
 import { ShopStyleTile } from "@/features/shop/components/ShopStyleTile";
 import { ShopItem } from "@/features/shop/data/shopCatalog";
 import { useShopController } from "@/features/shop/hooks/useShopController";
+import { STREAK_MILESTONES } from "@/features/streak/data/streakMilestones";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { router, useFocusEffect } from "expo-router";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, Text, View } from "react-native";
@@ -33,8 +34,8 @@ function padGridRows(items: ShopItem[], columns = 3): ShopGridCell[] {
 export default function ShopScreen() {
     const { t } = useTranslation();
     const { activeStyle, colors, isDarkMode } = useTheme();
+    const { previewId } = useLocalSearchParams<{ previewId?: string }>();
     const [isFocused, setIsFocused] = useState(true);
-    const [activeTab, setActiveTab] = useState<ShopTab>("animation");
     const [animationsReady, setAnimationsReady] = useState(false);
     const [themesMounted, setThemesMounted] = useState(false);
     const animationListRef = useRef<FlatList<ShopGridCell>>(null);
@@ -60,6 +61,13 @@ export default function ShopScreen() {
         handleSecretBoost,
     } = useShopController();
 
+    const initialPreviewItem = useMemo(
+        () => catalog.find((item) => item.id === previewId),
+        [catalog, previewId]
+    );
+
+    const [activeTab, setActiveTab] = useState<ShopTab>(() => initialPreviewItem?.type ?? "animation");
+
     const allAnimations = useMemo(
         () => catalog.filter((item) => item.type === "animation"),
         [catalog]
@@ -72,8 +80,12 @@ export default function ShopScreen() {
     const animationGridData = useMemo(() => padGridRows(allAnimations, 3), [allAnimations]);
     const themeGridData = useMemo(() => padGridRows(allThemes, 3), [allThemes]);
 
-    const [customAnimationId, setSelectedAnimationId] = useState<string | null>(null);
-    const [customThemeId, setSelectedThemeId] = useState<string | null>(null);
+    const [customAnimationId, setSelectedAnimationId] = useState<string | null>(
+        () => (initialPreviewItem?.type === "animation" ? initialPreviewItem.id : null)
+    );
+    const [customThemeId, setSelectedThemeId] = useState<string | null>(
+        () => (initialPreviewItem?.type === "theme" ? initialPreviewItem.id : null)
+    );
 
     const selectedAnimationId = customAnimationId ?? equippedAnimation;
     const selectedThemeId = customThemeId ?? equippedTheme;
@@ -95,8 +107,9 @@ export default function ShopScreen() {
     }, [activeTab, themesMounted]);
 
     useEffect(() => {
-        if (initialScrolledRef.current || !animationsReady || isLoading || !equippedAnimation) return;
-        const index = allAnimations.findIndex((item) => item.id === equippedAnimation);
+        const targetId = customAnimationId ?? equippedAnimation;
+        if (initialScrolledRef.current || !animationsReady || isLoading || !targetId) return;
+        const index = allAnimations.findIndex((item) => item.id === targetId);
         if (index >= 6 && animationListRef.current) {
             initialScrolledRef.current = true;
             const timer = setTimeout(() => {
@@ -109,7 +122,7 @@ export default function ShopScreen() {
             }, 120);
             return () => clearTimeout(timer);
         }
-    }, [animationsReady, isLoading, equippedAnimation, allAnimations]);
+    }, [animationsReady, isLoading, customAnimationId, equippedAnimation, allAnimations]);
 
     const equippedAnimationItem = useMemo(
         () => allAnimations.find((item) => item.id === equippedAnimation) || allAnimations[0],
@@ -130,6 +143,9 @@ export default function ShopScreen() {
     const isSelectedEquipped = activeEquippedId === selectedItem?.id;
     const isSelectedOwned = selectedItem ? purchasedItems.has(selectedItem.id) : false;
     const canAffordSelected = selectedItem ? totalCoins >= selectedItem.cost : false;
+    const streakMilestone = selectedItem?.type === "animation"
+        ? STREAK_MILESTONES.find((m) => m.type === "animation" && m.itemId === selectedItem.id)
+        : undefined;
 
     const themePreviewAccent = useMemo(() => {
         if (activeTab !== "theme" || !selectedTheme) return undefined;
@@ -206,6 +222,7 @@ export default function ShopScreen() {
                 isFocused={isFocused}
                 onBack={() => router.back()}
                 onSecretBoost={handleSecretBoost}
+                streakMilestoneDays={!isSelectedOwned ? streakMilestone?.days : undefined}
             />
 
             <View

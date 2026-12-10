@@ -1,0 +1,321 @@
+import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { CoinIcon } from "@/components/CoinIcon";
+import { ShieldIcon } from "@/components/ShieldIcon";
+import { useTheme } from "@/contexts/ThemeContext";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router } from "expo-router";
+import { Text, View } from "react-native";
+import { STREAK_MILESTONES, StreakMilestone } from "../data/streakMilestones";
+
+interface MilestonesTimelineProps {
+    currentStreak: number;
+    bestStreak: number;
+    reachedCount: number;
+    claimedIds: Set<string>;
+    claimingId: string | null;
+    nextMilestoneId: string | null;
+    onClaim: (milestone: StreakMilestone) => void;
+}
+
+function RewardPreview({
+    milestone,
+    isReached,
+}: {
+    milestone: StreakMilestone;
+    isReached: boolean;
+}) {
+    const { colors } = useTheme();
+
+    if (milestone.type === "coins") {
+        return (
+            <View style={{ opacity: isReached ? 1 : 0.45 }}>
+                <CoinIcon size={22} />
+            </View>
+        );
+    }
+
+    if (milestone.type === "shield") {
+        return (
+            <ShieldIcon
+                size={22}
+                color={isReached ? colors.accent : colors.textMuted}
+            />
+        );
+    }
+
+    return (
+        <Ionicons
+            name="sparkles-outline"
+            size={22}
+            color={isReached ? colors.accent : colors.textMuted}
+        />
+    );
+}
+
+export function MilestonesTimeline({
+    currentStreak,
+    bestStreak,
+    reachedCount,
+    claimedIds,
+    claimingId,
+    nextMilestoneId,
+    onClaim,
+}: MilestonesTimelineProps) {
+    const { colors } = useTheme();
+
+    const openAnimationPreview = (itemId: string) => {
+        router.push({
+            pathname: "/shop",
+            params: { previewId: itemId },
+        });
+    };
+
+    return (
+        <View className="mb-6">
+            <View className="flex-row justify-between items-center mb-4 px-1">
+                <Text className="text-textSecondary font-bold text-xs tracking-widest uppercase">
+                    Milestones
+                </Text>
+                <Text className="text-textSecondary text-xs font-medium">
+                    {reachedCount} of {STREAK_MILESTONES.length} reached
+                </Text>
+            </View>
+
+            <View>
+                {STREAK_MILESTONES.map((milestone, index) => {
+                    const isLast = index === STREAK_MILESTONES.length - 1;
+                    const isReached = bestStreak >= milestone.days;
+                    const isClaimed = claimedIds.has(milestone.id);
+                    const isNext = milestone.id === nextMilestoneId;
+                    const daysLeft = Math.max(0, milestone.days - currentStreak);
+                    const progressPct = Math.min(100, Math.round((currentStreak / milestone.days) * 100));
+
+                    const isAnimation = milestone.type === "animation";
+
+                    const previewBoxStyle = {
+                        borderColor:
+                            (milestone.type === "shield" || isAnimation) && isReached
+                                ? colors.accent
+                                : colors.border,
+                        backgroundColor: colors.surfaceElevated,
+                    };
+
+                    return (
+                        <View key={milestone.id} className="flex-row items-stretch">
+                            {/* Left Timeline Node & Line */}
+                            <View className="items-center mr-3.5">
+                                <View
+                                    className="w-14 h-14 rounded-2xl overflow-hidden border"
+                                    style={{
+                                        borderColor: isReached ? colors.accent : colors.border,
+                                        backgroundColor: isReached ? colors.accent : colors.surfaceElevated,
+                                    }}
+                                >
+                                    <View
+                                        className="py-1 items-center justify-center"
+                                        style={{
+                                            backgroundColor: isReached ? "rgba(0, 0, 0, 0.1)" : colors.surface,
+                                        }}
+                                    >
+                                        <Text
+                                            className="text-[11px] font-bold leading-none tabular-nums"
+                                            style={{
+                                                color: isReached ? colors.accentForeground : colors.textSecondary,
+                                            }}
+                                        >
+                                            {milestone.days} d
+                                        </Text>
+                                    </View>
+                                    <View className="flex-1 items-center justify-center">
+                                        <Ionicons
+                                            name={isReached ? "checkmark" : "lock-closed-outline"}
+                                            size={15}
+                                            color={isReached ? colors.accentForeground : colors.textMuted}
+                                        />
+                                    </View>
+                                </View>
+
+                                {!isLast && (
+                                    <View
+                                        className="w-[1.5px] flex-1 min-h-[24px] my-1.5"
+                                        style={{
+                                            backgroundColor: isReached ? colors.accent : colors.border,
+                                        }}
+                                    />
+                                )}
+                            </View>
+
+                            {/* Middle Content */}
+                            <View className={`flex-1 flex-row items-start justify-between ${isLast ? "pb-2" : "pb-6"}`}>
+                                <View className="flex-1 pr-3.5 min-h-[56px]">
+                                    <Text
+                                        className={`font-bold text-base leading-5 ${isReached ? "text-text" : "text-textSecondary"
+                                            }`}
+                                    >
+                                        {milestone.title}
+                                    </Text>
+
+                                    <Text className="text-textSecondary text-xs leading-4 mt-1">
+                                        {milestone.subtitle}
+                                    </Text>
+
+                                    {isAnimation ? (
+                                        <View className="mt-2.5">
+                                            {isReached && !isClaimed ? (
+                                                <View className="flex-row items-center gap-2">
+                                                    <AnimatedPressable
+                                                        onPress={() => onClaim(milestone)}
+                                                        disabled={claimingId === milestone.id}
+                                                        hapticMode="medium"
+                                                        scaleTo={0.94}
+                                                        className="px-4 py-1.5 rounded-full"
+                                                        style={{ backgroundColor: colors.accent }}
+                                                    >
+                                                        <Text
+                                                            className="text-xs font-bold"
+                                                            style={{ color: colors.accentForeground }}
+                                                        >
+                                                            {claimingId === milestone.id ? "Claiming..." : "Claim"}
+                                                        </Text>
+                                                    </AnimatedPressable>
+                                                    <AnimatedPressable
+                                                        onPress={() => openAnimationPreview(milestone.itemId)}
+                                                        hapticMode="light"
+                                                        scaleTo={0.95}
+                                                        className="px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
+                                                    >
+                                                        <Text className="text-xs font-semibold text-textSecondary">
+                                                            Preview
+                                                        </Text>
+                                                    </AnimatedPressable>
+                                                </View>
+                                            ) : isReached && isClaimed ? (
+                                                <View className="flex-row items-center gap-3">
+                                                    <Text
+                                                        className="text-xs font-bold"
+                                                        style={{ color: colors.accent }}
+                                                    >
+                                                        Claimed
+                                                    </Text>
+                                                    <AnimatedPressable
+                                                        onPress={() => openAnimationPreview(milestone.itemId)}
+                                                        hapticMode="light"
+                                                        scaleTo={0.95}
+                                                        className="px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
+                                                    >
+                                                        <Text className="text-xs font-semibold text-textSecondary">
+                                                            Preview
+                                                        </Text>
+                                                    </AnimatedPressable>
+                                                </View>
+                                            ) : (
+                                                <View>
+                                                    {isNext && (
+                                                        <View className="flex-row items-center mt-0.5 mb-2.5 gap-3">
+                                                            <View className="flex-1 h-1.5 bg-surface rounded-full overflow-hidden">
+                                                                <View
+                                                                    className="h-full rounded-full"
+                                                                    style={{
+                                                                        width: `${progressPct}%`,
+                                                                        backgroundColor: colors.accent,
+                                                                    }}
+                                                                />
+                                                            </View>
+                                                            <Text className="text-textSecondary text-xs font-medium tabular-nums">
+                                                                {daysLeft} {daysLeft === 1 ? "day" : "days"} left
+                                                            </Text>
+                                                        </View>
+                                                    )}
+                                                    <View className="flex-row">
+                                                        <AnimatedPressable
+                                                            onPress={() => openAnimationPreview(milestone.itemId)}
+                                                            hapticMode="light"
+                                                            scaleTo={0.95}
+                                                            className="flex-row items-center px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
+                                                        >
+                                                            <Ionicons
+                                                                name="eye-outline"
+                                                                size={12}
+                                                                color={colors.textSecondary}
+                                                                style={{ marginRight: 5 }}
+                                                            />
+                                                            <Text className="text-xs font-semibold text-textSecondary">
+                                                                Preview in Shop
+                                                            </Text>
+                                                        </AnimatedPressable>
+                                                    </View>
+                                                </View>
+                                            )}
+                                        </View>
+                                    ) : isClaimed ? (
+                                        <Text
+                                            className="text-xs font-bold mt-1.5 leading-4"
+                                            style={{ color: colors.accent }}
+                                        >
+                                            Claimed
+                                        </Text>
+                                    ) : isReached ? (
+                                        <View className="flex-row mt-3">
+                                            <AnimatedPressable
+                                                onPress={() => onClaim(milestone)}
+                                                disabled={claimingId === milestone.id}
+                                                hapticMode="medium"
+                                                scaleTo={0.94}
+                                                className="px-4 py-1.5 rounded-full"
+                                                style={{ backgroundColor: colors.accent }}
+                                            >
+                                                <Text
+                                                    className="text-xs font-bold"
+                                                    style={{ color: colors.accentForeground }}
+                                                >
+                                                    {claimingId === milestone.id ? "Claiming..." : "Claim"}
+                                                </Text>
+                                            </AnimatedPressable>
+                                        </View>
+                                    ) : isNext ? (
+                                        <View className="flex-row items-center mt-3 gap-3">
+                                            <View className="flex-1 h-1.5 bg-surface rounded-full overflow-hidden">
+                                                <View
+                                                    className="h-full rounded-full"
+                                                    style={{
+                                                        width: `${progressPct}%`,
+                                                        backgroundColor: colors.accent,
+                                                    }}
+                                                />
+                                            </View>
+                                            <Text className="text-textSecondary text-xs font-medium tabular-nums">
+                                                {daysLeft} {daysLeft === 1 ? "day" : "days"} left
+                                            </Text>
+                                        </View>
+                                    ) : null}
+                                </View>
+
+                                {/* Right Reward Preview Box */}
+                                {isAnimation ? (
+                                    <AnimatedPressable
+                                        onPress={() => openAnimationPreview(milestone.itemId)}
+                                        hapticMode="light"
+                                        scaleTo={0.94}
+                                        className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center border"
+                                        style={previewBoxStyle}
+                                        accessibilityRole="button"
+                                        accessibilityLabel={`Preview ${milestone.title} in Shop`}
+                                    >
+                                        <RewardPreview milestone={milestone} isReached={isReached} />
+                                    </AnimatedPressable>
+                                ) : (
+                                    <View
+                                        className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center border"
+                                        style={previewBoxStyle}
+                                    >
+                                        <RewardPreview milestone={milestone} isReached={isReached} />
+                                    </View>
+                                )}
+                            </View>
+                        </View>
+                    );
+                })}
+            </View>
+        </View>
+    );
+}

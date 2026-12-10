@@ -1,3 +1,4 @@
+import { ActionPill } from "@/components/ActionPill";
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { CoinIcon } from "@/components/CoinIcon";
 import { PermissionModal } from "@/components/modals/PermissionModal";
@@ -27,6 +28,7 @@ import { useFeedbackTrigger } from "@/hooks/useFeedbackTrigger";
 import { FeedbackMilestoneModal } from "@/features/feedback/components/FeedbackMilestoneModal";
 import { useObserve } from "expo-observe";
 import { useTranslation } from "react-i18next";
+import FocusBlocker from "../../../modules/focus-blocker/src/FocusBlockerModule";
 
 export default function Index() {
     const { t } = useTranslation();
@@ -39,7 +41,6 @@ export default function Index() {
     const reducedMotion = useDynamicReducedMotion();
     const { whatsNew, dismissWhatsNew } = useAutoUpdateCheck();
     const totalCoins = useAppStore((state) => state.stats.total_coins);
-    const currentStreak = useAppStore((state) => state.stats.current_streak);
     const defaultDurationMinutes = useAppStore((state) => state.defaultDurationMinutes);
     const {
         isPromptVisible: isFeedbackPromptVisible,
@@ -87,6 +88,9 @@ export default function Index() {
     useEffect(() => {
         getSetting("haptics_enabled").then((val) => {
             if (val !== null) useAppStore.getState().setHapticsEnabled(val === "true");
+        });
+        getSetting("streak_reminder_enabled").then((val) => {
+            FocusBlocker.setStreakReminderEnabled?.(val !== "false", 20, 0);
         });
         getSetting("default_timer").then((val) => {
             if (val !== null) {
@@ -175,38 +179,38 @@ export default function Index() {
                                 : greeting}
                         </Text>
 
-                        <View className="flex-row items-center">
-                            <AnimatedPressable
+                        <View className={`flex-row items-center ${isSmallDevice ? "gap-1.5" : "gap-2"}`}>
+                            <ActionPill
                                 onPress={() => router.push("/shop")}
-                                hapticMode="light"
                                 scaleTo={0.94}
                                 hitSlop={{ top: 6, bottom: 6, left: 6, right: 4 }}
-                                android_ripple={{ color: colors.border, foreground: true }}
-                                className={`flex-row items-center justify-center bg-surfaceElevated border border-border px-3 rounded-full shadow-sm ${isSmallDevice ? "h-9 mr-1" : "h-10 mr-1.5"
-                                    }`}
-                                style={{ elevation: 2 }}
-                                accessibilityRole="button"
+                                className={`px-3 ${isSmallDevice ? "h-9" : "h-10"}`}
+                                label={formatCoinBalance(totalCoins)}
+                                labelClassName="text-text font-bold text-sm ml-1.5"
+                                leftIcon={<CoinIcon size={16} />}
+                                showChevron
+                                chevronSize={13}
                                 accessibilityLabel={t("home.header.openShop", { balance: formatCoinBalance(totalCoins) })}
-                            >
-                                <CoinIcon size={16} />
-                                <Text className="text-text font-bold text-sm ml-1.5">{formatCoinBalance(totalCoins)}</Text>
-                                <Ionicons name="chevron-forward" size={13} color={colors.textSecondary} style={{ marginLeft: 4, marginTop: 1 }} />
-                            </AnimatedPressable>
+                                style={{ elevation: 0, shadowOpacity: 0 }}
+                            />
 
                             <AnimatedPressable
                                 onPress={() => router.push("/notifications")}
                                 hapticMode="light"
-                                scaleTo={0.88}
-                                hitSlop={2}
-                                android_ripple={{ color: colors.border, borderless: true, radius: 22 }}
-                                className="w-11 h-11 rounded-full items-center justify-center"
+                                scaleTo={0.92}
+                                hitSlop={4}
+                                className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} rounded-full bg-surfaceElevated border border-border items-center justify-center`}
                                 accessibilityRole="button"
                                 accessibilityLabel={t("home.header.openNotifications")}
                             >
-                                <Ionicons name="notifications-outline" size={22} color={colors.textSecondary} />
+                                <Ionicons
+                                    name="notifications-outline"
+                                    size={isSmallDevice ? 18 : 20}
+                                    color={colors.textSecondary}
+                                />
 
                                 {unreadCount > 0 && (
-                                    <View className="absolute top-1.5 right-1.5 min-w-[17px] h-[17px] rounded-full bg-accent items-center justify-center px-1 border-[1.5px] border-background">
+                                    <View className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] rounded-full bg-accent items-center justify-center px-1 border-[1.5px] border-background">
                                         <Text className="text-accentForeground text-[9px] font-black leading-none">
                                             {unreadCount > 9 ? "9+" : unreadCount}
                                         </Text>
@@ -217,20 +221,23 @@ export default function Index() {
                             <AnimatedPressable
                                 onPress={() => router.push("/settings")}
                                 hapticMode="light"
-                                scaleTo={0.88}
-                                hitSlop={2}
-                                android_ripple={{ color: colors.border, borderless: true, radius: 22 }}
-                                className="w-11 h-11 -mr-2.5 rounded-full items-center justify-center"
+                                scaleTo={0.92}
+                                hitSlop={4}
+                                className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} rounded-full bg-surfaceElevated border border-border items-center justify-center`}
                                 accessibilityRole="button"
                                 accessibilityLabel={t("home.header.openSettings")}
                             >
-                                <Ionicons name="settings-outline" size={22} color={colors.textSecondary} />
+                                <Ionicons
+                                    name="settings-outline"
+                                    size={isSmallDevice ? 18 : 20}
+                                    color={colors.textSecondary}
+                                />
                             </AnimatedPressable>
                         </View>
                     </View>
 
                     <Text
-                        className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-[13px]"} font-medium mt-0.5`}
+                        className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-medium mt-0.5`}
                         numberOfLines={1}
                     >
                         {(!hasSelectedApps || !hasAllPermissions) ? (
@@ -241,13 +248,6 @@ export default function Index() {
                             <>
                                 <Text className="text-accent font-bold">{todayTimeString}</Text>{" "}
                                 {t("home.stats.focusedToday")}
-                                {currentStreak > 0 && (
-                                    <>
-                                        {" · "}
-                                        <Text className="text-accent font-bold">{currentStreak}</Text>{" "}
-                                        {t("home.stats.dayStreak", { defaultValue: "day streak" })}
-                                    </>
-                                )}
                             </>
                         )}
                     </Text>
@@ -328,7 +328,7 @@ export default function Index() {
                             {hasSelectedApps && hasAllPermissions ? (
                                 <>
                                     <View style={{ flexGrow: 1, flexShrink: 1 }}>
-                                        <AnimatedPressable
+                                        <ActionPill
                                             onPress={() => {
                                                 if (!hasSelectedApps || !hasAllPermissions) {
                                                     handleFocusPress();
@@ -337,94 +337,59 @@ export default function Index() {
                                                 engine.startSession(defaultDurationMinutes, false);
                                             }}
                                             hapticMode="medium"
-                                            scaleTo={0.96}
                                             hitSlop={{ top: 4, bottom: 4 }}
-                                            android_ripple={{ color: colors.border, foreground: true }}
-                                            accessibilityRole="button"
+                                            className={`w-full px-3.5 ${isSmallDevice ? "h-10" : "h-11"}`}
+                                            label={presetPillLabel}
+                                            leftIcon={
+                                                <Ionicons
+                                                    name="flash-outline"
+                                                    size={16}
+                                                    color={colors.accent}
+                                                    style={{ marginRight: 6 }}
+                                                />
+                                            }
                                             accessibilityLabel={t("home.presetPill.a11y", {
                                                 label: presetPillLabel,
                                                 defaultValue: "Quick start session: {{label}}",
                                             })}
-                                            className={`w-full bg-surfaceElevated border border-border rounded-full px-3.5 ${isSmallDevice ? "h-10" : "h-11"} flex-row items-center justify-center shadow-sm`}
-                                            style={{
-                                                elevation: 2,
-                                                shadowColor: "#000",
-                                                shadowOffset: { width: 0, height: 2 },
-                                                shadowOpacity: 0.05,
-                                                shadowRadius: 6,
-                                            }}
-                                        >
-                                            <Ionicons
-                                                name="flash-outline"
-                                                size={16}
-                                                color={colors.accent}
-                                                style={{ marginRight: 6 }}
-                                            />
-                                            <Text
-                                                className="text-text font-semibold text-[13px] shrink"
-                                                numberOfLines={1}
-                                            >
-                                                {presetPillLabel}
-                                            </Text>
-                                        </AnimatedPressable>
+                                        />
                                     </View>
 
                                     <View style={{ flexGrow: 1, flexShrink: 1 }}>
-                                        <AnimatedPressable
+                                        <ActionPill
                                             onPress={() => router.push("/(tabs)/apps")}
-                                            hapticMode="light"
-                                            scaleTo={0.96}
                                             hitSlop={{ top: 4, bottom: 4 }}
-                                            android_ripple={{ color: colors.border, foreground: true }}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={t("home.blockedPill.count", { count: engine.selectedApps.length })}
-                                            className={`w-full bg-surfaceElevated border border-border rounded-full px-3.5 ${isSmallDevice ? "h-10" : "h-11"} flex-row items-center justify-center shadow-sm`}
-                                            style={{
-                                                elevation: 2,
-                                                shadowColor: "#000",
-                                                shadowOffset: { width: 0, height: 2 },
-                                                shadowOpacity: 0.05,
-                                                shadowRadius: 6,
-                                            }}
-                                        >
-                                            <Ionicons name="shield-checkmark-outline" size={16} color={colors.accent} style={{ marginRight: 6 }} />
-                                            <Text
-                                                className="text-text font-semibold text-[13px] shrink"
-                                                numberOfLines={1}
-                                            >
-                                                {t("home.blockedPill.count", { count: engine.selectedApps.length })}
-                                            </Text>
-                                            <Ionicons name="chevron-forward" size={14} color={colors.textSecondary} style={{ marginLeft: 4, marginTop: 1 }} />
-                                        </AnimatedPressable>
+                                            className={`w-full px-3.5 ${isSmallDevice ? "h-10" : "h-11"}`}
+                                            label={t("home.blockedPill.count", { count: engine.selectedApps.length })}
+                                            leftIcon={
+                                                <Ionicons
+                                                    name="shield-checkmark-outline"
+                                                    size={16}
+                                                    color={colors.accent}
+                                                    style={{ marginRight: 6 }}
+                                                />
+                                            }
+                                            showChevron
+                                        />
                                     </View>
                                 </>
                             ) : (
-                                <AnimatedPressable
+                                <ActionPill
                                     onPress={() => router.push("/(tabs)/apps")}
-                                    hapticMode="light"
-                                    scaleTo={0.96}
                                     hitSlop={{ top: 4, bottom: 4 }}
-                                    android_ripple={{ color: colors.border, foreground: true }}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t("home.blockedPill.count", { count: engine.selectedApps.length })}
-                                    className={`self-center bg-surfaceElevated border border-border rounded-full px-5 ${isSmallDevice ? "h-10" : "h-11"} flex-row items-center justify-center shadow-sm`}
-                                    style={{
-                                        elevation: 2,
-                                        shadowColor: "#000",
-                                        shadowOffset: { width: 0, height: 2 },
-                                        shadowOpacity: 0.05,
-                                        shadowRadius: 6,
-                                    }}
-                                >
-                                    <Ionicons name="shield-checkmark-outline" size={16} color={colors.accent} style={{ marginRight: 6 }} />
-                                    <Text
-                                        className="text-text font-semibold text-[13px]"
-                                        numberOfLines={1}
-                                    >
-                                        {t("home.blockedPill.count", { count: engine.selectedApps.length })}
-                                    </Text>
-                                    <Ionicons name="chevron-forward" size={14} color={colors.textSecondary} style={{ marginLeft: 4, marginTop: 1 }} />
-                                </AnimatedPressable>
+                                    className={`self-center px-5 ${isSmallDevice ? "h-10" : "h-11"}`}
+                                    label={t("home.blockedPill.count", { count: engine.selectedApps.length })}
+                                    labelClassName="text-text font-semibold text-[13px]"
+                                    leftIcon={
+                                        <Ionicons
+                                            name="shield-checkmark-outline"
+                                            size={16}
+                                            color={colors.accent}
+                                            style={{ marginRight: 6 }}
+                                        />
+                                    }
+                                    showChevron
+                                />
                             )}
                         </View>
                     </Animated.View>
