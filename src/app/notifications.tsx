@@ -1,5 +1,6 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
+import i18n from "@/i18n";
 import { NotificationItem, useNotification } from "@/hooks/useNotifications";
 import { formatTimeAgo } from "@/utils/timeUtils";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -14,6 +15,75 @@ export default function NotificationScreen() {
     const { t } = useTranslation();
     const { activeStyle, colors, isDarkMode } = useTheme();
     const { notifications, grouped, markAllAsRead, clearAll } = useNotification();
+
+    const getLocalizedNotification = (item: NotificationItem) => {
+        if (item.id.startsWith("session_")) {
+            const nums = item.description.match(/\d+/g);
+            if (nums && nums.length >= 2) {
+                const minutes = Number(nums[0]);
+                const coins = Number(nums[1]);
+                const resources = Object.values(i18n.options.resources ?? {}) as {
+                    translation?: { notifications?: { generated?: { sessionStrictTitle?: string } } };
+                }[];
+                const isStrict = resources.some(
+                    (r) => r.translation?.notifications?.generated?.sessionStrictTitle === item.title
+                );
+                return {
+                    title: t(
+                        isStrict
+                            ? "notifications.generated.sessionStrictTitle"
+                            : "notifications.generated.sessionNormalTitle"
+                    ),
+                    description: t("notifications.generated.sessionDescription", {
+                        count: minutes,
+                        minutes,
+                        coins,
+                    }),
+                    actionLabel: item.action_label,
+                };
+            }
+        }
+
+        if (item.id.startsWith("defense_")) {
+            const match = item.title.match(/\d+/) ?? item.description.match(/\d+/);
+            if (match) {
+                const count = Number(match[0]);
+                return {
+                    title: t("notifications.generated.defenseTitle", { count }),
+                    description: t("notifications.generated.defenseDescription", { count }),
+                    actionLabel: item.action_label,
+                };
+            }
+        }
+
+        if (item.id.startsWith("ota_celebrate_")) {
+            const version = item.id.slice("ota_celebrate_".length);
+            if (version) {
+                return {
+                    title: t("notifications.generated.updatedTitle", { version }),
+                    description: t("notifications.generated.updatedDescription", { version }),
+                    actionLabel: item.action_label,
+                };
+            }
+        }
+
+        if (item.id.startsWith("update_")) {
+            const version = item.id.slice("update_".length);
+            if (version) {
+                return {
+                    title: t("notifications.generated.fullUpdateTitle", { version }),
+                    description: item.description || t("notifications.generated.fullUpdateFallbackDesc"),
+                    actionLabel: item.action_label ? t("notifications.generated.viewUpdate") : null,
+                };
+            }
+        }
+
+        return {
+            title: item.title,
+            description: item.description,
+            actionLabel: item.action_label,
+        };
+    };
 
     useEffect(() => {
         markAllAsRead();
@@ -64,6 +134,7 @@ export default function NotificationScreen() {
 
     const renderCard = (item: NotificationItem) => {
         const badge = getBadgeConfig(item.type);
+        const localized = getLocalizedNotification(item);
         return (
             <View
                 key={item.id}
@@ -90,16 +161,16 @@ export default function NotificationScreen() {
                             className="text-text font-semibold text-[15px] flex-1 mr-2"
                             numberOfLines={1}
                         >
-                            {item.title}
+                            {localized.title}
                         </Text>
                         <Text className="text-textMuted text-xs font-normal">
                             {formatTimeAgo(item.timestamp)}
                         </Text>
                     </View>
                     <Text className="text-textSecondary text-[13px] mt-1 leading-relaxed">
-                        {item.description}
+                        {localized.description}
                     </Text>
-                    {item.action_label && item.action_url && (
+                    {localized.actionLabel && item.action_url && (
                         <AnimatedPressable scaleTo={0.92} hapticMode="light"
                             onPress={() => {
                                 if (item.type === "update" || item.action_url?.startsWith("/")) {
@@ -110,10 +181,10 @@ export default function NotificationScreen() {
                             }}
                             className="mt-3 bg-accent px-4 py-1.5 rounded-full self-start"
                             accessibilityRole="button"
-                            accessibilityLabel={item.action_label}
+                            accessibilityLabel={localized.actionLabel}
                         >
                             <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
-                                {item.action_label}
+                                {localized.actionLabel}
                             </Text>
                         </AnimatedPressable>
                     )}

@@ -5,6 +5,7 @@ import { Last7DayItem } from "@/features/stats/db/statsRepository";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface Last7DaysCardProps {
     days: Last7DayItem[];
@@ -12,6 +13,7 @@ interface Last7DaysCardProps {
 }
 
 export function Last7DaysCard({ days, restorableStreak = 0 }: Last7DaysCardProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     let lastCompletedIdx = -1;
@@ -34,7 +36,7 @@ export function Last7DaysCard({ days, restorableStreak = 0 }: Last7DaysCardProps
             }}
         >
             <Text className="text-textSecondary font-bold text-xs tracking-widest uppercase mb-4">
-                Last 7 Days
+                {t("streak.last7Days.title")}
             </Text>
 
             <View className="flex-row justify-between items-center">
@@ -81,7 +83,7 @@ export function Last7DaysCard({ days, restorableStreak = 0 }: Last7DaysCardProps
                                 className={`text-xs mb-2.5 ${day.isToday ? "text-text font-bold" : "text-textSecondary font-medium"
                                     }`}
                             >
-                                {day.dayLabel}
+                                {day.dayKey ? t(`common.days.short.${day.dayKey}`) : day.dayLabel}
                             </Text>
 
                             {day.completed ? (

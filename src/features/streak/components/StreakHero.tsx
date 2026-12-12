@@ -1,6 +1,7 @@
 import { ShieldIcon } from "@/components/ShieldIcon";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface StreakHeroProps {
     currentStreak: number;
@@ -15,6 +16,7 @@ export function StreakHero({
     streakShields,
     showPassiveShield = true,
 }: StreakHeroProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     return (
@@ -27,11 +29,11 @@ export function StreakHero({
             </Text>
 
             <Text className="text-textSecondary text-base font-medium mb-1.5">
-                day streak
+                {t("streak.hero.dayStreakLabel")}
             </Text>
 
             <Text className="text-textMuted text-xs font-medium">
-                Best streak: {longestStreak} {longestStreak === 1 ? "day" : "days"}
+                {t("streak.hero.bestStreak", { count: longestStreak })}
             </Text>
 
             {showPassiveShield && streakShields > 0 ? (
@@ -40,7 +42,7 @@ export function StreakHero({
                         <ShieldIcon size={14} color={colors.textSecondary} />
                     </View>
                     <Text className="text-textSecondary text-xs font-semibold">
-                        {streakShields} Streak {streakShields === 1 ? "shield" : "shields"} ready
+                        {t("streak.hero.shieldsReady", { count: streakShields })}
                     </Text>
                 </View>
             ) : null}

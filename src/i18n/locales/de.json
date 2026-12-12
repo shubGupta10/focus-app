@@ -142,6 +142,8 @@
             "openSettings": "Einstellungen öffnen"
         },
         "setup": {
+            "headerTitle": "Schnelleinrichtung",
+            "headerSubtitle": "Einrichtung abschließen, um zu starten",
             "chooseAppsStep": "1. Apps zum Blockieren wählen",
             "enablePermissionsStep": "2. Berechtigungen aktivieren",
             "tapToChooseApps": "Tippen, um Apps zu wählen",
@@ -149,20 +151,30 @@
         },
         "stats": {
             "focusedToday": "heute fokussiert",
+            "noFocusToday": "Heute noch kein Fokus",
+            "dayStreak": "Tage Serie",
             "session_one": "Sitzung",
             "session_other": "Sitzungen"
+        },
+        "presetPill": {
+            "timed": "Schnellstart {{minutes}}m",
+            "stopwatch": "Schnellstart Stoppuhr",
+            "a11y": "Sitzung schnell starten: {{label}}"
         },
         "blockedPill": {
             "count_one": "{{count}} App blockiert",
             "count_other": "{{count}} Apps blockiert"
         },
         "orb": {
+            "startShort": "Fokus starten",
+            "chooseApps": "Apps wählen",
+            "allowAccess": "Zugriff erlauben",
             "startLabel": "Fokus-Sitzung starten",
             "startHint": "Doppeltippen, um eine Fokus-Sitzung einzurichten und zu starten",
             "activeLabel": "Aktive Fokus-Sitzung. Noch {{timeLeft}}. Zum Beenden gedrückt halten.",
             "holdingToEnd": "WEITER HALTEN...",
-            "noSkipsLeft": "KEINE SKIPS ÜBRIG",
-            "holdToSkip": "HALTEN = SKIP",
+            "noSkipsLeft": "KEINE AUSNAHME ÜBRIG",
+            "holdToSkip": "HALTEN = ÜBERSPRINGEN",
             "holdToEnd": "ZUM BEENDEN HALTEN",
             "active": "Aktiv",
             "remaining": "Verbleibend"
@@ -175,26 +187,26 @@
             "blockedAppsCount_other": "{{count}} Apps blockiert",
             "noAppsBlocked": "Keine Apps blockiert",
             "titleLockedIn": "Voller Fokus",
-            "titleFlowState": "Flow-Zustand",
+            "titleFlowState": "Tiefen-Fokus",
             "titleFocusSession": "Fokus-Sitzung",
             "subtitleBreak": "Blockierte Apps vorübergehend freigegeben",
-            "subtitleFlow": "Bleib im Flow",
+            "subtitleFlow": "Bleib im Fluss",
             "subtitleTimed": "Bleib dran",
             "coinsEarned_one": "+{{count}} Münze verdient",
             "coinsEarned_other": "+{{count}} Münzen verdient",
             "lockedHint": "Sitzung gesperrt · Entsperrt um 00:00",
-            "emergencySkipHint_one": "{{count}} Notfall-Skip übrig · Timer halten zum Überspringen",
-            "emergencySkipHint_other": "{{count}} Notfall-Skips übrig · Timer halten zum Überspringen",
+            "emergencySkipHint_one": "{{count}} Notfall-Ausnahme übrig · Timer halten zum Überspringen",
+            "emergencySkipHint_other": "{{count}} Notfall-Ausnahmen übrig · Timer halten zum Überspringen",
             "holdToEndHint": "Timer gedrückt halten, um die Sitzung zu beenden",
             "strictActiveAlertTitle": "Strikter Modus Aktiv",
-            "strictActiveAlertBody": "Diese Sitzung ist im Strikten Modus gesperrt und du hast diese Woche 0 Notfall-Skips übrig ({{resetCountdown}}). Sie wird am Ende des Timers entsperrt.",
+            "strictActiveAlertBody": "Diese Sitzung ist im Strikten Modus gesperrt und du hast diese Woche 0 Notfall-Ausnahmen übrig ({{resetCountdown}}). Sie wird am Ende des Timers entsperrt.",
             "errorStarting": "Fehler beim Starten: {{message}}",
             "errorStopping": "Fehler beim Stoppen: {{message}}"
         },
         "timerModal": {
             "title": "Sitzung starten",
             "infoTitle": "Fokus-Modi",
-            "infoDescription": "- Stoppuhr\nEin freier Timer, der vorwärts zählt. Ideal, wenn du dich konzentrieren möchtest, ohne genau zu wissen, wie lange es dauert. Du kannst ihn jederzeit stoppen.\n\n- Zeit-Fokus\nDu wählst eine feste Dauer (z. B. 25 Minuten) und der Timer zählt herunter. Perfekt für einen klaren Arbeitsblock.\n\n- Strikter Modus (Nur mit Timer)\nWenn aktiviert, bleibt dein Smartphone komplett gesperrt, bis die Zeit abläuft. Du bekommst 1 Notfall-Skip pro Woche – beendest du ohne Skip, erhältst du 1,5x Bonus-Münzen!",
+            "infoDescription": "- Stoppuhr\nEin freier Timer, der vorwärts zählt. Ideal, wenn du dich konzentrieren möchtest, ohne genau zu wissen, wie lange es dauert. Du kannst ihn jederzeit stoppen.\n\n- Zeit-Fokus\nDu wählst eine feste Dauer (z. B. 25 Minuten) und der Timer zählt herunter. Perfekt für einen klaren Arbeitsblock.\n\n- Strikter Modus (Nur mit Timer)\nWenn aktiviert, bleibt dein Smartphone komplett gesperrt, bis die Zeit abläuft. Du bekommst 1 Notfall-Ausnahme pro Woche – beendest du ohne Ausnahme, erhältst du 1,5x Bonus-Münzen!",
             "noTimerSection": "Ohne Timer",
             "stopwatchTitle": "Stoppuhr-Modus",
             "stopwatchSubtitle": "Zählt vorwärts, bis du stoppst",
@@ -204,8 +216,8 @@
             "strictBonusBadge": "1.5x Münzen",
             "strictRequiresTimed": "Erfordert eine Sitzung mit Timer",
             "strictCannotEndEarly": "Kann nicht vorzeitig beendet werden",
-            "skipAvailable": "1 Notfall-Skip verfügbar ({{resetCountdown}})",
-            "noSkipsLeft": "0 Skips übrig ({{resetCountdown}}) · Vollsperre",
+            "skipAvailable": "1 Notfall-Ausnahme verfügbar ({{resetCountdown}})",
+            "noSkipsLeft": "0 Ausnahmen übrig ({{resetCountdown}}) · Vollsperre",
             "startStopwatch": "Stoppuhr-Sitzung starten",
             "startStopwatchA11y": "Stoppuhr-Fokus-Sitzung starten",
             "startTimed": "{{minutes}}m Sitzung starten",
@@ -227,14 +239,14 @@
             "backButton": "Zurück zum Fokus"
         },
         "endSessionModal": {
-            "strictTitle": "Notfall-Skip verwenden?",
+            "strictTitle": "Notfall-Ausnahme verwenden?",
             "normalTitle": "Sitzung beenden",
-            "strictBody": "Dadurch wird dein EINZIGER Notfall-Skip dieser Woche verbraucht ({{resetCountdown}}). Zukünftige strikte Sitzungen diese Woche können nicht vorzeitig beendet werden.",
+            "strictBody": "Dadurch wird deine EINZIGE Notfall-Ausnahme dieser Woche verbraucht ({{resetCountdown}}). Zukünftige strikte Sitzungen diese Woche können nicht vorzeitig beendet werden.",
             "normalBody": "Deine Fokus-Sitzung endet vorzeitig und du erhältst keine Abschlussbelohnung für diese Sitzung.",
             "keepFocusing": "Weiter fokussieren",
             "endSession": "Sitzung beenden",
-            "useEmergencySkip": "Notfall-Skip nutzen",
-            "emergencySkipCountdown": "Notfall-Skip ({{seconds}}s)"
+            "useEmergencySkip": "Notfall-Ausnahme nutzen",
+            "emergencySkipCountdown": "Notfall-Ausnahme ({{seconds}}s)"
         },
         "resultModal": {
             "completedTitle": "Sitzung abgeschlossen",
@@ -255,7 +267,7 @@
             "title": "Wie gefällt dir Lockout?",
             "body": "Du hast {{count}} Sitzungen abgeschlossen. Sag uns, was gut läuft und was wir verbessern können.",
             "notNow": "Nicht jetzt",
-            "giveFeedback": "Feedback geben"
+            "giveFeedback": "Rückmeldung geben"
         }
     },
     "routines": {
@@ -308,7 +320,7 @@
             "activeDays": "Aktive Tage",
             "strictTitle": "Strikter Modus",
             "strictBadge": "1.5x Münzen",
-            "strictDescription": "Erfordert den wöchentlichen Notfall-Skip zum vorzeitigen Beenden. Systemeinstellungen und App-Stores werden gesperrt.",
+            "strictDescription": "Erfordert die wöchentliche Notfall-Ausnahme zum vorzeitigen Beenden. Systemeinstellungen und App-Stores werden gesperrt.",
             "appsToBlock": "Zu blockierende Apps",
             "customAppsSelected_one": "{{count}} eigene App gewählt",
             "customAppsSelected_other": "{{count}} eigene Apps gewählt",
@@ -484,9 +496,12 @@
         },
         "notifications": {
             "section": "Benachrichtigungen & Töne",
-            "hapticsTitle": "Haptisches Feedback",
+            "hapticsTitle": "Haptische Rückmeldung",
             "hapticsDescription": "Sanfte Vibrationen beim Starten, Stoppen oder Pausieren von Sitzungen.",
-            "hapticsA11y": "Haptisches Feedback umschalten",
+            "hapticsA11y": "Haptische Rückmeldung umschalten",
+            "streakReminderTitle": "Serien-Erinnerung",
+            "streakReminderDescription": "Sendet abends eine Erinnerung, falls deine aktive Serie heute noch gefährdet ist.",
+            "streakReminderA11y": "Serien-Erinnerung umschalten",
             "silenceTitle": "Benachrichtigungen blockierter Apps stummschalten",
             "silenceDescription": "Benachrichtigungen blockierter Apps während einer aktiven Fokus-Sitzung automatisch verwerfen.",
             "silenceA11y": "Stummschalten blockierter App-Benachrichtigungen umschalten",
@@ -554,7 +569,7 @@
         "about": {
             "section": "Über & Support",
             "appUpdates": "App-Updates",
-            "sendFeedback": "Feedback senden",
+            "sendFeedback": "Rückmeldung senden",
             "contactSupport": "Support kontaktieren",
             "privacyPolicy": "Datenschutz",
             "transparency": "Transparenz",
@@ -623,9 +638,9 @@
         }
     },
     "feedback": {
-        "title": "Feedback",
+        "title": "Rückmeldung",
         "categories": {
-            "feedback": "Feedback",
+            "feedback": "Rückmeldung",
             "feature": "Idee",
             "bug": "Fehler"
         },
@@ -641,9 +656,9 @@
         "emailHelper": "Wird nur genutzt, falls wir dir antworten müssen.",
         "includeDeviceInfo": "Geräteinformationen beifügen",
         "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
-        "submitButton": "Feedback senden",
+        "submitButton": "Rückmeldung senden",
         "success": {
-            "title": "Feedback erhalten",
+            "title": "Rückmeldung erhalten",
             "body": "Danke, dass du uns hilfst, Lockout zu verbessern. Wir lesen jede Nachricht direkt.",
             "done": "Fertig"
         },
@@ -663,7 +678,7 @@
             "feature2Title": "Sofortiger App-Schutz",
             "feature2Body": "Sobald du aus Gewohnheit eine ablenkende App öffnest, greift Lockout ein und bringt dich zurück zum Fokus.",
             "feature3Title": "100% Offline & Privat",
-            "feature3Body": "Keine Registrierung, keine Werbung, kein Tracking. Dein Verlauf und gesperrte Apps bleiben privat auf deinem Gerät.",
+            "feature3Body": "Keine Registrierung, keine Werbung, keine Verfolgung. Dein Verlauf und gesperrte Apps bleiben privat auf deinem Gerät.",
             "cta": "Los geht's"
         },
         "step2": {
@@ -691,7 +706,8 @@
             "themes": "Farben"
         },
         "hero": {
-            "coinBalanceA11y": "Münzguthaben: {{coins}}"
+            "coinBalanceA11y": "Münzguthaben: {{coins}}",
+            "unlockFreeAtStreak": "Oder gratis bei {{days}}-Tage-Serie"
         },
         "status": {
             "equipped": "Aktiv",
@@ -713,6 +729,7 @@
         "alerts": {
             "notEnoughCoinsTitle": "Nicht genug Münzen",
             "notEnoughCoinsBody": "Du benötigst noch {{count}} Münzen, um {{name}} freizuschalten",
+            "unlockAnimationTitle": "Animation freischalten",
             "unlockTitle": "Design freischalten",
             "unlockBody": "{{name}} für {{cost}} Münzen kaufen?",
             "unlockButton": "Freischalten",
@@ -787,6 +804,61 @@
                 "name": "Helix-Orbit",
                 "description": "Eine Doppelhelix, die um deine Fokus-Kugel kreist."
             }
+        }
+    },
+    "streak": {
+        "title": "Serie",
+        "infoTitle": "So funktionieren Serien",
+        "infoDescription": "Schließe jeden Tag mindestens eine Fokus-Sitzung ab, um deine tägliche Serie aufzubauen. Meilensteine schalten Münzen, Serien-Schutzschilde und Kugel-Animationen frei – erreichte Meilensteine bleiben auch nach einem Zurücksetzen freigeschaltet.\n\nWenn du einen Tag verpasst und deine Serie reißt, kannst du innerhalb von 7 Tagen 1 Schutzschild einsetzen, um sie wiederherzustellen.",
+        "hero": {
+            "dayStreakLabel": "Tage-Serie",
+            "bestStreak_one": "Beste Serie: {{count}} Tag",
+            "bestStreak_other": "Beste Serie: {{count}} Tage",
+            "shieldsReady_one": "{{count}} Schutzschild bereit",
+            "shieldsReady_other": "{{count}} Schutzschilde bereit"
+        },
+        "restoreCard": {
+            "endedTitle": "{{count}}-Tage-Serie beendet",
+            "useShield": "Mit 1 Schutzschild wiederherstellen",
+            "earnShield": "Schutzschild verdienen zum Wiederherstellen",
+            "daysLeftSuffix_one": " · noch {{count}} Tag",
+            "daysLeftSuffix_other": " · noch {{count}} Tage",
+            "restoreButton": "Wiederherstellen",
+            "restoreA11y": "{{count}}-Tage-Serie wiederherstellen"
+        },
+        "restoreModal": {
+            "restoreTitle": "Deine {{count}}-Tage-Serie wiederherstellen?",
+            "shieldTitle": "Serien-Schutzschild",
+            "restoreBody": "Dies verbraucht 1 von {{total}} {{shieldLabel}}, sodass dir {{remaining}} bleiben.",
+            "restoreDeadline_one": "\nDu hast noch {{count}} Tag zur Wiederherstellung.",
+            "restoreDeadline_other": "\nDu hast noch {{count}} Tage zur Wiederherstellung.",
+            "shield_one": "Schutzschild",
+            "shield_other": "Schutzschilden",
+            "noRestoreBody": "Du hast {{total}} {{shieldLabel}} bereit. Wenn du einen Tag verpasst und deine Serie unterbrichst, kannst du innerhalb von 7 Tagen ein Schutzschild zur Wiederherstellung nutzen.",
+            "restoring": "Wird wiederhergestellt...",
+            "restoreA11y": "Deine {{count}}-Tage-Serie wiederherstellen"
+        },
+        "last7Days": {
+            "title": "Letzte 7 Tage"
+        },
+        "milestones": {
+            "title": "Meilensteine",
+            "reachedCount": "{{reached}} von {{total}} erreicht",
+            "dayBadge": "{{days}} T",
+            "coinsTitle": "+{{amount}} Münzen",
+            "coinsSubtitle": "Deinem Guthaben gutgeschrieben",
+            "yearCoinsSubtitle": "Belohnung für 1 Jahr Fokus",
+            "shieldTitle": "Serien-Schutzschild",
+            "shieldSubtitle": "Stellt eine verpasste Serie innerhalb von 7 Tagen wieder her",
+            "animationSubtitle": "Kugel-Animation gratis freigeschaltet",
+            "claim": "Einfordern",
+            "claiming": "Wird eingelöst...",
+            "claimed": "Eingelöst",
+            "preview": "Vorschau",
+            "previewInShop": "Im Shop ansehen",
+            "previewA11y": "{{title}} im Shop ansehen",
+            "daysLeft_one": "Noch {{count}} Tag",
+            "daysLeft_other": "Noch {{count}} Tage"
         }
     }
 }

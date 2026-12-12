@@ -12,8 +12,10 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 export default function StreakScreen() {
+    const { t } = useTranslation();
     const { activeStyle, colors } = useTheme();
     const insets = useSafeAreaInsets();
     const {
@@ -44,20 +46,18 @@ export default function StreakScreen() {
                         className="w-12 h-12 rounded-full bg-surfaceElevated border border-border items-center justify-center mr-4 shadow-sm"
                         style={{ elevation: 2 }}
                         accessibilityRole="button"
-                        accessibilityLabel="Go back"
+                        accessibilityLabel={t("common.actions.goBack")}
                     >
                         <Ionicons name="chevron-back" size={22} color={colors.text} />
                     </AnimatedPressable>
                     <Text className="text-text font-black text-2xl tracking-tight">
-                        Streak
+                        {t("streak.title")}
                     </Text>
                 </View>
 
                 <InfoSheet
-                    title="How Streaks Work"
-                    description={
-                        "Complete at least one focus session each day to build your daily streak. Reaching milestones unlocks coins, Streak Shields, and Orb animations, and earned milestones stay unlocked even if your streak resets.\n\nIf you miss a day and your streak breaks, you can spend 1 Streak Shield within 7 days to restore your previous streak."
-                    }
+                    title={t("streak.infoTitle")}
+                    description={t("streak.infoDescription")}
                 />
             </View>
 

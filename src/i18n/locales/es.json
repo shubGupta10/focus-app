@@ -142,6 +142,8 @@
             "openSettings": "Abrir ajustes"
         },
         "setup": {
+            "headerTitle": "Configuración rápida",
+            "headerSubtitle": "Completa la configuración para enfocarte",
             "chooseAppsStep": "1. Elige las apps a bloquear",
             "enablePermissionsStep": "2. Activa los permisos",
             "tapToChooseApps": "Toca para elegir apps",
@@ -149,14 +151,24 @@
         },
         "stats": {
             "focusedToday": "enfocados hoy",
+            "noFocusToday": "Sin enfoque hoy todavía",
+            "dayStreak": "días seguidos",
             "session_one": "sesión",
             "session_other": "sesiones"
+        },
+        "presetPill": {
+            "timed": "Inicio rápido {{minutes}}m",
+            "stopwatch": "Cronómetro rápido",
+            "a11y": "Iniciar sesión rápida: {{label}}"
         },
         "blockedPill": {
             "count_one": "{{count}} app bloqueada",
             "count_other": "{{count}} apps bloqueadas"
         },
         "orb": {
+            "startShort": "Iniciar enfoque",
+            "chooseApps": "Elegir apps",
+            "allowAccess": "Permitir acceso",
             "startLabel": "Iniciar sesión de enfoque",
             "startHint": "Toca dos veces para configurar e iniciar una sesión de enfoque",
             "activeLabel": "Sesión de enfoque activa. {{timeLeft}} restantes. Mantén presionado para detener.",
@@ -175,7 +187,7 @@
             "blockedAppsCount_other": "{{count}} apps bloqueadas",
             "noAppsBlocked": "Ninguna app bloqueada",
             "titleLockedIn": "Enfoque Total",
-            "titleFlowState": "Estado de Flow",
+            "titleFlowState": "Estado de Flujo",
             "titleFocusSession": "Sesión de Enfoque",
             "subtitleBreak": "Apps bloqueadas desbloqueadas temporalmente",
             "subtitleFlow": "Mantente en la zona",
@@ -487,6 +499,9 @@
             "hapticsTitle": "Vibración Háptica",
             "hapticsDescription": "Siente vibraciones suaves al iniciar, detener o pausar sesiones.",
             "hapticsA11y": "Alternar vibración háptica",
+            "streakReminderTitle": "Recordatorio de racha",
+            "streakReminderDescription": "Envía un recordatorio al final del día si tu racha activa sigue en riesgo hoy.",
+            "streakReminderA11y": "Alternar recordatorio de racha",
             "silenceTitle": "Silenciar Notificaciones de Apps Bloqueadas",
             "silenceDescription": "Descarta automáticamente notificaciones de apps bloqueadas mientras haya una sesión activa.",
             "silenceA11y": "Alternar silenciado de notificaciones de apps bloqueadas",
@@ -639,7 +654,7 @@
         "optional": "Opcional",
         "emailPlaceholder": "nombre@ejemplo.com",
         "emailHelper": "Solo se usa si necesitamos responderte.",
-        "includeDeviceInfo": "Incluir info del dispositivo",
+        "includeDeviceInfo": "Incluir datos del dispositivo",
         "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
         "submitButton": "Enviar Comentarios",
         "success": {
@@ -691,7 +706,8 @@
             "themes": "Colores"
         },
         "hero": {
-            "coinBalanceA11y": "Saldo de monedas: {{coins}}"
+            "coinBalanceA11y": "Saldo de monedas: {{coins}}",
+            "unlockFreeAtStreak": "O desbloquéalo gratis con racha de {{days}} días"
         },
         "status": {
             "equipped": "Equipado",
@@ -713,6 +729,7 @@
         "alerts": {
             "notEnoughCoinsTitle": "Monedas insuficientes",
             "notEnoughCoinsBody": "Necesitas {{count}} monedas más para desbloquear {{name}}",
+            "unlockAnimationTitle": "Desbloquear animación",
             "unlockTitle": "Desbloquear Tema",
             "unlockBody": "¿Comprar {{name}} por {{cost}} monedas?",
             "unlockButton": "Desbloquear",
@@ -787,6 +804,61 @@
                 "name": "Órbita Hélice",
                 "description": "Una doble hélice girando alrededor de tu orbe de enfoque."
             }
+        }
+    },
+    "streak": {
+        "title": "Racha",
+        "infoTitle": "Cómo Funcionan las Rachas",
+        "infoDescription": "Completa al menos una sesión de enfoque cada día para mantener tu racha diaria. Al alcanzar hitos desbloqueas monedas, Escudos de Racha y animaciones del Orbe, y los hitos ganados siguen desbloqueados aunque tu racha se reinicie.\n\nSi pierdes un día y se rompe tu racha, puedes usar 1 Escudo de Racha dentro de 7 días para restaurarla.",
+        "hero": {
+            "dayStreakLabel": "días de racha",
+            "bestStreak_one": "Mejor racha: {{count}} día",
+            "bestStreak_other": "Mejor racha: {{count}} días",
+            "shieldsReady_one": "{{count}} Escudo de racha listo",
+            "shieldsReady_other": "{{count}} Escudos de racha listos"
+        },
+        "restoreCard": {
+            "endedTitle": "Se terminó la racha de {{count}} días",
+            "useShield": "Usa 1 escudo para restaurar",
+            "earnShield": "Consigue un escudo para restaurar",
+            "daysLeftSuffix_one": " · queda {{count}} día",
+            "daysLeftSuffix_other": " · quedan {{count}} días",
+            "restoreButton": "Restaurar",
+            "restoreA11y": "Restaurar racha de {{count}} días"
+        },
+        "restoreModal": {
+            "restoreTitle": "¿Restaurar tu racha de {{count}} días?",
+            "shieldTitle": "Escudo de racha",
+            "restoreBody": "Esto usa 1 de tus {{total}} {{shieldLabel}}, así que te quedarán {{remaining}}.",
+            "restoreDeadline_one": "\nTe queda {{count}} día para restaurarla.",
+            "restoreDeadline_other": "\nTe quedan {{count}} días para restaurarla.",
+            "shield_one": "escudo",
+            "shield_other": "escudos",
+            "noRestoreBody": "Tienes {{total}} {{shieldLabel}} listos. Si pierdes un día y se rompe tu racha, puedes usar un escudo dentro de 7 días para restaurarla.",
+            "restoring": "Restaurando...",
+            "restoreA11y": "Restaurar tu racha de {{count}} días"
+        },
+        "last7Days": {
+            "title": "Últimos 7 Días"
+        },
+        "milestones": {
+            "title": "Hitos",
+            "reachedCount": "{{reached}} de {{total}} alcanzados",
+            "dayBadge": "{{days}} d",
+            "coinsTitle": "+{{amount}} monedas",
+            "coinsSubtitle": "Añadidas a tu saldo",
+            "yearCoinsSubtitle": "Recompensa por 1 año de enfoque",
+            "shieldTitle": "Escudo de racha",
+            "shieldSubtitle": "Restaura una racha perdida en 7 días",
+            "animationSubtitle": "Animación del orbe desbloqueada gratis",
+            "claim": "Reclamar",
+            "claiming": "Reclamando...",
+            "claimed": "Reclamado",
+            "preview": "Vista previa",
+            "previewInShop": "Ver en la Tienda",
+            "previewA11y": "Ver {{title}} en la Tienda",
+            "daysLeft_one": "Queda {{count}} día",
+            "daysLeft_other": "Quedan {{count}} días"
         }
     }
 }

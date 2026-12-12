@@ -2,6 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useState } from "react";
 import { Text, View } from "react-native";
+import { useTranslation } from "react-i18next";
 
 interface RestoreStreakCardProps {
     restorableStreak: number;
@@ -16,6 +17,7 @@ export function RestoreStreakCard({
     restorableUntil,
     onPressRestore,
 }: RestoreStreakCardProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
     const [now] = useState(() => Date.now());
 
@@ -26,7 +28,7 @@ export function RestoreStreakCard({
     const canRestore = streakShields > 0;
     const msRemaining = Math.max(0, restorableUntil - now);
     const daysLeft = restorableUntil > 0 ? Math.max(1, Math.ceil(msRemaining / (24 * 60 * 60 * 1000))) : 0;
-    const deadlineText = daysLeft > 0 ? ` · ${daysLeft} ${daysLeft === 1 ? "day" : "days"} left` : "";
+    const deadlineText = daysLeft > 0 ? t("streak.restoreCard.daysLeftSuffix", { count: daysLeft }) : "";
 
     return (
         <View
@@ -41,12 +43,12 @@ export function RestoreStreakCard({
         >
             <View className="flex-1">
                 <Text className="text-text font-bold text-[16px] leading-5">
-                    {restorableStreak}-day streak ended
+                    {t("streak.restoreCard.endedTitle", { count: restorableStreak })}
                 </Text>
                 <Text className="text-textSecondary text-[13px] leading-5 mt-1.5 font-medium">
                     {canRestore
-                        ? `Use 1 shield to restore${deadlineText}`
-                        : `Earn a shield to restore${deadlineText}`}
+                        ? `${t("streak.restoreCard.useShield")}${deadlineText}`
+                        : `${t("streak.restoreCard.earnShield")}${deadlineText}`}
                 </Text>
             </View>
 
@@ -58,13 +60,13 @@ export function RestoreStreakCard({
                     className="px-5 min-h-[44px] rounded-full items-center justify-center"
                     style={{ backgroundColor: colors.accent }}
                     accessibilityRole="button"
-                    accessibilityLabel={`Restore ${restorableStreak}-day streak`}
+                    accessibilityLabel={t("streak.restoreCard.restoreA11y", { count: restorableStreak })}
                 >
                     <Text
                         className="font-bold text-sm"
                         style={{ color: colors.accentForeground }}
                     >
-                        Restore
+                        {t("streak.restoreCard.restoreButton")}
                     </Text>
                 </AnimatedPressable>
             ) : null}

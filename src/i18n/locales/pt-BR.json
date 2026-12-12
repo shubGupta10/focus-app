@@ -142,6 +142,8 @@
             "openSettings": "Abrir configurações"
         },
         "setup": {
+            "headerTitle": "Configuração rápida",
+            "headerSubtitle": "Conclua a configuração para começar",
             "chooseAppsStep": "1. Escolha os apps para bloquear",
             "enablePermissionsStep": "2. Ative as permissões",
             "tapToChooseApps": "Toque para escolher os apps",
@@ -149,14 +151,24 @@
         },
         "stats": {
             "focusedToday": "focados hoje",
+            "noFocusToday": "Sem foco hoje ainda",
+            "dayStreak": "dias seguidos",
             "session_one": "sessão",
             "session_other": "sessões"
+        },
+        "presetPill": {
+            "timed": "Início rápido {{minutes}}m",
+            "stopwatch": "Cronômetro rápido",
+            "a11y": "Iniciar sessão rápida: {{label}}"
         },
         "blockedPill": {
             "count_one": "{{count}} app bloqueado",
             "count_other": "{{count}} apps bloqueados"
         },
         "orb": {
+            "startShort": "Iniciar foco",
+            "chooseApps": "Escolher apps",
+            "allowAccess": "Permitir acesso",
             "startLabel": "Iniciar sessão de foco",
             "startHint": "Toque duas vezes para configurar e iniciar uma sessão de foco",
             "activeLabel": "Sessão de foco ativa. {{timeLeft}} restantes. Pressione e segure para encerrar.",
@@ -175,7 +187,7 @@
             "blockedAppsCount_other": "{{count}} apps bloqueados",
             "noAppsBlocked": "Nenhum app bloqueado",
             "titleLockedIn": "Foco Blindado",
-            "titleFlowState": "Estado de Flow",
+            "titleFlowState": "Estado de Fluxo",
             "titleFocusSession": "Sessão de Foco",
             "subtitleBreak": "Apps bloqueados liberados temporariamente",
             "subtitleFlow": "Mantenha-se na zona",
@@ -255,7 +267,7 @@
             "title": "Como está o Lockout?",
             "body": "Você já concluiu {{count}} sessões. Conte para nós o que está funcionando e o que podemos melhorar.",
             "notNow": "Agora não",
-            "giveFeedback": "Enviar feedback"
+            "giveFeedback": "Enviar opinião"
         }
     },
     "routines": {
@@ -487,6 +499,9 @@
             "hapticsTitle": "Retorno Tátil",
             "hapticsDescription": "Sinta vibrações sutis ao iniciar, parar ou pausar sessões.",
             "hapticsA11y": "Alternar retorno tátil",
+            "streakReminderTitle": "Lembrete de sequência",
+            "streakReminderDescription": "Envia um lembrete no fim do dia se sua sequência ativa ainda estiver em risco hoje.",
+            "streakReminderA11y": "Alternar lembrete de sequência",
             "silenceTitle": "Silenciar Notificações de Apps Bloqueados",
             "silenceDescription": "Dispensar automaticamente notificações de apps bloqueados enquanto uma sessão estiver ativa.",
             "silenceA11y": "Alternar silenciamento de notificações de apps bloqueados",
@@ -554,7 +569,7 @@
         "about": {
             "section": "Sobre e Suporte",
             "appUpdates": "Atualizações do App",
-            "sendFeedback": "Enviar Feedback",
+            "sendFeedback": "Enviar Opinião",
             "contactSupport": "Contatar Suporte",
             "privacyPolicy": "Política de Privacidade",
             "transparency": "Transparência",
@@ -623,11 +638,11 @@
         }
     },
     "feedback": {
-        "title": "Feedback",
+        "title": "Opinião",
         "categories": {
             "feedback": "Opinião",
             "feature": "Ideia",
-            "bug": "Bug"
+            "bug": "Erro"
         },
         "prompts": {
             "bug": "O que aconteceu?",
@@ -641,15 +656,15 @@
         "emailHelper": "Usado apenas caso precisemos responder você.",
         "includeDeviceInfo": "Incluir dados do dispositivo",
         "deviceInfoValue": "Lockout {{appVersion}}, {{osVersion}}",
-        "submitButton": "Enviar Feedback",
+        "submitButton": "Enviar Opinião",
         "success": {
-            "title": "Feedback Recebido",
+            "title": "Opinião Recebida",
             "body": "Obrigado por nos ajudar a melhorar o Lockout. Lemos todas as mensagens diretamente.",
             "done": "Concluir"
         },
         "errors": {
             "tooShort": "Digite pelo menos 5 caracteres",
-            "submitFailed": "Falha ao enviar feedback",
+            "submitFailed": "Falha ao enviar opinião",
             "networkError": "Não foi possível enviar. Verifique sua conexão com a internet."
         }
     },
@@ -691,7 +706,8 @@
             "themes": "Cores"
         },
         "hero": {
-            "coinBalanceA11y": "Saldo de moedas: {{coins}}"
+            "coinBalanceA11y": "Saldo de moedas: {{coins}}",
+            "unlockFreeAtStreak": "Ou grátis na sequência de {{days}} dias"
         },
         "status": {
             "equipped": "Equipado",
@@ -713,6 +729,7 @@
         "alerts": {
             "notEnoughCoinsTitle": "Moedas insuficientes",
             "notEnoughCoinsBody": "Você precisa de mais {{count}} moedas para desbloquear {{name}}",
+            "unlockAnimationTitle": "Desbloquear animação",
             "unlockTitle": "Desbloquear Tema",
             "unlockBody": "Comprar {{name}} por {{cost}} moedas?",
             "unlockButton": "Desbloquear",
@@ -787,6 +804,61 @@
                 "name": "Órbita Hélice",
                 "description": "Uma dupla hélice entrelaçada orbitando sua orbe de foco."
             }
+        }
+    },
+    "streak": {
+        "title": "Sequência",
+        "infoTitle": "Como Funcionam as Sequências",
+        "infoDescription": "Conclua pelo menos uma sessão de foco por dia para construir sua sequência diária. Alcançar marcos desbloqueia moedas, Escudos de Sequência e animações da Orbe, e os marcos conquistados permanecem desbloqueados mesmo se a sequência zerar.\n\nSe você perder um dia e sua sequência quebrar, pode usar 1 Escudo de Sequência em até 7 dias para recuperá-la.",
+        "hero": {
+            "dayStreakLabel": "dias seguidos",
+            "bestStreak_one": "Melhor sequência: {{count}} dia",
+            "bestStreak_other": "Melhor sequência: {{count}} dias",
+            "shieldsReady_one": "{{count}} Escudo pronto",
+            "shieldsReady_other": "{{count}} Escudos prontos"
+        },
+        "restoreCard": {
+            "endedTitle": "Sequência de {{count}} dias encerrada",
+            "useShield": "Use 1 escudo para restaurar",
+            "earnShield": "Ganhe um escudo para restaurar",
+            "daysLeftSuffix_one": " · resta {{count}} dia",
+            "daysLeftSuffix_other": " · restam {{count}} dias",
+            "restoreButton": "Restaurar",
+            "restoreA11y": "Restaurar sequência de {{count}} dias"
+        },
+        "restoreModal": {
+            "restoreTitle": "Restaurar sua sequência de {{count}} dias?",
+            "shieldTitle": "Escudo de sequência",
+            "restoreBody": "Isso usa 1 dos seus {{total}} {{shieldLabel}}, restando {{remaining}}.",
+            "restoreDeadline_one": "\nVocê tem {{count}} dia restante para restaurar.",
+            "restoreDeadline_other": "\nVocê tem {{count}} dias restantes para restaurar.",
+            "shield_one": "escudo",
+            "shield_other": "escudos",
+            "noRestoreBody": "Você tem {{total}} {{shieldLabel}} pronto(s). Se perder um dia e quebrar sua sequência, pode usar um escudo em até 7 dias para restaurá-la.",
+            "restoring": "Restaurando...",
+            "restoreA11y": "Restaurar sua sequência de {{count}} dias"
+        },
+        "last7Days": {
+            "title": "Últimos 7 Dias"
+        },
+        "milestones": {
+            "title": "Marcos",
+            "reachedCount": "{{reached}} de {{total}} alcançados",
+            "dayBadge": "{{days}} d",
+            "coinsTitle": "+{{amount}} moedas",
+            "coinsSubtitle": "Adicionadas ao seu saldo",
+            "yearCoinsSubtitle": "Recompensa por 1 ano de foco",
+            "shieldTitle": "Escudo de sequência",
+            "shieldSubtitle": "Restaura uma sequência perdida em até 7 dias",
+            "animationSubtitle": "Animação da orbe desbloqueada grátis",
+            "claim": "Resgatar",
+            "claiming": "Resgatando...",
+            "claimed": "Resgatado",
+            "preview": "Prévia",
+            "previewInShop": "Ver na Loja",
+            "previewA11y": "Ver {{title}} na Loja",
+            "daysLeft_one": "Resta {{count}} dia",
+            "daysLeft_other": "Restam {{count}} dias"
         }
     }
 }

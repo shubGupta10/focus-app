@@ -133,7 +133,7 @@ export function SettingNotificationCard() {
                         </Text>
                         <Text className="text-textSecondary text-sm leading-5">
                             {t("settings.notifications.streakReminderDescription", {
-                                defaultValue: "Sends one evening reminder at 8:00 PM if your active streak is at risk today.",
+                                defaultValue: "Sends an evening reminder if your active streak is still at risk today.",
                             })}
                         </Text>
                     </View>
