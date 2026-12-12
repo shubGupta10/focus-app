@@ -142,22 +142,34 @@
             "openSettings": "Ouvrir les paramètres"
         },
         "setup": {
+            "headerTitle": "Configuration rapide",
+            "headerSubtitle": "Terminez la configuration pour commencer",
             "chooseAppsStep": "1. Choisir les apps à bloquer",
             "enablePermissionsStep": "2. Activer les autorisations",
             "tapToChooseApps": "Appuyez pour choisir les apps",
             "tapToGrantPermissions": "Appuyez pour accorder les autorisations"
         },
         "stats": {
-            "focusedToday": "de focus aujourd'hui",
+            "focusedToday": "concentré aujourd'hui",
+            "noFocusToday": "Pas encore de concentration aujourd'hui",
+            "dayStreak": "jours de série",
             "session_one": "session",
             "session_other": "sessions"
+        },
+        "presetPill": {
+            "timed": "Démarrage {{minutes}}m",
+            "stopwatch": "Chrono rapide",
+            "a11y": "Lancer une session rapide : {{label}}"
         },
         "blockedPill": {
             "count_one": "{{count}} app bloquée",
             "count_other": "{{count}} apps bloquées"
         },
         "orb": {
-            "startLabel": "Démarrer une session de focus",
+            "startShort": "Se concentrer",
+            "chooseApps": "Choisir les apps",
+            "allowAccess": "Autoriser l'accès",
+            "startLabel": "Démarrer une session de concentration",
             "startHint": "Appuyez deux fois pour configurer et lancer une session",
             "activeLabel": "Session active. {{timeLeft}} restantes. Maintenez pour arrêter.",
             "holdingToEnd": "ARRÊT EN COURS...",
@@ -174,9 +186,9 @@
             "blockedAppsCount_one": "{{count}} app bloquée",
             "blockedAppsCount_other": "{{count}} apps bloquées",
             "noAppsBlocked": "Aucune app bloquée",
-            "titleLockedIn": "Focus Total",
-            "titleFlowState": "État de Flow",
-            "titleFocusSession": "Session de Focus",
+            "titleLockedIn": "Concentration Totale",
+            "titleFlowState": "État de Fluidité",
+            "titleFocusSession": "Session de Concentration",
             "subtitleBreak": "Apps bloquées temporairement déverrouillées",
             "subtitleFlow": "Restez dans votre bulle",
             "subtitleTimed": "Gardez le cap",
@@ -193,13 +205,13 @@
         },
         "timerModal": {
             "title": "Démarrer une Session",
-            "infoTitle": "Modes de Focus",
-            "infoDescription": "- Chronomètre\nUn minuteur libre qui compte le temps écoulé. Idéal lorsque vous voulez vous concentrer sans durée fixe. Arrêtez-le quand vous avez fini.\n\n- Focus Chronométré\nVous choisissez une durée précise (comme 25 minutes) et le compte à rebours démarre. Parfait pour un bloc de travail défini.\n\n- Mode Strict (Minuteur uniquement)\nVotre téléphone est entièrement verrouillé jusqu'à la fin. Vous disposez d'un seul Saut d'Urgence par semaine ; si vous terminez sans l'utiliser, vous gagnez 1.5x de pièces bonus !",
+            "infoTitle": "Modes de Concentration",
+            "infoDescription": "- Chronomètre\nUn minuteur libre qui compte le temps écoulé. Idéal lorsque vous voulez vous concentrer sans durée fixe. Arrêtez-le quand vous avez fini.\n\n- Concentration Chronométrée\nVous choisissez une durée précise (comme 25 minutes) et le compte à rebours démarre. Parfait pour un bloc de travail défini.\n\n- Mode Strict (Minuteur uniquement)\nVotre téléphone est entièrement verrouillé jusqu'à la fin. Vous disposez d'un seul Saut d'Urgence par semaine ; si vous terminez sans l'utiliser, vous gagnez 1.5x de pièces bonus !",
             "noTimerSection": "Sans Minuteur",
             "stopwatchTitle": "Mode Chronomètre",
             "stopwatchSubtitle": "Compte jusqu'à ce que vous arrêtiez",
             "stopwatchA11y": "Sélectionner le mode chronomètre — compte jusqu'à l'arrêt",
-            "timedFocusSection": "Focus Chronométré",
+            "timedFocusSection": "Concentration Chronométrée",
             "strictModeTitle": "Mode Strict",
             "strictBonusBadge": "1.5x Pièces",
             "strictRequiresTimed": "Nécessite une session chronométrée",
@@ -210,7 +222,7 @@
             "startStopwatchA11y": "Démarrer une session en mode chronomètre",
             "startTimed": "Démarrer Session {{minutes}}m",
             "startStrictTimed": "Démarrer Session Stricte {{minutes}}m",
-            "startTimedA11y": "Démarrer une session de focus de {{minutes}} minutes"
+            "startTimedA11y": "Démarrer une session de concentration de {{minutes}} minutes"
         },
         "breakModal": {
             "title": "Faire une Pause",
@@ -224,7 +236,7 @@
             "activeSubtitle": "Session Active · Déblocage impossible en cours",
             "empty": "Aucune app n'est bloquée actuellement",
             "badge": "Bloquée",
-            "backButton": "Retour au Focus"
+            "backButton": "Retour à la Concentration"
         },
         "endSessionModal": {
             "strictTitle": "Utiliser le Saut d'Urgence ?",
@@ -282,7 +294,7 @@
             "useTemplateA11y": "Utiliser le modèle {{name}}",
             "useButton": "Utiliser",
             "templates": {
-                "workday": "Focus Travail",
+                "workday": "Travail Concentré",
                 "bedtime": "Détente du Soir"
             }
         },
@@ -292,9 +304,9 @@
             "closeA11y": "Fermer l'éditeur de routine",
             "saveA11y": "Enregistrer la routine",
             "nameLabel": "Nom de la Routine",
-            "namePlaceholder": "ex. Focus Travail",
+            "namePlaceholder": "ex. Travail Concentré",
             "presets": {
-                "workday": "Focus Travail",
+                "workday": "Travail Concentré",
                 "study": "Étude Intense",
                 "evening": "Détente du Soir"
             },
@@ -374,15 +386,15 @@
     },
     "progress": {
         "title": "Progrès",
-        "focusedToday": "Focus aujourd'hui",
+        "focusedToday": "Concentré aujourd'hui",
         "coinsInfo": {
             "title": "Fonctionnement des Pièces",
-            "description": "Vous gagnez 1 pièce par minute de focus profond. Dépensez vos pièces dans la Boutique pour débloquer animations et couleurs !"
+            "description": "Vous gagnez 1 pièce par minute de concentration profonde. Dépensez vos pièces dans la Boutique pour débloquer animations et couleurs !"
         },
         "todaySummary": "sur {{count}} {{sessionLabel}} aujourd'hui",
         "session_one": "session",
         "session_other": "sessions",
-        "noFocusToday": "Aucun focus enregistré aujourd'hui",
+        "noFocusToday": "Aucune concentration enregistrée aujourd'hui",
         "metrics": {
             "coinBalance": "solde pièces",
             "dayStreak": "série actuelle",
@@ -396,7 +408,7 @@
             "nextWeekA11y": "Semaine suivante",
             "dateRange": "{{start}} au {{end}}",
             "totalPrefix": "total, env. {{avg}}",
-            "barA11yLabel": "{{day}} : {{minutes}} minutes de focus",
+            "barA11yLabel": "{{day}} : {{minutes}} minutes de concentration",
             "barA11yHint": "Appuyez pour voir les détails de ce jour"
         },
         "interceptions": {
@@ -415,7 +427,7 @@
         },
         "allTime": {
             "title": "Statistiques Globales",
-            "totalFocus": "Focus Total",
+            "totalFocus": "Concentration Totale",
             "sessions": "Sessions",
             "coins": "Pièces"
         },
@@ -436,12 +448,12 @@
             "sessionDurationMin": "session de {{minutes}} min",
             "coinsDelta": "+{{count}} pièces",
             "strictBadge": "Strict",
-            "noSessionsTitle": "Aucune Session de Focus",
+            "noSessionsTitle": "Aucune Session de Concentration",
             "noSessionsBody": "Aucune session enregistrée ce jour-là.",
             "distractionsBlocked": "Distractions Bloquées",
             "appBlockedCount": "{{count}} blocages",
             "noDistractionsTitle": "Aucune Distraction Bloquée",
-            "noDistractionsBody": "Aucune app n'a été interceptée durant le focus ce jour-là."
+            "noDistractionsBody": "Aucune app n'a été interceptée durant la concentration ce jour-là."
         }
     },
     "settings": {
@@ -487,6 +499,9 @@
             "hapticsTitle": "Retour Haptique",
             "hapticsDescription": "Ressentez de légères vibrations au démarrage, à l'arrêt ou en pause.",
             "hapticsA11y": "Activer/désactiver le retour haptique",
+            "streakReminderTitle": "Rappel de série",
+            "streakReminderDescription": "Envoie un rappel en soirée si votre série active est encore en danger aujourd'hui.",
+            "streakReminderA11y": "Activer ou désactiver le rappel de série",
             "silenceTitle": "Couper les Notifications des Apps Bloquées",
             "silenceDescription": "Masquer automatiquement les notifications des apps bloquées pendant une session active.",
             "silenceA11y": "Couper les notifications des apps bloquées",
@@ -505,7 +520,7 @@
         "guides": {
             "section": "Guides",
             "onboardingTitle": "Guide de Bienvenue",
-            "onboardingDescription": "Revoyez le fonctionnement de Lockout et les bases du focus intentionnel.",
+            "onboardingDescription": "Revoyez le fonctionnement de Lockout et les bases de la concentration intentionnelle.",
             "revisitButton": "Revoir le Guide"
         },
         "dataManagement": {
@@ -627,7 +642,7 @@
         "categories": {
             "feedback": "Avis",
             "feature": "Idée",
-            "bug": "Bug"
+            "bug": "Anomalie"
         },
         "prompts": {
             "bug": "Que s'est-il passé ?",
@@ -658,10 +673,10 @@
         "step1": {
             "title": "Bienvenue sur Lockout",
             "subtitle": "Élevez une barrière face aux distractions pour rester concentré sur ce qui compte.",
-            "feature1Title": "Focus Chronométré et Mode Strict",
+            "feature1Title": "Concentration Chronométrée et Mode Strict",
             "feature1Body": "Lancez un compte à rebours ou un chronomètre libre. Activez le Mode Strict pour ne laisser aucune faille.",
             "feature2Title": "Bouclier Instantané",
-            "feature2Body": "Dès que vous ouvrez une app distrayante par réflexe, Lockout intervient et vous ramène au focus.",
+            "feature2Body": "Dès que vous ouvrez une app distrayante par réflexe, Lockout intervient et vous ramène à votre concentration.",
             "feature3Title": "100% Hors Ligne et Privé",
             "feature3Body": "Sans inscription, sans pub et sans suivi. Votre historique et vos apps restent privés sur votre téléphone.",
             "cta": "Commencer"
@@ -691,7 +706,8 @@
             "themes": "Couleurs"
         },
         "hero": {
-            "coinBalanceA11y": "Solde de pièces : {{coins}}"
+            "coinBalanceA11y": "Solde de pièces : {{coins}}",
+            "unlockFreeAtStreak": "Ou gratuit à {{days}} jours de série"
         },
         "status": {
             "equipped": "Équipé",
@@ -713,6 +729,7 @@
         "alerts": {
             "notEnoughCoinsTitle": "Pas assez de pièces",
             "notEnoughCoinsBody": "Il vous faut {{count}} pièces de plus pour débloquer {{name}}",
+            "unlockAnimationTitle": "Débloquer l'animation",
             "unlockTitle": "Débloquer le Thème",
             "unlockBody": "Acheter {{name}} pour {{cost}} pièces ?",
             "unlockButton": "Débloquer",
@@ -787,6 +804,61 @@
                 "name": "Orbite Hélice",
                 "description": "Une double hélice tissée autour de votre orbe de concentration."
             }
+        }
+    },
+    "streak": {
+        "title": "Série",
+        "infoTitle": "Fonctionnement des Séries",
+        "infoDescription": "Terminez au moins une session de concentration chaque jour pour bâtir votre série. Atteindre des paliers débloque des pièces, des Boucliers de Série et des animations d'Orbe, et les paliers gagnés restent débloqués même si votre série retombe.\n\nSi vous manquez un jour et perdez votre série, vous pouvez dépenser 1 Bouclier dans les 7 jours pour la restaurer.",
+        "hero": {
+            "dayStreakLabel": "jours de série",
+            "bestStreak_one": "Meilleure série : {{count}} jour",
+            "bestStreak_other": "Meilleure série : {{count}} jours",
+            "shieldsReady_one": "{{count}} Bouclier de série prêt",
+            "shieldsReady_other": "{{count}} Boucliers de série prêts"
+        },
+        "restoreCard": {
+            "endedTitle": "Série de {{count}} jours terminée",
+            "useShield": "Utiliser 1 bouclier pour restaurer",
+            "earnShield": "Gagnez un bouclier pour restaurer",
+            "daysLeftSuffix_one": " · {{count}} jour restant",
+            "daysLeftSuffix_other": " · {{count}} jours restants",
+            "restoreButton": "Restaurer",
+            "restoreA11y": "Restaurer la série de {{count}} jours"
+        },
+        "restoreModal": {
+            "restoreTitle": "Restaurer votre série de {{count}} jours ?",
+            "shieldTitle": "Bouclier de série",
+            "restoreBody": "Cela utilise 1 de vos {{total}} {{shieldLabel}}, il vous en restera {{remaining}}.",
+            "restoreDeadline_one": "\nIl vous reste {{count}} jour pour la restaurer.",
+            "restoreDeadline_other": "\nIl vous reste {{count}} jours pour la restaurer.",
+            "shield_one": "bouclier",
+            "shield_other": "boucliers",
+            "noRestoreBody": "Vous avez {{total}} {{shieldLabel}} prêt(s). Si vous manquez un jour et brisez votre série, vous pouvez utiliser un bouclier sous 7 jours pour la restaurer.",
+            "restoring": "Restauration...",
+            "restoreA11y": "Restaurer votre série de {{count}} jours"
+        },
+        "last7Days": {
+            "title": "7 Derniers Jours"
+        },
+        "milestones": {
+            "title": "Paliers",
+            "reachedCount": "{{reached}} sur {{total}} atteints",
+            "dayBadge": "{{days}} j",
+            "coinsTitle": "+{{amount}} pièces",
+            "coinsSubtitle": "Ajoutées à votre solde",
+            "yearCoinsSubtitle": "Récompense d'un an de concentration",
+            "shieldTitle": "Bouclier de série",
+            "shieldSubtitle": "Restaure une série perdue sous 7 jours",
+            "animationSubtitle": "Animation d'orbe débloquée gratuitement",
+            "claim": "Récupérer",
+            "claiming": "Récupération...",
+            "claimed": "Récupéré",
+            "preview": "Aperçu",
+            "previewInShop": "Voir en Boutique",
+            "previewA11y": "Voir {{title}} en Boutique",
+            "daysLeft_one": "{{count}} jour restant",
+            "daysLeft_other": "{{count}} jours restants"
         }
     }
 }

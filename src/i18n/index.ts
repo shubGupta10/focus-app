@@ -80,6 +80,10 @@ if (!i18n.isInitialized) {
             escapeValue: false,
         },
     });
+} else {
+    Object.entries(resources).forEach(([lng, bundle]) => {
+        i18n.addResourceBundle(lng, "translation", bundle.translation, true, true);
+    });
 }
 
 export default i18n;

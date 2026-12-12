@@ -12,8 +12,12 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
+import android.content.SharedPreferences
+import java.util.Date
 
 class StreakReminderReceiver : BroadcastReceiver() {
+
+    private data class ReminderPayload(val streak: Int, val language: String)
 
     override fun onReceive(context: Context, intent: Intent) {
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -27,17 +31,84 @@ class StreakReminderReceiver : BroadcastReceiver() {
         // Schedule tomorrow's check right away so the daily cadence stays intact.
         scheduleNext(context, hour, minute)
 
-        val currentStreak = readEligibleStreakForReminder(context) ?: return
+        if (FocusService.isServiceActive || hasPendingCompletedSessionToday(prefs)) {
+            return
+        }
+
+        val payload = readEligibleStreakForReminder(context) ?: return
+        val (title, message) = buildLocalizedReminderCopy(payload.streak, payload.language)
         FocusBlockerModule.sendNotification(
             context = context,
-            title = "Keep your $currentStreak-day streak alive",
-            message = "Complete one quick focus session before midnight to protect today's streak.",
+            title = title,
+            message = message,
             deepLink = "lockout://streak",
             notificationId = NOTIFICATION_ID
         )
     }
 
-    private fun readEligibleStreakForReminder(context: Context): Int? {
+    private fun resolveLanguageCode(storedPref: String?): String {
+        if (!storedPref.isNullOrBlank() && storedPref != "system") {
+            return storedPref
+        }
+        val sysLang = Locale.getDefault().language
+        return if (sysLang == "pt") "pt-BR" else sysLang
+    }
+
+    private fun buildLocalizedReminderCopy(streak: Int, language: String): Pair<String, String> {
+        return when (language) {
+            "hi" -> Pair(
+                "अपनी $streak दिन की स्ट्रीक बचाएं",
+                "आज की स्ट्रीक सुरक्षित रखने के लिए आधी रात से पहले एक छोटा ध्यान सत्र पूरा करें।"
+            )
+            "bn" -> Pair(
+                "আপনার $streak দিনের স্ট্রিক ধরে রাখুন",
+                "আজকের স্ট্রিক সুরক্ষিত রাখতে মধ্যরাতের আগে একটি ছোট মনোযোগ পর্ব সম্পন্ন করুন।"
+            )
+            "ta" -> Pair(
+                "உங்கள் $streak நாள் தொடர்ச்சியைக் காக்கவும்",
+                "இன்றைய தொடர்ச்சியைப் பாதுகாக்க நள்ளிரவுக்கு முன் ஒரு சிறிய கவன அமர்வை முடிக்கவும்."
+            )
+            "es" -> Pair(
+                "Mantén viva tu racha de $streak días",
+                "Completa una sesión rápida de enfoque antes de medianoche para proteger tu racha de hoy."
+            )
+            "fr" -> Pair(
+                "Gardez votre série de $streak jours intacte",
+                "Complétez une courte session de concentration avant minuit pour protéger votre série du jour."
+            )
+            "de" -> Pair(
+                "Halte deine $streak-Tage-Serie am Leben",
+                "Schließe vor Mitternacht noch eine kurze Fokus-Sitzung ab, um deine heutige Serie zu schützen."
+            )
+            "nl" -> Pair(
+                "Houd je reeks van $streak dagen in leven",
+                "Voltooi voor middernacht nog een korte focussessie om je reeks van vandaag te beschermen."
+            )
+            "pt-BR" -> Pair(
+                "Mantenha sua sequência de $streak dias",
+                "Conclua uma sessão rápida de foco antes da meia-noite para proteger a sequência de hoje."
+            )
+            else -> Pair(
+                "Keep your $streak-day streak alive",
+                "Complete one quick focus session before midnight to protect today's streak."
+            )
+        }
+    }
+
+    private fun hasPendingCompletedSessionToday(prefs: SharedPreferences): Boolean {
+        val completedDuration = prefs.getLong("completed_duration", -1L)
+        val completedEndTime = prefs.getLong("completed_endTime", -1L)
+        if (completedDuration <= 0L || completedEndTime <= 0L) {
+            return false
+        }
+
+        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+        val todayStr = formatter.format(Calendar.getInstance().time)
+        val completedDateStr = formatter.format(Date(completedEndTime))
+        return completedDateStr == todayStr
+    }
+
+    private fun readEligibleStreakForReminder(context: Context): ReminderPayload? {
         val expoDb = File(File(context.filesDir, "SQLite"), "focus.db")
         val dbFile = if (expoDb.exists()) expoDb else context.getDatabasePath("focus.db")
         if (!dbFile.exists()) {
@@ -55,6 +126,17 @@ class StreakReminderReceiver : BroadcastReceiver() {
             settingCursor.use { cursor ->
                 if (cursor.moveToFirst() && cursor.getString(0) == "false") {
                     return null
+                }
+            }
+
+            var storedLang: String? = null
+            val langCursor = db.rawQuery(
+                "SELECT value FROM settings WHERE key = ?",
+                arrayOf("app_language")
+            )
+            langCursor.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    storedLang = cursor.getString(0)
                 }
             }
 
@@ -79,7 +161,7 @@ class StreakReminderReceiver : BroadcastReceiver() {
 
                 // Notify only if the user still has an active streak from yesterday and hasn't focused today.
                 if (lastActiveDate == yesterdayStr) {
-                    return currentStreak
+                    return ReminderPayload(currentStreak, resolveLanguageCode(storedLang))
                 }
             }
         } catch (e: Exception) {

@@ -4,6 +4,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 interface RestoreStreakModalProps {
     visible: boolean;
@@ -26,6 +27,7 @@ export function RestoreStreakModal({
     isCompletedToday,
     isRestoring,
 }: RestoreStreakModalProps) {
+    const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const insets = useSafeAreaInsets();
     const [now] = useState(() => Date.now());
@@ -35,6 +37,7 @@ export function RestoreStreakModal({
     const remainingAfterRestore = Math.max(0, streakShields - 1);
     const msRemaining = Math.max(0, restorableUntil - now);
     const daysLeft = restorableUntil > 0 ? Math.max(1, Math.ceil(msRemaining / (24 * 60 * 60 * 1000))) : 0;
+    const shieldLabel = t("streak.restoreModal.shield", { count: streakShields });
 
     return (
         <Modal
@@ -50,7 +53,7 @@ export function RestoreStreakModal({
                     className="flex-1"
                     onPress={onClose}
                     accessibilityRole="button"
-                    accessibilityLabel="Close modal"
+                    accessibilityLabel={t("common.actions.closeModal")}
                 />
 
                 <View
@@ -70,13 +73,22 @@ export function RestoreStreakModal({
                     </View>
 
                     <Text className="text-text text-xl font-bold tracking-tight text-center mb-2.5">
-                        {canRestore ? `Restore your ${targetStreak} day streak?` : "Streak shield"}
+                        {canRestore
+                            ? t("streak.restoreModal.restoreTitle", { count: targetStreak })
+                            : t("streak.restoreModal.shieldTitle")}
                     </Text>
 
                     <Text className="text-textSecondary text-sm leading-5 text-center mb-7">
                         {canRestore
-                            ? `This uses 1 of your ${streakShields} ${streakShields === 1 ? "shield" : "shields"}, so you will have ${remainingAfterRestore} left.${daysLeft > 0 ? `\nYou have ${daysLeft} ${daysLeft === 1 ? "day" : "days"} left to restore it.` : ""}`
-                            : `You have ${streakShields} ${streakShields === 1 ? "shield" : "shields"} ready. If you miss a day and break your streak, you can use a shield within 7 days to restore it.`}
+                            ? `${t("streak.restoreModal.restoreBody", {
+                                total: streakShields,
+                                shieldLabel,
+                                remaining: remainingAfterRestore,
+                            })}${daysLeft > 0 ? t("streak.restoreModal.restoreDeadline", { count: daysLeft }) : ""}`
+                            : t("streak.restoreModal.noRestoreBody", {
+                                total: streakShields,
+                                shieldLabel,
+                            })}
                     </Text>
 
                     {canRestore ? (
@@ -88,10 +100,10 @@ export function RestoreStreakModal({
                                 scaleTo={0.96}
                                 className="flex-1 py-4 rounded-full items-center justify-center border border-border"
                                 accessibilityRole="button"
-                                accessibilityLabel="Cancel"
+                                accessibilityLabel={t("common.actions.cancel")}
                             >
                                 <Text className="text-text font-bold text-sm">
-                                    Cancel
+                                    {t("common.actions.cancel")}
                                 </Text>
                             </AnimatedPressable>
 
@@ -103,13 +115,13 @@ export function RestoreStreakModal({
                                 className="flex-1 py-4 rounded-full items-center justify-center"
                                 style={{ backgroundColor: colors.accent }}
                                 accessibilityRole="button"
-                                accessibilityLabel={`Restore your ${targetStreak} day streak`}
+                                accessibilityLabel={t("streak.restoreModal.restoreA11y", { count: targetStreak })}
                             >
                                 <Text
                                     className="font-bold text-sm"
                                     style={{ color: colors.accentForeground }}
                                 >
-                                    {isRestoring ? "Restoring..." : "Restore"}
+                                    {isRestoring ? t("streak.restoreModal.restoring") : t("common.actions.restore")}
                                 </Text>
                             </AnimatedPressable>
                         </View>
@@ -121,13 +133,13 @@ export function RestoreStreakModal({
                             className="w-full py-4 rounded-full items-center justify-center"
                             style={{ backgroundColor: colors.accent }}
                             accessibilityRole="button"
-                            accessibilityLabel="Got it"
+                            accessibilityLabel={t("common.actions.gotIt")}
                         >
                             <Text
                                 className="font-bold text-sm"
                                 style={{ color: colors.accentForeground }}
                             >
-                                Got it
+                                {t("common.actions.gotIt")}
                             </Text>
                         </AnimatedPressable>
                     )}

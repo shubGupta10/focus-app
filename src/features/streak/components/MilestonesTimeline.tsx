@@ -6,6 +6,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
 import { Text, View } from "react-native";
 import { STREAK_MILESTONES, StreakMilestone } from "../data/streakMilestones";
+import { useTranslation } from "react-i18next";
 
 interface MilestonesTimelineProps {
     currentStreak: number;
@@ -61,6 +62,7 @@ export function MilestonesTimeline({
     nextMilestoneId,
     onClaim,
 }: MilestonesTimelineProps) {
+    const { t } = useTranslation();
     const { colors } = useTheme();
 
     const openAnimationPreview = (itemId: string) => {
@@ -70,14 +72,41 @@ export function MilestonesTimeline({
         });
     };
 
+    const getLocalizedMilestoneText = (milestone: StreakMilestone) => {
+        if (milestone.type === "coins") {
+            return {
+                title: t("streak.milestones.coinsTitle", {
+                    amount: milestone.amount.toLocaleString(),
+                    defaultValue: milestone.title,
+                }),
+                subtitle: milestone.days === 365
+                    ? t("streak.milestones.yearCoinsSubtitle", { defaultValue: milestone.subtitle })
+                    : t("streak.milestones.coinsSubtitle", { defaultValue: milestone.subtitle }),
+            };
+        }
+        if (milestone.type === "shield") {
+            return {
+                title: t("streak.milestones.shieldTitle", { defaultValue: milestone.title }),
+                subtitle: t("streak.milestones.shieldSubtitle", { defaultValue: milestone.subtitle }),
+            };
+        }
+        return {
+            title: t(`shop.items.${milestone.itemId}.name`, { defaultValue: milestone.title }),
+            subtitle: t("streak.milestones.animationSubtitle", { defaultValue: milestone.subtitle }),
+        };
+    };
+
     return (
         <View className="mb-6">
             <View className="flex-row justify-between items-center mb-4 px-1">
                 <Text className="text-textSecondary font-bold text-xs tracking-widest uppercase">
-                    Milestones
+                    {t("streak.milestones.title")}
                 </Text>
                 <Text className="text-textSecondary text-xs font-medium">
-                    {reachedCount} of {STREAK_MILESTONES.length} reached
+                    {t("streak.milestones.reachedCount", {
+                        reached: reachedCount,
+                        total: STREAK_MILESTONES.length,
+                    })}
                 </Text>
             </View>
 
@@ -89,6 +118,7 @@ export function MilestonesTimeline({
                     const isNext = milestone.id === nextMilestoneId;
                     const daysLeft = Math.max(0, milestone.days - currentStreak);
                     const progressPct = Math.min(100, Math.round((currentStreak / milestone.days) * 100));
+                    const { title: milestoneTitle, subtitle: milestoneSubtitle } = getLocalizedMilestoneText(milestone);
 
                     const isAnimation = milestone.type === "animation";
 
@@ -123,7 +153,7 @@ export function MilestonesTimeline({
                                                 color: isReached ? colors.accentForeground : colors.textSecondary,
                                             }}
                                         >
-                                            {milestone.days} d
+                                            {t("streak.milestones.dayBadge", { days: milestone.days })}
                                         </Text>
                                     </View>
                                     <View className="flex-1 items-center justify-center">
@@ -152,11 +182,11 @@ export function MilestonesTimeline({
                                         className={`font-bold text-base leading-5 ${isReached ? "text-text" : "text-textSecondary"
                                             }`}
                                     >
-                                        {milestone.title}
+                                        {milestoneTitle}
                                     </Text>
 
                                     <Text className="text-textSecondary text-xs leading-4 mt-1">
-                                        {milestone.subtitle}
+                                        {milestoneSubtitle}
                                     </Text>
 
                                     {isAnimation ? (
@@ -175,7 +205,7 @@ export function MilestonesTimeline({
                                                             className="text-xs font-bold"
                                                             style={{ color: colors.accentForeground }}
                                                         >
-                                                            {claimingId === milestone.id ? "Claiming..." : "Claim"}
+                                                            {claimingId === milestone.id ? t("streak.milestones.claiming") : t("streak.milestones.claim")}
                                                         </Text>
                                                     </AnimatedPressable>
                                                     <AnimatedPressable
@@ -185,7 +215,7 @@ export function MilestonesTimeline({
                                                         className="px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
                                                     >
                                                         <Text className="text-xs font-semibold text-textSecondary">
-                                                            Preview
+                                                            {t("streak.milestones.preview")}
                                                         </Text>
                                                     </AnimatedPressable>
                                                 </View>
@@ -195,7 +225,7 @@ export function MilestonesTimeline({
                                                         className="text-xs font-bold"
                                                         style={{ color: colors.accent }}
                                                     >
-                                                        Claimed
+                                                        {t("streak.milestones.claimed")}
                                                     </Text>
                                                     <AnimatedPressable
                                                         onPress={() => openAnimationPreview(milestone.itemId)}
@@ -204,7 +234,7 @@ export function MilestonesTimeline({
                                                         className="px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
                                                     >
                                                         <Text className="text-xs font-semibold text-textSecondary">
-                                                            Preview
+                                                            {t("streak.milestones.preview")}
                                                         </Text>
                                                     </AnimatedPressable>
                                                 </View>
@@ -222,7 +252,7 @@ export function MilestonesTimeline({
                                                                 />
                                                             </View>
                                                             <Text className="text-textSecondary text-xs font-medium tabular-nums">
-                                                                {daysLeft} {daysLeft === 1 ? "day" : "days"} left
+                                                                {t("streak.milestones.daysLeft", { count: daysLeft })}
                                                             </Text>
                                                         </View>
                                                     )}
@@ -240,7 +270,7 @@ export function MilestonesTimeline({
                                                                 style={{ marginRight: 5 }}
                                                             />
                                                             <Text className="text-xs font-semibold text-textSecondary">
-                                                                Preview in Shop
+                                                                {t("streak.milestones.previewInShop")}
                                                             </Text>
                                                         </AnimatedPressable>
                                                     </View>
@@ -252,7 +282,7 @@ export function MilestonesTimeline({
                                             className="text-xs font-bold mt-1.5 leading-4"
                                             style={{ color: colors.accent }}
                                         >
-                                            Claimed
+                                            {t("streak.milestones.claimed")}
                                         </Text>
                                     ) : isReached ? (
                                         <View className="flex-row mt-3">
@@ -268,7 +298,7 @@ export function MilestonesTimeline({
                                                     className="text-xs font-bold"
                                                     style={{ color: colors.accentForeground }}
                                                 >
-                                                    {claimingId === milestone.id ? "Claiming..." : "Claim"}
+                                                    {claimingId === milestone.id ? t("streak.milestones.claiming") : t("streak.milestones.claim")}
                                                 </Text>
                                             </AnimatedPressable>
                                         </View>
@@ -284,7 +314,7 @@ export function MilestonesTimeline({
                                                 />
                                             </View>
                                             <Text className="text-textSecondary text-xs font-medium tabular-nums">
-                                                {daysLeft} {daysLeft === 1 ? "day" : "days"} left
+                                                {t("streak.milestones.daysLeft", { count: daysLeft })}
                                             </Text>
                                         </View>
                                     ) : null}
@@ -299,7 +329,7 @@ export function MilestonesTimeline({
                                         className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center border"
                                         style={previewBoxStyle}
                                         accessibilityRole="button"
-                                        accessibilityLabel={`Preview ${milestone.title} in Shop`}
+                                        accessibilityLabel={t("streak.milestones.previewA11y", { title: milestoneTitle })}
                                     >
                                         <RewardPreview milestone={milestone} isReached={isReached} />
                                     </AnimatedPressable>

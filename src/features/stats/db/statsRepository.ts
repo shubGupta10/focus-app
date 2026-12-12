@@ -45,6 +45,7 @@ export interface DayDetailsResult {
 export interface Last7DayItem {
     dateStr: string;
     dayLabel: string;
+    dayKey: "su" | "mo" | "tu" | "we" | "th" | "fr" | "sa";
     completed: boolean;
     isToday: boolean;
 }
@@ -355,16 +356,19 @@ export async function getStreakDetails(db: SQLiteDatabase): Promise<StreakDetail
     const completedSet = new Set(rows.map((r) => r.session_date));
 
     const dayLetters = ["S", "M", "T", "W", "T", "F", "S"];
+    const dayKeys: Last7DayItem["dayKey"][] = ["su", "mo", "tu", "we", "th", "fr", "sa"];
     const last7Days: Last7DayItem[] = [];
 
     for (let i = 0; i < 7; i++) {
         const d = new Date(start);
         d.setDate(start.getDate() + i);
         const dateStr = toStr(d);
+        const dayIndex = d.getDay();
 
         last7Days.push({
             dateStr,
-            dayLabel: dayLetters[d.getDay()],
+            dayLabel: dayLetters[dayIndex],
+            dayKey: dayKeys[dayIndex],
             completed: completedSet.has(dateStr),
             isToday: dateStr === todayStr,
         });

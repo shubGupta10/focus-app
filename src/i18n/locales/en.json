@@ -142,6 +142,8 @@
             "openSettings": "Open Settings"
         },
         "setup": {
+            "headerTitle": "Quick Setup",
+            "headerSubtitle": "Complete setup to start focusing",
             "chooseAppsStep": "1. Choose apps to block",
             "enablePermissionsStep": "2. Enable permissions",
             "tapToChooseApps": "Tap to choose apps",
@@ -504,6 +506,9 @@
             "hapticsTitle": "Haptic Feedback",
             "hapticsDescription": "Feel gentle vibrations when starting, stopping, or pausing sessions.",
             "hapticsA11y": "Toggle Haptic Feedback",
+            "streakReminderTitle": "Streak Reminder",
+            "streakReminderDescription": "Sends an evening reminder if your active streak is still at risk today.",
+            "streakReminderA11y": "Toggle Streak Reminder",
             "silenceTitle": "Silence Blocked App Notifications",
             "silenceDescription": "Automatically dismiss notifications from blocked apps while a focus session is active.",
             "silenceA11y": "Toggle Silence Blocked App Notifications",
@@ -708,7 +713,8 @@
             "themes": "Colors"
         },
         "hero": {
-            "coinBalanceA11y": "Coin balance: {{coins}}"
+            "coinBalanceA11y": "Coin balance: {{coins}}",
+            "unlockFreeAtStreak": "Or unlock free at {{days}}-day streak"
         },
         "status": {
             "equipped": "Equipped",
@@ -805,6 +811,61 @@
                 "name": "Helix Orbit",
                 "description": "A double-helix DNA strand weaving around your focus orb."
             }
+        }
+    },
+    "streak": {
+        "title": "Streak",
+        "infoTitle": "How Streaks Work",
+        "infoDescription": "Complete at least one focus session each day to build your daily streak. Reaching milestones unlocks coins, Streak Shields, and Orb animations, and earned milestones stay unlocked even if your streak resets.\n\nIf you miss a day and your streak breaks, you can spend 1 Streak Shield within 7 days to restore your previous streak.",
+        "hero": {
+            "dayStreakLabel": "day streak",
+            "bestStreak_one": "Best streak: {{count}} day",
+            "bestStreak_other": "Best streak: {{count}} days",
+            "shieldsReady_one": "{{count}} Streak shield ready",
+            "shieldsReady_other": "{{count}} Streak shields ready"
+        },
+        "restoreCard": {
+            "endedTitle": "{{count}}-day streak ended",
+            "useShield": "Use 1 shield to restore",
+            "earnShield": "Earn a shield to restore",
+            "daysLeftSuffix_one": " · {{count}} day left",
+            "daysLeftSuffix_other": " · {{count}} days left",
+            "restoreButton": "Restore",
+            "restoreA11y": "Restore {{count}}-day streak"
+        },
+        "restoreModal": {
+            "restoreTitle": "Restore your {{count}} day streak?",
+            "shieldTitle": "Streak shield",
+            "restoreBody": "This uses 1 of your {{total}} {{shieldLabel}}, so you will have {{remaining}} left.",
+            "restoreDeadline_one": "\nYou have {{count}} day left to restore it.",
+            "restoreDeadline_other": "\nYou have {{count}} days left to restore it.",
+            "shield_one": "shield",
+            "shield_other": "shields",
+            "noRestoreBody": "You have {{total}} {{shieldLabel}} ready. If you miss a day and break your streak, you can use a shield within 7 days to restore it.",
+            "restoring": "Restoring...",
+            "restoreA11y": "Restore your {{count}} day streak"
+        },
+        "last7Days": {
+            "title": "Last 7 Days"
+        },
+        "milestones": {
+            "title": "Milestones",
+            "reachedCount": "{{reached}} of {{total}} reached",
+            "dayBadge": "{{days}} d",
+            "coinsTitle": "+{{amount}} coins",
+            "coinsSubtitle": "Added to your balance",
+            "yearCoinsSubtitle": "1-year focus milestone reward",
+            "shieldTitle": "Streak shield",
+            "shieldSubtitle": "Restores a missed streak within 7 days",
+            "animationSubtitle": "Orb animation unlocked for free",
+            "claim": "Claim",
+            "claiming": "Claiming...",
+            "claimed": "Claimed",
+            "preview": "Preview",
+            "previewInShop": "Preview in Shop",
+            "previewA11y": "Preview {{title}} in Shop",
+            "daysLeft_one": "{{count}} day left",
+            "daysLeft_other": "{{count}} days left"
         }
     }
 }

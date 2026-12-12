@@ -131,7 +131,7 @@ export function ShopHeroPreview({
                         className="text-[11px] font-semibold mt-0.5"
                         style={{ color: colors.accent }}
                     >
-                        Or unlock free at {streakMilestoneDays}-day streak
+                        {t("shop.hero.unlockFreeAtStreak", { days: streakMilestoneDays })}
                     </Text>
                 ) : null}
             </View>
