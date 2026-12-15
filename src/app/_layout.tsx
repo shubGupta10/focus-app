@@ -75,9 +75,11 @@ function RootNavigator() {
             presentation: "modal",
           }}
         />
-        <Stack.Screen name="day-details" />
-        <Stack.Screen name="notifications" />
-        <Stack.Screen name="streak" />
+        <Stack.Screen name="day-details" options={{ presentation: "card" }} />
+        <Stack.Screen name="notifications" options={{ presentation: "card" }} />
+        <Stack.Screen name="streak" options={{ presentation: "card" }} />
+        <Stack.Screen name="updates" options={{ presentation: "card" }} />
+        <Stack.Screen name="data-management" options={{ presentation: "card" }} />
       </Stack>
     </NavThemeProvider>
   );

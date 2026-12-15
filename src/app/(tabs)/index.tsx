@@ -169,10 +169,10 @@ export default function Index() {
                 >
                     <View className="flex-row justify-between items-center">
                         <Text
-                            className={`flex-1 mr-3 text-text font-black ${isSmallDevice ? "text-xl" : "text-2xl"} tracking-tight leading-tight`}
+                            className={`flex-1 mr-3 text-text font-black tracking-tight leading-tight ${isSmallDevice ? "text-2xl" : "text-3xl"}`}
                             numberOfLines={1}
                             adjustsFontSizeToFit
-                            minimumFontScale={0.8}
+                            minimumFontScale={0.45}
                         >
                             {(!hasSelectedApps || !hasAllPermissions)
                                 ? t("home.setup.headerTitle", { defaultValue: "Quick Setup" })
