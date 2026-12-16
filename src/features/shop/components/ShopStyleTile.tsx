@@ -5,7 +5,7 @@ import { getOrbBackground } from "@/features/session/components/orb-themes";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import React, { memo } from "react";
 import { Pressable, Text, View } from "react-native";
-import { ShopItem } from "../data/shopCatalog";
+import { isNewShopItem, ShopItem } from "../data/shopCatalog";
 import { formatCoinBalance } from "@/features/stats/utils/stats_utils";
 import { useTranslation } from "react-i18next";
 
@@ -29,6 +29,8 @@ export const ShopStyleTile = memo(function ShopStyleTile({
     const { t } = useTranslation();
     const { colors, isDarkMode } = useTheme();
     const localizedName = t(`shop.items.${item.id}.name`, { defaultValue: item.name });
+    const showNewBadge = isNewShopItem(item);
+    const newLabel = t("shop.status.new", { defaultValue: "New" });
 
     const OrbBg = getOrbBackground(item.themeValue);
     const swatchColor =
@@ -59,7 +61,7 @@ export const ShopStyleTile = memo(function ShopStyleTile({
             }}
             accessibilityRole="button"
             accessibilityState={{ selected: isSelected }}
-            accessibilityLabel={`${localizedName}, ${accessibilityStatus}`}
+            accessibilityLabel={`${localizedName}${showNewBadge ? `, ${newLabel}` : ""}, ${accessibilityStatus}`}
         >
             <View
                 className="w-full h-[74px] rounded-[10px] items-center justify-center overflow-hidden border border-border"
@@ -101,6 +103,20 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                             sessionProgress={null}
                             minuteProgress={null}
                         />
+                    </View>
+                )}
+                {showNewBadge && (
+                    <View
+                        pointerEvents="none"
+                        className="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded-full"
+                        style={{ backgroundColor: colors.accent }}
+                    >
+                        <Text
+                            className="text-[8px] font-extrabold uppercase tracking-wide"
+                            style={{ color: colors.accentForeground }}
+                        >
+                            {newLabel}
+                        </Text>
                     </View>
                 )}
             </View>

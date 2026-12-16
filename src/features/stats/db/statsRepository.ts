@@ -1,5 +1,6 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { SQLiteDatabase } from "expo-sqlite";
-import { getTodayDateString } from "../../../utils/timeUtils";
+import { getTodayDateString, isPlausibleSessionDuration } from "../../../utils/timeUtils";
 
 export type UserStats = {
     total_coins: number;
@@ -60,6 +61,53 @@ export interface StreakDetailsResult {
     last7Days: Last7DayItem[];
 }
 
+export type StreakBreakSignal = {
+    previousStreak: number;
+    lastActiveDate: string | null;
+    hadRestoreWindow: boolean;
+};
+
+const PENDING_STREAK_BREAK_KEY = "pending_streak_break_signal";
+
+let pendingStreakBreak: StreakBreakSignal | null = null;
+let breakSignalPersistenceChecked = false;
+
+export async function consumeStreakBreakSignal(): Promise<StreakBreakSignal | null> {
+    const inMemory = pendingStreakBreak;
+    pendingStreakBreak = null;
+
+    if (inMemory) {
+        breakSignalPersistenceChecked = true;
+        try {
+            await AsyncStorage.removeItem(PENDING_STREAK_BREAK_KEY);
+        } catch (error) {
+            console.warn("Failed to clear pending streak break signal:", error);
+        }
+        return inMemory;
+    }
+
+    if (breakSignalPersistenceChecked) {
+        return null;
+    }
+    breakSignalPersistenceChecked = true;
+
+    try {
+        const stored = await AsyncStorage.getItem(PENDING_STREAK_BREAK_KEY);
+        if (!stored) return null;
+        await AsyncStorage.removeItem(PENDING_STREAK_BREAK_KEY);
+        const parsed = JSON.parse(stored) as Partial<StreakBreakSignal> | null;
+        if (!parsed || typeof parsed.previousStreak !== "number") return null;
+        return {
+            previousStreak: parsed.previousStreak,
+            lastActiveDate: typeof parsed.lastActiveDate === "string" ? parsed.lastActiveDate : null,
+            hadRestoreWindow: parsed.hadRestoreWindow === true,
+        };
+    } catch (error) {
+        console.warn("Failed to read pending streak break signal:", error);
+        return null;
+    }
+}
+
 export async function getUserStats(db: SQLiteDatabase): Promise<UserStats> {
     const stats = await db.getFirstAsync<UserStats>("SELECT * FROM user_stats WHERE id = 1");
 
@@ -102,6 +150,20 @@ export async function getUserStats(db: SQLiteDatabase): Promise<UserStats> {
             "UPDATE user_stats SET current_streak = 0, restorable_streak = ?, restorable_until = ? WHERE id = 1",
             [nextRestorableStreak, nextRestorableUntil]
         );
+
+        const signal: StreakBreakSignal = {
+            previousStreak: stats.current_streak,
+            lastActiveDate: stats.last_active_date,
+            hadRestoreWindow: canRestoreWithinWindow,
+        };
+        pendingStreakBreak = signal;
+        breakSignalPersistenceChecked = true;
+        try {
+            await AsyncStorage.setItem(PENDING_STREAK_BREAK_KEY, JSON.stringify(signal));
+        } catch (error) {
+            console.warn("Failed to persist streak break signal:", error);
+        }
+
         return {
             ...stats,
             current_streak: 0,
@@ -127,6 +189,11 @@ export async function getUserStats(db: SQLiteDatabase): Promise<UserStats> {
 }
 
 export async function recordSession(db: SQLiteDatabase, durationSeconds: number, isStrict: boolean = false, endTimeMs?: number): Promise<{ earnedCoins: number, newStreak: number }> {
+    if (!isPlausibleSessionDuration(durationSeconds, endTimeMs)) {
+        console.warn("[Stats] Rejected implausible session duration", { durationSeconds, endTimeMs });
+        return { earnedCoins: 0, newStreak: 0 };
+    }
+
     let finalEarnedCoins = 0;
     let finalNewStreak = 0;
 

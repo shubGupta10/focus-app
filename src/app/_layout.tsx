@@ -24,7 +24,7 @@ import { configureTextDefaults } from "@/utils/configureTextDefaults";
 import { ObserveRoot } from "expo-observe";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
-initAnalytics();
+void initAnalytics();
 configureTextDefaults();
 
 SplashScreen.preventAutoHideAsync();

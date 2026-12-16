@@ -3,6 +3,7 @@ import {
     SessionHistoryItem,
     TodayStats,
     UserStats,
+    consumeStreakBreakSignal,
     getRecentSessions,
     getTodaySessionList,
     getTodayStats,
@@ -11,6 +12,7 @@ import {
     getWeeklyAnalytics
 } from '@/features/stats/db/statsRepository';
 import { getTodayDateString } from '@/utils/timeUtils';
+import { analytics, bucketDays, bucketStreak } from '@/utils/analytics';
 import { SQLiteDatabase } from 'expo-sqlite';
 import { create } from 'zustand';
 import FocusBlocker, { AppInfo } from '../../modules/focus-blocker/src/FocusBlockerModule';
@@ -542,6 +544,23 @@ export const useAppStore = create<AppState>((set) => ({
                     todaySessionList
                 }
             });
+
+            const streakBreak = await consumeStreakBreakSignal();
+            if (streakBreak) {
+                let daysSince = 0;
+                if (streakBreak.lastActiveDate) {
+                    const lastActiveTime = new Date(`${streakBreak.lastActiveDate}T00:00:00`).getTime();
+                    if (Number.isFinite(lastActiveTime)) {
+                        daysSince = Math.max(0, Math.floor((Date.now() - lastActiveTime) / 86400000));
+                    }
+                }
+
+                analytics.track("streak_broken", {
+                    previous_bucket: bucketStreak(streakBreak.previousStreak),
+                    days_since_bucket: bucketDays(daysSince),
+                    had_restore_window: streakBreak.hadRestoreWindow,
+                });
+            }
         } catch (error) {
             console.error("Error refreshing stats from DB:", error);
         }

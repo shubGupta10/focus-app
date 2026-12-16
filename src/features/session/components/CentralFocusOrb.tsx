@@ -3,13 +3,11 @@ import { useSettings } from "@/hooks/useSettings";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Animated, Pressable, Text, Vibration, View, useWindowDimensions } from "react-native";
-import Svg, { Circle } from "react-native-svg";
+import { Animated, Easing, Pressable, Text, Vibration, View, useWindowDimensions } from "react-native";
+import Svg, { Circle, Defs, RadialGradient, Stop } from "react-native-svg";
 import { getOrbBackground } from "./orb-themes";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
-
-const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
 interface CentralFocusOrbProps {
     isActive?: boolean;
@@ -57,11 +55,24 @@ export function CentralFocusOrb({
     const { getSetting } = useSettings();
     const [orbAnimation, setOrbAnimation] = useState<string | null>(null);
     const activeAnimationKey = animationOverride || orbAnimation;
-    const [holdProgress] = useState(() => new Animated.Value(0));
-    const holdTimeRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const [rush] = useState(() => new Animated.Value(0));
+    const holdIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
     const latestOnStopPress = useRef(onStopPress);
     const [showHoldHint, setShowHoldHint] = useState(false);
     const [isHolding, setIsHolding] = useState(false);
+    const [holdCountdown, setHoldCountdown] = useState<number | null>(null);
+    const [prevIsActive, setPrevIsActive] = useState(isActive);
+
+    if (isActive !== prevIsActive) {
+        setPrevIsActive(isActive);
+        if (!isActive) {
+            setIsHolding(false);
+            setHoldCountdown(null);
+        }
+    }
+
+    const holdToEndMs = 3000;
+    const holdCountdownStepMs = 1000;
 
     useEffect(() => {
         latestOnStopPress.current = onStopPress;
@@ -84,8 +95,6 @@ export function CentralFocusOrb({
 
     const outerRadius = 156;
     const innerRadius = 126;
-    const holdRadius = 106;
-    const holdCircumference = 2 * Math.PI * holdRadius;
 
     useEffect(() => {
         if (!isActive || previewOnly) {
@@ -98,12 +107,12 @@ export function CentralFocusOrb({
                 Animated.timing(breathAnim, {
                     toValue: 1.035,
                     duration: 3000,
-                    useNativeDriver: false,
+                    useNativeDriver: true,
                 }),
                 Animated.timing(breathAnim, {
                     toValue: 0.985,
                     duration: 3000,
-                    useNativeDriver: false,
+                    useNativeDriver: true,
                 }),
             ])
         );
@@ -112,18 +121,25 @@ export function CentralFocusOrb({
         return () => animation.stop();
     }, [breathAnim, isActive, previewOnly]);
 
-    const holdIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
     useEffect(() => {
         return () => {
-            if (holdTimeRef.current) {
-                clearTimeout(holdTimeRef.current);
-            }
             if (holdIntervalRef.current) {
                 clearInterval(holdIntervalRef.current);
+                holdIntervalRef.current = null;
             }
         };
     }, []);
+
+    useEffect(() => {
+        if (!isActive) {
+            rush.stopAnimation();
+            rush.setValue(0);
+            if (holdIntervalRef.current) {
+                clearInterval(holdIntervalRef.current);
+                holdIntervalRef.current = null;
+            }
+        }
+    }, [isActive, rush]);
 
     const handlePressIn = () => {
         if (!isActive) return;
@@ -143,22 +159,28 @@ export function CentralFocusOrb({
             try { Vibration.vibrate(12); } catch { }
         }
         setIsHolding(true);
+        setHoldCountdown(3);
 
-        holdProgress.stopAnimation();
-        holdProgress.setValue(0);
-        Animated.timing(holdProgress, {
+        rush.stopAnimation();
+        rush.setValue(0);
+        Animated.timing(rush, {
             toValue: 1,
-            duration: 3500,
+            duration: holdToEndMs,
+            easing: Easing.in(Easing.ease),
             useNativeDriver: false,
         }).start();
 
+        let remaining = 3;
         holdIntervalRef.current = setInterval(() => {
-            if (useAppStore.getState().hapticsEnabled) {
-                try { Vibration.vibrate(8); } catch { }
+            if (remaining > 1) {
+                remaining -= 1;
+                setHoldCountdown(remaining);
+                if (useAppStore.getState().hapticsEnabled) {
+                    try { Vibration.vibrate(8); } catch { }
+                }
+                return;
             }
-        }, 800);
 
-        holdTimeRef.current = setTimeout(() => {
             if (holdIntervalRef.current) {
                 clearInterval(holdIntervalRef.current);
                 holdIntervalRef.current = null;
@@ -167,26 +189,25 @@ export function CentralFocusOrb({
                 try { Vibration.vibrate([0, 40, 60, 40]); } catch { }
             }
             setIsHolding(false);
+            setHoldCountdown(null);
             latestOnStopPress.current?.();
-        }, 3500);
+        }, holdCountdownStepMs);
     };
 
     const handlePressOut = () => {
         if (!isActive) return;
 
         setIsHolding(false);
-        if (holdTimeRef.current) {
-            clearTimeout(holdTimeRef.current);
-            holdTimeRef.current = null;
-        }
+        setHoldCountdown(null);
         if (holdIntervalRef.current) {
             clearInterval(holdIntervalRef.current);
             holdIntervalRef.current = null;
         }
 
-        Animated.timing(holdProgress, {
+        Animated.timing(rush, {
             toValue: 0,
-            duration: 200,
+            duration: 450,
+            easing: Easing.out(Easing.ease),
             useNativeDriver: false,
         }).start();
     };
@@ -200,16 +221,24 @@ export function CentralFocusOrb({
             : 1;
     const containerSize = sizeOverride ?? Math.round(340 * scale);
 
+    const themeKey = (activeAnimationKey || "").replace("animation_", "");
+    const rushRotate = rush.interpolate({
+        inputRange: [0, 1],
+        outputRange: ["0deg", "150deg"],
+    });
+    const rushScale = rush.interpolate({
+        inputRange: [0, 1],
+        outputRange: [1, 1.06],
+    });
+
     return (
         <View style={{ width: containerSize, height: containerSize }} className="items-center justify-center">
             <View style={{ width: 340, height: 340, transform: [{ scale }] }} className="items-center justify-center">
 
                 <View className="absolute inset-0 items-center justify-center pointer-events-none">
                     {activeAnimationKey && (() => {
-                        const OrbBg = getOrbBackground(
-                            activeAnimationKey.replace("animation_", "")
-                        );
-                        return (
+                        const OrbBg = getOrbBackground(themeKey);
+                        const orb = (
                             <OrbBg
                                 isActive={isActive}
                                 colorAccent={colorAccent}
@@ -219,46 +248,42 @@ export function CentralFocusOrb({
                                 innerRadius={innerRadius}
                                 sessionProgress={sessionProgress}
                                 minuteProgress={minuteProgress}
+                                holdProgress={rush}
                             />
-                        )
+                        );
+                        if (themeKey === "tide") return orb;
+                        return (
+                            <Animated.View
+                                style={{ transform: [{ rotate: rushRotate }, { scale: rushScale }] }}
+                            >
+                                {orb}
+                            </Animated.View>
+                        );
                     })()}
                 </View>
 
-
-                {!previewOnly && isActive && isHolding && (
-                    <View className="absolute inset-0 items-center justify-center pointer-events-none">
-                        <Svg width="340" height="340" viewBox="0 0 340 340">
-                            <Circle
-                                cx="170"
-                                cy="170"
-                                r={holdRadius}
-                                stroke={colors.border}
-                                strokeWidth="12"
-                                fill="none"
-                                opacity={0.4}
-                            />
-                            <AnimatedCircle
-                                cx="170"
-                                cy="170"
-                                r={holdRadius}
-                                stroke={isStrict && skipsRemaining <= 0 ? colors.warning : colors.accent}
-                                strokeWidth="12"
-                                fill="none"
-                                strokeDasharray={holdCircumference}
-                                strokeDashoffset={holdProgress.interpolate({
-                                    inputRange: [0, 1],
-                                    outputRange: [holdCircumference, 0],
-                                })}
-                                strokeLinecap="round"
-                                origin="170, 170"
-                                rotation={-90}
-                            />
-                        </Svg>
-                    </View>
-                )}
-
                 {!previewOnly && isActive ? (
-                    <View className="items-center justify-center">
+                    <View className="absolute inset-0 items-center justify-center">
+                        {!isHolding && (
+                            <View className="absolute inset-0 items-center justify-center pointer-events-none">
+                                <Svg width="340" height="340" viewBox="0 0 340 340">
+                                    <Defs>
+                                        <RadialGradient
+                                            id="orbTextScrim"
+                                            cx="170"
+                                            cy="170"
+                                            r="118"
+                                            gradientUnits="userSpaceOnUse"
+                                        >
+                                            <Stop offset="0" stopColor={colors.background} stopOpacity="0.92" />
+                                            <Stop offset="0.6" stopColor={colors.background} stopOpacity="0.8" />
+                                            <Stop offset="1" stopColor={colors.background} stopOpacity="0" />
+                                        </RadialGradient>
+                                    </Defs>
+                                    <Circle cx="170" cy="170" r="118" fill="url(#orbTextScrim)" />
+                                </Svg>
+                            </View>
+                        )}
                         <Animated.View
                             style={{
                                 transform: [{ scale: breathAnim }],
@@ -271,15 +296,16 @@ export function CentralFocusOrb({
                                 }}
                                 onPressIn={handlePressIn}
                                 onPressOut={handlePressOut}
-                                className={`w-48 h-48 rounded-full items-center justify-center border ${isHolding ? "border-transparent" : "border-border"
-                                    }`}
+                                className="w-48 h-48 rounded-full items-center justify-center"
                                 style={{
-                                    backgroundColor: isHolding ? colors.accent : colors.surfaceElevated,
+                                    backgroundColor: isHolding ? colors.accent : "transparent",
+                                    borderWidth: isHolding ? 1.5 : 0,
+                                    borderColor: colors.border,
                                     shadowColor: isHolding ? colors.accent : "#000",
-                                    shadowOffset: { width: 0, height: 6 },
-                                    shadowOpacity: isHolding ? 0.35 : 0.15,
-                                    shadowRadius: 16,
-                                    elevation: 2,
+                                    shadowOffset: { width: 0, height: 8 },
+                                    shadowOpacity: isHolding ? 0.4 : 0,
+                                    shadowRadius: 24,
+                                    elevation: isHolding ? 4 : 0,
                                 }}
                                 accessibilityRole="button"
                                 accessibilityLabel={t("home.orb.activeLabel", { timeLeft })}
@@ -299,7 +325,7 @@ export function CentralFocusOrb({
                                         minimumFontScale={0.65}
                                     >
                                         {isHolding
-                                            ? t("home.orb.holdingToEnd")
+                                            ? t("home.orb.closingIn", { seconds: holdCountdown ?? 3 })
                                             : showHoldHint
                                                 ? isStrict
                                                     ? skipsRemaining <= 0
@@ -352,8 +378,9 @@ export function CentralFocusOrb({
                             backgroundColor: colorAccent,
                             shadowColor: colorAccent,
                             shadowOffset: { width: 0, height: 8 },
-                            shadowOpacity: 0.35,
-                            shadowRadius: 20,
+                            shadowOpacity: 0.4,
+                            shadowRadius: 24,
+                            elevation: 4,
                             borderWidth: 1.5,
                             borderColor: colors.border,
                         }}

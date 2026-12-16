@@ -4,7 +4,7 @@ import Svg, { Circle, Line } from "react-native-svg";
 import { OrbBackgroundProps } from "./OrbBackgroundProps";
 
 const DOT_COUNT = 16;
-const BASE_RADIUS = 132;
+const BASE_RADIUS = 128;
 const AMPLITUDE = 28;
 const CENTER = 170;
 const WAVE_CYCLES = 3;

@@ -7,6 +7,7 @@ import { useSQLiteContext } from "expo-sqlite";
 import { useCallback, useState } from "react";
 import { STREAK_MILESTONES, StreakMilestone } from "../data/streakMilestones";
 import { claimStreakMilestone, getClaimedMilestones, restoreStreakWithShield } from "../db/streakRepository";
+import { analytics, bucketStreak } from "@/utils/analytics";
 
 const INITIAL_DETAILS: StreakDetailsResult = {
     currentStreak: 0,
@@ -59,6 +60,8 @@ export function useStreakController() {
         try {
             const ok = await claimStreakMilestone(db, milestone);
             if (ok) {
+                analytics.track("streak_milestone_claimed", { milestone: milestone.days });
+
                 if (useAppStore.getState().hapticsEnabled) {
                     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => { });
                 }
@@ -76,6 +79,8 @@ export function useStreakController() {
         try {
             const restored = await restoreStreakWithShield(db);
             if (restored !== null) {
+                analytics.track("streak_shield_used", { streak_bucket: bucketStreak(restored) });
+
                 if (useAppStore.getState().hapticsEnabled) {
                     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => { });
                 }

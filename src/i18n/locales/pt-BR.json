@@ -173,6 +173,7 @@
             "startHint": "Toque duas vezes para configurar e iniciar uma sessão de foco",
             "activeLabel": "Sessão de foco ativa. {{timeLeft}} restantes. Pressione e segure para encerrar.",
             "holdingToEnd": "ENCERRANDO...",
+            "closingIn": "Fechando em {{seconds}}...",
             "noSkipsLeft": "SEM PULOS RESTANTES",
             "holdToSkip": "SEGURE PARA PULAR",
             "holdToEnd": "SEGURE PARA PARAR",
@@ -712,6 +713,7 @@
         "status": {
             "equipped": "Equipado",
             "owned": "Adquirido",
+            "new": "Novo",
             "coinsA11y": "{{cost}} moedas",
             "lockedA11y": "Bloqueado, custa {{cost}} moedas"
         },
@@ -803,6 +805,54 @@
             "animation_helix_orbit": {
                 "name": "Órbita Hélice",
                 "description": "Uma dupla hélice entrelaçada orbitando sua orbe de foco."
+            },
+            "animation_mandala_bloom": {
+                "name": "Floração Mandala",
+                "description": "Pétalas em camadas girando lentamente como um mandala meditativo. Calmo e centrado."
+            },
+            "animation_saturn_rings": {
+                "name": "Anéis de Saturno",
+                "description": "Anéis planetários inclinados girando lentamente em uma órbita calma."
+            },
+            "animation_comet_trail": {
+                "name": "Rastro de cometa",
+                "description": "Um cometa solitário deslizando em silêncio, deixando um rastro suave que se desvanece."
+            },
+            "animation_clockwork": {
+                "name": "Mecanismo de relógio",
+                "description": "Engrenagens girando devagar e um tique-taque suave para uma concentração constante."
+            },
+            "animation_breathe": {
+                "name": "Respire",
+                "description": "Um anel que se expande lentamente e guia você por respirações calmas e constantes."
+            },
+            "animation_tide": {
+                "name": "Maré",
+                "description": "Ondas suaves que sobem a cada momento de foco."
+            },
+            "animation_aperture": {
+                "name": "Abertura",
+                "description": "Um diafragma de câmera que se abre devagar enquanto sua sessão se aprofunda."
+            },
+            "animation_gyroscope": {
+                "name": "Giroscópio",
+                "description": "Anéis entrelaçados girando em um giro hipnótico e leve."
+            },
+            "animation_radar": {
+                "name": "Radar",
+                "description": "Um radar tranquilo que varre com suavidade ao redor do seu orbe."
+            },
+            "animation_diya_ring": {
+                "name": "Anel de diyas",
+                "description": "Um anel de pequenas lamparinas a óleo que se acendem enquanto você foca."
+            },
+            "animation_moon_phases": {
+                "name": "Fases da lua",
+                "description": "Oito luas passando por fases suaves com o passar do tempo."
+            },
+            "animation_contours": {
+                "name": "Contornos",
+                "description": "Linhas topográficas suaves que flutuam como ondas de água calma."
             }
         }
     },

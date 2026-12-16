@@ -50,6 +50,29 @@ export function formatTimeAgo(timestampMs: number): string {
 }
 
 /**
+ * Hard ceiling for a plausible focus session. Timed sessions are <= 2h and the
+ * native countdown/stopwatch service auto-stops at 24h, so anything larger is
+ * corrupt state (e.g. a millisecond timestamp treated as seconds).
+ */
+export const MAX_SESSION_DURATION_SECONDS = 24 * 60 * 60;
+
+/**
+ * Rejects impossible completed-session durations before they are saved.
+ * If an end timestamp is provided, the implied start must also be a valid
+ * Unix timestamp (> 0), which catches the "epoch seconds treated as duration"
+ * corruption that produced multi-million-minute sessions.
+ */
+export function isPlausibleSessionDuration(
+    durationSeconds: number,
+    endTimeMs?: number | null
+): boolean {
+    if (!Number.isFinite(durationSeconds) || durationSeconds <= 0) return false;
+    if (durationSeconds > MAX_SESSION_DURATION_SECONDS) return false;
+    if (endTimeMs && endTimeMs > 0 && endTimeMs - durationSeconds * 1000 <= 0) return false;
+    return true;
+}
+
+/**
  * Formats seconds into a live timer string, e.g. "1:05:30" or "05:30".
  */
 export function formatTimerDisplay(totalSeconds: number): string {

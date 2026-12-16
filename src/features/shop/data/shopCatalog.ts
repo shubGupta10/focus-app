@@ -9,6 +9,23 @@ export type ShopItem = {
     themeValue: string;
     icon: keyof typeof Ionicons.glyphMap;
     hexColor?: string;
+    addedAt?: string;
+}
+
+export const NEW_SHOP_ITEM_DAYS = 14;
+const DAY_MS = 86400000;
+
+export function getShopItemAddedTime(item: ShopItem): number | null {
+    if (!item.addedAt) return null;
+    const time = new Date(`${item.addedAt}T00:00:00`).getTime();
+    return Number.isFinite(time) ? time : null;
+}
+
+export function isNewShopItem(item: ShopItem, now: number = Date.now()): boolean {
+    const addedTime = getShopItemAddedTime(item);
+    if (addedTime === null) return false;
+    const age = now - addedTime;
+    return age >= 0 && age <= NEW_SHOP_ITEM_DAYS * DAY_MS;
 }
 
 
@@ -164,5 +181,125 @@ export const SHOP_CATALOG: ShopItem[] = [
         type: "animation",
         themeValue: "helix_orbit",
         icon: "git-compare-outline",
+    },
+    {
+        id: "animation_mandala_bloom",
+        addedAt: "2026-12-16",
+        name: "Mandala Bloom",
+        description: "Layered petals slowly turning like a meditative mandala. Calm and centered.",
+        cost: 9000,
+        type: "animation",
+        themeValue: "mandala_bloom",
+        icon: "flower-outline",
+    },
+    {
+        id: "animation_saturn_rings",
+        addedAt: "2026-12-16",
+        name: "Saturn Rings",
+        description: "Tilted planetary rings slowly turning in a calm orbit.",
+        cost: 11000,
+        type: "animation",
+        themeValue: "saturn_rings",
+        icon: "ellipse-outline",
+    },
+    {
+        id: "animation_comet_trail",
+        addedAt: "2026-12-16",
+        name: "Comet Trail",
+        description: "A single comet gliding quietly, leaving a soft fading trail.",
+        cost: 8000,
+        type: "animation",
+        themeValue: "comet_trail",
+        icon: "navigate-outline",
+    },
+    {
+        id: "animation_clockwork",
+        addedAt: "2026-12-16",
+        name: "Clockwork",
+        description: "Slow-turning gears and gentle ticks for steady concentration.",
+        cost: 7500,
+        type: "animation",
+        themeValue: "clockwork",
+        icon: "time-outline",
+    },
+    {
+        id: "animation_breathe",
+        addedAt: "2026-12-16",
+        name: "Breathe",
+        description: "A slowly expanding ring that guides you through calm, steady breaths.",
+        cost: 6000,
+        type: "animation",
+        themeValue: "breathe",
+        icon: "body-outline",
+    },
+    {
+        id: "animation_tide",
+        addedAt: "2026-12-16",
+        name: "Tide",
+        description: "Gentle rolling waves rising with every moment you stay focused.",
+        cost: 7000,
+        type: "animation",
+        themeValue: "tide",
+        icon: "water-outline",
+    },
+    {
+        id: "animation_aperture",
+        addedAt: "2026-12-16",
+        name: "Aperture",
+        description: "A camera iris slowly opening as your session deepens.",
+        cost: 8500,
+        type: "animation",
+        themeValue: "aperture",
+        icon: "camera-outline",
+    },
+    {
+        id: "animation_gyroscope",
+        addedAt: "2026-12-16",
+        name: "Gyroscope",
+        description: "Interlocking rings turning in a hypnotic, weightless spin.",
+        cost: 9500,
+        type: "animation",
+        themeValue: "gyroscope",
+        icon: "sync-outline",
+    },
+    {
+        id: "animation_radar",
+        addedAt: "2026-12-16",
+        name: "Radar",
+        description: "A quiet sweeping radar with soft pings around your orb.",
+        cost: 8000,
+        type: "animation",
+        themeValue: "radar",
+        icon: "scan-outline",
+    },
+    {
+        id: "animation_diya_ring",
+        addedAt: "2026-12-16",
+        name: "Diya Ring",
+        description: "A ring of tiny oil lamps lighting up as you focus.",
+        cost: 12000,
+        type: "animation",
+        themeValue: "diya_ring",
+        icon: "flame-outline",
+    },
+    {
+        id: "animation_moon_phases",
+        addedAt: "2026-12-16",
+        name: "Moon Phases",
+        description: "Eight moons cycling through gentle phases as time passes.",
+        cost: 10500,
+        type: "animation",
+        themeValue: "moon_phases",
+        icon: "moon-outline",
+    },
+    {
+        id: "animation_contours",
+        addedAt: "2026-12-16",
+        name: "Contours",
+        description: "Soft topographic lines drifting like calm water ripples.",
+        cost: 6500,
+        type: "animation",
+        themeValue: "contours",
+        icon: "map-outline",
     },
 ]
