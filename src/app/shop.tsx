@@ -5,7 +5,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { ShopActionBar } from "@/features/shop/components/ShopActionBar";
 import { ShopHeroPreview } from "@/features/shop/components/ShopHeroPreview";
 import { ShopStyleTile } from "@/features/shop/components/ShopStyleTile";
-import { ShopItem } from "@/features/shop/data/shopCatalog";
+import { getShopItemAddedTime, ShopItem } from "@/features/shop/data/shopCatalog";
 import { useShopController } from "@/features/shop/hooks/useShopController";
 import { STREAK_MILESTONES } from "@/features/streak/data/streakMilestones";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -68,10 +68,19 @@ export default function ShopScreen() {
 
     const [activeTab, setActiveTab] = useState<ShopTab>(() => initialPreviewItem?.type ?? "animation");
 
-    const allAnimations = useMemo(
-        () => catalog.filter((item) => item.type === "animation"),
-        [catalog]
-    );
+    const allAnimations = useMemo(() => {
+        const animations = catalog.filter((item) => item.type === "animation");
+        return [...animations].sort((a, b) => {
+            if (a.id === "animation_solar") return -1;
+            if (b.id === "animation_solar") return 1;
+            const aTime = getShopItemAddedTime(a);
+            const bTime = getShopItemAddedTime(b);
+            if (aTime !== null && bTime !== null) return bTime - aTime;
+            if (aTime !== null) return -1;
+            if (bTime !== null) return 1;
+            return 0;
+        });
+    }, [catalog]);
     const allThemes = useMemo(
         () => catalog.filter((item) => item.type === "theme"),
         [catalog]

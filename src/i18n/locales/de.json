@@ -173,6 +173,7 @@
             "startHint": "Doppeltippen, um eine Fokus-Sitzung einzurichten und zu starten",
             "activeLabel": "Aktive Fokus-Sitzung. Noch {{timeLeft}}. Zum Beenden gedrückt halten.",
             "holdingToEnd": "WEITER HALTEN...",
+            "closingIn": "Schließt in {{seconds}}...",
             "noSkipsLeft": "KEINE AUSNAHME ÜBRIG",
             "holdToSkip": "HALTEN = ÜBERSPRINGEN",
             "holdToEnd": "ZUM BEENDEN HALTEN",
@@ -712,6 +713,7 @@
         "status": {
             "equipped": "Aktiv",
             "owned": "Im Besitz",
+            "new": "Neu",
             "coinsA11y": "{{cost}} Münzen",
             "lockedA11y": "Gesperrt, kostet {{cost}} Münzen"
         },
@@ -803,6 +805,54 @@
             "animation_helix_orbit": {
                 "name": "Helix-Orbit",
                 "description": "Eine Doppelhelix, die um deine Fokus-Kugel kreist."
+            },
+            "animation_mandala_bloom": {
+                "name": "Mandala-Blüte",
+                "description": "Geschichtete Blütenblätter, die sich langsam wie ein meditatives Mandala drehen. Ruhig und zentriert."
+            },
+            "animation_saturn_rings": {
+                "name": "Saturnringe",
+                "description": "Gekippte Planetenringe, die langsam in ruhiger Umlaufbahn kreisen."
+            },
+            "animation_comet_trail": {
+                "name": "Kometenschweif",
+                "description": "Ein einzelner Komet, der leise gleitet und eine weiche, verblassende Spur hinterlässt."
+            },
+            "animation_clockwork": {
+                "name": "Uhrwerk",
+                "description": "Langsam drehende Zahnräder und sanftes Ticken für stetige Konzentration."
+            },
+            "animation_breathe": {
+                "name": "Atmen",
+                "description": "Ein langsam wachsender Ring, der dich durch ruhige, gleichmäßige Atemzüge führt."
+            },
+            "animation_tide": {
+                "name": "Gezeiten",
+                "description": "Sanft rollende Wellen, die mit jedem fokussierten Moment steigen."
+            },
+            "animation_aperture": {
+                "name": "Blende",
+                "description": "Eine Kamera-Blende, die sich öffnet, während deine Sitzung tiefer wird."
+            },
+            "animation_gyroscope": {
+                "name": "Gyroskop",
+                "description": "Ineinandergreifende Ringe in einem hypnotischen, schwerelosen Kreisen."
+            },
+            "animation_radar": {
+                "name": "Radar",
+                "description": "Ein ruhiger, umherstreifender Radar mit sanften Signalen um deine Kugel."
+            },
+            "animation_diya_ring": {
+                "name": "Diya-Ring",
+                "description": "Ein Ring kleiner Öllampen, die aufleuchten, während du fokussierst."
+            },
+            "animation_moon_phases": {
+                "name": "Mondphasen",
+                "description": "Acht Monde, die im Laufe der Zeit sanfte Phasen durchlaufen."
+            },
+            "animation_contours": {
+                "name": "Konturen",
+                "description": "Weiche Höhenlinien, die wie ruhige Wasserwellen treiben."
             }
         }
     },

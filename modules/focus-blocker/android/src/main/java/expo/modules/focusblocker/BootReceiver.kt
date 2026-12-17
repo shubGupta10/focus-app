@@ -56,7 +56,10 @@ class BootReceiver : BroadcastReceiver() {
 
             val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
 
+            var hasEnabledRoutines = false
+
             while (cursor.moveToNext()) {
+                hasEnabledRoutines = true
                 val routineId = cursor.getInt(0)
                 val startTime = cursor.getString(1)
                 val endTime = cursor.getString(2)
@@ -125,6 +128,10 @@ class BootReceiver : BroadcastReceiver() {
                 }
             }
             cursor.close()
+
+            if (hasEnabledRoutines || appsList.isNotEmpty()) {
+                FocusBlockerModule.notifyIfPermissionsMissing(context, fromRoutine = false)
+            }
 
             val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
             var reminderEnabled = prefs.getBoolean("streakReminderEnabled", true)

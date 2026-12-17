@@ -321,13 +321,23 @@ class FocusService : Service() {
                     Log.d("FocusBlocker", "Time expired! Auto-stopping service")
                     sendSessionEndNotification()
 
-                    val netSeconds = ((currentLoopTime - activeStartTime - totalBreakMs) / 1000L).coerceAtLeast(0L)
+                    val netSeconds = if (activeStartTime > 0L) {
+                        ((currentLoopTime - activeStartTime - totalBreakMs) / 1000L).coerceIn(0L, 24 * 60 * 60L)
+                    } else {
+                        0L
+                    }
+                    val hasValidDuration = netSeconds in 1L..(24 * 60 * 60L)
+                    if (!hasValidDuration) {
+                        Log.e("FocusBlocker", "Skipping completed session with invalid start time: start=$activeStartTime")
+                    }
                     val prefs = getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
-                    prefs.edit()
-                        .putLong("completed_duration", netSeconds)
-                        .putLong("completed_endTime", currentLoopTime)
-                        .putBoolean("completed_isStrict", isStrictActive)
-                        .remove("activeStartTime")
+                    val editor = prefs.edit()
+                    if (hasValidDuration) {
+                        editor.putLong("completed_duration", netSeconds)
+                            .putLong("completed_endTime", currentLoopTime)
+                            .putBoolean("completed_isStrict", isStrictActive)
+                    }
+                    editor.remove("activeStartTime")
                         .remove("activeEndTime")
                         .remove("isStrictActive")
                         .remove("breakEndTime")
@@ -337,21 +347,31 @@ class FocusService : Service() {
 
                     LockoutNotificationListener.clearSessionState();
                     widgetSessionFinishedSynced = true
-                    syncWidgetsFromService(isFocusing = false, completedMinutesToAdd = (netSeconds / 60L).toInt())
+                    syncWidgetsFromService(isFocusing = false, completedMinutesToAdd = if (hasValidDuration) (netSeconds / 60L).toInt() else 0)
                     stopSelf()
                     break
                 } else if (activeEndTime > 0 && currentLoopTime >= activeEndTime) {
                     Log.d("FocusBlocker", "Timer expired! Auto-stopping service")
                     sendSessionEndNotification()
 
-                    val durationSeconds = ((activeEndTime - activeStartTime - totalBreakMs) / 1000L).coerceAtLeast(0L)
+                    val durationSeconds = if (activeStartTime > 0L) {
+                        ((activeEndTime - activeStartTime - totalBreakMs) / 1000L).coerceAtLeast(0L)
+                    } else {
+                        0L
+                    }
+                    val hasValidDuration = durationSeconds in 1L..(24 * 60 * 60L)
+                    if (!hasValidDuration) {
+                        Log.e("FocusBlocker", "Skipping completed session with invalid start time: start=$activeStartTime")
+                    }
 
                     val prefs = getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
-                    prefs.edit()
-                        .putLong("completed_duration", durationSeconds)
-                        .putLong("completed_endTime", activeEndTime)
-                        .putBoolean("completed_isStrict", isStrictActive)
-                        .remove("activeStartTime")
+                    val editor = prefs.edit()
+                    if (hasValidDuration) {
+                        editor.putLong("completed_duration", durationSeconds)
+                            .putLong("completed_endTime", activeEndTime)
+                            .putBoolean("completed_isStrict", isStrictActive)
+                    }
+                    editor.remove("activeStartTime")
                         .remove("activeEndTime")
                         .remove("isStrictActive")
                         .remove("breakEndTime")
@@ -361,7 +381,7 @@ class FocusService : Service() {
 
                     LockoutNotificationListener.clearSessionState()
                     widgetSessionFinishedSynced = true
-                    syncWidgetsFromService(isFocusing = false, completedMinutesToAdd = (durationSeconds / 60L).toInt())
+                    syncWidgetsFromService(isFocusing = false, completedMinutesToAdd = if (hasValidDuration) (durationSeconds / 60L).toInt() else 0)
                     stopSelf()
                     break
                 }

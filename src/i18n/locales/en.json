@@ -173,6 +173,7 @@
             "startHint": "Double tap to configure and begin a focus session",
             "activeLabel": "Active focus session. {{timeLeft}} remaining. Press and hold to stop.",
             "holdingToEnd": "HOLDING TO END...",
+            "closingIn": "Closing in {{seconds}}...",
             "noSkipsLeft": "NO SKIPS LEFT",
             "holdToSkip": "HOLD TO SKIP",
             "holdToEnd": "HOLD TO END",
@@ -719,6 +720,7 @@
         "status": {
             "equipped": "Equipped",
             "owned": "Owned",
+            "new": "New",
             "coinsA11y": "{{cost}} coins",
             "lockedA11y": "Locked, costs {{cost}} coins"
         },
@@ -810,6 +812,54 @@
             "animation_helix_orbit": {
                 "name": "Helix Orbit",
                 "description": "A double-helix DNA strand weaving around your focus orb."
+            },
+            "animation_mandala_bloom": {
+                "name": "Mandala Bloom",
+                "description": "Layered petals slowly turning like a meditative mandala. Calm and centered."
+            },
+            "animation_saturn_rings": {
+                "name": "Saturn Rings",
+                "description": "Tilted planetary rings slowly turning in a calm orbit."
+            },
+            "animation_comet_trail": {
+                "name": "Comet Trail",
+                "description": "A single comet gliding quietly, leaving a soft fading trail."
+            },
+            "animation_clockwork": {
+                "name": "Clockwork",
+                "description": "Slow-turning gears and gentle ticks for steady concentration."
+            },
+            "animation_breathe": {
+                "name": "Breathe",
+                "description": "A slowly expanding ring that guides you through calm, steady breaths."
+            },
+            "animation_tide": {
+                "name": "Tide",
+                "description": "Gentle rolling waves rising with every moment you stay focused."
+            },
+            "animation_aperture": {
+                "name": "Aperture",
+                "description": "A camera iris slowly opening as your session deepens."
+            },
+            "animation_gyroscope": {
+                "name": "Gyroscope",
+                "description": "Interlocking rings turning in a hypnotic, weightless spin."
+            },
+            "animation_radar": {
+                "name": "Radar",
+                "description": "A quiet sweeping radar with soft pings around your orb."
+            },
+            "animation_diya_ring": {
+                "name": "Diya Ring",
+                "description": "A ring of tiny oil lamps lighting up as you focus."
+            },
+            "animation_moon_phases": {
+                "name": "Moon Phases",
+                "description": "Eight moons cycling through gentle phases as time passes."
+            },
+            "animation_contours": {
+                "name": "Contours",
+                "description": "Soft topographic lines drifting like calm water ripples."
             }
         }
     },

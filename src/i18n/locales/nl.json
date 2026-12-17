@@ -173,6 +173,7 @@
             "startHint": "Dubbeltik om een focussessie in te stellen en te starten",
             "activeLabel": "Actieve focussessie. Nog {{timeLeft}}. Houd ingedrukt om te stoppen.",
             "holdingToEnd": "VASTHOUDEN...",
+            "closingIn": "Sluit over {{seconds}}...",
             "noSkipsLeft": "GEEN UITZONDERINGEN",
             "holdToSkip": "VASTHOUDEN = OVERSLAAN",
             "holdToEnd": "HOUD VAST = STOP",
@@ -712,6 +713,7 @@
         "status": {
             "equipped": "Actief",
             "owned": "In Bezit",
+            "new": "Nieuw",
             "coinsA11y": "{{cost}} munten",
             "lockedA11y": "Vergrendeld, kost {{cost}} munten"
         },
@@ -803,6 +805,54 @@
             "animation_helix_orbit": {
                 "name": "Helix-baan",
                 "description": "Een dubbele helix die rond je focusbol weeft."
+            },
+            "animation_mandala_bloom": {
+                "name": "Mandala-bloei",
+                "description": "Gelaagde bloemblaadjes die langzaam draaien als een meditatief mandala. Kalm en gecentreerd."
+            },
+            "animation_saturn_rings": {
+                "name": "Saturnusringen",
+                "description": "Gekantelde planeetringen die langzaam in een kalme baan draaien."
+            },
+            "animation_comet_trail": {
+                "name": "Komeetstaart",
+                "description": "Een enkele komeet die rustig zweeft en een zachte, vervagende staart achterlaat."
+            },
+            "animation_clockwork": {
+                "name": "Uurwerk",
+                "description": "Langzaam draaiende tandwielen en zacht getik voor een gelijkmatige concentratie."
+            },
+            "animation_breathe": {
+                "name": "Ademen",
+                "description": "Een langzaam uitzettende ring die je door rustige, gelijkmatige ademhalingen leidt."
+            },
+            "animation_tide": {
+                "name": "Getijde",
+                "description": "Zacht rollende golven die stijgen met elk gefocust moment."
+            },
+            "animation_aperture": {
+                "name": "Diafragma",
+                "description": "Een cameradagfragma dat langzaam opent terwijl je sessie dieper wordt."
+            },
+            "animation_gyroscope": {
+                "name": "Gyroscoop",
+                "description": "Ineengrijpende ringen die draaien in een hypnotiserende, gewichtloze beweging."
+            },
+            "animation_radar": {
+                "name": "Radar",
+                "description": "Een rustige, ronddraaiende radar met zachte signalen rond je bol."
+            },
+            "animation_diya_ring": {
+                "name": "Diya-ring",
+                "description": "Een ring van kleine olielampjes die oplichten terwijl je focust."
+            },
+            "animation_moon_phases": {
+                "name": "Maanfasen",
+                "description": "Acht manen die in de loop van de tijd zachte fasen doorlopen."
+            },
+            "animation_contours": {
+                "name": "Contouren",
+                "description": "Zachte hoogtelijnen die zweven als kalme waterrimpelingen."
             }
         }
     },
