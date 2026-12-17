@@ -30,36 +30,29 @@ class FocusBlockerModule : Module() {
 
         Function("hasUsagePermission") {
             val context = appContext.reactContext ?: return@Function false
-            val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
-            val mode = appOps.checkOpNoThrow(
-                AppOpsManager.OPSTR_GET_USAGE_STATS,
-                android.os.Process.myUid(),
-                context.packageName
-            )
-            return@Function mode == AppOpsManager.MODE_ALLOWED
+            return@Function hasUsageAccess(context)
         }
 
         Function("requestUsagePermission") {
-            val context = appContext.reactContext
+            val activity = appContext.currentActivity
+            val context = activity ?: appContext.reactContext
             if (context != null) {
                 val intent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
-                    data = android.net.Uri.parse("package:" + context.packageName)
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    if (activity == null) {
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                    }
                 }
                 try {
                     context.startActivity(intent)
                 } catch (e: Exception) {
-                    val fallbackIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                    context.startActivity(fallbackIntent)
+                    Log.e("FocusBlocker", "Failed to open usage access settings", e)
                 }
             }
         }
 
         Function("hasOverlayPermission") {
             val context = appContext.reactContext ?: return@Function false
-            return@Function Settings.canDrawOverlays(context)
+            return@Function hasOverlayAccess(context)
         }
 
         Function("requestOverlayPermission") {
@@ -76,8 +69,7 @@ class FocusBlockerModule : Module() {
 
         Function("hasBatteryPermission") {
             val context = appContext.reactContext ?: return@Function false
-            val powerManager = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
-            return@Function powerManager.isIgnoringBatteryOptimizations(context.packageName)
+            return@Function hasBatteryExemption(context)
         }
 
         Function("requestBatteryPermission") {
@@ -95,11 +87,7 @@ class FocusBlockerModule : Module() {
 
         Function("hasExactAlarmPermission") {
             val context = appContext.reactContext ?: return@Function false
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-                return@Function alarmManager.canScheduleExactAlarms()
-            }
-            return@Function true
+            return@Function hasExactAlarmAccess(context)
         }
 
         Function("requestExactAlarmPermission") {
@@ -623,6 +611,74 @@ class FocusBlockerModule : Module() {
 
     companion object {
         private const val CHANNEL_ID = "FocusBlockerChannel_V2"
+        private const val MISSING_PERMISSION_NOTIFICATION_ID = 402
+
+        fun hasUsageAccess(context: Context): Boolean {
+            val appOps = context.getSystemService(Context.APP_OPS_SERVICE) as AppOpsManager
+            val mode = appOps.checkOpNoThrow(
+                AppOpsManager.OPSTR_GET_USAGE_STATS,
+                android.os.Process.myUid(),
+                context.packageName
+            )
+            return mode == AppOpsManager.MODE_ALLOWED
+        }
+
+        fun hasOverlayAccess(context: Context): Boolean {
+            return Settings.canDrawOverlays(context)
+        }
+
+        fun hasBatteryExemption(context: Context): Boolean {
+            val powerManager = context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager
+            return powerManager.isIgnoringBatteryOptimizations(context.packageName)
+        }
+
+        fun hasExactAlarmAccess(context: Context): Boolean {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                return alarmManager.canScheduleExactAlarms()
+            }
+            return true
+        }
+
+        fun hasBlockingPermissions(context: Context): Boolean {
+            return hasUsageAccess(context) && hasOverlayAccess(context)
+        }
+
+        fun getMissingPermissions(context: Context): List<String> {
+            val missing = mutableListOf<String>()
+            if (!hasUsageAccess(context)) missing.add("Usage Access")
+            if (!hasOverlayAccess(context)) missing.add("Display over other apps")
+            if (!hasBatteryExemption(context)) missing.add("Battery optimization")
+            if (!hasExactAlarmAccess(context)) missing.add("Alarms & reminders")
+            return missing
+        }
+
+        fun notifyIfPermissionsMissing(context: Context, fromRoutine: Boolean = false): Boolean {
+            val missing = getMissingPermissions(context)
+            if (missing.isEmpty()) return false
+
+            val listText = missing.joinToString(", ")
+            val blockingBroken = fromRoutine && !hasBlockingPermissions(context)
+            val title = if (blockingBroken) {
+                "Routine couldn't start"
+            } else {
+                "Lockout permission missing"
+            }
+            val message = if (blockingBroken) {
+                "Required permission turned off: $listText. Tap to open Lockout and restore it."
+            } else {
+                "Missing permission: $listText. Tap to open Lockout so routines and blocking keep working."
+            }
+
+            sendNotification(
+                context = context,
+                title = title,
+                message = message,
+                deepLink = "lockout://",
+                notificationId = MISSING_PERMISSION_NOTIFICATION_ID
+            )
+            return true
+        }
 
         fun sendNotification(
             context: Context,
@@ -687,6 +743,7 @@ class FocusBlockerModule : Module() {
             }
                 .setContentTitle(title)
                 .setContentText(message)
+                .setStyle(android.app.Notification.BigTextStyle().bigText(message))
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
