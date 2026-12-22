@@ -83,6 +83,10 @@ class LockoutQuickSettingsTile : TileService() {
                 applyTileState(isActive = true, subtitleText = activeSubtitle)
             }
 
+            TileLaunchResult.Restoring -> {
+                Log.d(TAG, "Restoring active session from tile")
+            }
+
             TileLaunchResult.AlreadyActive -> {
                 openBreakModal()
             }

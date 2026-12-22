@@ -11,6 +11,7 @@ import java.io.File
 
 internal sealed class TileLaunchResult {
     object Started : TileLaunchResult()
+    object Restoring : TileLaunchResult()
     object AlreadyActive : TileLaunchResult()
     object MissingApps : TileLaunchResult()
     object MissingPermissions : TileLaunchResult()
@@ -72,6 +73,34 @@ internal object FocusSessionLauncher {
         }
 
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        val savedStartTime = prefs.getLong("activeStartTime", -1L)
+        if (savedStartTime > 0L) {
+            val now = System.currentTimeMillis()
+            val savedEndTime = prefs.getLong("activeEndTime", -1L)
+            val expired = (savedEndTime > 0L && now >= savedEndTime) ||
+                (savedEndTime == -1L && now - savedStartTime >= 24 * 60 * 60 * 1000L)
+            if (
+                !expired && (
+                    !FocusBlockerModule.hasUsageAccess(context) ||
+                    !FocusBlockerModule.hasOverlayAccess(context) ||
+                    !FocusBlockerModule.hasBatteryExemption(context) ||
+                    !FocusBlockerModule.hasNotificationAccess(context)
+                )
+            ) {
+                return TileLaunchResult.MissingPermissions
+            }
+            return try {
+                val restoreIntent = Intent(context, FocusService::class.java).apply {
+                    action = FocusService.ACTION_RESTORE_SESSION
+                }
+                ContextCompat.startForegroundService(context, restoreIntent)
+                TileLaunchResult.Restoring
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to restore FocusService from tile", e)
+                TileLaunchResult.FallbackOpenApp
+            }
+        }
+
         val blockedApps = readSelectedApps(context, prefs)
         if (blockedApps.isEmpty()) {
             return TileLaunchResult.MissingApps

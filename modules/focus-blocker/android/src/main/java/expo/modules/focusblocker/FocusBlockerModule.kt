@@ -178,8 +178,8 @@ class FocusBlockerModule : Module() {
                 val context = appContext.reactContext
                 if (context != null) {
                     val intent = Intent(context, FocusService::class.java)
-                    context.stopService(intent)
                     FocusService.clearActiveSessionPrefs(context)
+                    context.stopService(intent)
                     promise.resolve("Service Stopped Successfully")
                 } else {
                     promise.reject("ERR_NO_CONTEXT", "Context is null", null)
