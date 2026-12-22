@@ -35,6 +35,16 @@ export function SettingsAboutCard() {
             onPress: () => router.push("/feedback"),
         },
         {
+            icon: "logo-discord" as const,
+            label: t("settings.about.discord"),
+            onPress: () => Linking.openURL("https://discord.gg/x7CvmA2qX"),
+        },
+        {
+            icon: "logo-x" as const,
+            label: t("settings.about.followX"),
+            onPress: () => Linking.openURL("https://x.com/buildwithshub"),
+        },
+        {
             icon: "mail-outline" as const,
             label: t("settings.about.contactSupport"),
             onPress: () => Linking.openURL("https://shubgupta.vercel.app"),
