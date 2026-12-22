@@ -3,7 +3,7 @@
     "name": "Lockout",
     "slug": "lockout",
     "owner": "shubham720",
-    "version": "1.10.0",
+    "version": "1.11.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "lockout",
@@ -20,7 +20,7 @@
         "backgroundColor": "#161517"
       },
       "package": "com.shubham720.lockout",
-      "versionCode": 30,
+      "versionCode": 31,
       "permissions": [
         "android.permission.PACKAGE_USAGE_STATS",
         "android.permission.SYSTEM_ALERT_WINDOW",
@@ -88,7 +88,7 @@
         "projectId": "93ede2bb-c65f-403d-ba1a-2b20d0348b72"
       }
     },
-    "runtimeVersion": "1.10.0",
+    "runtimeVersion": "1.11.0",
     "updates": {
       "enabled": true,
       "url": "https://u.expo.dev/93ede2bb-c65f-403d-ba1a-2b20d0348b72",
