@@ -19,6 +19,7 @@ class BootReceiver : BroadcastReceiver() {
             return
         }
         LockoutWidgetUpdater.refreshAll(context)
+        LockoutQuickSettingsTile.requestTileUpdate(context)
 
         val expoDb = File(File(context.filesDir, "SQLite"), "focus.db")
         val dbFile = if (expoDb.exists()) expoDb else context.getDatabasePath("focus.db")

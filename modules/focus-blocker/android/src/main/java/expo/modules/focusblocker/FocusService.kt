@@ -9,6 +9,7 @@ import android.app.usage.UsageEvents
 import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
@@ -33,18 +34,175 @@ import expo.modules.focusblocker.R
 class FocusService : Service() {
 
     companion object {
+        @Volatile
         var isServiceActive = false
+
+        @Volatile
         var activeStartTime: Long = -1L
+
+        @Volatile
         var activeEndTime: Long = -1L
+
+        @Volatile
         var isStrictActive: Boolean = false
+
+        @Volatile
         var breakStartTime: Long = 0L
+
+        @Volatile
         var breakEndTime: Long = 0L
+
+        @Volatile
         var breakDurationMs: Long = 0L
+
+        @Volatile
         var breaksRemaining: Int = 1
+
+        @Volatile
         var ignoreBlockingUntil: Long = 0L
+
+        @Volatile
         var totalBreakMs: Long = 0L
+
+        @Volatile
+        var sessionOrigin: String = "app"
+
+        @Volatile
+        var sessionTargetDurationMs: Long = -1L
         private val dbExecutor = java.util.concurrent.Executors.newSingleThreadExecutor()
         var instance: FocusService? = null
+
+        fun clearActiveSessionKeys(editor: SharedPreferences.Editor): SharedPreferences.Editor {
+            return editor
+                .remove("activeStartTime")
+                .remove("activeEndTime")
+                .remove("isStrictActive")
+                .remove("breakStartTime")
+                .remove("breakEndTime")
+                .remove("breakDurationMs")
+                .remove("breaksRemaining")
+                .remove("totalBreakMs")
+                .remove("sessionOrigin")
+                .remove("sessionTargetDurationMs")
+        }
+
+        fun clearActiveSessionPrefs(context: Context) {
+            val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+            clearActiveSessionKeys(prefs.edit()).apply()
+        }
+
+        fun getAvailableBreaks(): List<Int> {
+            val now = System.currentTimeMillis()
+            if (!isServiceActive || isStrictActive || breaksRemaining <= 0 || breakEndTime > now) {
+                return emptyList()
+            }
+            val currentEnd = activeEndTime
+            val currentStart = activeStartTime
+            val remainingMs = if (currentEnd > 0) currentEnd - now else -1L
+
+            if (currentEnd != -1L && remainingMs < 5 * 60 * 1000L) {
+                return emptyList()
+            }
+
+            val totalSessionMinutes = if (currentEnd > 0 && currentStart > 0) {
+                ((currentEnd - currentStart - totalBreakMs) + 30000) / 60000
+            } else {
+                999L
+            }
+
+            val durations = listOf(5, 10, 20, 30)
+            return durations.filter { mins ->
+                if (currentEnd == -1L) return@filter true
+
+                val isUnderSessionCap = mins <= (totalSessionMinutes - 10)
+                val hasEnoughTimeRemaining = remainingMs >= (mins * 60 * 1000L)
+                isUnderSessionCap && hasEnoughTimeRemaining
+            }
+        }
+
+        fun startBreak(context: Context?, durationMinutes: Double): Boolean {
+            val allowedDurations = setOf(5.0, 10.0, 20.0, 30.0)
+            if (!allowedDurations.contains(durationMinutes)) return false
+
+            val now = System.currentTimeMillis()
+            if (!isServiceActive || isStrictActive || breaksRemaining <= 0 || breakEndTime > now) {
+                return false
+            }
+
+            val breakMs = (durationMinutes * 60 * 1000).toLong()
+            if (activeEndTime != -1L && (activeEndTime - now) < breakMs) {
+                return false
+            }
+
+            breaksRemaining = 0
+            breakStartTime = now
+            breakEndTime = now + breakMs
+            breakDurationMs = breakMs
+            ignoreBlockingUntil = breakEndTime
+            totalBreakMs += breakMs
+            if (activeEndTime > 0) {
+                activeEndTime += breakMs
+                instance?.endTime = activeEndTime
+            }
+
+            if (context != null) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                prefs.edit()
+                    .putLong("breakStartTime", breakStartTime)
+                    .putLong("breakEndTime", breakEndTime)
+                    .putLong("breakDurationMs", breakDurationMs)
+                    .putInt("breaksRemaining", 0)
+                    .putLong("totalBreakMs", totalBreakMs)
+                    .putLong("activeEndTime", activeEndTime)
+                    .apply()
+            }
+
+            instance?.updateForegroundNotification(
+                isBreak = true,
+                breakMinutes = durationMinutes.toInt()
+            )
+            instance?.hideBlockOverlay()
+            instance?.syncWidgetsFromService(isFocusing = true)
+            if (context != null) {
+                LockoutQuickSettingsTile.requestTileUpdate(context)
+            }
+            return true
+        }
+
+        fun endBreak(context: Context?) {
+            val now = System.currentTimeMillis()
+            if (breakEndTime > now) {
+                val unusedBreakMs = breakEndTime - now
+                totalBreakMs = (totalBreakMs - unusedBreakMs).coerceAtLeast(0L)
+                if (activeEndTime > 0) {
+                    activeEndTime = (activeEndTime - unusedBreakMs).coerceAtLeast(now)
+                    instance?.endTime = activeEndTime
+                }
+            }
+            breakStartTime = 0L
+            breakEndTime = 0L
+            breakDurationMs = 0L
+            ignoreBlockingUntil = 0L
+
+            if (context != null) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                prefs.edit()
+                    .remove("breakStartTime")
+                    .remove("breakEndTime")
+                    .remove("breakDurationMs")
+                    .putInt("breaksRemaining", breaksRemaining)
+                    .putLong("totalBreakMs", totalBreakMs)
+                    .putLong("activeEndTime", activeEndTime)
+                    .apply()
+            }
+
+            instance?.updateForegroundNotification(isBreak = false)
+            instance?.sendBreakEndedNotification()
+            instance?.syncWidgetsFromService(isFocusing = true)
+            if (context != null) {
+                LockoutQuickSettingsTile.requestTileUpdate(context)
+            }
+        }
     }
 
     private val CHANNEL_ID = "FocusBlockerChannel_V2"
@@ -71,6 +229,12 @@ class FocusService : Service() {
 
     @Volatile
     private var widgetSessionFinishedSynced: Boolean = false
+
+    @Volatile
+    private var tileSessionFinishedSynced: Boolean = false
+
+    @Volatile
+    private var lastTileRemainingMinutes: Long = -1L
 
     private var cachedLauncherPackages: Set<String> = emptySet()
     private var lastLauncherCheckTime: Long = 0L
@@ -117,12 +281,18 @@ class FocusService : Service() {
         val passedApps = intent?.getStringArrayListExtra("customBlockedApps")
         val isStrictParam = intent?.getBooleanExtra("isStrict", false)
         val durationMsParam = intent?.getDoubleExtra("durationMs", -1.0)
+        val originParam = intent?.getStringExtra("sessionOrigin")
+        val targetDurationParam = if (intent != null && intent.hasExtra("sessionTargetDurationMs")) {
+            intent.getLongExtra("sessionTargetDurationMs", -1L)
+        } else {
+            null
+        }
 
         val now = System.currentTimeMillis()
         val isSystemRestart = intent == null
 
         if (isSystemRestart) {
-            // If active session prefs were cleared (session completed), don't restart
+
             if (!prefs.contains("activeStartTime")) {
                 val stopNotification = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                     Notification.Builder(this, CHANNEL_ID)
@@ -145,6 +315,8 @@ class FocusService : Service() {
             breakDurationMs = prefs.getLong("breakDurationMs", 0L)
             breaksRemaining = prefs.getInt("breaksRemaining", 1)
             totalBreakMs = prefs.getLong("totalBreakMs", 0L)
+            sessionOrigin = prefs.getString("sessionOrigin", "app") ?: "app"
+            sessionTargetDurationMs = prefs.getLong("sessionTargetDurationMs", -1L)
             if (breakEndTime > now) {
                 ignoreBlockingUntil = breakEndTime
             }
@@ -166,6 +338,15 @@ class FocusService : Service() {
                     activeEndTime = incomingEndTime
                 }
             }
+            if (endTime == -1L) {
+                sessionTargetDurationMs = -1L
+            } else {
+                val incomingTargetMs = targetDurationParam
+                    ?: if (durationMsParam != null && durationMsParam > 0) durationMsParam.toLong() else -1L
+                if (incomingTargetMs > sessionTargetDurationMs) {
+                    sessionTargetDurationMs = incomingTargetMs
+                }
+            }
 
             if (passedApps != null && passedApps.isNotEmpty()) {
                 customBlockedApps = (customBlockedApps + passedApps).distinct()
@@ -179,6 +360,8 @@ class FocusService : Service() {
                 .putString("customBlockedApps", customBlockedApps.joinToString(","))
                 .putLong("activeEndTime", activeEndTime)
                 .putBoolean("isStrictActive", isStrictActive)
+                .putString("sessionOrigin", sessionOrigin)
+                .putLong("sessionTargetDurationMs", sessionTargetDurationMs)
                 .apply()
         } else {
             if (passedApps != null && passedApps.isNotEmpty()) {
@@ -202,6 +385,9 @@ class FocusService : Service() {
             breaksRemaining = 1
             totalBreakMs = 0L
             ignoreBlockingUntil = 0L
+            sessionOrigin = originParam?.takeIf { it.isNotBlank() } ?: "app"
+            sessionTargetDurationMs = targetDurationParam
+                ?: if (durationMsParam != null && durationMsParam > 0) durationMsParam.toLong() else -1L
 
             prefs.edit()
                 .putString("customBlockedApps", customBlockedApps.joinToString(","))
@@ -213,6 +399,8 @@ class FocusService : Service() {
                 .putLong("breakDurationMs", 0L)
                 .putInt("breaksRemaining", 1)
                 .putLong("totalBreakMs", 0L)
+                .putString("sessionOrigin", sessionOrigin)
+                .putLong("sessionTargetDurationMs", sessionTargetDurationMs)
                 .apply()
         }
 
@@ -241,6 +429,12 @@ class FocusService : Service() {
         lastWidgetSyncTime = 0L
         LockoutWidgetUpdater.resetSignatureCache()
         widgetSessionFinishedSynced = false
+        tileSessionFinishedSynced = false
+        lastTileRemainingMinutes = if (activeEndTime > now) {
+            ((activeEndTime - now + 59_999L) / 60_000L).coerceAtLeast(1L)
+        } else {
+            -1L
+        }
 
         if (!isRunning) {
             isRunning = true
@@ -257,6 +451,7 @@ class FocusService : Service() {
             syncWidgetsFromService(isFocusing = true)
             lastWidgetSyncTime = System.currentTimeMillis()
         }
+        LockoutQuickSettingsTile.requestTileUpdate(this)
         return START_STICKY
     }
 
@@ -312,6 +507,7 @@ class FocusService : Service() {
                         updateForegroundNotification(isBreak = false)
                         sendBreakEndedNotification()
                         syncWidgetsFromService(isFocusing = true)
+                        LockoutQuickSettingsTile.requestTileUpdate(this)
                     }
                 } else if (!wasBreakActive && isBreakCurrentlyActive) {
                     wasBreakActive = true
@@ -328,7 +524,10 @@ class FocusService : Service() {
                     }
                     val hasValidDuration = netSeconds in 1L..(24 * 60 * 60L)
                     if (!hasValidDuration) {
-                        Log.e("FocusBlocker", "Skipping completed session with invalid start time: start=$activeStartTime")
+                        Log.e(
+                            "FocusBlocker",
+                            "Skipping completed session with invalid start time: start=$activeStartTime"
+                        )
                     }
                     val prefs = getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
                     val editor = prefs.edit()
@@ -336,18 +535,20 @@ class FocusService : Service() {
                         editor.putLong("completed_duration", netSeconds)
                             .putLong("completed_endTime", currentLoopTime)
                             .putBoolean("completed_isStrict", isStrictActive)
+                            .putLong("completed_startTime", activeStartTime)
+                            .putLong("completed_targetDurationMs", sessionTargetDurationMs)
                     }
-                    editor.remove("activeStartTime")
-                        .remove("activeEndTime")
-                        .remove("isStrictActive")
-                        .remove("breakEndTime")
-                        .remove("breaksRemaining")
-                        .remove("totalBreakMs")
-                        .apply()
+                    clearActiveSessionKeys(editor).apply()
 
+                    isServiceActive = false
                     LockoutNotificationListener.clearSessionState();
                     widgetSessionFinishedSynced = true
-                    syncWidgetsFromService(isFocusing = false, completedMinutesToAdd = if (hasValidDuration) (netSeconds / 60L).toInt() else 0)
+                    tileSessionFinishedSynced = true
+                    syncWidgetsFromService(
+                        isFocusing = false,
+                        completedMinutesToAdd = if (hasValidDuration) (netSeconds / 60L).toInt() else 0
+                    )
+                    LockoutQuickSettingsTile.requestTileUpdate(this)
                     stopSelf()
                     break
                 } else if (activeEndTime > 0 && currentLoopTime >= activeEndTime) {
@@ -361,7 +562,10 @@ class FocusService : Service() {
                     }
                     val hasValidDuration = durationSeconds in 1L..(24 * 60 * 60L)
                     if (!hasValidDuration) {
-                        Log.e("FocusBlocker", "Skipping completed session with invalid start time: start=$activeStartTime")
+                        Log.e(
+                            "FocusBlocker",
+                            "Skipping completed session with invalid start time: start=$activeStartTime"
+                        )
                     }
 
                     val prefs = getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
@@ -370,18 +574,20 @@ class FocusService : Service() {
                         editor.putLong("completed_duration", durationSeconds)
                             .putLong("completed_endTime", activeEndTime)
                             .putBoolean("completed_isStrict", isStrictActive)
+                            .putLong("completed_startTime", activeStartTime)
+                            .putLong("completed_targetDurationMs", sessionTargetDurationMs)
                     }
-                    editor.remove("activeStartTime")
-                        .remove("activeEndTime")
-                        .remove("isStrictActive")
-                        .remove("breakEndTime")
-                        .remove("breaksRemaining")
-                        .remove("totalBreakMs")
-                        .apply()
+                    clearActiveSessionKeys(editor).apply()
 
+                    isServiceActive = false
                     LockoutNotificationListener.clearSessionState()
                     widgetSessionFinishedSynced = true
-                    syncWidgetsFromService(isFocusing = false, completedMinutesToAdd = if (hasValidDuration) (durationSeconds / 60L).toInt() else 0)
+                    tileSessionFinishedSynced = true
+                    syncWidgetsFromService(
+                        isFocusing = false,
+                        completedMinutesToAdd = if (hasValidDuration) (durationSeconds / 60L).toInt() else 0
+                    )
+                    LockoutQuickSettingsTile.requestTileUpdate(this)
                     stopSelf()
                     break
                 }
@@ -390,6 +596,14 @@ class FocusService : Service() {
                 if (isScreenAwake && currentLoopTime - lastWidgetSyncTime >= 15_000L) {
                     lastWidgetSyncTime = currentLoopTime
                     syncWidgetsFromService(isFocusing = true)
+                }
+                if (isScreenAwake && activeEndTime > currentLoopTime && breakEndTime <= currentLoopTime) {
+                    val remainingTileMinutes =
+                        ((activeEndTime - currentLoopTime + 59_999L) / 60_000L).coerceAtLeast(1L)
+                    if (remainingTileMinutes != lastTileRemainingMinutes) {
+                        lastTileRemainingMinutes = remainingTileMinutes
+                        LockoutQuickSettingsTile.requestTileUpdate(this)
+                    }
                 }
 
                 if (powerManager?.isInteractive == false || keyguardManager?.isKeyguardLocked == true) {
@@ -518,25 +732,41 @@ class FocusService : Service() {
             val isDynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
             val dynamicBg = if (isDynamicColorSupported) {
-                try { getColor(android.R.color.system_neutral1_900) } catch (e: Exception) { Color.parseColor("#161517") }
+                try {
+                    getColor(android.R.color.system_neutral1_900)
+                } catch (e: Exception) {
+                    Color.parseColor("#161517")
+                }
             } else {
                 Color.parseColor("#161517")
             }
 
             val dynamicSurface = if (isDynamicColorSupported) {
-                try { getColor(android.R.color.system_neutral1_800) } catch (e: Exception) { Color.parseColor("#1F1E20") }
+                try {
+                    getColor(android.R.color.system_neutral1_800)
+                } catch (e: Exception) {
+                    Color.parseColor("#1F1E20")
+                }
             } else {
                 Color.parseColor("#1F1E20")
             }
 
             val dynamicBorder = if (isDynamicColorSupported) {
-                try { getColor(android.R.color.system_neutral2_700) } catch (e: Exception) { Color.parseColor("#333033") }
+                try {
+                    getColor(android.R.color.system_neutral2_700)
+                } catch (e: Exception) {
+                    Color.parseColor("#333033")
+                }
             } else {
                 Color.parseColor("#333033")
             }
 
             val dynamicAccent = if (isDynamicColorSupported) {
-                try { getColor(android.R.color.system_accent1_200) } catch (e: Exception) { Color.parseColor("#3B82F6") }
+                try {
+                    getColor(android.R.color.system_accent1_200)
+                } catch (e: Exception) {
+                    Color.parseColor("#3B82F6")
+                }
             } else {
                 Color.parseColor("#3B82F6")
             }
@@ -891,6 +1121,7 @@ class FocusService : Service() {
 
         hideBlockOverlay()
         syncWidgetsFromService(isFocusing = true)
+        LockoutQuickSettingsTile.requestTileUpdate(this)
     }
 
     private fun hideBlockOverlay() {
@@ -941,7 +1172,15 @@ class FocusService : Service() {
         breaksRemaining = 1
         totalBreakMs = 0L
         ignoreBlockingUntil = 0L
+        sessionOrigin = "app"
+        sessionTargetDurationMs = -1L
         currentForegroundPackage = null
+        clearActiveSessionPrefs(this)
+        lastTileRemainingMinutes = -1L
+        if (!tileSessionFinishedSynced) {
+            tileSessionFinishedSynced = true
+            LockoutQuickSettingsTile.requestTileUpdate(this)
+        }
         hideBlockOverlay()
         LockoutNotificationListener.clearSessionState()
         instance = null

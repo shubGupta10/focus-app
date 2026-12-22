@@ -179,6 +179,7 @@ class FocusBlockerModule : Module() {
                 if (context != null) {
                     val intent = Intent(context, FocusService::class.java)
                     context.stopService(intent)
+                    FocusService.clearActiveSessionPrefs(context)
                     promise.resolve("Service Stopped Successfully")
                 } else {
                     promise.reject("ERR_NO_CONTEXT", "Context is null", null)
@@ -197,7 +198,9 @@ class FocusBlockerModule : Module() {
                     "isStrict" to FocusService.isStrictActive,
                     "breakEndTime" to FocusService.breakEndTime.toDouble(),
                     "breaksRemaining" to FocusService.breaksRemaining,
-                    "totalBreakMs" to FocusService.totalBreakMs.toDouble()
+                    "totalBreakMs" to FocusService.totalBreakMs.toDouble(),
+                    "origin" to FocusService.sessionOrigin,
+                    "targetDurationMs" to FocusService.sessionTargetDurationMs.toDouble()
                 )
             }
             return@Function null
@@ -205,102 +208,16 @@ class FocusBlockerModule : Module() {
 
         Function("startBreak") { durationMinutes: Double ->
             val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
-            val allowedDurations = setOf(5.0, 10.0, 20.0, 30.0)
-            if (!allowedDurations.contains(durationMinutes)) {
-                return@Function
-            }
-            if (FocusService.isServiceActive && !FocusService.isStrictActive && FocusService.breaksRemaining > 0) {
-                val breakMs = (durationMinutes * 60 * 1000).toLong()
-                val now = System.currentTimeMillis()
-                if (FocusService.activeEndTime != -1L && (FocusService.activeEndTime - now) < breakMs) {
-                    return@Function
-                }
-                FocusService.breaksRemaining = 0
-                FocusService.breakStartTime = now
-                FocusService.breakEndTime = now + breakMs
-                FocusService.breakDurationMs = breakMs
-                FocusService.ignoreBlockingUntil = FocusService.breakEndTime
-                FocusService.totalBreakMs += breakMs
-                if (FocusService.activeEndTime > 0) {
-                    FocusService.activeEndTime += breakMs
-                }
-                if (context != null) {
-                    val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
-                    prefs.edit()
-                        .putLong("breakStartTime", FocusService.breakStartTime)
-                        .putLong("breakEndTime", FocusService.breakEndTime)
-                        .putLong("breakDurationMs", FocusService.breakDurationMs)
-                        .putInt("breaksRemaining", 0)
-                        .putLong("totalBreakMs", FocusService.totalBreakMs)
-                        .putLong("activeEndTime", FocusService.activeEndTime)
-                        .apply()
-                }
-                FocusService.instance?.updateForegroundNotification(
-                    isBreak = true,
-                    breakMinutes = durationMinutes.toInt()
-                )
-                FocusService.instance?.syncWidgetsFromService(isFocusing = true)
-            }
+            FocusService.startBreak(context, durationMinutes)
         }
 
         Function("endBreak") {
             val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
-            val now = System.currentTimeMillis()
-            if (FocusService.breakEndTime > now) {
-                val unusedBreakMs = FocusService.breakEndTime - now
-                FocusService.totalBreakMs = (FocusService.totalBreakMs - unusedBreakMs).coerceAtLeast(0L)
-                if (FocusService.activeEndTime > 0) {
-                    FocusService.activeEndTime = (FocusService.activeEndTime - unusedBreakMs).coerceAtLeast(now)
-                }
-            }
-            FocusService.breakStartTime = 0L
-            FocusService.breakEndTime = 0L
-            FocusService.breakDurationMs = 0L
-            FocusService.ignoreBlockingUntil = 0L
-            if (context != null) {
-                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
-                prefs.edit()
-                    .remove("breakStartTime")
-                    .remove("breakEndTime")
-                    .remove("breakDurationMs")
-                    .putInt("breaksRemaining", FocusService.breaksRemaining)
-                    .putLong("totalBreakMs", FocusService.totalBreakMs)
-                    .putLong("activeEndTime", FocusService.activeEndTime)
-                    .apply()
-            }
-            FocusService.instance?.updateForegroundNotification(isBreak = false)
-            FocusService.instance?.sendBreakEndedNotification()
-            FocusService.instance?.syncWidgetsFromService(isFocusing = true)
+            FocusService.endBreak(context)
         }
 
         Function("getAvailableBreaks") {
-            if (!FocusService.isServiceActive || FocusService.isStrictActive || FocusService.breaksRemaining <= 0 || FocusService.breakEndTime > System.currentTimeMillis()) {
-                return@Function emptyList<Int>()
-            }
-            val endTime = FocusService.activeEndTime
-            val startTime = FocusService.activeStartTime
-            val now = System.currentTimeMillis()
-            val remainingMs = if (endTime > 0) endTime - now else -1L
-
-            if (endTime != -1L && remainingMs < 5 * 60 * 1000L) {
-                return@Function emptyList<Int>()
-            }
-
-            val totalSessionMinutes = if (endTime > 0 && startTime > 0) {
-                ((endTime - startTime - FocusService.totalBreakMs) + 30000) / 60000
-            } else {
-                999L
-            }
-
-            val durations = listOf(5, 10, 20, 30)
-            return@Function durations.filter { mins ->
-                if (endTime == -1L) return@filter true
-
-                val isUnderSessionCap = mins <= (totalSessionMinutes - 10)
-                val hasEnoughTimeRemaining = remainingMs >= (mins * 60 * 1000L)
-
-                isUnderSessionCap && hasEnoughTimeRemaining
-            }
+            return@Function FocusService.getAvailableBreaks()
         }
 
         Function("updateGlobalBlocklist") { apps: List<String> ->
@@ -466,13 +383,21 @@ class FocusBlockerModule : Module() {
                 if (duration != -1L) {
                     val isStrict = prefs.getBoolean("completed_isStrict", false)
                     val endTime = prefs.getLong("completed_endTime", -1L)
-                    promise.resolve(
-                        mapOf(
-                            "durationSeconds" to duration.toDouble(),
-                            "isStrict" to isStrict,
-                            "endTime" to endTime.toDouble()
-                        )
+                    val startTime = prefs.getLong("completed_startTime", -1L)
+                    val hasTarget = prefs.contains("completed_targetDurationMs")
+                    val targetDurationMs = prefs.getLong("completed_targetDurationMs", -1L)
+                    val result = mutableMapOf<String, Any>(
+                        "durationSeconds" to duration.toDouble(),
+                        "isStrict" to isStrict,
+                        "endTime" to endTime.toDouble()
                     )
+                    if (startTime > 0L) {
+                        result["startTime"] = startTime.toDouble()
+                    }
+                    if (hasTarget) {
+                        result["targetDurationMs"] = targetDurationMs.toDouble()
+                    }
+                    promise.resolve(result)
                     return@AsyncFunction
                 }
             }
@@ -483,7 +408,12 @@ class FocusBlockerModule : Module() {
             val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
             if (context != null) {
                 val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
-                prefs.edit().remove("completed_duration").remove("completed_isStrict").remove("completed_endTime")
+                prefs.edit()
+                    .remove("completed_duration")
+                    .remove("completed_isStrict")
+                    .remove("completed_endTime")
+                    .remove("completed_startTime")
+                    .remove("completed_targetDurationMs")
                     .apply()
             }
             promise.resolve(null)
@@ -497,15 +427,28 @@ class FocusBlockerModule : Module() {
                 if (duration != -1L) {
                     val isStrict = prefs.getBoolean("completed_isStrict", false)
                     val endTime = prefs.getLong("completed_endTime", -1L)
-                    prefs.edit().remove("completed_duration").remove("completed_isStrict").remove("completed_endTime")
+                    val startTime = prefs.getLong("completed_startTime", -1L)
+                    val hasTarget = prefs.contains("completed_targetDurationMs")
+                    val targetDurationMs = prefs.getLong("completed_targetDurationMs", -1L)
+                    prefs.edit()
+                        .remove("completed_duration")
+                        .remove("completed_isStrict")
+                        .remove("completed_endTime")
+                        .remove("completed_startTime")
+                        .remove("completed_targetDurationMs")
                         .apply()
-                    promise.resolve(
-                        mapOf(
-                            "durationSeconds" to duration.toDouble(),
-                            "isStrict" to isStrict,
-                            "endTime" to endTime.toDouble()
-                        )
+                    val result = mutableMapOf<String, Any>(
+                        "durationSeconds" to duration.toDouble(),
+                        "isStrict" to isStrict,
+                        "endTime" to endTime.toDouble()
                     )
+                    if (startTime > 0L) {
+                        result["startTime"] = startTime.toDouble()
+                    }
+                    if (hasTarget) {
+                        result["targetDurationMs"] = targetDurationMs.toDouble()
+                    }
+                    promise.resolve(result)
                     return@AsyncFunction
                 }
             }
@@ -607,6 +550,99 @@ class FocusBlockerModule : Module() {
             }
         }
 
+        Function("setDefaultTimerMinutes") { minutes: Int ->
+            val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
+            if (context != null && minutes > 0) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                prefs.edit().putInt("defaultTimerMinutes", minutes).apply()
+                LockoutQuickSettingsTile.requestTileUpdate(context)
+            }
+        }
+
+        Function("getTileDurationMinutes") {
+            val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
+            if (context != null) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                return@Function prefs.getInt("tileDurationMinutes", 0)
+            }
+            return@Function 0
+        }
+
+        Function("setTileDurationMinutes") { minutes: Int ->
+            val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
+            if (context != null && (minutes == 0 || minutes == -1 || minutes > 0)) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                prefs.edit().putInt("tileDurationMinutes", minutes).apply()
+                LockoutQuickSettingsTile.requestTileUpdate(context)
+            }
+        }
+
+        Function("getTileStrictMode") {
+            val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
+            if (context != null) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                return@Function prefs.getBoolean("tileStrictMode", false)
+            }
+            return@Function false
+        }
+
+        Function("setTileStrictMode") { enabled: Boolean ->
+            val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
+            if (context != null) {
+                val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+                prefs.edit().putBoolean("tileStrictMode", enabled).apply()
+                LockoutQuickSettingsTile.requestTileUpdate(context)
+            }
+        }
+
+        AsyncFunction("requestAddTile") { promise: expo.modules.kotlin.Promise ->
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                promise.resolve("unavailable")
+                return@AsyncFunction
+            }
+            val activity = appContext.currentActivity
+            if (activity == null) {
+                promise.resolve("unavailable")
+                return@AsyncFunction
+            }
+            val statusBarManager = activity.getSystemService(android.app.StatusBarManager::class.java)
+            if (statusBarManager == null) {
+                promise.resolve("unavailable")
+                return@AsyncFunction
+            }
+
+            val settled = java.util.concurrent.atomic.AtomicBoolean(false)
+            try {
+                val componentName = android.content.ComponentName(
+                    activity.packageName,
+                    LockoutQuickSettingsTile::class.java.name
+                )
+                val icon = android.graphics.drawable.Icon.createWithResource(
+                    activity,
+                    R.drawable.ic_lockout_tile
+                )
+                statusBarManager.requestAddTileService(
+                    componentName,
+                    activity.getString(R.string.lockout_tile_label),
+                    icon,
+                    ContextCompat.getMainExecutor(activity)
+                ) { resultCode ->
+                    if (!settled.compareAndSet(false, true)) return@requestAddTileService
+                    val status = when (resultCode) {
+                        android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED -> "added"
+                        android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED -> "already_added"
+                        else -> "unavailable"
+                    }
+                    promise.resolve(status)
+                }
+            } catch (e: Exception) {
+                Log.w("FocusBlocker", "Failed requesting add Quick Settings tile", e)
+                if (settled.compareAndSet(false, true)) {
+                    promise.resolve("failed")
+                }
+            }
+        }
+
     }
 
     companion object {
@@ -636,6 +672,20 @@ class FocusBlockerModule : Module() {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
                 return alarmManager.canScheduleExactAlarms()
+            }
+            return true
+        }
+
+        fun hasNotificationAccess(context: Context): Boolean {
+            val notificationsEnabled =
+                androidx.core.app.NotificationManagerCompat.from(context).areNotificationsEnabled()
+            if (!notificationsEnabled) return false
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                return ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.POST_NOTIFICATIONS
+                ) == PackageManager.PERMISSION_GRANTED
             }
             return true
         }
@@ -751,5 +801,7 @@ class FocusBlockerModule : Module() {
 
             notificationManager.notify(id, notification)
         }
+
+
     }
 }

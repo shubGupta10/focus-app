@@ -34,5 +34,39 @@
             <action android:name="android.intent.action.BOOT_COMPLETED" />
         </intent-filter>
     </receiver>
+    <service
+        android:name=".LockoutQuickSettingsTile"
+        android:exported="true"
+        android:icon="@drawable/ic_lockout_tile"
+        android:label="@string/lockout_tile_label"
+        android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+        <intent-filter>
+            <action android:name="android.service.quicksettings.action.QS_TILE" />
+        </intent-filter>
+        <meta-data
+            android:name="android.service.quicksettings.ACTIVE_TILE"
+            android:value="true" />
+    </service>
+    <activity
+        android:name=".TilePreferencesActivity"
+        android:excludeFromRecents="true"
+        android:exported="true"
+        android:label="@string/lockout_tile_preferences_title"
+        android:launchMode="singleInstance"
+        android:noHistory="true"
+        android:taskAffinity=""
+        android:theme="@style/LockoutTileSheetTheme">
+        <intent-filter>
+            <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+        </intent-filter>
+    </activity>
+    <activity
+        android:name=".TileBreakActivity"
+        android:excludeFromRecents="true"
+        android:exported="false"
+        android:launchMode="singleInstance"
+        android:noHistory="true"
+        android:taskAffinity=""
+        android:theme="@style/LockoutTileSheetTheme" />
   </application>
 </manifest>

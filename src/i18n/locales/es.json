@@ -493,6 +493,25 @@
                 "title": "Duración Predeterminada",
                 "selectDefault": "Seleccionar Predeterminado",
                 "saveButton": "Establecer como Predeterminado"
+            },
+            "quickTileTitle": "Ajuste rápido",
+            "quickTileDescription": "Inicia una sesión directo desde el panel de notificaciones.",
+            "quickTileDefaultValue": "Predeterminado ({{minutes}} min)",
+            "quickTileStopwatch": "Cronómetro",
+            "quickTileA11y": "Ajuste rápido: {{value}}. Toca para cambiar.",
+            "quickTileAddButton": "Añadir ajuste rápido",
+            "quickTileAdded": "Ajuste rápido añadido.",
+            "quickTileAlreadyAdded": "El ajuste rápido ya está añadido.",
+            "quickTileUnavailable": "Añade Lockout desde el botón editar de tus Ajustes rápidos.",
+            "quickTileFailed": "No se pudo abrir el aviso. Añádelo desde el modo de edición.",
+            "quickTileHint": "Añádelo desde el modo edición de Ajustes rápidos. Mantén pulsado el icono o toca aquí.",
+            "tileModal": {
+                "title": "Duración del ajuste rápido",
+                "subtitle": "Se usa al tocar el icono de Lockout en Ajustes rápidos.",
+                "activeNote": "Se aplica a tu próxima sesión.",
+                "defaultOption": "Predeterminado ({{minutes}} min)",
+                "stopwatchOption": "Cronómetro",
+                "saveButton": "Guardar temporizador"
             }
         },
         "notifications": {
@@ -909,6 +928,27 @@
             "previewA11y": "Ver {{title}} en la Tienda",
             "daysLeft_one": "Queda {{count}} día",
             "daysLeft_other": "Quedan {{count}} días"
+        },
+        "tileContent": {
+            "quickTileTitle": "Ajuste rápido",
+            "quickTileDescription": "Inicia una sesión directo desde el panel de notificaciones.",
+            "quickTileDefaultValue": "Predeterminado ({{minutes}}m)",
+            "quickTileStopwatch": "Cronómetro",
+            "quickTileA11y": "Ajuste rápido: {{value}}. Toca para cambiar.",
+            "quickTileAddButton": "Añadir ajuste rápido",
+            "quickTileAdded": "Ajuste rápido añadido.",
+            "quickTileAlreadyAdded": "El ajuste rápido ya está añadido.",
+            "quickTileUnavailable": "Añade Lockout desde el botón editar de tus Ajustes rápidos.",
+            "quickTileFailed": "No se pudo abrir el aviso. Añádelo desde el modo de edición.",
+            "quickTileHint": "Añádelo desde el modo edición de Ajustes rápidos. Mantén pulsado el icono o toca aquí.",
+            "tileModal": {
+                "title": "Duración del ajuste rápido",
+                "subtitle": "Se usa al tocar el icono de Lockout en Ajustes rápidos.",
+                "activeNote": "Se aplica a tu próxima sesión.",
+                "defaultOption": "Predeterminado ({{minutes}}m)",
+                "stopwatchOption": "Cronómetro",
+                "saveButton": "Guardar temporizador"
+            }
         }
     }
 }

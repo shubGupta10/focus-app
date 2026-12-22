@@ -493,6 +493,25 @@
                 "title": "डिफ़ॉल्ट अवधि",
                 "selectDefault": "डिफ़ॉल्ट चुनें",
                 "saveButton": "डिफ़ॉल्ट सेट करें"
+            },
+            "quickTileTitle": "क्विक सेटिंग्स टाइल",
+            "quickTileDescription": "नोटिफिकेशन शेड से सीधे ध्यान सत्र शुरू करें।",
+            "quickTileDefaultValue": "डिफ़ॉल्ट ({{minutes}} मि)",
+            "quickTileStopwatch": "स्टॉपवॉच",
+            "quickTileA11y": "क्विक सेटिंग्स टाइल: {{value}}। बदलने के लिए टैप करें।",
+            "quickTileAddButton": "क्विक टाइल जोड़ें",
+            "quickTileAdded": "क्विक सेटिंग्स टाइल जुड़ गया।",
+            "quickTileAlreadyAdded": "क्विक सेटिंग्स टाइल पहले से जुड़ा है।",
+            "quickTileUnavailable": "क्विक सेटिंग्स के एडिट बटन से Lockout जोड़ें।",
+            "quickTileFailed": "क्विक टाइल प्रॉम्प्ट नहीं खुल सका। क्विक सेटिंग्स एडिट मोड से जोड़ें।",
+            "quickTileHint": "क्विक सेटिंग्स एडिट मोड से जोड़ें। अवधि बदलने के लिए टाइल दबाकर रखें या यहाँ टैप करें।",
+            "tileModal": {
+                "title": "क्विक टाइल अवधि",
+                "subtitle": "Lockout क्विक सेटिंग्स टाइल टैप करने पर यही अवधि उपयोग होगी।",
+                "activeNote": "यह आपके अगले सत्र पर लागू होगा।",
+                "defaultOption": "डिफ़ॉल्ट ({{minutes}} मि)",
+                "stopwatchOption": "स्टॉपवॉच",
+                "saveButton": "टाइल टाइमर सहेजें"
             }
         },
         "notifications": {
@@ -909,6 +928,27 @@
             "previewA11y": "दुकान में {{title}} की झलक देखें",
             "daysLeft_one": "{{count}} दिन शेष",
             "daysLeft_other": "{{count}} दिन शेष"
+        },
+        "tileContent": {
+            "quickTileTitle": "क्विक सेटिंग्स टाइल",
+            "quickTileDescription": "नोटिफिकेशन शेड से सीधे ध्यान सत्र शुरू करें।",
+            "quickTileDefaultValue": "डिफ़ॉल्ट ({{minutes}} मि)",
+            "quickTileStopwatch": "स्टॉपवॉच",
+            "quickTileA11y": "क्विक सेटिंग्स टाइल: {{value}}। बदलने के लिए टैप करें।",
+            "quickTileAddButton": "क्विक टाइल जोड़ें",
+            "quickTileAdded": "क्विक सेटिंग्स टाइल जुड़ गया।",
+            "quickTileAlreadyAdded": "क्विक सेटिंग्स टाइल पहले से जुड़ा है।",
+            "quickTileUnavailable": "क्विक सेटिंग्स के एडिट बटन से Lockout जोड़ें।",
+            "quickTileFailed": "क्विक टाइल प्रॉम्प्ट नहीं खुल सका। क्विक सेटिंग्स एडिट मोड से जोड़ें।",
+            "quickTileHint": "क्विक सेटिंग्स एडिट मोड से जोड़ें। अवधि बदलने के लिए टाइल दबाकर रखें या यहाँ टैप करें।",
+            "tileModal": {
+                "title": "क्विक टाइल अवधि",
+                "subtitle": "Lockout क्विक सेटिंग्स टाइल टैप करने पर यही अवधि उपयोग होगी।",
+                "activeNote": "यह आपके अगले सत्र पर लागू होगा।",
+                "defaultOption": "डिफ़ॉल्ट ({{minutes}} मि)",
+                "stopwatchOption": "स्टॉपवॉच",
+                "saveButton": "टाइल टाइमर सहेजें"
+            }
         }
     }
 }

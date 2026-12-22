@@ -493,6 +493,25 @@
                 "title": "ডিফল্ট সময়কাল",
                 "selectDefault": "ডিফল্ট বাছাই করুন",
                 "saveButton": "ডিফল্ট হিসেবে সেট করুন"
+            },
+            "quickTileTitle": "কুইক সেটিংস টাইল",
+            "quickTileDescription": "নোটিফিকেশন শেড থেকে সরাসরি ফোকাস শুরু করুন।",
+            "quickTileDefaultValue": "ডিফল্ট ({{minutes}} মি)",
+            "quickTileStopwatch": "স্টপওয়াচ",
+            "quickTileA11y": "কুইক সেটিংস টাইল: {{value}}। পরিবর্তন করতে ট্যাপ করুন।",
+            "quickTileAddButton": "কুইক টাইল যোগ করুন",
+            "quickTileAdded": "কুইক সেটিংস টাইল যোগ হয়েছে।",
+            "quickTileAlreadyAdded": "কুইক সেটিংস টাইল আগে থেকেই যোগ করা আছে।",
+            "quickTileUnavailable": "কুইক সেটিংসের এডিট বোতাম থেকে Lockout যোগ করুন।",
+            "quickTileFailed": "প্রম্পট খোলা যায়নি। কুইক সেটিংস এডিট মোড থেকে যোগ করুন।",
+            "quickTileHint": "কুইক সেটিংস এডিট মোড থেকে যোগ করুন। সময় বদলাতে টাইল ধরে রাখুন বা এখানে ট্যাপ করুন।",
+            "tileModal": {
+                "title": "কুইক টাইলের সময়",
+                "subtitle": "Lockout কুইক সেটিংস টাইলে ট্যাপ করলে এটি ব্যবহৃত হয়।",
+                "activeNote": "আপনার পরবর্তী সেশনে প্রযোজ্য হবে।",
+                "defaultOption": "ডিফল্ট ({{minutes}} মি)",
+                "stopwatchOption": "স্টপওয়াচ",
+                "saveButton": "টাইল টাইমার সংরক্ষণ করুন"
             }
         },
         "notifications": {
@@ -909,6 +928,27 @@
             "previewA11y": "দোকানে {{title}} দেখুন",
             "daysLeft_one": "{{count}} দিন বাকি",
             "daysLeft_other": "{{count}} দিন বাকি"
+        },
+        "tileContent": {
+            "quickTileTitle": "কুইক সেটিংস টাইল",
+            "quickTileDescription": "নোটিফিকেশন শেড থেকে সরাসরি ফোকাস শুরু করুন।",
+            "quickTileDefaultValue": "ডিফল্ট ({{minutes}}মি)",
+            "quickTileStopwatch": "স্টপওয়াচ",
+            "quickTileA11y": "কুইক সেটিংস টাইল: {{value}}। পরিবর্তন করতে ট্যাপ করুন।",
+            "quickTileAddButton": "কুইক টাইল যোগ করুন",
+            "quickTileAdded": "কুইক সেটিংস টাইল যোগ হয়েছে।",
+            "quickTileAlreadyAdded": "কুইক সেটিংস টাইল আগে থেকেই যোগ করা আছে।",
+            "quickTileUnavailable": "কুইক সেটিংসের এডিট বোতাম থেকে Lockout যোগ করুন।",
+            "quickTileFailed": "প্রম্পট খোলা যায়নি। কুইক সেটিংস এডিট মোড থেকে যোগ করুন।",
+            "quickTileHint": "কুইক সেটিংস এডিট মোড থেকে যোগ করুন। সময় বদলাতে টাইল ধরে রাখুন বা এখানে ট্যাপ করুন।",
+            "tileModal": {
+                "title": "কুইক টাইলের সময়",
+                "subtitle": "Lockout কুইক সেটিংস টাইলে ট্যাপ করলে এটি ব্যবহৃত হয়।",
+                "activeNote": "আপনার পরবর্তী সেশনে প্রযোজ্য হবে।",
+                "defaultOption": "ডিফল্ট ({{minutes}}মি)",
+                "stopwatchOption": "স্টপওয়াচ",
+                "saveButton": "টাইল টাইমার সংরক্ষণ করুন"
+            }
         }
     }
 }

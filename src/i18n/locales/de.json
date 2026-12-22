@@ -493,6 +493,25 @@
                 "title": "Standarddauer",
                 "selectDefault": "Standard wählen",
                 "saveButton": "Als Standard festlegen"
+            },
+            "quickTileTitle": "Schnelleinstellungen-Kachel",
+            "quickTileDescription": "Starte Fokus direkt aus der Benachrichtigungsleiste.",
+            "quickTileDefaultValue": "Standard ({{minutes}} Min)",
+            "quickTileStopwatch": "Stoppuhr",
+            "quickTileA11y": "Schnelleinstellungen-Kachel: {{value}}. Zum Ändern tippen.",
+            "quickTileAddButton": "Kachel hinzufügen",
+            "quickTileAdded": "Schnelleinstellungen-Kachel hinzugefügt.",
+            "quickTileAlreadyAdded": "Schnelleinstellungen-Kachel ist bereits hinzugefügt.",
+            "quickTileUnavailable": "Füge Lockout über das Bearbeiten-Symbol der Schnelleinstellungen hinzu.",
+            "quickTileFailed": "Abfrage konnte nicht geöffnet werden. Füge die Kachel über den Bearbeitungsmodus hinzu.",
+            "quickTileHint": "Über den Bearbeitungsmodus der Schnelleinstellungen hinzufügen. Kachel gedrückt halten oder hier tippen.",
+            "tileModal": {
+                "title": "Kachel-Dauer",
+                "subtitle": "Wird beim Tippen auf die Lockout-Kachel verwendet.",
+                "activeNote": "Gilt für deine nächste Sitzung.",
+                "defaultOption": "Standard ({{minutes}} Min)",
+                "stopwatchOption": "Stoppuhr",
+                "saveButton": "Kachel-Timer speichern"
             }
         },
         "notifications": {
@@ -909,6 +928,27 @@
             "previewA11y": "{{title}} im Shop ansehen",
             "daysLeft_one": "Noch {{count}} Tag",
             "daysLeft_other": "Noch {{count}} Tage"
+        },
+        "tileContent": {
+            "quickTileTitle": "Schnelleinstellungen-Kachel",
+            "quickTileDescription": "Starte Fokus direkt aus der Benachrichtigungsleiste.",
+            "quickTileDefaultValue": "Standard ({{minutes}} Min.)",
+            "quickTileStopwatch": "Stoppuhr",
+            "quickTileA11y": "Schnelleinstellungen-Kachel: {{value}}. Zum Ändern tippen.",
+            "quickTileAddButton": "Kachel hinzufügen",
+            "quickTileAdded": "Schnelleinstellungen-Kachel hinzugefügt.",
+            "quickTileAlreadyAdded": "Schnelleinstellungen-Kachel ist bereits hinzugefügt.",
+            "quickTileUnavailable": "Füge Lockout über das Bearbeiten-Symbol der Schnelleinstellungen hinzu.",
+            "quickTileFailed": "Abfrage konnte nicht geöffnet werden. Füge die Kachel über den Bearbeitungsmodus hinzu.",
+            "quickTileHint": "Über den Bearbeitungsmodus der Schnelleinstellungen hinzufügen. Kachel gedrückt halten oder hier tippen.",
+            "tileModal": {
+                "title": "Kachel-Dauer",
+                "subtitle": "Wird beim Tippen auf die Lockout-Kachel verwendet.",
+                "activeNote": "Gilt für deine nächste Sitzung.",
+                "defaultOption": "Standard ({{minutes}} Min.)",
+                "stopwatchOption": "Stoppuhr",
+                "saveButton": "Kachel-Timer speichern"
+            }
         }
     }
 }

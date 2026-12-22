@@ -493,6 +493,25 @@
                 "title": "Standaardduur",
                 "selectDefault": "Standaard Kiezen",
                 "saveButton": "Als Standaard Instellen"
+            },
+            "quickTileTitle": "Snelle instellingen-tegel",
+            "quickTileDescription": "Start een focussessie direct vanuit je meldingenpaneel.",
+            "quickTileDefaultValue": "Standaard ({{minutes}} min)",
+            "quickTileStopwatch": "Stopwatch",
+            "quickTileA11y": "Snelle tegel: {{value}}. Tik om te wijzigen.",
+            "quickTileAddButton": "Tegel toevoegen",
+            "quickTileAdded": "Snelle instellingen-tegel toegevoegd.",
+            "quickTileAlreadyAdded": "De tegel is al toegevoegd.",
+            "quickTileUnavailable": "Voeg Lockout toe via de bewerkknop in Snelle instellingen.",
+            "quickTileFailed": "Kon de prompt niet openen. Voeg toe via de bewerkmodus.",
+            "quickTileHint": "Voeg toe via Snelle instellingen bewerken. Houd de tegel ingedrukt of tik hier.",
+            "tileModal": {
+                "title": "Tegelduur",
+                "subtitle": "Wordt gebruikt als je op de Lockout-tegel tikt.",
+                "activeNote": "Geldt voor je volgende sessie.",
+                "defaultOption": "Standaard ({{minutes}} min)",
+                "stopwatchOption": "Stopwatch",
+                "saveButton": "Tegeltimer opslaan"
             }
         },
         "notifications": {
@@ -909,6 +928,27 @@
             "previewA11y": "Bekijk {{title}} in Winkel",
             "daysLeft_one": "Nog {{count}} dag",
             "daysLeft_other": "Nog {{count}} dagen"
+        },
+        "tileContent": {
+            "quickTileTitle": "Snelle instellingen-tegel",
+            "quickTileDescription": "Start een focussessie direct vanuit je meldingenpaneel.",
+            "quickTileDefaultValue": "Standaard ({{minutes}}m)",
+            "quickTileStopwatch": "Stopwatch",
+            "quickTileA11y": "Snelle tegel: {{value}}. Tik om te wijzigen.",
+            "quickTileAddButton": "Tegel toevoegen",
+            "quickTileAdded": "Snelle instellingen-tegel toegevoegd.",
+            "quickTileAlreadyAdded": "De tegel is al toegevoegd.",
+            "quickTileUnavailable": "Voeg Lockout toe via de bewerkknop in Snelle instellingen.",
+            "quickTileFailed": "Kon de prompt niet openen. Voeg toe via de bewerkmodus.",
+            "quickTileHint": "Voeg toe via Snelle instellingen bewerken. Houd de tegel ingedrukt of tik hier.",
+            "tileModal": {
+                "title": "Tegelduur",
+                "subtitle": "Wordt gebruikt als je op de Lockout-tegel tikt.",
+                "activeNote": "Geldt voor je volgende sessie.",
+                "defaultOption": "Standaard ({{minutes}}m)",
+                "stopwatchOption": "Stopwatch",
+                "saveButton": "Tegeltimer opslaan"
+            }
         }
     }
 }

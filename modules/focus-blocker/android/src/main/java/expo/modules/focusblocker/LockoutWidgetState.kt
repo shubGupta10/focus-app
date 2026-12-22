@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.res.Configuration
 import android.database.sqlite.SQLiteDatabase
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -16,6 +17,7 @@ import android.os.Build
 import android.text.format.DateFormat
 import android.util.Log
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 import androidx.glance.appwidget.GlanceAppWidgetManager
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
@@ -191,6 +193,18 @@ internal data class ResolvedWidgetColors(
     val buttonTextColor: ColorProvider,
     val accentColor: ColorProvider,
     val progressTrackColor: ColorProvider
+)
+
+internal data class TileSheetPalette(
+    val isDark: Boolean,
+    val scrimColor: Int,
+    val sheetBgColor: Int,
+    val cardBgColor: Int,
+    val borderColor: Int,
+    val textColor: Int,
+    val textSecondaryColor: Int,
+    val accentColor: Int,
+    val accentForegroundColor: Int
 )
 
 internal object LockoutWidgetUpdater {
@@ -715,8 +729,11 @@ internal object LockoutWidgetUpdater {
         }
     }
 
-    fun resolveColors(context: Context, snapshot: LockoutWidgetSnapshot): ResolvedWidgetColors {
-        val (light, dark) = if (
+    private fun resolveThemePalettes(
+        context: Context,
+        snapshot: LockoutWidgetSnapshot
+    ): Pair<WidgetColorPalette, WidgetColorPalette> {
+        return if (
             snapshot.useDynamicTheme &&
             !snapshot.hasCustomOrbTheme &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -725,6 +742,10 @@ internal object LockoutWidgetUpdater {
         } else {
             snapshot.lightPalette to snapshot.darkPalette
         }
+    }
+
+    fun resolveColors(context: Context, snapshot: LockoutWidgetSnapshot): ResolvedWidgetColors {
+        val (light, dark) = resolveThemePalettes(context, snapshot)
 
         fun pair(dayHex: String, nightHex: String): ColorProvider {
             val day = parseComposeColor(dayHex, Color(0xFFECEEF4))
@@ -813,13 +834,70 @@ internal object LockoutWidgetUpdater {
         }
     }
 
-    private fun parseComposeColor(hex: String, fallback: Color): Color {
+    fun resolveTileSheetPalette(context: Context): TileSheetPalette {
+        val snapshot = loadSnapshot(context)
+        val nightFlags = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        val isDark = when (snapshot.themeMode) {
+            "dark" -> true
+            "light" -> false
+            else -> nightFlags == Configuration.UI_MODE_NIGHT_YES
+        }
+        val (light, dark) = resolveThemePalettes(context, snapshot)
+        val palette = if (isDark) dark else light
+
+        val defaultCard = if (isDark) 0xFF1D2024.toInt() else 0xFFECEEF4.toInt()
+        val cardBg = parseAndroidColorInt(palette.bgColor, defaultCard)
+        val sheetBg = if (isDark) {
+            ColorUtils.blendARGB(cardBg, AndroidColor.WHITE, 0.05f)
+        } else {
+            ColorUtils.blendARGB(cardBg, AndroidColor.WHITE, 0.55f)
+        }
+        val scrim = if (isDark) 0x80000000.toInt() else 0x52000000.toInt()
+        val border = parseAndroidColorInt(
+            palette.progressTrackColor,
+            if (isDark) 0xFF42474E.toInt() else 0xFFC2C7CF.toInt()
+        )
+        val text = parseAndroidColorInt(
+            palette.textColor,
+            if (isDark) 0xFFE0E2E8.toInt() else 0xFF181C20.toInt()
+        )
+        val textSecondary = parseAndroidColorInt(
+            palette.subtextColor,
+            if (isDark) 0xFFC2C7CF.toInt() else 0xFF42474E.toInt()
+        )
+        val accent = parseAndroidColorInt(
+            palette.buttonBg,
+            if (isDark) 0xFFAACAEE.toInt() else 0xFF416180.toInt()
+        )
+        val accentForeground = parseAndroidColorInt(
+            palette.buttonTextColor,
+            if (isDark) 0xFF0E334F.toInt() else AndroidColor.WHITE
+        )
+
+        return TileSheetPalette(
+            isDark = isDark,
+            scrimColor = scrim,
+            sheetBgColor = sheetBg,
+            cardBgColor = cardBg,
+            borderColor = border,
+            textColor = text,
+            textSecondaryColor = textSecondary,
+            accentColor = accent,
+            accentForegroundColor = accentForeground
+        )
+    }
+
+    private fun parseAndroidColorInt(hex: String, fallback: Int): Int {
         return try {
             val clean = if (hex.startsWith("#") && hex.length == 9) hex.substring(0, 7) else hex
-            Color(AndroidColor.parseColor(clean))
+            AndroidColor.parseColor(clean)
         } catch (_: Exception) {
             fallback
         }
+    }
+
+    private fun parseComposeColor(hex: String, fallback: Color): Color {
+        return Color(parseAndroidColorInt(hex, fallback.toArgb()))
     }
 
     internal fun formatEndAtTime(context: Context, endTimeMs: Long): String {

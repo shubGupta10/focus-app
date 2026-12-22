@@ -493,6 +493,25 @@
                 "title": "Durée par Défaut",
                 "selectDefault": "Choisir par Défaut",
                 "saveButton": "Définir par Défaut"
+            },
+            "quickTileTitle": "Vignette des paramètres rapides",
+            "quickTileDescription": "Démarrez une session directement depuis le volet de notifications.",
+            "quickTileDefaultValue": "Par défaut ({{minutes}} min)",
+            "quickTileStopwatch": "Chronomètre",
+            "quickTileA11y": "Vignette rapide : {{value}}. Appuyez pour modifier.",
+            "quickTileAddButton": "Ajouter la vignette",
+            "quickTileAdded": "Vignette des paramètres rapides ajoutée.",
+            "quickTileAlreadyAdded": "La vignette est déjà ajoutée.",
+            "quickTileUnavailable": "Ajoutez Lockout depuis le bouton modifier des paramètres rapides.",
+            "quickTileFailed": "Impossible d'ouvrir l'invite. Ajoutez-la depuis le mode édition.",
+            "quickTileHint": "Ajoutez depuis le mode édition des paramètres rapides. Maintenez la vignette ou appuyez ici.",
+            "tileModal": {
+                "title": "Durée de la vignette",
+                "subtitle": "Utilisée lorsque vous appuyez sur la vignette Lockout.",
+                "activeNote": "S'applique à votre prochaine session.",
+                "defaultOption": "Par défaut ({{minutes}} min)",
+                "stopwatchOption": "Chronomètre",
+                "saveButton": "Enregistrer le minuteur"
             }
         },
         "notifications": {
@@ -909,6 +928,27 @@
             "previewA11y": "Voir {{title}} en Boutique",
             "daysLeft_one": "{{count}} jour restant",
             "daysLeft_other": "{{count}} jours restants"
+        },
+        "tileContent": {
+            "quickTileTitle": "Vignette des paramètres rapides",
+            "quickTileDescription": "Démarrez une session directement depuis le volet de notifications.",
+            "quickTileDefaultValue": "Par défaut ({{minutes}} min)",
+            "quickTileStopwatch": "Chronomètre",
+            "quickTileA11y": "Vignette rapide : {{value}}. Appuyez pour modifier.",
+            "quickTileAddButton": "Ajouter la vignette",
+            "quickTileAdded": "Vignette des paramètres rapides ajoutée.",
+            "quickTileAlreadyAdded": "La vignette est déjà ajoutée.",
+            "quickTileUnavailable": "Ajoutez Lockout depuis le bouton modifier des paramètres rapides.",
+            "quickTileFailed": "Impossible d'ouvrir l'invite. Ajoutez-la depuis le mode édition.",
+            "quickTileHint": "Ajoutez depuis le mode édition des paramètres rapides. Maintenez la vignette ou appuyez ici.",
+            "tileModal": {
+                "title": "Durée de la vignette",
+                "subtitle": "Utilisée lorsque vous appuyez sur la vignette Lockout.",
+                "activeNote": "S'applique à votre prochaine session.",
+                "defaultOption": "Par défaut ({{minutes}} min)",
+                "stopwatchOption": "Chronomètre",
+                "saveButton": "Enregistrer le minuteur"
+            }
         }
     }
 }
