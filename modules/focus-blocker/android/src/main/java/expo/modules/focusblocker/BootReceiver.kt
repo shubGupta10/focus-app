@@ -8,6 +8,7 @@ import android.content.Intent
 import android.database.sqlite.SQLiteDatabase
 import android.os.Build
 import android.util.Log
+import androidx.core.content.ContextCompat
 import java.io.File
 import java.util.Calendar
 
@@ -19,6 +20,8 @@ class BootReceiver : BroadcastReceiver() {
             return
         }
         LockoutWidgetUpdater.refreshAll(context)
+        LockoutQuickSettingsTile.requestTileUpdate(context)
+        restoreActiveSession(context)
 
         val expoDb = File(File(context.filesDir, "SQLite"), "focus.db")
         val dbFile = if (expoDb.exists()) expoDb else context.getDatabasePath("focus.db")
@@ -70,7 +73,7 @@ class BootReceiver : BroadcastReceiver() {
                 val routineApps = if (blockedAppsStr.isNotBlank()) {
                     ArrayList(blockedAppsStr.split(",").filter { it.isNotBlank() })
                 } else {
-                    appsList
+                    arrayListOf<String>()
                 }
 
                 val triggerMs = calculateNextTrigger(startTime, daysOfWeek)
@@ -159,6 +162,40 @@ class BootReceiver : BroadcastReceiver() {
             Log.e("BootReceiver", "Error restoring routine alarms", e)
         } finally {
             db?.close()
+        }
+    }
+
+    private fun restoreActiveSession(context: Context) {
+        val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
+        val activeStartTime = prefs.getLong("activeStartTime", -1L)
+        if (activeStartTime <= 0L) return
+
+        val now = System.currentTimeMillis()
+        val activeEndTime = prefs.getLong("activeEndTime", -1L)
+        val expired = (activeEndTime > 0L && now >= activeEndTime) ||
+            (activeEndTime == -1L && now - activeStartTime >= 24 * 60 * 60 * 1000L)
+
+        if (!expired && !FocusBlockerModule.hasBlockingPermissions(context)) {
+            FocusBlockerModule.notifyIfPermissionsMissing(context, fromRoutine = false)
+            return
+        }
+
+        val serviceIntent = Intent(context, FocusService::class.java).apply {
+            action = FocusService.ACTION_RESTORE_SESSION
+        }
+
+        try {
+            ContextCompat.startForegroundService(context, serviceIntent)
+            Log.d("BootReceiver", "Restoring active focus session after boot")
+        } catch (e: Exception) {
+            Log.e("BootReceiver", "Failed to restore session after boot", e)
+            FocusBlockerModule.sendNotification(
+                context = context,
+                title = "Focus session paused",
+                message = "Tap to open Lockout and resume blocking.",
+                deepLink = "lockout://",
+                notificationId = 4
+            )
         }
     }
 

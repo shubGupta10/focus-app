@@ -4,6 +4,8 @@ import { Alert } from "react-native";
 import { Directory, File } from "expo-file-system"
 import i18n from "@/i18n";
 import { useLanguage } from "@/contexts/LanguageContext";
+import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
+import { useAppStore } from "@/store/useAppStore";
 
 export function useDataManagementController() {
     const db = useSQLiteContext();
@@ -179,6 +181,22 @@ export function useDataManagementController() {
                     }
                 }
             });
+
+            const restoredAppsRows = await db.getAllAsync<{ package_name: string }>(
+                "SELECT package_name FROM selected_apps"
+            );
+            const restoredApps = restoredAppsRows.map((row) => row.package_name);
+            useAppStore.getState().setEngineState({ selectedApps: restoredApps });
+            FocusBlocker.updateGlobalBlocklist?.(restoredApps);
+
+            const defaultTimerRow = await db.getFirstAsync<{ value: string }>(
+                "SELECT value FROM settings WHERE key = 'default_timer'"
+            );
+            const parsedDefault = defaultTimerRow ? parseInt(defaultTimerRow.value, 10) : 25;
+            const resolvedDefault =
+                Number.isFinite(parsedDefault) && parsedDefault > 0 ? parsedDefault : 25;
+            useAppStore.getState().setDefaultDurationMinutes(resolvedDefault);
+            FocusBlocker.setDefaultTimerMinutes?.(resolvedDefault);
 
             Alert.alert(
                 i18n.t("settings.dataManagement.alerts.restoreSuccessTitle"),

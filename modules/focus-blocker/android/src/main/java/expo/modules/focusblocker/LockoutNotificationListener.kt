@@ -38,7 +38,9 @@ class LockoutNotificationListener : NotificationListenerService() {
             val prefs = applicationContext.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
             val isSessionActive = prefs.contains("activeStartTime")
             val silenceEnabled = prefs.getBoolean("silenceNotifications", false)
-            val savedApps = prefs.getString("customBlockedApps", "") ?: ""
+            val savedApps = prefs.getString("activeBlockedApps", null)
+                ?: prefs.getString("customBlockedApps", "")
+                ?: ""
 
             if (isSessionActive && silenceEnabled && savedApps.isNotEmpty()) {
                 val apps = savedApps.split(",").filter { it.isNotBlank() }.toSet()

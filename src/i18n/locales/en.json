@@ -500,6 +500,25 @@
                 "title": "Default Duration",
                 "selectDefault": "Select Default",
                 "saveButton": "Set as Default"
+            },
+            "quickTileTitle": "Quick Settings Tile",
+            "quickTileDescription": "Start focus straight from your notification shade.",
+            "quickTileDefaultValue": "Default ({{minutes}}m)",
+            "quickTileStopwatch": "Stopwatch",
+            "quickTileA11y": "Quick Settings Tile: {{value}}. Tap to change.",
+            "quickTileAddButton": "Add Quick Tile",
+            "quickTileAdded": "Quick Settings tile added.",
+            "quickTileAlreadyAdded": "Quick Settings tile is already added.",
+            "quickTileUnavailable": "Add Lockout from your Quick Settings edit button.",
+            "quickTileFailed": "Could not open the Quick Tile prompt. Add it from Quick Settings edit mode.",
+            "quickTileHint": "Add from Quick Settings edit mode. Long-press the tile or tap here to change duration.",
+            "tileModal": {
+                "title": "Quick Tile Duration",
+                "subtitle": "Used when you tap the Lockout Quick Settings tile.",
+                "activeNote": "Applies to your next session.",
+                "defaultOption": "Default ({{minutes}}m)",
+                "stopwatchOption": "Stopwatch",
+                "saveButton": "Save Tile Timer"
             }
         },
         "notifications": {
@@ -918,6 +937,27 @@
             "previewA11y": "Preview {{title}} in Shop",
             "daysLeft_one": "{{count}} day left",
             "daysLeft_other": "{{count}} days left"
+        },
+        "tileContent": {
+            "quickTileTitle": "Quick Settings Tile",
+            "quickTileDescription": "Start focus straight from your notification shade.",
+            "quickTileDefaultValue": "Default ({{minutes}}m)",
+            "quickTileStopwatch": "Stopwatch",
+            "quickTileA11y": "Quick Settings Tile: {{value}}. Tap to change.",
+            "quickTileAddButton": "Add Quick Tile",
+            "quickTileAdded": "Quick Settings tile added.",
+            "quickTileAlreadyAdded": "Quick Settings tile is already added.",
+            "quickTileUnavailable": "Add Lockout from your Quick Settings edit button.",
+            "quickTileFailed": "Could not open the Quick Tile prompt. Add it from Quick Settings edit mode.",
+            "quickTileHint": "Add from Quick Settings edit mode. Long-press the tile or tap here to change duration.",
+            "tileModal": {
+                "title": "Quick Tile Duration",
+                "subtitle": "Used when you tap the Lockout Quick Settings tile.",
+                "activeNote": "Applies to your next session.",
+                "defaultOption": "Default ({{minutes}}m)",
+                "stopwatchOption": "Stopwatch",
+                "saveButton": "Save Tile Timer"
+            }
         }
     }
 }

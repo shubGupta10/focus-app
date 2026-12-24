@@ -50,7 +50,10 @@ export default function Index() {
     } = useFeedbackTrigger();
     const { markInteractive } = useObserve();
 
-    const { startTimer } = useLocalSearchParams<{ startTimer?: string }>();
+    const { startTimer, activeSession } = useLocalSearchParams<{
+        startTimer?: string;
+        activeSession?: string;
+    }>();
     const {
         engine,
         hasAllPermissions,
@@ -63,14 +66,18 @@ export default function Index() {
         setIsEndModalVisible,
         sessionResult,
         setSessionResult,
+        handleCompleteSession,
         confirmEndSession,
         handleFocusPress,
         handleClosePermissionModal,
         handleWidgetStartPress,
         skipsRemaining,
         resetCountdownText,
-        todayStats
+        todayStats,
+        checkPermissions
     } = useSessionController();
+
+    const { loadSelectedApps, checkPermissions: checkEnginePermissions, refreshSessionState } = engine;
 
     useEffect(() => {
         if (startTimer !== "1" || isCheckingOnboarding) return;
@@ -86,6 +93,13 @@ export default function Index() {
     }, [startTimer, isCheckingOnboarding, engine.selectedApps.length, handleWidgetStartPress]);
 
     useEffect(() => {
+        if (activeSession !== "1" || isCheckingOnboarding) return;
+        router.setParams({ activeSession: undefined });
+        checkPermissions();
+        void refreshSessionState().then(() => handleCompleteSession());
+    }, [activeSession, isCheckingOnboarding, checkPermissions, refreshSessionState, handleCompleteSession]);
+
+    useEffect(() => {
         getSetting("haptics_enabled").then((val) => {
             if (val !== null) useAppStore.getState().setHapticsEnabled(val === "true");
         });
@@ -97,6 +111,9 @@ export default function Index() {
                 const parsed = parseInt(val, 10);
                 if (Number.isFinite(parsed) && (parsed > 0 || parsed === -1)) {
                     useAppStore.getState().setDefaultDurationMinutes(parsed);
+                    if (parsed > 0) {
+                        FocusBlocker.setDefaultTimerMinutes?.(parsed);
+                    }
                 }
             }
         });
@@ -117,8 +134,6 @@ export default function Index() {
             markInteractive();
         }
     }, [isCheckingOnboarding, markInteractive]);
-
-    const { loadSelectedApps, checkPermissions: checkEnginePermissions, refreshSessionState } = engine;
 
     useFocusEffect(
         useCallback(() => {

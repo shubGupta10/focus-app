@@ -74,6 +74,8 @@ export function useSessionController() {
             let durationSeconds = 0;
             let wasStrict = false;
             let endTimeMs: number | undefined = undefined;
+            let startTimeMs: number | undefined = undefined;
+            let targetDurationMs: number | undefined = undefined;
 
             let discardedInvalidCompleted = false;
 
@@ -81,6 +83,14 @@ export function useSessionController() {
                 durationSeconds = completed.durationSeconds;
                 wasStrict = completed.isStrict;
                 endTimeMs = completed.endTime;
+                startTimeMs =
+                    typeof completed.startTime === "number" && completed.startTime > 0
+                        ? completed.startTime
+                        : undefined;
+                targetDurationMs =
+                    typeof completed.targetDurationMs === "number"
+                        ? completed.targetDurationMs
+                        : undefined;
             } else if (completed) {
                 discardedInvalidCompleted = true;
                 console.warn("[Session] Discarding invalid pending completed session", completed);
@@ -124,7 +134,9 @@ export function useSessionController() {
 
                 let blockCount = 0;
                 try {
-                    const blockedFrom = endTimeMs ? endTimeMs - durationSeconds * 1000 : Date.now() - durationSeconds * 1000;
+                    const blockedFrom =
+                        startTimeMs ??
+                        (endTimeMs ? endTimeMs - durationSeconds * 1000 : Date.now() - durationSeconds * 1000);
 
                     const blockedRows = await db.getAllAsync<{ count: number }>(
                         ` SELECT COUNT(*) as count FROM blocked_attempts WHERE timestamp >= ? AND timestamp <= ?`,
@@ -135,9 +147,13 @@ export function useSessionController() {
                     console.error("Failed to check blocked attempts:", error);
                 }
 
-                const targetSeconds = sessionStartTime && sessionStartTime > 0 && sessionEndTime && sessionEndTime > 0
-                    ? Math.max(0, (sessionEndTime - sessionStartTime - useAppStore.getState().totalBreakMs) / 1000)
-                    : 0;
+                const resolvedTargetMs =
+                    targetDurationMs !== undefined
+                        ? targetDurationMs
+                        : sessionStartTime && sessionStartTime > 0 && sessionEndTime && sessionEndTime > 0
+                            ? Math.max(0, sessionEndTime - sessionStartTime - useAppStore.getState().totalBreakMs)
+                            : 0;
+                const targetSeconds = resolvedTargetMs > 0 ? resolvedTargetMs / 1000 : 0;
 
                 analytics.track("session_completed", {
                     duration_minutes: minutes,
@@ -425,6 +441,7 @@ export function useSessionController() {
         skipsRemaining,
         resetCountdownText,
         todayStats,
-        refreshStats
+        refreshStats,
+        checkPermissions
     };
 }

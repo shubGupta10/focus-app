@@ -11,6 +11,8 @@ export type TimePickerResult = {
   minute: number;
 } | null;
 
+export type AddTileResult = "added" | "already_added" | "unavailable" | "failed";
+
 export type ActiveSessionInfo = {
   isActive: boolean;
   startTime: number;
@@ -19,12 +21,16 @@ export type ActiveSessionInfo = {
   breakEndTime?: number;
   breaksRemaining?: number;
   totalBreakMs?: number;
+  origin?: "app" | "routine" | "tile" | string;
+  targetDurationMs?: number;
 } | null;
 
 export type CompletedSessionInfo = {
   durationSeconds: number;
   isStrict: boolean;
   endTime: number;
+  startTime?: number;
+  targetDurationMs?: number;
 } | null;
 
 export type DynamicPalette = {
@@ -88,6 +94,12 @@ export declare class FocusBlockerModule {
   syncWidgetState(snapshotJson: string): void;
   refreshWidgets(): void;
   setStreakReminderEnabled?(enabled: boolean, hour: number, minute: number): void;
+  setDefaultTimerMinutes?(minutes: number): void;
+  getTileDurationMinutes?(): number;
+  setTileDurationMinutes?(minutes: number): void;
+  getTileStrictMode?(): boolean;
+  setTileStrictMode?(enabled: boolean): void;
+  requestAddTile?(): Promise<AddTileResult>;
 }
 
 export default requireOptionalNativeModule<FocusBlockerModule>('FocusBlocker') ?? ({} as FocusBlockerModule);

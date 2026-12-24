@@ -493,6 +493,25 @@
                 "title": "Duração Padrão",
                 "selectDefault": "Selecionar Padrão",
                 "saveButton": "Definir como Padrão"
+            },
+            "quickTileTitle": "Bloco de Configurações Rápidas",
+            "quickTileDescription": "Inicie o foco direto da barra de notificações.",
+            "quickTileDefaultValue": "Padrão ({{minutes}} min)",
+            "quickTileStopwatch": "Cronômetro",
+            "quickTileA11y": "Bloco rápido: {{value}}. Toque para alterar.",
+            "quickTileAddButton": "Adicionar bloco rápido",
+            "quickTileAdded": "Bloco de Configurações Rápidas adicionado.",
+            "quickTileAlreadyAdded": "O bloco já está adicionado.",
+            "quickTileUnavailable": "Adicione o Lockout pelo botão editar das Configurações Rápidas.",
+            "quickTileFailed": "Não foi possível abrir o aviso. Adicione pelo modo de edição.",
+            "quickTileHint": "Adicione pelo modo de edição das Configurações Rápidas. Segure o bloco ou toque aqui.",
+            "tileModal": {
+                "title": "Duração do bloco rápido",
+                "subtitle": "Usado ao tocar no bloco do Lockout nas Configurações Rápidas.",
+                "activeNote": "Aplica-se à sua próxima sessão.",
+                "defaultOption": "Padrão ({{minutes}} min)",
+                "stopwatchOption": "Cronômetro",
+                "saveButton": "Salvar timer do bloco"
             }
         },
         "notifications": {
@@ -911,6 +930,27 @@
             "previewA11y": "Ver {{title}} na Loja",
             "daysLeft_one": "Resta {{count}} dia",
             "daysLeft_other": "Restam {{count}} dias"
+        },
+        "tileContent": {
+            "quickTileTitle": "Bloco de Configurações Rápidas",
+            "quickTileDescription": "Inicie o foco direto da barra de notificações.",
+            "quickTileDefaultValue": "Padrão ({{minutes}}m)",
+            "quickTileStopwatch": "Cronômetro",
+            "quickTileA11y": "Bloco rápido: {{value}}. Toque para alterar.",
+            "quickTileAddButton": "Adicionar bloco rápido",
+            "quickTileAdded": "Bloco de Configurações Rápidas adicionado.",
+            "quickTileAlreadyAdded": "O bloco já está adicionado.",
+            "quickTileUnavailable": "Adicione o Lockout pelo botão editar das Configurações Rápidas.",
+            "quickTileFailed": "Não foi possível abrir o aviso. Adicione pelo modo de edição.",
+            "quickTileHint": "Adicione pelo modo de edição das Configurações Rápidas. Segure o bloco ou toque aqui.",
+            "tileModal": {
+                "title": "Duração do bloco rápido",
+                "subtitle": "Usado ao tocar no bloco do Lockout nas Configurações Rápidas.",
+                "activeNote": "Aplica-se à sua próxima sessão.",
+                "defaultOption": "Padrão ({{minutes}}m)",
+                "stopwatchOption": "Cronômetro",
+                "saveButton": "Salvar timer do bloco"
+            }
         }
     }
 }

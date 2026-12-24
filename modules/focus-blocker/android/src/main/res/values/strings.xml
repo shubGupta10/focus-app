@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lockout_tile_label">Lockout</string>
+    <string name="lockout_tile_preferences_title">Quick Tile Duration</string>
+</resources>
