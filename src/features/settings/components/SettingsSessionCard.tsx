@@ -1,6 +1,6 @@
 import { useSettings } from "@/hooks/useSettings";
 import { useAppStore } from "@/store/useAppStore";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useFocusEffect } from "expo-router";
 import { AppState, Platform, Text, View } from "react-native";
 import { DefaultTimerModal } from "./modals/DefaultTimerModal";
@@ -25,9 +25,12 @@ export function SettingsSessionCard() {
     );
     const [isTileModalOpen, setIsTileModalOpen] = useState(false);
     const [tileStatus, setTileStatus] = useState<string | null>(null);
+    const timerEpoch = useRef(0);
 
     const syncSessionSettings = useCallback(() => {
+        const epoch = timerEpoch.current;
         getSetting("default_timer").then((val) => {
+            if (epoch !== timerEpoch.current) return;
             const parsed = val !== null ? parseInt(val, 10) : 25;
             setDefaultTimer(
                 Number.isFinite(parsed) && (parsed > 0 || parsed === -1) ? parsed : 25
@@ -62,6 +65,7 @@ export function SettingsSessionCard() {
     }, [syncSessionSettings]);
 
     const handleTimerSelect = (mins: number) => {
+        timerEpoch.current += 1;
         setDefaultTimer(mins);
         setSetting("default_timer", mins.toString());
         useAppStore.getState().setDefaultDurationMinutes(mins);
