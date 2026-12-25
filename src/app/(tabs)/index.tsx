@@ -111,9 +111,7 @@ export default function Index() {
                 const parsed = parseInt(val, 10);
                 if (Number.isFinite(parsed) && (parsed > 0 || parsed === -1)) {
                     useAppStore.getState().setDefaultDurationMinutes(parsed);
-                    if (parsed > 0) {
-                        FocusBlocker.setDefaultTimerMinutes?.(parsed);
-                    }
+                    FocusBlocker.setDefaultTimerMinutes?.(parsed);
                 }
             }
         });

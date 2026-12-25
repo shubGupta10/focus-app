@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Exacte Wekkers Vereist",
             "exactAlarmBody": "Om sessies precies op het geplande tijdstip te starten, heeft Lockout de machtiging Wekkers en herinneringen nodig.",
+            "alarmScheduleFailedTitle": "Alarm niet ingepland",
+            "alarmScheduleFailedBody": "Een of meer routine-alarmen konden niet worden ingepland. Controleer het tijdsvenster van de routine en de instelling Wekkers en herinneringen en probeer het opnieuw.",
             "deleteTitle": "Routine Verwijderen",
             "deleteBody": "Weet je zeker dat je \"{{name}}\" wilt verwijderen?"
         },
@@ -510,6 +512,7 @@
                 "subtitle": "Wordt gebruikt als je op de Lockout-tegel tikt.",
                 "activeNote": "Geldt voor je volgende sessie.",
                 "defaultOption": "Standaard ({{minutes}} min)",
+                "defaultStopwatchOption": "Standaard (Stopwatch)",
                 "stopwatchOption": "Stopwatch",
                 "saveButton": "Tegeltimer opslaan"
             }
@@ -551,10 +554,10 @@
             "pageDescription": "Maak een back-up om je gegevens te herstellen als je de app verwijdert.",
             "createTitle": "Back-up Maken",
             "creatingTitle": "Back-up maken...",
-            "createDescription": "Exporteer routines, geblokkeerde apps, focusgeschiedenis en statistieken.",
+            "createDescription": "Exporteer routines, geblokkeerde apps, focusgeschiedenis, statistieken, geblokkeerde activiteit en meldingen.",
             "restoreTitle": "Back-up Herstellen",
             "restoringTitle": "Herstellen...",
-            "restoreDescription": "Importeer en herstel routines, statistieken en blokkeerlijst uit een back-up.",
+            "restoreDescription": "Importeer en herstel routines, blokkeerlijst, statistieken, focusgeschiedenis, instellingen, aankopen, meldingen en activiteit uit een back-up.",
             "alerts": {
                 "backupSavedTitle": "Back-up Opgeslagen",
                 "backupSavedBody": "Je back-upbestand \"{{fileName}}\" is opgeslagen in {{folder}}",
@@ -563,6 +566,9 @@
                 "backupFailedFallback": "Er is een fout opgetreden bij het maken van de back-up.",
                 "restoreSuccessTitle": "Gelukt",
                 "restoreSuccessBody": "Je back-up is succesvol hersteld!",
+                "restoreRoutineAlarmWarning_one": "1 routine-alarm kon niet worden ingepland. Open het tabblad Routines en schakel de routine in/uit of bewerk deze om het opnieuw te proberen.",
+                "restoreRoutineAlarmWarning_other": "{{count}} routine-alarmen konden niet worden ingepland. Open het tabblad Routines en schakel ze in/uit of bewerk ze om het opnieuw te proberen.",
+                "restoreExactAlarmWarning": "De machtiging Wekkers en herinneringen staat uit, dus herstelde routines kunnen later starten. Schakel deze in bij Instellingen voor exacte timing.",
                 "restoreFailedTitle": "Herstel Mislukt",
                 "restoreFailedFallback": "Gegevens herstellen uit de back-up is mislukt.",
                 "invalidFileTitle": "Ongeldig Bestand",
@@ -570,7 +576,7 @@
                 "invalidBackupTitle": "Ongeldige Back-up",
                 "invalidBackupBody": "Dit is geen geldig Lockout back-upbestand.",
                 "confirmRestoreTitle": "Back-up Herstellen",
-                "confirmRestoreBody": "Back-updatum: {{date}}\n\nHerstellen vervangt je huidige routines, statistieken en blokkeerlijst. Wil je doorgaan?",
+                "confirmRestoreBody": "Back-updatum: {{date}}\n\nHerstellen vervangt je routines, blokkeerlijst, statistieken, focusgeschiedenis, instellingen, aankopen, meldingen en activiteit door deze back-up en kan anonieme gebruiksgegevens uitzetten. Wil je doorgaan?",
                 "unknownDate": "Onbekende datum",
                 "readErrorFallback": "Kon het back-upbestand niet lezen."
             }

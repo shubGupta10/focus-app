@@ -347,6 +347,8 @@
         "alerts": {
             "exactAlarmTitle": "Exact Alarms Required",
             "exactAlarmBody": "To start your sessions automatically at the exact time you schedule them, Lockout needs the Alarms & Reminders permission.",
+            "alarmScheduleFailedTitle": "Alarm Not Scheduled",
+            "alarmScheduleFailedBody": "One or more routine alarms could not be scheduled. Check the routine's time window and Alarms & reminders settings, then try again.",
             "deleteTitle": "Delete Routine",
             "deleteBody": "Are you sure you want to delete \"{{name}}\"?"
         },
@@ -517,6 +519,7 @@
                 "subtitle": "Used when you tap the Lockout Quick Settings tile.",
                 "activeNote": "Applies to your next session.",
                 "defaultOption": "Default ({{minutes}}m)",
+                "defaultStopwatchOption": "Default (Stopwatch)",
                 "stopwatchOption": "Stopwatch",
                 "saveButton": "Save Tile Timer"
             }
@@ -558,10 +561,10 @@
             "pageDescription": "Create your backup and restore if you decided to uninstall the app.",
             "createTitle": "Create Backup",
             "creatingTitle": "Creating Backup...",
-            "createDescription": "Export your routines, blocked apps, focus history, and stats into a backup.",
+            "createDescription": "Export your routines, blocked apps, focus history, stats, blocked-app activity, and notifications into a backup.",
             "restoreTitle": "Restore Backup",
             "restoringTitle": "Restoring...",
-            "restoreDescription": "Import and restore your routines, stats, and blocklist from a backup.",
+            "restoreDescription": "Import and restore your routines, blocklist, stats, focus history, settings, purchases, notifications, and activity from a backup.",
             "alerts": {
                 "backupSavedTitle": "Backup Saved",
                 "backupSavedBody": "Your backup file \"{{fileName}}\" was successfully saved to {{folder}}",
@@ -570,6 +573,9 @@
                 "backupFailedFallback": "An error occurred while creating the backup.",
                 "restoreSuccessTitle": "Success",
                 "restoreSuccessBody": "Your backup has been restored successfully!",
+                "restoreRoutineAlarmWarning_one": "1 routine alarm could not be scheduled. Open the Routines tab and toggle or edit it to retry.",
+                "restoreRoutineAlarmWarning_other": "{{count}} routine alarms could not be scheduled. Open the Routines tab and toggle or edit them to retry.",
+                "restoreExactAlarmWarning": "Alarms & reminders permission is off, so restored routines may start late. Enable it in Settings for exact timing.",
                 "restoreFailedTitle": "Restore Failed",
                 "restoreFailedFallback": "Failed to restore data from backup.",
                 "invalidFileTitle": "Invalid File",
@@ -577,7 +583,7 @@
                 "invalidBackupTitle": "Invalid Backup",
                 "invalidBackupBody": "This file is not a valid Lockout backup file.",
                 "confirmRestoreTitle": "Restore Backup",
-                "confirmRestoreBody": "Backup Date: {{date}}\n\nRestoring will replace your current routines, stats, and blocklist with the data in this backup. Do you want to continue?",
+                "confirmRestoreBody": "Backup Date: {{date}}\n\nRestoring will replace your routines, blocklist, stats, focus history, settings, purchases, notifications, and activity records with this backup, and may turn off analytics sharing. Do you want to continue?",
                 "unknownDate": "Unknown date",
                 "readErrorFallback": "Failed to read the backup file."
             }
@@ -955,6 +961,7 @@
                 "subtitle": "Used when you tap the Lockout Quick Settings tile.",
                 "activeNote": "Applies to your next session.",
                 "defaultOption": "Default ({{minutes}}m)",
+                "defaultStopwatchOption": "Default (Stopwatch)",
                 "stopwatchOption": "Stopwatch",
                 "saveButton": "Save Tile Timer"
             }

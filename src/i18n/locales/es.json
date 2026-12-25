@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Alarmas Exactas Necesarias",
             "exactAlarmBody": "Para iniciar tus sesiones automáticamente a la hora exacta programada, Lockout necesita el permiso de Alarmas y Recordatorios.",
+            "alarmScheduleFailedTitle": "Alarma no programada",
+            "alarmScheduleFailedBody": "No se pudieron programar una o más alarmas de rutina. Revisa la franja horaria de la rutina y el ajuste Alarmas y recordatorios, e inténtalo de nuevo.",
             "deleteTitle": "Eliminar Rutina",
             "deleteBody": "¿Seguro que quieres eliminar \"{{name}}\"?"
         },
@@ -510,6 +512,7 @@
                 "subtitle": "Se usa al tocar el icono de Lockout en Ajustes rápidos.",
                 "activeNote": "Se aplica a tu próxima sesión.",
                 "defaultOption": "Predeterminado ({{minutes}} min)",
+                "defaultStopwatchOption": "Predeterminado (Cronómetro)",
                 "stopwatchOption": "Cronómetro",
                 "saveButton": "Guardar temporizador"
             }
@@ -551,10 +554,10 @@
             "pageDescription": "Crea una copia de seguridad para restaurar tus datos si decides desinstalar la app.",
             "createTitle": "Crear Copia de Seguridad",
             "creatingTitle": "Creando copia...",
-            "createDescription": "Exporta tus rutinas, apps bloqueadas, historial de enfoque y estadísticas.",
+            "createDescription": "Exporta tus rutinas, apps bloqueadas, historial de enfoque, estadísticas, actividad bloqueada y notificaciones.",
             "restoreTitle": "Restaurar Copia",
             "restoringTitle": "Restaurando...",
-            "restoreDescription": "Importa y restaura tus rutinas, estadísticas y lista de bloqueo desde una copia.",
+            "restoreDescription": "Importa y restaura tus rutinas, lista de bloqueo, estadísticas, historial de enfoque, ajustes, compras, notificaciones y actividad desde una copia.",
             "alerts": {
                 "backupSavedTitle": "Copia Guardada",
                 "backupSavedBody": "Tu archivo \"{{fileName}}\" se guardó correctamente en {{folder}}",
@@ -563,6 +566,9 @@
                 "backupFailedFallback": "Ocurrió un error al crear la copia de seguridad.",
                 "restoreSuccessTitle": "Éxito",
                 "restoreSuccessBody": "¡Tu copia de seguridad se ha restaurado correctamente!",
+                "restoreRoutineAlarmWarning_one": "No se pudo programar 1 alarma de rutina. Abre la pestaña Rutinas y desactívala/actívala o edítala para reintentar.",
+                "restoreRoutineAlarmWarning_other": "No se pudieron programar {{count}} alarmas de rutina. Abre la pestaña Rutinas y desactívalas/actívalas o edítalas para reintentar.",
+                "restoreExactAlarmWarning": "El permiso de Alarmas y recordatorios está desactivado, así que las rutinas restauradas pueden empezar tarde. Actívalo en Ajustes para una hora exacta.",
                 "restoreFailedTitle": "Error al Restaurar",
                 "restoreFailedFallback": "No se pudieron restaurar los datos de la copia.",
                 "invalidFileTitle": "Archivo Inválido",
@@ -570,7 +576,7 @@
                 "invalidBackupTitle": "Copia Inválida",
                 "invalidBackupBody": "Este archivo no es una copia de seguridad válida de Lockout.",
                 "confirmRestoreTitle": "Restaurar Copia",
-                "confirmRestoreBody": "Fecha de la copia: {{date}}\n\nAl restaurar se reemplazarán tus rutinas, estadísticas y lista de bloqueo actuales. ¿Deseas continuar?",
+                "confirmRestoreBody": "Fecha de la copia: {{date}}\n\nAl restaurar se reemplazarán tus rutinas, lista de bloqueo, estadísticas, historial de enfoque, ajustes, compras, notificaciones y registros de actividad con esta copia, y se pueden desactivar los datos de uso anónimos. ¿Deseas continuar?",
                 "unknownDate": "Fecha desconocida",
                 "readErrorFallback": "No se pudo leer el archivo de copia de seguridad."
             }

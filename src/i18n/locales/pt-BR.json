@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Alarmes Exatos Necessários",
             "exactAlarmBody": "Para iniciar suas sessões automaticamente no horário exato programado, o Lockout precisa da permissão de Alarmes e Lembretes.",
+            "alarmScheduleFailedTitle": "Alarme não agendado",
+            "alarmScheduleFailedBody": "Não foi possível agendar um ou mais alarmes de rotina. Verifique o horário da rotina e a configuração Alarmes e lembretes e tente novamente.",
             "deleteTitle": "Excluir Rotina",
             "deleteBody": "Tem certeza de que deseja excluir \"{{name}}\"?"
         },
@@ -510,6 +512,7 @@
                 "subtitle": "Usado ao tocar no bloco do Lockout nas Configurações Rápidas.",
                 "activeNote": "Aplica-se à sua próxima sessão.",
                 "defaultOption": "Padrão ({{minutes}} min)",
+                "defaultStopwatchOption": "Padrão (Cronômetro)",
                 "stopwatchOption": "Cronômetro",
                 "saveButton": "Salvar timer do bloco"
             }
@@ -551,10 +554,10 @@
             "pageDescription": "Crie um backup para restaurar seus dados caso decida desinstalar o app.",
             "createTitle": "Criar Backup",
             "creatingTitle": "Criando Backup...",
-            "createDescription": "Exporte suas rotinas, apps bloqueados, histórico de foco e estatísticas em um arquivo.",
+            "createDescription": "Exporte suas rotinas, apps bloqueados, histórico de foco, estatísticas, atividade bloqueada e notificações em um arquivo.",
             "restoreTitle": "Restaurar Backup",
             "restoringTitle": "Restaurando...",
-            "restoreDescription": "Importe e restaure suas rotinas, estatísticas e lista de bloqueio de um backup.",
+            "restoreDescription": "Importe e restaure suas rotinas, lista de bloqueio, estatísticas, histórico de foco, configurações, compras, notificações e atividade de um backup.",
             "alerts": {
                 "backupSavedTitle": "Backup Salvo",
                 "backupSavedBody": "Seu arquivo de backup \"{{fileName}}\" foi salvo com sucesso em {{folder}}",
@@ -563,6 +566,9 @@
                 "backupFailedFallback": "Ocorreu um erro ao criar o backup.",
                 "restoreSuccessTitle": "Sucesso",
                 "restoreSuccessBody": "Seu backup foi restaurado com sucesso!",
+                "restoreRoutineAlarmWarning_one": "1 alarme de rotina não pôde ser agendado. Abra a aba Rotinas e desative/ative ou edite a rotina para tentar novamente.",
+                "restoreRoutineAlarmWarning_other": "{{count}} alarmes de rotina não puderam ser agendados. Abra a aba Rotinas e desative/ative ou edite-as para tentar novamente.",
+                "restoreExactAlarmWarning": "A permissão de Alarmes e lembretes está desativada, então as rotinas restauradas podem iniciar com atraso. Ative-a nas Configurações para horário exato.",
                 "restoreFailedTitle": "Falha na Restauração",
                 "restoreFailedFallback": "Não foi possível restaurar os dados do backup.",
                 "invalidFileTitle": "Arquivo Inválido",
@@ -570,7 +576,7 @@
                 "invalidBackupTitle": "Backup Inválido",
                 "invalidBackupBody": "Este arquivo não é um backup válido do Lockout.",
                 "confirmRestoreTitle": "Restaurar Backup",
-                "confirmRestoreBody": "Data do backup: {{date}}\n\nA restauração substituirá suas rotinas, estatísticas e lista de bloqueio atuais pelos dados deste backup. Deseja continuar?",
+                "confirmRestoreBody": "Data do backup: {{date}}\n\nA restauração substituirá suas rotinas, lista de bloqueio, estatísticas, histórico de foco, configurações, compras, notificações e atividades pelos dados deste backup, e pode desativar o compartilhamento de dados de uso anônimos. Deseja continuar?",
                 "unknownDate": "Data desconhecida",
                 "readErrorFallback": "Não foi possível ler o arquivo de backup."
             }

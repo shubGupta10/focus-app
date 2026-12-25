@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Alarmes Exactes Requises",
             "exactAlarmBody": "Pour démarrer vos sessions automatiquement à l'heure exacte, Lockout a besoin de l'autorisation Alarmes et Rappels.",
+            "alarmScheduleFailedTitle": "Alarme non programmée",
+            "alarmScheduleFailedBody": "Une ou plusieurs alarmes de routine n'ont pas pu être programmées. Vérifiez la plage horaire de la routine et le réglage Alarmes et rappels, puis réessayez.",
             "deleteTitle": "Supprimer la Routine",
             "deleteBody": "Voulez-vous vraiment supprimer « {{name}} » ?"
         },
@@ -510,6 +512,7 @@
                 "subtitle": "Utilisée lorsque vous appuyez sur la vignette Lockout.",
                 "activeNote": "S'applique à votre prochaine session.",
                 "defaultOption": "Par défaut ({{minutes}} min)",
+                "defaultStopwatchOption": "Par défaut (Chronomètre)",
                 "stopwatchOption": "Chronomètre",
                 "saveButton": "Enregistrer le minuteur"
             }
@@ -551,10 +554,10 @@
             "pageDescription": "Créez une sauvegarde pour restaurer vos données si vous désinstallez l'app.",
             "createTitle": "Créer une Sauvegarde",
             "creatingTitle": "Création en cours...",
-            "createDescription": "Exportez vos routines, apps bloquées, historique et statistiques.",
+            "createDescription": "Exportez vos routines, apps bloquées, historique, statistiques, activité bloquée et notifications.",
             "restoreTitle": "Restaurer une Sauvegarde",
             "restoringTitle": "Restauration...",
-            "restoreDescription": "Importez et restaurez vos routines, statistiques et liste de blocage.",
+            "restoreDescription": "Importez et restaurez vos routines, liste de blocage, statistiques, historique de concentration, paramètres, achats, notifications et activité depuis une sauvegarde.",
             "alerts": {
                 "backupSavedTitle": "Sauvegarde Enregistrée",
                 "backupSavedBody": "Votre fichier « {{fileName}} » a bien été enregistré dans {{folder}}",
@@ -563,6 +566,9 @@
                 "backupFailedFallback": "Une erreur s'est produite lors de la sauvegarde.",
                 "restoreSuccessTitle": "Succès",
                 "restoreSuccessBody": "Votre sauvegarde a été restaurée avec succès !",
+                "restoreRoutineAlarmWarning_one": "1 alarme de routine n'a pas pu être programmée. Ouvrez l'onglet Routines et désactivez/réactivez-la ou modifiez-la pour réessayer.",
+                "restoreRoutineAlarmWarning_other": "{{count}} alarmes de routine n'ont pas pu être programmées. Ouvrez l'onglet Routines et désactivez/réactivez-les ou modifiez-les pour réessayer.",
+                "restoreExactAlarmWarning": "L'autorisation Alarmes et rappels est désactivée : les routines restaurées peuvent démarrer en retard. Activez-la dans les Paramètres pour un horaire exact.",
                 "restoreFailedTitle": "Échec de Restauration",
                 "restoreFailedFallback": "Impossible de restaurer les données de la sauvegarde.",
                 "invalidFileTitle": "Fichier Invalide",
@@ -570,7 +576,7 @@
                 "invalidBackupTitle": "Sauvegarde Invalide",
                 "invalidBackupBody": "Ce fichier n'est pas une sauvegarde Lockout valide.",
                 "confirmRestoreTitle": "Restaurer la Sauvegarde",
-                "confirmRestoreBody": "Date de sauvegarde : {{date}}\n\nLa restauration remplacera vos routines, statistiques et liste actuelles. Continuer ?",
+                "confirmRestoreBody": "Date de sauvegarde : {{date}}\n\nLa restauration remplacera vos routines, liste de blocage, statistiques, historique de concentration, paramètres, achats, notifications et activité par cette sauvegarde, et peut désactiver le partage de données d'utilisation anonymes. Continuer ?",
                 "unknownDate": "Date inconnue",
                 "readErrorFallback": "Impossible de lire le fichier de sauvegarde."
             }
@@ -948,6 +954,7 @@
                 "subtitle": "Utilisée lorsque vous appuyez sur la vignette Lockout.",
                 "activeNote": "S'applique à votre prochaine session.",
                 "defaultOption": "Par défaut ({{minutes}} min)",
+                "defaultStopwatchOption": "Par défaut (Chronomètre)",
                 "stopwatchOption": "Chronomètre",
                 "saveButton": "Enregistrer le minuteur"
             }

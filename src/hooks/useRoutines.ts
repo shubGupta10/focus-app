@@ -26,17 +26,22 @@ function filterInstalledRoutineApps(data: Routine[]): Routine[] {
     });
 }
 
-async function syncAlarmForRoutine(routine: Routine) {
+async function syncAlarmForRoutine(routine: Routine): Promise<boolean> {
     if (routine.is_enabled) {
-        const trigger = calculateNextTrigger(routine);
-        if (trigger) {
+        try {
+            const trigger = calculateNextTrigger(routine);
+            if (!trigger) return false;
+
             const durationMinutes = getRoutineDurationMinutes(routine.start_time, routine.end_time);
+            if (!Number.isFinite(durationMinutes) || durationMinutes <= 0 || durationMinutes >= 24 * 60) {
+                return false;
+            }
 
             const apps = routine.blocked_apps && routine.blocked_apps.trim().length > 0
                 ? routine.blocked_apps.split(",")
                 : [];
 
-            FocusBlocker.scheduleRoutineAlarm(
+            return FocusBlocker.scheduleRoutineAlarm(
                 routine.id,
                 trigger,
                 durationMinutes * 60 * 1000,
@@ -45,11 +50,15 @@ async function syncAlarmForRoutine(routine: Routine) {
                 routine.days_of_week,
                 routine.start_time,
                 routine.end_time
-            );
+            ) === true;
+        } catch (error) {
+            console.error(`Failed to schedule routine alarm for id=${routine.id}:`, error);
+            return false;
         }
-    } else {
-        FocusBlocker.cancelRoutineAlarm(routine.id);
     }
+
+    FocusBlocker.cancelRoutineAlarm(routine.id);
+    return true;
 }
 
 export function useRoutine() {
@@ -64,16 +73,33 @@ export function useRoutine() {
         setIsLoading(false);
     }, [db]);
 
+    const resyncRoutineAlarms = useCallback(async () => {
+        const data = await getRoutines(db);
+        let failed = 0;
+
+        for (const routine of data) {
+            try {
+                const scheduled = await syncAlarmForRoutine(routine);
+                if (routine.is_enabled && !scheduled) {
+                    failed++;
+                }
+            } catch (error) {
+                console.error(`Failed to schedule routine alarm for id=${routine.id}:`, error);
+                if (routine.is_enabled) {
+                    failed++;
+                }
+            }
+        }
+
+        return { failed };
+    }, [db]);
+
     useEffect(() => {
         let cancelled = false;
-        getRoutines(db).then(async (data) => {
+        getRoutines(db).then((data) => {
             if (cancelled) return;
             setRoutines(filterInstalledRoutineApps(data));
             setIsLoading(false);
-            for (const r of data) {
-                if (cancelled) return;
-                await syncAlarmForRoutine(r);
-            }
         });
         return () => {
             cancelled = true;
@@ -93,10 +119,10 @@ export function useRoutine() {
             blocked_apps: input.blocked_apps || "",
             created_at: new Date().toISOString()
         }
-        await syncAlarmForRoutine(newRoutine);
+        const alarmScheduled = await syncAlarmForRoutine(newRoutine);
         await loadRoutines();
         notifyEngineListeners();
-        return id;
+        return alarmScheduled;
     }
 
     const editRoutine = async (id: number, input: RoutineInput) => {
@@ -113,21 +139,23 @@ export function useRoutine() {
             created_at: ""
         };
         FocusBlocker.cancelRoutineAlarm(id);
-        await syncAlarmForRoutine(updatedRoutine);
+        const alarmScheduled = await syncAlarmForRoutine(updatedRoutine);
         await loadRoutines();
         notifyEngineListeners();
+        return alarmScheduled;
     };
 
     const toggleRoutineState = async (id: number, isEnabled: boolean) => {
         await toggleRoutine(db, id, isEnabled);
         const existing = routines.find((r) => r.id === id);
-        if (existing) {
-            await syncAlarmForRoutine({ ...existing, is_enabled: isEnabled ? 1 : 0 });
-        }
+        const alarmScheduled = existing
+            ? await syncAlarmForRoutine({ ...existing, is_enabled: isEnabled ? 1 : 0 })
+            : true;
         setRoutines((prev) =>
             prev.map((r) => (r.id === id ? { ...r, is_enabled: isEnabled ? 1 : 0 } : r))
         );
         notifyEngineListeners();
+        return alarmScheduled;
     };
 
     const removeRoutine = async (id: number) => {
@@ -161,6 +189,7 @@ export function useRoutine() {
         routines,
         isLoading,
         loadRoutines,
+        resyncRoutineAlarms,
         addRoutine,
         editRoutine,
         toggleRoutineState,

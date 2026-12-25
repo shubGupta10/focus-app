@@ -4,12 +4,19 @@ import { Alert } from "react-native";
 import { Directory, File } from "expo-file-system"
 import i18n from "@/i18n";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTheme } from "@/contexts/ThemeContext";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
 import { useAppStore } from "@/store/useAppStore";
+import { notifyNotificationChange } from "@/hooks/useNotifications";
+import { getTodayDateString } from "@/utils/timeUtils";
+import { Routine } from "@/types/routine";
+import { calculateNextTrigger, getRoutineDurationMinutes } from "@/utils/routineScheduler";
+import { getAnalyticsEnabled, setAnalyticsEnabled } from "@/utils/analytics";
 
 export function useDataManagementController() {
     const db = useSQLiteContext();
-    const { dateLocale } = useLanguage();
+    const { dateLocale, reloadLanguage } = useLanguage();
+    const { reloadTheme } = useTheme();
     const [isExporting, setIsExporting] = useState(false);
     const [isRestoring, setIsRestoring] = useState(false);
 
@@ -18,25 +25,38 @@ export function useDataManagementController() {
         setIsExporting(true);
 
         try {
-            const [
-                routines,
-                selectedApps,
-                sessions,
-                userStats,
-                shopPurchases,
-                settings,
-            ] = await Promise.all([
-                db.getAllAsync("SELECT * FROM routines"),
-                db.getAllAsync("SELECT * FROM selected_apps"),
-                db.getAllAsync("SELECT * FROM sessions"),
-                db.getAllAsync("SELECT * FROM user_stats WHERE id = 1"),
-                db.getAllAsync("SELECT * FROM shop_purchases"),
-                db.getAllAsync("SELECT * FROM settings"),
-            ]);
+            let routines: unknown[] = [];
+            let selectedApps: unknown[] = [];
+            let sessions: unknown[] = [];
+            let userStats: unknown[] = [];
+            let shopPurchases: unknown[] = [];
+            let settings: unknown[] = [];
+            let streakClaims: unknown[] = [];
+            let blockedAttempts: unknown[] = [];
+            let notifications: unknown[] = [];
+
+            await db.withTransactionAsync(async () => {
+                routines = await db.getAllAsync("SELECT * FROM routines");
+                selectedApps = await db.getAllAsync("SELECT * FROM selected_apps");
+                sessions = await db.getAllAsync("SELECT * FROM sessions");
+                userStats = await db.getAllAsync("SELECT * FROM user_stats WHERE id = 1");
+                shopPurchases = await db.getAllAsync("SELECT * FROM shop_purchases");
+                settings = await db.getAllAsync("SELECT * FROM settings");
+                streakClaims = await db.getAllAsync("SELECT * FROM streak_claims");
+                blockedAttempts = await db.getAllAsync("SELECT * FROM blocked_attempts");
+                notifications = await db.getAllAsync("SELECT * FROM notifications");
+            });
+
+            const tileSettings = {
+                tileDurationMinutes: FocusBlocker.getTileDurationMinutes?.() ?? 0,
+                tileStrictMode: Boolean(FocusBlocker.getTileStrictMode?.()),
+            };
+
+            const analyticsEnabled = await getAnalyticsEnabled();
 
             const backupData = {
                 app: "lockout",
-                schemaVersion: 1,
+                schemaVersion: 2,
                 exportedAt: new Date().toISOString(),
                 data: {
                     routines,
@@ -45,12 +65,17 @@ export function useDataManagementController() {
                     userStats: userStats[0] || null,
                     shopPurchases,
                     settings,
+                    streakClaims,
+                    blockedAttempts,
+                    notifications,
+                    tileSettings,
+                    analyticsEnabled,
                 },
             };
 
             const jsonString = JSON.stringify(backupData, null, 2);
 
-            const dateStr = new Date().toISOString().split("T")[0];
+            const dateStr = getTodayDateString();
             const fileName = `lockout_backup_${dateStr}.json`;
 
             let targetDirectory: Directory;
@@ -85,6 +110,7 @@ export function useDataManagementController() {
         setIsRestoring(true);
 
         try {
+            const existingRoutineRows = await db.getAllAsync<{ id: number }>("SELECT id FROM routines");
             await db.withTransactionAsync(async () => {
                 await db.execAsync(`
                     DELETE FROM routines;
@@ -143,23 +169,66 @@ export function useDataManagementController() {
                     }
                 }
 
+                const streakClaimsList = backupData.streakClaims ?? backupData.streak_claims;
+                const hasStreakClaims = Array.isArray(streakClaimsList);
+
                 if (backupData.userStats) {
+                    const needsExistingStats =
+                        !hasStreakClaims ||
+                        backupData.userStats.streak_shields == null ||
+                        backupData.userStats.restorable_streak == null ||
+                        backupData.userStats.restorable_until == null;
+                    const existingStats = needsExistingStats
+                        ? await db.getFirstAsync<{
+                            streak_shields: number;
+                            restorable_streak: number;
+                            restorable_until: number;
+                        }>(
+                            "SELECT streak_shields, restorable_streak, restorable_until FROM user_stats WHERE id = 1"
+                        )
+                        : null;
+
                     await db.runAsync(
-                        `INSERT INTO user_stats (id, total_coins, current_streak, longest_streak, last_active_date, total_focus_seconds)
-                         VALUES (1, ?, ?, ?, ?, ?)
+                        `INSERT INTO user_stats (id, total_coins, current_streak, longest_streak, last_active_date, total_focus_seconds, streak_shields, restorable_streak, restorable_until)
+                         VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
                          ON CONFLICT(id) DO UPDATE SET
                              total_coins = excluded.total_coins,
                              current_streak = excluded.current_streak,
                              longest_streak = excluded.longest_streak,
                              last_active_date = excluded.last_active_date,
-                             total_focus_seconds = excluded.total_focus_seconds`,
+                             total_focus_seconds = excluded.total_focus_seconds,
+                             streak_shields = excluded.streak_shields,
+                             restorable_streak = excluded.restorable_streak,
+                             restorable_until = excluded.restorable_until`,
                         [
                             backupData.userStats.total_coins ?? 0,
                             backupData.userStats.current_streak ?? 0,
                             backupData.userStats.longest_streak ?? 0,
                             backupData.userStats.last_active_date ?? null,
                             backupData.userStats.total_focus_seconds ?? 0,
+                            hasStreakClaims
+                                ? backupData.userStats.streak_shields ?? existingStats?.streak_shields ?? 0
+                                : existingStats?.streak_shields ?? 0,
+                            backupData.userStats.restorable_streak ?? existingStats?.restorable_streak ?? 0,
+                            backupData.userStats.restorable_until ?? existingStats?.restorable_until ?? 0,
                         ]
+                    );
+                } else {
+                    await db.runAsync(
+                        `INSERT INTO user_stats (
+                             id, total_coins, current_streak, longest_streak, last_active_date,
+                             total_focus_seconds, streak_shields, restorable_streak, restorable_until
+                         )
+                         VALUES (1, 0, 0, 0, NULL, 0, 0, 0, 0)
+                         ON CONFLICT(id) DO UPDATE SET
+                             total_coins = 0,
+                             current_streak = 0,
+                             longest_streak = 0,
+                             last_active_date = NULL,
+                             total_focus_seconds = 0,
+                             streak_shields = 0,
+                             restorable_streak = 0,
+                             restorable_until = 0`
                     );
                 }
 
@@ -180,7 +249,63 @@ export function useDataManagementController() {
                         );
                     }
                 }
+
+                if (Array.isArray(streakClaimsList)) {
+                    await db.execAsync("DELETE FROM streak_claims;");
+                    for (const claim of streakClaimsList) {
+                        if (claim?.milestone_id) {
+                            await db.runAsync(
+                                "INSERT OR IGNORE INTO streak_claims (milestone_id, claimed_at) VALUES (?, ?)",
+                                [claim.milestone_id, claim.claimed_at ?? Date.now()]
+                            );
+                        }
+                    }
+                }
+
+                const blockedList = backupData.blockedAttempts ?? backupData.blocked_attempts;
+                if (Array.isArray(blockedList)) {
+                    await db.execAsync("DELETE FROM blocked_attempts;");
+                    for (const b of blockedList) {
+                        if (b?.package_name && typeof b.timestamp === "number") {
+                            await db.runAsync(
+                                "INSERT INTO blocked_attempts (package_name, timestamp) VALUES (?, ?)",
+                                [b.package_name, b.timestamp]
+                            );
+                        }
+                    }
+                }
+
+                if (Array.isArray(backupData.notifications)) {
+                    await db.execAsync("DELETE FROM notifications;");
+                    for (const n of backupData.notifications) {
+                        if (n?.id) {
+                            const safeActionUrl =
+                                typeof n.action_url === "string" &&
+                                    n.action_url.startsWith("/") &&
+                                    !n.action_url.startsWith("//")
+                                    ? n.action_url
+                                    : null;
+
+                            await db.runAsync(
+                                `INSERT OR REPLACE INTO notifications
+                                 (id, type, title, description, timestamp, is_read, action_label, action_url)
+                                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+                                [
+                                    n.id,
+                                    n.type ?? "session",
+                                    n.title ?? "",
+                                    n.description ?? "",
+                                    n.timestamp ?? Date.now(),
+                                    n.is_read ?? 0,
+                                    n.action_label ?? null,
+                                    safeActionUrl,
+                                ]
+                            );
+                        }
+                    }
+                }
             });
+
 
             const restoredAppsRows = await db.getAllAsync<{ package_name: string }>(
                 "SELECT package_name FROM selected_apps"
@@ -189,18 +314,126 @@ export function useDataManagementController() {
             useAppStore.getState().setEngineState({ selectedApps: restoredApps });
             FocusBlocker.updateGlobalBlocklist?.(restoredApps);
 
+            for (const oldRow of existingRoutineRows) {
+                FocusBlocker.cancelRoutineAlarm?.(oldRow.id);
+            }
+
+            let failedRoutineCount = 0;
+            let scheduledRoutineCount = 0;
+            const restoredRoutines = await db.getAllAsync<Routine>("SELECT * FROM routines");
+            for (const r of restoredRoutines) {
+                if (!r.is_enabled) continue;
+
+                if (!r.start_time || !r.end_time || !r.days_of_week) {
+                    failedRoutineCount++;
+                    continue;
+                }
+
+                const trigger = calculateNextTrigger(r);
+                if (!trigger) {
+                    failedRoutineCount++;
+                    continue;
+                }
+
+                const durationMinutes = getRoutineDurationMinutes(r.start_time, r.end_time);
+                if (!Number.isFinite(durationMinutes) || durationMinutes <= 0 || durationMinutes >= 24 * 60) {
+                    failedRoutineCount++;
+                    continue;
+                }
+
+                const apps = (r.blocked_apps ?? "").split(",").map((p) => p.trim()).filter(Boolean);
+
+                try {
+                    const scheduled = FocusBlocker.scheduleRoutineAlarm?.(
+                        r.id,
+                        trigger,
+                        durationMinutes * 60 * 1000,
+                        Boolean(r.is_strict),
+                        apps,
+                        r.days_of_week,
+                        r.start_time,
+                        r.end_time
+                    );
+                    if (scheduled === false) {
+                        failedRoutineCount++;
+                    } else {
+                        scheduledRoutineCount++;
+                    }
+                } catch (error) {
+                    console.error(`Failed to schedule restored routine alarm for id=${r.id}:`, error);
+                    failedRoutineCount++;
+                }
+            }
+
             const defaultTimerRow = await db.getFirstAsync<{ value: string }>(
                 "SELECT value FROM settings WHERE key = 'default_timer'"
             );
             const parsedDefault = defaultTimerRow ? parseInt(defaultTimerRow.value, 10) : 25;
             const resolvedDefault =
-                Number.isFinite(parsedDefault) && parsedDefault > 0 ? parsedDefault : 25;
+                Number.isFinite(parsedDefault) && (parsedDefault > 0 || parsedDefault === -1)
+                    ? parsedDefault
+                    : 25;
             useAppStore.getState().setDefaultDurationMinutes(resolvedDefault);
             FocusBlocker.setDefaultTimerMinutes?.(resolvedDefault);
 
+            const hapticsRow = await db.getFirstAsync<{ value: string }>(
+                "SELECT value FROM settings WHERE key = 'haptics_enabled'"
+            );
+            useAppStore.getState().setHapticsEnabled(hapticsRow?.value !== "false");
+
+            const reminderRow = await db.getFirstAsync<{ value: string }>(
+                "SELECT value FROM settings WHERE key = 'streak_reminder_enabled'"
+            );
+            FocusBlocker.setStreakReminderEnabled?.(reminderRow?.value !== "false", 20, 0);
+
+            if (backupData.tileSettings && typeof backupData.tileSettings === "object") {
+                const { tileDurationMinutes, tileStrictMode } = backupData.tileSettings;
+                const validPreset =
+                    typeof tileDurationMinutes === "number" &&
+                        Number.isFinite(tileDurationMinutes) &&
+                        (tileDurationMinutes === 0 || tileDurationMinutes === -1 || tileDurationMinutes > 0)
+                        ? tileDurationMinutes
+                        : 0;
+                const validStrict = validPreset === -1 ? false : Boolean(tileStrictMode);
+                FocusBlocker.setTileDurationMinutes?.(validPreset);
+                FocusBlocker.setTileStrictMode?.(validStrict);
+            }
+
+            if (typeof backupData.analyticsEnabled === "boolean") {
+                const currentAnalyticsEnabled = await getAnalyticsEnabled();
+                if (!backupData.analyticsEnabled && currentAnalyticsEnabled) {
+                    await setAnalyticsEnabled(false);
+                }
+            }
+
+            await Promise.all([
+                useAppStore.getState().refreshStats(db),
+                reloadLanguage(),
+                reloadTheme(),
+            ]);
+            notifyNotificationChange();
+
+            const alertNotes: string[] = [];
+            if (failedRoutineCount > 0) {
+                alertNotes.push(
+                    i18n.t("settings.dataManagement.alerts.restoreRoutineAlarmWarning", {
+                        count: failedRoutineCount,
+                    })
+                );
+            }
+            if (scheduledRoutineCount > 0 && FocusBlocker.hasExactAlarmPermission?.() === false) {
+                alertNotes.push(
+                    i18n.t("settings.dataManagement.alerts.restoreExactAlarmWarning")
+                );
+            }
+
+            const successBody = i18n.t("settings.dataManagement.alerts.restoreSuccessBody");
+            const alertBody =
+                alertNotes.length > 0 ? `${successBody}\n\n${alertNotes.join("\n\n")}` : successBody;
+
             Alert.alert(
                 i18n.t("settings.dataManagement.alerts.restoreSuccessTitle"),
-                i18n.t("settings.dataManagement.alerts.restoreSuccessBody")
+                alertBody
             );
         } catch (error: any) {
             console.error("Restore failed:", error);

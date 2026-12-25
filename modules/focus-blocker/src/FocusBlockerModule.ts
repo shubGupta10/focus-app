@@ -85,7 +85,7 @@ export declare class FocusBlockerModule {
     daysOfWeek: string,
     startTime: string,
     endTime: string
-  ): void;
+  ): boolean;
   cancelRoutineAlarm(routineId: number): void;
   showTimePicker(initialHour: number, initialMinute: number, is24Hour?: boolean): Promise<TimePickerResult>;
   sendNotification(title: string, message: string, route?: string): void;

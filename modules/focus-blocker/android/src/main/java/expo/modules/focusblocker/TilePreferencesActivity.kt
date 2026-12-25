@@ -42,7 +42,7 @@ class TilePreferencesActivity : BaseTileDialogActivity() {
 
         val prefs = getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
         val savedDefault = prefs.getInt("defaultTimerMinutes", 25)
-        val defaultMinutes = if (savedDefault > 0) savedDefault else 25
+        val defaultMinutes = if (savedDefault == -1 || savedDefault > 0) savedDefault else 25
 
         val timedPresets = listOf(5, 15, 25, 30, 45, 60, 90, 120)
         val validPresets = timedPresets.toSet() + (-1)

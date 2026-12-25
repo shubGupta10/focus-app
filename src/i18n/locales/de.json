@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Exakte Wecker erforderlich",
             "exactAlarmBody": "Um Sitzungen exakt zur geplanten Zeit automatisch zu starten, benötigt Lockout die Berechtigung für Wecker & Erinnerungen.",
+            "alarmScheduleFailedTitle": "Wecker nicht geplant",
+            "alarmScheduleFailedBody": "Ein oder mehrere Routinen-Wecker konnten nicht geplant werden. Prüfe das Zeitfenster der Routine und die Einstellung „Wecker & Erinnerungen“ und versuche es erneut.",
             "deleteTitle": "Routine löschen",
             "deleteBody": "Möchtest du „{{name}}“ wirklich löschen?"
         },
@@ -510,6 +512,7 @@
                 "subtitle": "Wird beim Tippen auf die Lockout-Kachel verwendet.",
                 "activeNote": "Gilt für deine nächste Sitzung.",
                 "defaultOption": "Standard ({{minutes}} Min)",
+                "defaultStopwatchOption": "Standard (Stoppuhr)",
                 "stopwatchOption": "Stoppuhr",
                 "saveButton": "Kachel-Timer speichern"
             }
@@ -551,10 +554,10 @@
             "pageDescription": "Erstelle ein Backup, um deine Daten nach einer Neuinstallation wiederherzustellen.",
             "createTitle": "Backup erstellen",
             "creatingTitle": "Erstelle Backup...",
-            "createDescription": "Exportiere Routinen, blockierte Apps, Verlauf und Statistiken in eine Datei.",
+            "createDescription": "Exportiere Routinen, blockierte Apps, Verlauf, Statistiken, blockierte Aktivitäten und Benachrichtigungen in eine Datei.",
             "restoreTitle": "Backup wiederherstellen",
             "restoringTitle": "Wird wiederhergestellt...",
-            "restoreDescription": "Importiere und stelle Routinen, Statistiken und Sperrliste wieder her.",
+            "restoreDescription": "Importiere und stelle Routinen, Sperrliste, Statistiken, Fokusverlauf, Einstellungen, Käufe, Benachrichtigungen und Aktivitäten aus einer Sicherung wieder her.",
             "alerts": {
                 "backupSavedTitle": "Backup gespeichert",
                 "backupSavedBody": "Deine Backup-Datei „{{fileName}}“ wurde erfolgreich in {{folder}} gespeichert",
@@ -563,6 +566,9 @@
                 "backupFailedFallback": "Beim Erstellen des Backups ist ein Fehler aufgetreten.",
                 "restoreSuccessTitle": "Erfolg",
                 "restoreSuccessBody": "Dein Backup wurde erfolgreich wiederhergestellt!",
+                "restoreRoutineAlarmWarning_one": "1 Routinen-Wecker konnte nicht geplant werden. Öffne den Tab Routinen und schalte die Routine um oder bearbeite sie, um es erneut zu versuchen.",
+                "restoreRoutineAlarmWarning_other": "{{count}} Routinen-Wecker konnten nicht geplant werden. Öffne den Tab Routinen und schalte die Routinen um oder bearbeite sie, um es erneut zu versuchen.",
+                "restoreExactAlarmWarning": "Die Berechtigung „Wecker & Erinnerungen“ ist aus, daher starten wiederhergestellte Routinen eventuell verspätet. Aktiviere sie in den Einstellungen für genaue Startzeiten.",
                 "restoreFailedTitle": "Wiederherstellung fehlgeschlagen",
                 "restoreFailedFallback": "Daten konnten nicht aus dem Backup wiederhergestellt werden.",
                 "invalidFileTitle": "Ungültige Datei",
@@ -570,7 +576,7 @@
                 "invalidBackupTitle": "Ungültiges Backup",
                 "invalidBackupBody": "Diese Datei ist kein gültiges Lockout-Backup.",
                 "confirmRestoreTitle": "Backup wiederherstellen",
-                "confirmRestoreBody": "Backup-Datum: {{date}}\n\nBeim Wiederherstellen werden aktuelle Routinen, Statistiken und Sperrliste ersetzt. Fortfahren?",
+                "confirmRestoreBody": "Backup-Datum: {{date}}\n\nBeim Wiederherstellen werden deine Routinen, Sperrliste, Statistiken, Fokusverlauf, Einstellungen, Käufe, Benachrichtigungen und Aktivitäten durch diese Sicherung ersetzt; außerdem kann die Freigabe anonymer Nutzungsdaten deaktiviert werden. Fortfahren?",
                 "unknownDate": "Unbekanntes Datum",
                 "readErrorFallback": "Backup-Datei konnte nicht gelesen werden."
             }

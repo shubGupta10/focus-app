@@ -1,6 +1,7 @@
 import { useSettings } from "@/hooks/useSettings";
 import { useAppStore } from "@/store/useAppStore";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useFocusEffect } from "expo-router";
 import { AppState, Platform, Text, View } from "react-native";
 import { DefaultTimerModal } from "./modals/DefaultTimerModal";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -24,28 +25,47 @@ export function SettingsSessionCard() {
     );
     const [isTileModalOpen, setIsTileModalOpen] = useState(false);
     const [tileStatus, setTileStatus] = useState<string | null>(null);
+    const timerEpoch = useRef(0);
+
+    const syncSessionSettings = useCallback(() => {
+        const epoch = timerEpoch.current;
+        getSetting("default_timer").then((val) => {
+            if (epoch !== timerEpoch.current) return;
+            const parsed = val !== null ? parseInt(val, 10) : 25;
+            setDefaultTimer(
+                Number.isFinite(parsed) && (parsed > 0 || parsed === -1) ? parsed : 25
+            );
+        });
+        const current = FocusBlocker.getTileDurationMinutes?.();
+        if (typeof current === "number") {
+            setTilePreset(current);
+        }
+        const currentStrict = FocusBlocker.getTileStrictMode?.();
+        if (typeof currentStrict === "boolean") {
+            setTileStrict(currentStrict);
+        }
+    }, [getSetting]);
+
+    useFocusEffect(
+        useCallback(() => {
+            const frameId = requestAnimationFrame(() => {
+                syncSessionSettings();
+            });
+            return () => cancelAnimationFrame(frameId);
+        }, [syncSessionSettings])
+    );
 
     useEffect(() => {
-        getSetting("default_timer").then(val => {
-            if (val !== null) setDefaultTimer(parseInt(val, 10));
-        });
-
         const sub = AppState.addEventListener("change", (state) => {
             if (state === "active") {
-                const current = FocusBlocker.getTileDurationMinutes?.();
-                if (typeof current === "number") {
-                    setTilePreset(current);
-                }
-                const currentStrict = FocusBlocker.getTileStrictMode?.();
-                if (typeof currentStrict === "boolean") {
-                    setTileStrict(currentStrict);
-                }
+                syncSessionSettings();
             }
         });
         return () => sub.remove();
-    }, [getSetting]);
+    }, [syncSessionSettings]);
 
     const handleTimerSelect = (mins: number) => {
+        timerEpoch.current += 1;
         setDefaultTimer(mins);
         setSetting("default_timer", mins.toString());
         useAppStore.getState().setDefaultDurationMinutes(mins);
@@ -73,15 +93,26 @@ export function SettingsSessionCard() {
         }
     };
 
+    const isDefaultStopwatch = defaultTimer === -1;
+    const defaultTimerValueLabel = isDefaultStopwatch
+        ? t("settings.session.quickTileStopwatch")
+        : t("settings.session.defaultTimerValue", { minutes: defaultTimer });
+    const defaultTimerA11yLabel = isDefaultStopwatch
+        ? `${t("settings.session.defaultTimerTitle")}, ${t("settings.session.quickTileStopwatch")}`
+        : t("settings.session.defaultTimerA11y", { minutes: defaultTimer });
+
+    const isEffectiveStopwatch =
+        tilePreset === -1 || (tilePreset === 0 && defaultTimer === -1);
+
     const baseTileValueLabel =
-        tilePreset === 0
-            ? t("settings.session.quickTileDefaultValue", { minutes: defaultTimer })
-            : tilePreset === -1
-                ? t("settings.session.quickTileStopwatch")
+        isEffectiveStopwatch
+            ? t("settings.session.quickTileStopwatch")
+            : tilePreset === 0
+                ? t("settings.session.quickTileDefaultValue", { minutes: defaultTimer })
                 : t("settings.session.defaultTimerValue", { minutes: tilePreset });
 
     const tileValueLabel =
-        tileStrict && tilePreset !== -1
+        tileStrict && !isEffectiveStopwatch
             ? `${baseTileValueLabel} · ${t("progress.dayDetails.strictBadge")}`
             : baseTileValueLabel;
 
@@ -109,7 +140,7 @@ export function SettingsSessionCard() {
                     scaleTo={0.98}
                     className="flex-row items-center justify-between p-5"
                     accessibilityRole="button"
-                    accessibilityLabel={t("settings.session.defaultTimerA11y", { minutes: defaultTimer })}
+                    accessibilityLabel={defaultTimerA11yLabel}
                 >
                     <View className="flex-1 pr-4">
                         <Text className="text-text font-bold text-[16px] mb-1">
@@ -123,7 +154,7 @@ export function SettingsSessionCard() {
 
                     <View className="flex-row items-center bg-surface border border-border px-3.5 py-2 rounded-2xl">
                         <Text className="text-text font-bold text-sm mr-1.5 tabular-nums">
-                            {t("settings.session.defaultTimerValue", { minutes: defaultTimer })}
+                            {defaultTimerValueLabel}
                         </Text>
                         <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
                     </View>
