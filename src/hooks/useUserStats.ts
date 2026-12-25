@@ -4,6 +4,7 @@ import { useFocusEffect } from "expo-router";
 import { useSQLiteContext } from "expo-sqlite";
 import { useCallback } from "react";
 import { addNotification } from "./useNotifications";
+import { getTodayDateString } from "@/utils/timeUtils";
 
 
 export function useUserStats() {
@@ -32,7 +33,7 @@ export function useUserStats() {
             refreshStats(db);
 
             if (newStreak > previousStreak) {
-                const todayStr = new Date().toISOString().split("T")[0];
+                const todayStr = getTodayDateString();
 
                 await addNotification(db, {
                     id: `milestone_streak_${newStreak}_${todayStr}`,

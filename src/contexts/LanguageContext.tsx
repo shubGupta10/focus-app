@@ -27,6 +27,7 @@ interface LanguageContextType {
     activeLanguage: SupportedLanguage;
     dateLocale: DateLocale;
     setLanguageMode: (mode: LanguagePreference) => void;
+    reloadLanguage: () => Promise<void>;
 }
 
 const LanguageContext = createContext<LanguageContextType | null>(null);
@@ -71,6 +72,15 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         setSetting("app_language", mode);
     };
 
+    const reloadLanguage = async () => {
+        const val = await getSetting("app_language");
+        if (val === "system" || isSupportedLanguage(val)) {
+            setLanguageModeState(val);
+        } else {
+            setLanguageModeState("system");
+        }
+    };
+
 
     return (
         <LanguageContext.Provider
@@ -79,6 +89,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
                 activeLanguage,
                 dateLocale,
                 setLanguageMode,
+                reloadLanguage,
             }}
         >
             {children}

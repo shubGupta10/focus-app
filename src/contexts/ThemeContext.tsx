@@ -68,6 +68,7 @@ interface ThemeContextType {
     setGlobalOrbTheme: (val: string) => void;
     useDynamicTheme: boolean;
     setUseDynamicTheme: (val: boolean) => void;
+    reloadTheme: () => Promise<void>;
     isDynamicColorSupported: boolean;
     dynamicPalette: DynamicPalette | null;
     switchColors: {
@@ -232,6 +233,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         setSetting("use_dynamic_theme", val ? "true" : "false");
     };
 
+    const reloadTheme = async () => {
+        const [orbVal, schemeVal, dynamicVal] = await Promise.all([
+            getSetting("equipped_orb_theme"),
+            getSetting("colorScheme"),
+            getSetting("use_dynamic_theme"),
+        ]);
+        setOrbTheme(orbVal || "theme_default");
+        setThemeModeState(
+            schemeVal === "dark" || schemeVal === "light" || schemeVal === "system"
+                ? schemeVal
+                : "system"
+        );
+        setUseDynamicThemeState(dynamicVal === "true");
+    };
+
     const effectiveSystemScheme =
         rnColorScheme === "dark" || rnColorScheme === "light" ? rnColorScheme : osColorScheme;
 
@@ -310,6 +326,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
                 setGlobalOrbTheme: setOrbTheme,
                 useDynamicTheme,
                 setUseDynamicTheme,
+                reloadTheme,
                 isDynamicColorSupported,
                 dynamicPalette,
             }}
