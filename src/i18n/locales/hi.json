@@ -510,6 +510,7 @@
                 "subtitle": "Lockout क्विक सेटिंग्स टाइल टैप करने पर यही अवधि उपयोग होगी।",
                 "activeNote": "यह आपके अगले सत्र पर लागू होगा।",
                 "defaultOption": "डिफ़ॉल्ट ({{minutes}} मि)",
+                "defaultStopwatchOption": "डिफ़ॉल्ट (स्टॉपवॉच)",
                 "stopwatchOption": "स्टॉपवॉच",
                 "saveButton": "टाइल टाइमर सहेजें"
             }
@@ -563,6 +564,9 @@
                 "backupFailedFallback": "बैकअप बनाते समय कोई त्रुटि हुई।",
                 "restoreSuccessTitle": "सफल",
                 "restoreSuccessBody": "आपका बैकअप सफलतापूर्वक पुनर्स्थापित हो गया है!",
+                "restoreRoutineAlarmWarning_one": "1 दिनचर्या अलार्म सेट नहीं हो सका। फिर से कोशिश करने के लिए दिनचर्या टैब खोलकर उसे बंद/चालू या संपादित करें।",
+                "restoreRoutineAlarmWarning_other": "{{count}} दिनचर्या अलार्म सेट नहीं हो सके। फिर से कोशिश करने के लिए दिनचर्या टैब खोलकर उन्हें बंद/चालू या संपादित करें।",
+                "restoreExactAlarmWarning": "अलार्म और रिमाइंडर अनुमति बंद है, इसलिए पुनर्स्थापित दिनचर्या कुछ मिनट देर से शुरू हो सकती हैं। सटीक समय के लिए सेटिंग्स में इसे चालू करें।",
                 "restoreFailedTitle": "पुनर्स्थापना विफल",
                 "restoreFailedFallback": "बैकअप से डेटा पुनर्स्थापित करने में विफल।",
                 "invalidFileTitle": "अमान्य फ़ाइल",
@@ -948,6 +952,7 @@
                 "subtitle": "Lockout क्विक सेटिंग्स टाइल टैप करने पर यही अवधि उपयोग होगी।",
                 "activeNote": "यह आपके अगले सत्र पर लागू होगा।",
                 "defaultOption": "डिफ़ॉल्ट ({{minutes}} मि)",
+                "defaultStopwatchOption": "डिफ़ॉल्ट (स्टॉपवॉच)",
                 "stopwatchOption": "स्टॉपवॉच",
                 "saveButton": "टाइल टाइमर सहेजें"
             }

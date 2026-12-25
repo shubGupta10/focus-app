@@ -510,6 +510,7 @@
                 "subtitle": "Utilisée lorsque vous appuyez sur la vignette Lockout.",
                 "activeNote": "S'applique à votre prochaine session.",
                 "defaultOption": "Par défaut ({{minutes}} min)",
+                "defaultStopwatchOption": "Par défaut (Chronomètre)",
                 "stopwatchOption": "Chronomètre",
                 "saveButton": "Enregistrer le minuteur"
             }
@@ -563,6 +564,9 @@
                 "backupFailedFallback": "Une erreur s'est produite lors de la sauvegarde.",
                 "restoreSuccessTitle": "Succès",
                 "restoreSuccessBody": "Votre sauvegarde a été restaurée avec succès !",
+                "restoreRoutineAlarmWarning_one": "1 alarme de routine n'a pas pu être programmée. Ouvrez l'onglet Routines et désactivez/réactivez-la ou modifiez-la pour réessayer.",
+                "restoreRoutineAlarmWarning_other": "{{count}} alarmes de routine n'ont pas pu être programmées. Ouvrez l'onglet Routines et désactivez/réactivez-les ou modifiez-les pour réessayer.",
+                "restoreExactAlarmWarning": "L'autorisation Alarmes et rappels est désactivée : les routines restaurées peuvent démarrer avec quelques minutes de retard. Activez-la dans les Paramètres pour un horaire exact.",
                 "restoreFailedTitle": "Échec de Restauration",
                 "restoreFailedFallback": "Impossible de restaurer les données de la sauvegarde.",
                 "invalidFileTitle": "Fichier Invalide",
@@ -948,6 +952,7 @@
                 "subtitle": "Utilisée lorsque vous appuyez sur la vignette Lockout.",
                 "activeNote": "S'applique à votre prochaine session.",
                 "defaultOption": "Par défaut ({{minutes}} min)",
+                "defaultStopwatchOption": "Par défaut (Chronomètre)",
                 "stopwatchOption": "Chronomètre",
                 "saveButton": "Enregistrer le minuteur"
             }

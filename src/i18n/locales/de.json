@@ -510,6 +510,7 @@
                 "subtitle": "Wird beim Tippen auf die Lockout-Kachel verwendet.",
                 "activeNote": "Gilt für deine nächste Sitzung.",
                 "defaultOption": "Standard ({{minutes}} Min)",
+                "defaultStopwatchOption": "Standard (Stoppuhr)",
                 "stopwatchOption": "Stoppuhr",
                 "saveButton": "Kachel-Timer speichern"
             }
@@ -563,6 +564,9 @@
                 "backupFailedFallback": "Beim Erstellen des Backups ist ein Fehler aufgetreten.",
                 "restoreSuccessTitle": "Erfolg",
                 "restoreSuccessBody": "Dein Backup wurde erfolgreich wiederhergestellt!",
+                "restoreRoutineAlarmWarning_one": "1 Routinen-Wecker konnte nicht geplant werden. Öffne den Tab Routinen und schalte die Routine um oder bearbeite sie, um es erneut zu versuchen.",
+                "restoreRoutineAlarmWarning_other": "{{count}} Routinen-Wecker konnten nicht geplant werden. Öffne den Tab Routinen und schalte die Routinen um oder bearbeite sie, um es erneut zu versuchen.",
+                "restoreExactAlarmWarning": "Die Berechtigung „Wecker & Erinnerungen“ ist aus, daher starten wiederhergestellte Routinen eventuell einige Minuten später. Aktiviere sie in den Einstellungen für genaue Startzeiten.",
                 "restoreFailedTitle": "Wiederherstellung fehlgeschlagen",
                 "restoreFailedFallback": "Daten konnten nicht aus dem Backup wiederhergestellt werden.",
                 "invalidFileTitle": "Ungültige Datei",

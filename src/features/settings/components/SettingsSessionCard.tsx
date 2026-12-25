@@ -89,6 +89,14 @@ export function SettingsSessionCard() {
         }
     };
 
+    const isDefaultStopwatch = defaultTimer === -1;
+    const defaultTimerValueLabel = isDefaultStopwatch
+        ? t("settings.session.quickTileStopwatch")
+        : t("settings.session.defaultTimerValue", { minutes: defaultTimer });
+    const defaultTimerA11yLabel = isDefaultStopwatch
+        ? `${t("settings.session.defaultTimerTitle")}, ${t("settings.session.quickTileStopwatch")}`
+        : t("settings.session.defaultTimerA11y", { minutes: defaultTimer });
+
     const isEffectiveStopwatch =
         tilePreset === -1 || (tilePreset === 0 && defaultTimer === -1);
 
@@ -128,7 +136,7 @@ export function SettingsSessionCard() {
                     scaleTo={0.98}
                     className="flex-row items-center justify-between p-5"
                     accessibilityRole="button"
-                    accessibilityLabel={t("settings.session.defaultTimerA11y", { minutes: defaultTimer })}
+                    accessibilityLabel={defaultTimerA11yLabel}
                 >
                     <View className="flex-1 pr-4">
                         <Text className="text-text font-bold text-[16px] mb-1">
@@ -142,7 +150,7 @@ export function SettingsSessionCard() {
 
                     <View className="flex-row items-center bg-surface border border-border px-3.5 py-2 rounded-2xl">
                         <Text className="text-text font-bold text-sm mr-1.5 tabular-nums">
-                            {t("settings.session.defaultTimerValue", { minutes: defaultTimer })}
+                            {defaultTimerValueLabel}
                         </Text>
                         <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
                     </View>

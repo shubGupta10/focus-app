@@ -1,12 +1,12 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
 import Constants from "expo-constants";
 import * as Linking from "expo-linking";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { Pressable, Text, View } from "react-native";
 import { Material3Switch } from "@/components/Material3Switch";
 import { useTheme } from "@/contexts/ThemeContext";
 import { getAnalyticsEnabled, setAnalyticsEnabled } from "@/utils/analytics";
-import { useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 export function SettingsAboutCard() {
@@ -14,9 +14,22 @@ export function SettingsAboutCard() {
     const { colors } = useTheme();
     const [analyticsAllowed, setAnalyticsAllowed] = useState(true);
 
-    useEffect(() => {
-        getAnalyticsEnabled().then(setAnalyticsAllowed);
-    }, []);
+    useFocusEffect(
+        useCallback(() => {
+            let cancelled = false;
+            const frameId = requestAnimationFrame(() => {
+                getAnalyticsEnabled().then((enabled) => {
+                    if (!cancelled) {
+                        setAnalyticsAllowed(enabled);
+                    }
+                });
+            });
+            return () => {
+                cancelled = true;
+                cancelAnimationFrame(frameId);
+            };
+        }, [])
+    );
 
     const handleToggleAnalytics = (val: boolean) => {
         setAnalyticsAllowed(val);

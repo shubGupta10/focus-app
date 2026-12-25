@@ -510,6 +510,7 @@
                 "subtitle": "Usado ao tocar no bloco do Lockout nas Configurações Rápidas.",
                 "activeNote": "Aplica-se à sua próxima sessão.",
                 "defaultOption": "Padrão ({{minutes}} min)",
+                "defaultStopwatchOption": "Padrão (Cronômetro)",
                 "stopwatchOption": "Cronômetro",
                 "saveButton": "Salvar timer do bloco"
             }
@@ -563,6 +564,9 @@
                 "backupFailedFallback": "Ocorreu um erro ao criar o backup.",
                 "restoreSuccessTitle": "Sucesso",
                 "restoreSuccessBody": "Seu backup foi restaurado com sucesso!",
+                "restoreRoutineAlarmWarning_one": "1 alarme de rotina não pôde ser agendado. Abra a aba Rotinas e desative/ative ou edite a rotina para tentar novamente.",
+                "restoreRoutineAlarmWarning_other": "{{count}} alarmes de rotina não puderam ser agendados. Abra a aba Rotinas e desative/ative ou edite-as para tentar novamente.",
+                "restoreExactAlarmWarning": "A permissão de Alarmes e lembretes está desativada, então as rotinas restauradas podem iniciar alguns minutos atrasadas. Ative-a nas Configurações para horário exato.",
                 "restoreFailedTitle": "Falha na Restauração",
                 "restoreFailedFallback": "Não foi possível restaurar os dados do backup.",
                 "invalidFileTitle": "Arquivo Inválido",

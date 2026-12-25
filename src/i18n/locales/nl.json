@@ -510,6 +510,7 @@
                 "subtitle": "Wordt gebruikt als je op de Lockout-tegel tikt.",
                 "activeNote": "Geldt voor je volgende sessie.",
                 "defaultOption": "Standaard ({{minutes}} min)",
+                "defaultStopwatchOption": "Standaard (Stopwatch)",
                 "stopwatchOption": "Stopwatch",
                 "saveButton": "Tegeltimer opslaan"
             }
@@ -563,6 +564,9 @@
                 "backupFailedFallback": "Er is een fout opgetreden bij het maken van de back-up.",
                 "restoreSuccessTitle": "Gelukt",
                 "restoreSuccessBody": "Je back-up is succesvol hersteld!",
+                "restoreRoutineAlarmWarning_one": "1 routine-alarm kon niet worden ingepland. Open het tabblad Routines en schakel de routine in/uit of bewerk deze om het opnieuw te proberen.",
+                "restoreRoutineAlarmWarning_other": "{{count}} routine-alarmen konden niet worden ingepland. Open het tabblad Routines en schakel ze in/uit of bewerk ze om het opnieuw te proberen.",
+                "restoreExactAlarmWarning": "De machtiging Wekkers en herinneringen staat uit, dus herstelde routines kunnen een paar minuten later starten. Schakel deze in bij Instellingen voor exacte timing.",
                 "restoreFailedTitle": "Herstel Mislukt",
                 "restoreFailedFallback": "Gegevens herstellen uit de back-up is mislukt.",
                 "invalidFileTitle": "Ongeldig Bestand",

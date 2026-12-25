@@ -517,6 +517,7 @@
                 "subtitle": "Used when you tap the Lockout Quick Settings tile.",
                 "activeNote": "Applies to your next session.",
                 "defaultOption": "Default ({{minutes}}m)",
+                "defaultStopwatchOption": "Default (Stopwatch)",
                 "stopwatchOption": "Stopwatch",
                 "saveButton": "Save Tile Timer"
             }
@@ -570,6 +571,9 @@
                 "backupFailedFallback": "An error occurred while creating the backup.",
                 "restoreSuccessTitle": "Success",
                 "restoreSuccessBody": "Your backup has been restored successfully!",
+                "restoreRoutineAlarmWarning_one": "1 routine alarm could not be scheduled. Open the Routines tab and toggle or edit it to retry.",
+                "restoreRoutineAlarmWarning_other": "{{count}} routine alarms could not be scheduled. Open the Routines tab and toggle or edit them to retry.",
+                "restoreExactAlarmWarning": "Alarms & reminders permission is off, so restored routines may start a few minutes late. Enable it in Settings for exact timing.",
                 "restoreFailedTitle": "Restore Failed",
                 "restoreFailedFallback": "Failed to restore data from backup.",
                 "invalidFileTitle": "Invalid File",
@@ -955,6 +959,7 @@
                 "subtitle": "Used when you tap the Lockout Quick Settings tile.",
                 "activeNote": "Applies to your next session.",
                 "defaultOption": "Default ({{minutes}}m)",
+                "defaultStopwatchOption": "Default (Stopwatch)",
                 "stopwatchOption": "Stopwatch",
                 "saveButton": "Save Tile Timer"
             }

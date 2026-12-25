@@ -25,27 +25,27 @@ export function useDataManagementController() {
         setIsExporting(true);
 
         try {
-            const [
-                routines,
-                selectedApps,
-                sessions,
-                userStats,
-                shopPurchases,
-                settings,
-                streakClaims,
-                blockedAttempts,
-                notifications,
-            ] = await Promise.all([
-                db.getAllAsync("SELECT * FROM routines"),
-                db.getAllAsync("SELECT * FROM selected_apps"),
-                db.getAllAsync("SELECT * FROM sessions"),
-                db.getAllAsync("SELECT * FROM user_stats WHERE id = 1"),
-                db.getAllAsync("SELECT * FROM shop_purchases"),
-                db.getAllAsync("SELECT * FROM settings"),
-                db.getAllAsync("SELECT * FROM streak_claims"),
-                db.getAllAsync("SELECT * FROM blocked_attempts"),
-                db.getAllAsync("SELECT * FROM notifications"),
-            ]);
+            let routines: unknown[] = [];
+            let selectedApps: unknown[] = [];
+            let sessions: unknown[] = [];
+            let userStats: unknown[] = [];
+            let shopPurchases: unknown[] = [];
+            let settings: unknown[] = [];
+            let streakClaims: unknown[] = [];
+            let blockedAttempts: unknown[] = [];
+            let notifications: unknown[] = [];
+
+            await db.withTransactionAsync(async () => {
+                routines = await db.getAllAsync("SELECT * FROM routines");
+                selectedApps = await db.getAllAsync("SELECT * FROM selected_apps");
+                sessions = await db.getAllAsync("SELECT * FROM sessions");
+                userStats = await db.getAllAsync("SELECT * FROM user_stats WHERE id = 1");
+                shopPurchases = await db.getAllAsync("SELECT * FROM shop_purchases");
+                settings = await db.getAllAsync("SELECT * FROM settings");
+                streakClaims = await db.getAllAsync("SELECT * FROM streak_claims");
+                blockedAttempts = await db.getAllAsync("SELECT * FROM blocked_attempts");
+                notifications = await db.getAllAsync("SELECT * FROM notifications");
+            });
 
             const tileSettings = {
                 tileDurationMinutes: FocusBlocker.getTileDurationMinutes?.() ?? 0,
@@ -172,15 +172,15 @@ export function useDataManagementController() {
                 if (backupData.userStats) {
                     const existingStats =
                         backupData.userStats.streak_shields == null ||
-                        backupData.userStats.restorable_streak == null ||
-                        backupData.userStats.restorable_until == null
+                            backupData.userStats.restorable_streak == null ||
+                            backupData.userStats.restorable_until == null
                             ? await db.getFirstAsync<{
-                                  streak_shields: number;
-                                  restorable_streak: number;
-                                  restorable_until: number;
-                              }>(
-                                  "SELECT streak_shields, restorable_streak, restorable_until FROM user_stats WHERE id = 1"
-                              )
+                                streak_shields: number;
+                                restorable_streak: number;
+                                restorable_until: number;
+                            }>(
+                                "SELECT streak_shields, restorable_streak, restorable_until FROM user_stats WHERE id = 1"
+                            )
                             : null;
 
                     await db.runAsync(
@@ -275,8 +275,8 @@ export function useDataManagementController() {
                         if (n?.id) {
                             const safeActionUrl =
                                 typeof n.action_url === "string" &&
-                                n.action_url.startsWith("/") &&
-                                !n.action_url.startsWith("//")
+                                    n.action_url.startsWith("/") &&
+                                    !n.action_url.startsWith("//")
                                     ? n.action_url
                                     : null;
 
@@ -312,6 +312,7 @@ export function useDataManagementController() {
             }
 
             let failedRoutineCount = 0;
+            let scheduledRoutineCount = 0;
             const restoredRoutines = await db.getAllAsync<Routine>("SELECT * FROM routines");
             for (const r of restoredRoutines) {
                 if (!r.is_enabled) continue;
@@ -348,6 +349,8 @@ export function useDataManagementController() {
                     );
                     if (scheduled === false) {
                         failedRoutineCount++;
+                    } else {
+                        scheduledRoutineCount++;
                     }
                 } catch (error) {
                     console.error(`Failed to schedule restored routine alarm for id=${r.id}:`, error);
@@ -390,7 +393,10 @@ export function useDataManagementController() {
             }
 
             if (typeof backupData.analyticsEnabled === "boolean") {
-                await setAnalyticsEnabled(backupData.analyticsEnabled);
+                const currentAnalyticsEnabled = await getAnalyticsEnabled();
+                if (!backupData.analyticsEnabled && currentAnalyticsEnabled) {
+                    await setAnalyticsEnabled(false);
+                }
             }
 
             await Promise.all([
@@ -400,17 +406,23 @@ export function useDataManagementController() {
             ]);
             notifyNotificationChange();
 
+            const alertNotes: string[] = [];
+            if (failedRoutineCount > 0) {
+                alertNotes.push(
+                    i18n.t("settings.dataManagement.alerts.restoreRoutineAlarmWarning", {
+                        count: failedRoutineCount,
+                    })
+                );
+            }
+            if (scheduledRoutineCount > 0 && FocusBlocker.hasExactAlarmPermission?.() === false) {
+                alertNotes.push(
+                    i18n.t("settings.dataManagement.alerts.restoreExactAlarmWarning")
+                );
+            }
+
             const successBody = i18n.t("settings.dataManagement.alerts.restoreSuccessBody");
             const alertBody =
-                failedRoutineCount > 0
-                    ? `${successBody}\n\n${i18n.t("settings.dataManagement.alerts.restoreRoutineAlarmWarning", {
-                          count: failedRoutineCount,
-                          defaultValue:
-                              failedRoutineCount === 1
-                                  ? "1 routine alarm could not be scheduled. Open the Routines tab to retry."
-                                  : "{{count}} routine alarms could not be scheduled. Open the Routines tab to retry.",
-                      })}`
-                    : successBody;
+                alertNotes.length > 0 ? `${successBody}\n\n${alertNotes.join("\n\n")}` : successBody;
 
             Alert.alert(
                 i18n.t("settings.dataManagement.alerts.restoreSuccessTitle"),

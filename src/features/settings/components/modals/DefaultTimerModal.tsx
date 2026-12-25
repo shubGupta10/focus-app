@@ -47,15 +47,18 @@ export function DefaultTimerModal({
         onClose();
     };
 
+    const resolvedDefault = defaultTimerMinutes > 0 ? defaultTimerMinutes : 25;
+    const isTileMode = mode === "tile";
+    const isInheritedStopwatch = isTileMode && defaultTimerMinutes === -1;
+    const isEffectiveStopwatch =
+        tempMinutes === -1 || (isTileMode && tempMinutes === 0 && defaultTimerMinutes === -1);
+
     const handleSave = () => {
-        onSelect(tempMinutes, tempMinutes === -1 ? false : tempStrict);
+        onSelect(tempMinutes, isEffectiveStopwatch ? false : tempStrict);
         setDraftMinutes(null);
         setDraftStrict(null);
         onClose();
     };
-
-    const resolvedDefault = defaultTimerMinutes > 0 ? defaultTimerMinutes : 25;
-    const isTileMode = mode === "tile";
 
     return (
         <Modal transparent animationType="slide" visible={visible} onRequestClose={handleClose}>
@@ -134,10 +137,14 @@ export function DefaultTimerModal({
                                             tempMinutes === 0 ? "text-accentForeground" : "text-text"
                                         }`}
                                     >
-                                        {t("settings.session.tileModal.defaultOption", {
-                                            minutes: resolvedDefault,
-                                            defaultValue: `Default (${resolvedDefault}m)`,
-                                        })}
+                                        {isInheritedStopwatch
+                                            ? t("settings.session.tileModal.defaultStopwatchOption", {
+                                                defaultValue: "Default (Stopwatch)",
+                                            })
+                                            : t("settings.session.tileModal.defaultOption", {
+                                                minutes: resolvedDefault,
+                                                defaultValue: `Default (${resolvedDefault}m)`,
+                                            })}
                                     </Text>
                                     {tempMinutes === 0 && (
                                         <Ionicons name="checkmark-circle" size={20} color={colors.accentForeground} />
@@ -210,26 +217,26 @@ export function DefaultTimerModal({
 
                                 <View
                                     className={`bg-surface border border-border rounded-2xl p-3.5 mb-6 flex-row items-center justify-between ${
-                                        tempMinutes === -1 ? "opacity-40" : ""
+                                        isEffectiveStopwatch ? "opacity-40" : ""
                                     }`}
                                 >
                                     <View className="flex-row items-center flex-1 mr-3">
                                         <View
                                             className={`w-9 h-9 rounded-xl items-center justify-center mr-3 ${
-                                                tempStrict && tempMinutes !== -1
+                                                tempStrict && !isEffectiveStopwatch
                                                     ? "bg-accentMuted"
                                                     : "border border-border"
                                             }`}
                                         >
                                             <Ionicons
                                                 name={
-                                                    tempStrict && tempMinutes !== -1
+                                                    tempStrict && !isEffectiveStopwatch
                                                         ? "shield-checkmark"
                                                         : "shield-outline"
                                                 }
                                                 size={18}
                                                 color={
-                                                    tempStrict && tempMinutes !== -1
+                                                    tempStrict && !isEffectiveStopwatch
                                                         ? colors.accent
                                                         : colors.textSecondary
                                                 }
@@ -247,7 +254,7 @@ export function DefaultTimerModal({
                                                 </View>
                                             </View>
                                             <Text className="text-textSecondary text-xs mt-0.5">
-                                                {tempMinutes === -1
+                                                {isEffectiveStopwatch
                                                     ? t("home.timerModal.strictRequiresTimed")
                                                     : t("home.timerModal.strictCannotEndEarly")}
                                             </Text>
@@ -255,12 +262,12 @@ export function DefaultTimerModal({
                                     </View>
 
                                     <Material3Switch
-                                        value={tempMinutes === -1 ? false : tempStrict}
+                                        value={isEffectiveStopwatch ? false : tempStrict}
                                         onValueChange={(val) => {
-                                            if (tempMinutes === -1) return;
+                                            if (isEffectiveStopwatch) return;
                                             setDraftStrict(val);
                                         }}
-                                        disabled={tempMinutes === -1}
+                                        disabled={isEffectiveStopwatch}
                                     />
                                 </View>
                             </>

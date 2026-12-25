@@ -510,6 +510,7 @@
                 "subtitle": "Se usa al tocar el icono de Lockout en Ajustes rápidos.",
                 "activeNote": "Se aplica a tu próxima sesión.",
                 "defaultOption": "Predeterminado ({{minutes}} min)",
+                "defaultStopwatchOption": "Predeterminado (Cronómetro)",
                 "stopwatchOption": "Cronómetro",
                 "saveButton": "Guardar temporizador"
             }
@@ -563,6 +564,9 @@
                 "backupFailedFallback": "Ocurrió un error al crear la copia de seguridad.",
                 "restoreSuccessTitle": "Éxito",
                 "restoreSuccessBody": "¡Tu copia de seguridad se ha restaurado correctamente!",
+                "restoreRoutineAlarmWarning_one": "No se pudo programar 1 alarma de rutina. Abre la pestaña Rutinas y desactívala/actívala o edítala para reintentar.",
+                "restoreRoutineAlarmWarning_other": "No se pudieron programar {{count}} alarmas de rutina. Abre la pestaña Rutinas y desactívalas/actívalas o edítalas para reintentar.",
+                "restoreExactAlarmWarning": "El permiso de Alarmas y recordatorios está desactivado, así que las rutinas restauradas pueden empezar unos minutos tarde. Actívalo en Ajustes para una hora exacta.",
                 "restoreFailedTitle": "Error al Restaurar",
                 "restoreFailedFallback": "No se pudieron restaurar los datos de la copia.",
                 "invalidFileTitle": "Archivo Inválido",
