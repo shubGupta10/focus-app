@@ -329,7 +329,7 @@ export function useDataManagementController() {
                 }
 
                 const durationMinutes = getRoutineDurationMinutes(r.start_time, r.end_time);
-                if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
+                if (!Number.isFinite(durationMinutes) || durationMinutes <= 0 || durationMinutes >= 24 * 60) {
                     failedRoutineCount++;
                     continue;
                 }
