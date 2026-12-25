@@ -306,6 +306,7 @@ export function useDataManagementController() {
                 }
             });
 
+
             const restoredAppsRows = await db.getAllAsync<{ package_name: string }>(
                 "SELECT package_name FROM selected_apps"
             );
