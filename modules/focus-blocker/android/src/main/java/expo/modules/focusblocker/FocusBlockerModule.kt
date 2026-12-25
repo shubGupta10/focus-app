@@ -280,54 +280,57 @@ class FocusBlockerModule : Module() {
 
         Function("scheduleRoutineAlarm") { routineId: Int, triggerAtMillis: Double, durationMs: Double, isStrict: Boolean, blockedApps: List<String>, daysOfWeek: String, startTime: String, endTime: String ->
             val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
-            if (context != null) {
-                val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-                val intent = Intent(context, RoutineReceiver::class.java).apply {
-                    putExtra("routineId", routineId)
-                    putExtra("durationMs", durationMs)
-                    putExtra("isStrict", isStrict)
-                    putStringArrayListExtra("blockedApps", ArrayList(blockedApps))
-                    putExtra("daysOfWeek", daysOfWeek)
-                    putExtra("startTime", startTime)
-                    putExtra("endTime", endTime)
-                }
-                val pendingIntent = PendingIntent.getBroadcast(
-                    context,
-                    routineId,
-                    intent,
-                    PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-                )
+                ?: return@Function false
+            val alarmManager = context.getSystemService(Context.ALARM_SERVICE) as? AlarmManager
+                ?: return@Function false
+            val intent = Intent(context, RoutineReceiver::class.java).apply {
+                putExtra("routineId", routineId)
+                putExtra("durationMs", durationMs)
+                putExtra("isStrict", isStrict)
+                putStringArrayListExtra("blockedApps", ArrayList(blockedApps))
+                putExtra("daysOfWeek", daysOfWeek)
+                putExtra("startTime", startTime)
+                putExtra("endTime", endTime)
+            }
+            val pendingIntent = PendingIntent.getBroadcast(
+                context,
+                routineId,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
 
-                try {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
-                        alarmManager.setAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerAtMillis.toLong(),
-                            pendingIntent
-                        )
-                    } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                        alarmManager.setExactAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerAtMillis.toLong(),
-                            pendingIntent
-                        )
-                    } else {
-                        alarmManager.setExact(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerAtMillis.toLong(),
-                            pendingIntent
-                        )
-                    }
-                } catch (e: Exception) {
-                    try {
-                        alarmManager.setAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP,
-                            triggerAtMillis.toLong(),
-                            pendingIntent
-                        )
-                    } catch (inner: Exception) {
-                        Log.e("FocusBlocker", "Complete failure scheduling routine alarm for id=$routineId", inner)
-                    }
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !alarmManager.canScheduleExactAlarms()) {
+                    alarmManager.setAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerAtMillis.toLong(),
+                        pendingIntent
+                    )
+                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    alarmManager.setExactAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerAtMillis.toLong(),
+                        pendingIntent
+                    )
+                } else {
+                    alarmManager.setExact(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerAtMillis.toLong(),
+                        pendingIntent
+                    )
+                }
+                return@Function true
+            } catch (e: Exception) {
+                return@Function try {
+                    alarmManager.setAndAllowWhileIdle(
+                        AlarmManager.RTC_WAKEUP,
+                        triggerAtMillis.toLong(),
+                        pendingIntent
+                    )
+                    true
+                } catch (inner: Exception) {
+                    Log.e("FocusBlocker", "Complete failure scheduling routine alarm for id=$routineId", inner)
+                    false
                 }
             }
         }
@@ -552,7 +555,7 @@ class FocusBlockerModule : Module() {
 
         Function("setDefaultTimerMinutes") { minutes: Int ->
             val context = appContext.reactContext ?: appContext.currentActivity?.applicationContext
-            if (context != null && minutes > 0) {
+            if (context != null && (minutes == -1 || minutes > 0)) {
                 val prefs = context.getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
                 prefs.edit().putInt("defaultTimerMinutes", minutes).apply()
                 LockoutQuickSettingsTile.requestTileUpdate(context)

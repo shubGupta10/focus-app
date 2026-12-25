@@ -29,7 +29,7 @@ internal object FocusSessionLauncher {
             return tilePreset
         }
         val defaultMinutes = prefs.getInt("defaultTimerMinutes", 25)
-        return if (defaultMinutes > 0) defaultMinutes else 25
+        return if (defaultMinutes == -1 || defaultMinutes > 0) defaultMinutes else 25
     }
 
     fun isStrictEnabled(context: Context): Boolean {

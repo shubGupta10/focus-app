@@ -170,6 +170,19 @@ export function useDataManagementController() {
                 }
 
                 if (backupData.userStats) {
+                    const existingStats =
+                        backupData.userStats.streak_shields == null ||
+                        backupData.userStats.restorable_streak == null ||
+                        backupData.userStats.restorable_until == null
+                            ? await db.getFirstAsync<{
+                                  streak_shields: number;
+                                  restorable_streak: number;
+                                  restorable_until: number;
+                              }>(
+                                  "SELECT streak_shields, restorable_streak, restorable_until FROM user_stats WHERE id = 1"
+                              )
+                            : null;
+
                     await db.runAsync(
                         `INSERT INTO user_stats (id, total_coins, current_streak, longest_streak, last_active_date, total_focus_seconds, streak_shields, restorable_streak, restorable_until)
                          VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -188,9 +201,9 @@ export function useDataManagementController() {
                             backupData.userStats.longest_streak ?? 0,
                             backupData.userStats.last_active_date ?? null,
                             backupData.userStats.total_focus_seconds ?? 0,
-                            backupData.userStats.streak_shields ?? 0,
-                            backupData.userStats.restorable_streak ?? 0,
-                            backupData.userStats.restorable_until ?? 0,
+                            backupData.userStats.streak_shields ?? existingStats?.streak_shields ?? 0,
+                            backupData.userStats.restorable_streak ?? existingStats?.restorable_streak ?? 0,
+                            backupData.userStats.restorable_until ?? existingStats?.restorable_until ?? 0,
                         ]
                     );
                 } else {
@@ -260,6 +273,13 @@ export function useDataManagementController() {
                     await db.execAsync("DELETE FROM notifications;");
                     for (const n of backupData.notifications) {
                         if (n?.id) {
+                            const safeActionUrl =
+                                typeof n.action_url === "string" &&
+                                n.action_url.startsWith("/") &&
+                                !n.action_url.startsWith("//")
+                                    ? n.action_url
+                                    : null;
+
                             await db.runAsync(
                                 `INSERT OR REPLACE INTO notifications
                                  (id, type, title, description, timestamp, is_read, action_label, action_url)
@@ -272,7 +292,7 @@ export function useDataManagementController() {
                                     n.timestamp ?? Date.now(),
                                     n.is_read ?? 0,
                                     n.action_label ?? null,
-                                    n.action_url ?? null,
+                                    safeActionUrl,
                                 ]
                             );
                         }
@@ -291,29 +311,48 @@ export function useDataManagementController() {
                 FocusBlocker.cancelRoutineAlarm?.(oldRow.id);
             }
 
+            let failedRoutineCount = 0;
             const restoredRoutines = await db.getAllAsync<Routine>("SELECT * FROM routines");
             for (const r of restoredRoutines) {
-                if (!r.is_enabled || !r.start_time || !r.end_time || !r.days_of_week) continue;
+                if (!r.is_enabled) continue;
+
+                if (!r.start_time || !r.end_time || !r.days_of_week) {
+                    failedRoutineCount++;
+                    continue;
+                }
 
                 const trigger = calculateNextTrigger(r);
-                if (!trigger) continue;
+                if (!trigger) {
+                    failedRoutineCount++;
+                    continue;
+                }
 
                 const durationMinutes = getRoutineDurationMinutes(r.start_time, r.end_time);
-                if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) continue;
-
+                if (!Number.isFinite(durationMinutes) || durationMinutes <= 0) {
+                    failedRoutineCount++;
+                    continue;
+                }
 
                 const apps = (r.blocked_apps ?? "").split(",").map((p) => p.trim()).filter(Boolean);
 
-                FocusBlocker.scheduleRoutineAlarm?.(
-                    r.id,
-                    trigger,
-                    durationMinutes * 60 * 1000,
-                    Boolean(r.is_strict),
-                    apps,
-                    r.days_of_week,
-                    r.start_time,
-                    r.end_time
-                );
+                try {
+                    const scheduled = FocusBlocker.scheduleRoutineAlarm?.(
+                        r.id,
+                        trigger,
+                        durationMinutes * 60 * 1000,
+                        Boolean(r.is_strict),
+                        apps,
+                        r.days_of_week,
+                        r.start_time,
+                        r.end_time
+                    );
+                    if (scheduled === false) {
+                        failedRoutineCount++;
+                    }
+                } catch (error) {
+                    console.error(`Failed to schedule restored routine alarm for id=${r.id}:`, error);
+                    failedRoutineCount++;
+                }
             }
 
             const defaultTimerRow = await db.getFirstAsync<{ value: string }>(
@@ -325,9 +364,7 @@ export function useDataManagementController() {
                     ? parsedDefault
                     : 25;
             useAppStore.getState().setDefaultDurationMinutes(resolvedDefault);
-            if (resolvedDefault > 0) {
-                FocusBlocker.setDefaultTimerMinutes?.(resolvedDefault);
-            }
+            FocusBlocker.setDefaultTimerMinutes?.(resolvedDefault);
 
             const hapticsRow = await db.getFirstAsync<{ value: string }>(
                 "SELECT value FROM settings WHERE key = 'haptics_enabled'"
@@ -363,9 +400,21 @@ export function useDataManagementController() {
             ]);
             notifyNotificationChange();
 
+            const successBody = i18n.t("settings.dataManagement.alerts.restoreSuccessBody");
+            const alertBody =
+                failedRoutineCount > 0
+                    ? `${successBody}\n\n${i18n.t("settings.dataManagement.alerts.restoreRoutineAlarmWarning", {
+                          count: failedRoutineCount,
+                          defaultValue:
+                              failedRoutineCount === 1
+                                  ? "1 routine alarm could not be scheduled. Open the Routines tab to retry."
+                                  : "{{count}} routine alarms could not be scheduled. Open the Routines tab to retry.",
+                      })}`
+                    : successBody;
+
             Alert.alert(
                 i18n.t("settings.dataManagement.alerts.restoreSuccessTitle"),
-                i18n.t("settings.dataManagement.alerts.restoreSuccessBody")
+                alertBody
             );
         } catch (error: any) {
             console.error("Restore failed:", error);
