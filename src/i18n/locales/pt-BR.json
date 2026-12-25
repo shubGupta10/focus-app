@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Alarmes Exatos Necessários",
             "exactAlarmBody": "Para iniciar suas sessões automaticamente no horário exato programado, o Lockout precisa da permissão de Alarmes e Lembretes.",
+            "alarmScheduleFailedTitle": "Alarme não agendado",
+            "alarmScheduleFailedBody": "Não foi possível agendar um ou mais alarmes de rotina. Verifique o horário da rotina e a configuração Alarmes e lembretes e tente novamente.",
             "deleteTitle": "Excluir Rotina",
             "deleteBody": "Tem certeza de que deseja excluir \"{{name}}\"?"
         },
@@ -555,7 +557,7 @@
             "createDescription": "Exporte suas rotinas, apps bloqueados, histórico de foco, estatísticas, atividade bloqueada e notificações em um arquivo.",
             "restoreTitle": "Restaurar Backup",
             "restoringTitle": "Restaurando...",
-            "restoreDescription": "Importe e restaure suas rotinas, estatísticas e lista de bloqueio de um backup.",
+            "restoreDescription": "Importe e restaure suas rotinas, lista de bloqueio, estatísticas, histórico de foco, configurações, compras, notificações e atividade de um backup.",
             "alerts": {
                 "backupSavedTitle": "Backup Salvo",
                 "backupSavedBody": "Seu arquivo de backup \"{{fileName}}\" foi salvo com sucesso em {{folder}}",
@@ -574,7 +576,7 @@
                 "invalidBackupTitle": "Backup Inválido",
                 "invalidBackupBody": "Este arquivo não é um backup válido do Lockout.",
                 "confirmRestoreTitle": "Restaurar Backup",
-                "confirmRestoreBody": "Data do backup: {{date}}\n\nA restauração substituirá suas rotinas, estatísticas e lista de bloqueio atuais pelos dados deste backup. Deseja continuar?",
+                "confirmRestoreBody": "Data do backup: {{date}}\n\nA restauração substituirá suas rotinas, lista de bloqueio, estatísticas, histórico de foco, configurações, compras, notificações e atividades pelos dados deste backup, e pode desativar o compartilhamento de dados de uso anônimos. Deseja continuar?",
                 "unknownDate": "Data desconhecida",
                 "readErrorFallback": "Não foi possível ler o arquivo de backup."
             }

@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Alarmas Exactas Necesarias",
             "exactAlarmBody": "Para iniciar tus sesiones automáticamente a la hora exacta programada, Lockout necesita el permiso de Alarmas y Recordatorios.",
+            "alarmScheduleFailedTitle": "Alarma no programada",
+            "alarmScheduleFailedBody": "No se pudieron programar una o más alarmas de rutina. Revisa la franja horaria de la rutina y el ajuste Alarmas y recordatorios, e inténtalo de nuevo.",
             "deleteTitle": "Eliminar Rutina",
             "deleteBody": "¿Seguro que quieres eliminar \"{{name}}\"?"
         },
@@ -555,7 +557,7 @@
             "createDescription": "Exporta tus rutinas, apps bloqueadas, historial de enfoque, estadísticas, actividad bloqueada y notificaciones.",
             "restoreTitle": "Restaurar Copia",
             "restoringTitle": "Restaurando...",
-            "restoreDescription": "Importa y restaura tus rutinas, estadísticas y lista de bloqueo desde una copia.",
+            "restoreDescription": "Importa y restaura tus rutinas, lista de bloqueo, estadísticas, historial de enfoque, ajustes, compras, notificaciones y actividad desde una copia.",
             "alerts": {
                 "backupSavedTitle": "Copia Guardada",
                 "backupSavedBody": "Tu archivo \"{{fileName}}\" se guardó correctamente en {{folder}}",
@@ -574,7 +576,7 @@
                 "invalidBackupTitle": "Copia Inválida",
                 "invalidBackupBody": "Este archivo no es una copia de seguridad válida de Lockout.",
                 "confirmRestoreTitle": "Restaurar Copia",
-                "confirmRestoreBody": "Fecha de la copia: {{date}}\n\nAl restaurar se reemplazarán tus rutinas, estadísticas y lista de bloqueo actuales. ¿Deseas continuar?",
+                "confirmRestoreBody": "Fecha de la copia: {{date}}\n\nAl restaurar se reemplazarán tus rutinas, lista de bloqueo, estadísticas, historial de enfoque, ajustes, compras, notificaciones y registros de actividad con esta copia, y se pueden desactivar los datos de uso anónimos. ¿Deseas continuar?",
                 "unknownDate": "Fecha desconocida",
                 "readErrorFallback": "No se pudo leer el archivo de copia de seguridad."
             }

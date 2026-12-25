@@ -16,12 +16,20 @@ function countCsv(value?: string): number {
     return value.split(",").filter((item) => item.trim().length > 0).length;
 }
 
+function showAlarmScheduleFailedAlert() {
+    Alert.alert(
+        i18n.t("routines.alerts.alarmScheduleFailedTitle"),
+        i18n.t("routines.alerts.alarmScheduleFailedBody")
+    );
+}
+
 export function useRoutinesController() {
     const engine = useFocusEngine();
     const {
         routines,
         isLoading,
         loadRoutines,
+        resyncRoutineAlarms,
         addRoutine,
         editRoutine,
         toggleRoutineState,
@@ -34,8 +42,21 @@ export function useRoutinesController() {
 
     useFocusEffect(
         useCallback(() => {
+            let cancelled = false;
             loadRoutines();
-        }, [loadRoutines])
+            resyncRoutineAlarms()
+                .then(({ failed }) => {
+                    if (!cancelled && failed > 0) {
+                        showAlarmScheduleFailedAlert();
+                    }
+                })
+                .catch((error) => {
+                    console.error("Failed to resync routine alarms:", error);
+                });
+            return () => {
+                cancelled = true;
+            };
+        }, [loadRoutines, resyncRoutineAlarms])
     );
 
     const checkExactAlarm = (): boolean => {
@@ -84,17 +105,24 @@ export function useRoutinesController() {
         if (engine.isSessionActive) return;
         const windowMinutes = getRoutineDurationMinutes(input.start_time, input.end_time);
         if (selectedRoutine && selectedRoutine.id > 0) {
-            await editRoutine(selectedRoutine.id, input);
-            showToast(i18n.t("routines.toasts.updated", { name: input.name }));
+            const alarmScheduled = await editRoutine(selectedRoutine.id, input);
+            if (alarmScheduled) {
+                showToast(i18n.t("routines.toasts.updated", { name: input.name }));
+            }
             analytics.track("routine_updated", {
                 window_minutes_bucket: bucketMinutes(windowMinutes),
                 is_strict: Boolean(input.is_strict),
                 apps_changed: (selectedRoutine.blocked_apps ?? "") !== (input.blocked_apps ?? ""),
             });
+            if (!alarmScheduled) {
+                showAlarmScheduleFailedAlert();
+            }
         } else {
             const fromTemplate = Boolean(selectedRoutine && selectedRoutine.id === 0);
-            await addRoutine(input);
-            showToast(i18n.t("routines.toasts.created", { name: input.name }));
+            const alarmScheduled = await addRoutine(input);
+            if (alarmScheduled) {
+                showToast(i18n.t("routines.toasts.created", { name: input.name }));
+            }
             analytics.track("routine_created", {
                 window_minutes_bucket: bucketMinutes(windowMinutes),
                 days_bucket: bucketCount(countCsv(input.days_of_week)),
@@ -102,6 +130,9 @@ export function useRoutinesController() {
                 app_count_bucket: bucketCount(countCsv(input.blocked_apps)),
                 from_template: fromTemplate,
             });
+            if (!alarmScheduled) {
+                showAlarmScheduleFailedAlert();
+            }
         }
     }, [engine.isSessionActive, selectedRoutine, editRoutine, addRoutine, showToast]);
 
@@ -134,7 +165,10 @@ export function useRoutinesController() {
             analytics.track("routine_toggled", { enabled: false, reason: "permission_missing" });
             return;
         }
-        await toggleRoutineState(id, val);
+        const alarmScheduled = await toggleRoutineState(id, val);
+        if (!alarmScheduled) {
+            showAlarmScheduleFailedAlert();
+        }
         analytics.track("routine_toggled", { enabled: val });
     }, [engine.isSessionActive, toggleRoutineState]);
 

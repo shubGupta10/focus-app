@@ -347,6 +347,8 @@
         "alerts": {
             "exactAlarmTitle": "Exact Alarms Required",
             "exactAlarmBody": "To start your sessions automatically at the exact time you schedule them, Lockout needs the Alarms & Reminders permission.",
+            "alarmScheduleFailedTitle": "Alarm Not Scheduled",
+            "alarmScheduleFailedBody": "One or more routine alarms could not be scheduled. Check the routine's time window and Alarms & reminders settings, then try again.",
             "deleteTitle": "Delete Routine",
             "deleteBody": "Are you sure you want to delete \"{{name}}\"?"
         },
@@ -562,7 +564,7 @@
             "createDescription": "Export your routines, blocked apps, focus history, stats, blocked-app activity, and notifications into a backup.",
             "restoreTitle": "Restore Backup",
             "restoringTitle": "Restoring...",
-            "restoreDescription": "Import and restore your routines, stats, and blocklist from a backup.",
+            "restoreDescription": "Import and restore your routines, blocklist, stats, focus history, settings, purchases, notifications, and activity from a backup.",
             "alerts": {
                 "backupSavedTitle": "Backup Saved",
                 "backupSavedBody": "Your backup file \"{{fileName}}\" was successfully saved to {{folder}}",
@@ -581,7 +583,7 @@
                 "invalidBackupTitle": "Invalid Backup",
                 "invalidBackupBody": "This file is not a valid Lockout backup file.",
                 "confirmRestoreTitle": "Restore Backup",
-                "confirmRestoreBody": "Backup Date: {{date}}\n\nRestoring will replace your current routines, stats, and blocklist with the data in this backup. Do you want to continue?",
+                "confirmRestoreBody": "Backup Date: {{date}}\n\nRestoring will replace your routines, blocklist, stats, focus history, settings, purchases, notifications, and activity records with this backup, and may turn off analytics sharing. Do you want to continue?",
                 "unknownDate": "Unknown date",
                 "readErrorFallback": "Failed to read the backup file."
             }

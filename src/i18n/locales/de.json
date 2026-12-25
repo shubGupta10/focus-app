@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Exakte Wecker erforderlich",
             "exactAlarmBody": "Um Sitzungen exakt zur geplanten Zeit automatisch zu starten, benötigt Lockout die Berechtigung für Wecker & Erinnerungen.",
+            "alarmScheduleFailedTitle": "Wecker nicht geplant",
+            "alarmScheduleFailedBody": "Ein oder mehrere Routinen-Wecker konnten nicht geplant werden. Prüfe das Zeitfenster der Routine und die Einstellung „Wecker & Erinnerungen“ und versuche es erneut.",
             "deleteTitle": "Routine löschen",
             "deleteBody": "Möchtest du „{{name}}“ wirklich löschen?"
         },
@@ -555,7 +557,7 @@
             "createDescription": "Exportiere Routinen, blockierte Apps, Verlauf, Statistiken, blockierte Aktivitäten und Benachrichtigungen in eine Datei.",
             "restoreTitle": "Backup wiederherstellen",
             "restoringTitle": "Wird wiederhergestellt...",
-            "restoreDescription": "Importiere und stelle Routinen, Statistiken und Sperrliste wieder her.",
+            "restoreDescription": "Importiere und stelle Routinen, Sperrliste, Statistiken, Fokusverlauf, Einstellungen, Käufe, Benachrichtigungen und Aktivitäten aus einer Sicherung wieder her.",
             "alerts": {
                 "backupSavedTitle": "Backup gespeichert",
                 "backupSavedBody": "Deine Backup-Datei „{{fileName}}“ wurde erfolgreich in {{folder}} gespeichert",
@@ -574,7 +576,7 @@
                 "invalidBackupTitle": "Ungültiges Backup",
                 "invalidBackupBody": "Diese Datei ist kein gültiges Lockout-Backup.",
                 "confirmRestoreTitle": "Backup wiederherstellen",
-                "confirmRestoreBody": "Backup-Datum: {{date}}\n\nBeim Wiederherstellen werden aktuelle Routinen, Statistiken und Sperrliste ersetzt. Fortfahren?",
+                "confirmRestoreBody": "Backup-Datum: {{date}}\n\nBeim Wiederherstellen werden deine Routinen, Sperrliste, Statistiken, Fokusverlauf, Einstellungen, Käufe, Benachrichtigungen und Aktivitäten durch diese Sicherung ersetzt; außerdem kann die Freigabe anonymer Nutzungsdaten deaktiviert werden. Fortfahren?",
                 "unknownDate": "Unbekanntes Datum",
                 "readErrorFallback": "Backup-Datei konnte nicht gelesen werden."
             }

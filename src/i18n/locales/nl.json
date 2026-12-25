@@ -342,6 +342,8 @@
         "alerts": {
             "exactAlarmTitle": "Exacte Wekkers Vereist",
             "exactAlarmBody": "Om sessies precies op het geplande tijdstip te starten, heeft Lockout de machtiging Wekkers en herinneringen nodig.",
+            "alarmScheduleFailedTitle": "Alarm niet ingepland",
+            "alarmScheduleFailedBody": "Een of meer routine-alarmen konden niet worden ingepland. Controleer het tijdsvenster van de routine en de instelling Wekkers en herinneringen en probeer het opnieuw.",
             "deleteTitle": "Routine Verwijderen",
             "deleteBody": "Weet je zeker dat je \"{{name}}\" wilt verwijderen?"
         },
@@ -555,7 +557,7 @@
             "createDescription": "Exporteer routines, geblokkeerde apps, focusgeschiedenis, statistieken, geblokkeerde activiteit en meldingen.",
             "restoreTitle": "Back-up Herstellen",
             "restoringTitle": "Herstellen...",
-            "restoreDescription": "Importeer en herstel routines, statistieken en blokkeerlijst uit een back-up.",
+            "restoreDescription": "Importeer en herstel routines, blokkeerlijst, statistieken, focusgeschiedenis, instellingen, aankopen, meldingen en activiteit uit een back-up.",
             "alerts": {
                 "backupSavedTitle": "Back-up Opgeslagen",
                 "backupSavedBody": "Je back-upbestand \"{{fileName}}\" is opgeslagen in {{folder}}",
@@ -574,7 +576,7 @@
                 "invalidBackupTitle": "Ongeldige Back-up",
                 "invalidBackupBody": "Dit is geen geldig Lockout back-upbestand.",
                 "confirmRestoreTitle": "Back-up Herstellen",
-                "confirmRestoreBody": "Back-updatum: {{date}}\n\nHerstellen vervangt je huidige routines, statistieken en blokkeerlijst. Wil je doorgaan?",
+                "confirmRestoreBody": "Back-updatum: {{date}}\n\nHerstellen vervangt je routines, blokkeerlijst, statistieken, focusgeschiedenis, instellingen, aankopen, meldingen en activiteit door deze back-up en kan anonieme gebruiksgegevens uitzetten. Wil je doorgaan?",
                 "unknownDate": "Onbekende datum",
                 "readErrorFallback": "Kon het back-upbestand niet lezen."
             }

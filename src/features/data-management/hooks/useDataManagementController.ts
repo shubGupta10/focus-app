@@ -169,19 +169,24 @@ export function useDataManagementController() {
                     }
                 }
 
+                const streakClaimsList = backupData.streakClaims ?? backupData.streak_claims;
+                const hasStreakClaims = Array.isArray(streakClaimsList);
+
                 if (backupData.userStats) {
-                    const existingStats =
+                    const needsExistingStats =
+                        !hasStreakClaims ||
                         backupData.userStats.streak_shields == null ||
-                            backupData.userStats.restorable_streak == null ||
-                            backupData.userStats.restorable_until == null
-                            ? await db.getFirstAsync<{
-                                streak_shields: number;
-                                restorable_streak: number;
-                                restorable_until: number;
-                            }>(
-                                "SELECT streak_shields, restorable_streak, restorable_until FROM user_stats WHERE id = 1"
-                            )
-                            : null;
+                        backupData.userStats.restorable_streak == null ||
+                        backupData.userStats.restorable_until == null;
+                    const existingStats = needsExistingStats
+                        ? await db.getFirstAsync<{
+                            streak_shields: number;
+                            restorable_streak: number;
+                            restorable_until: number;
+                        }>(
+                            "SELECT streak_shields, restorable_streak, restorable_until FROM user_stats WHERE id = 1"
+                        )
+                        : null;
 
                     await db.runAsync(
                         `INSERT INTO user_stats (id, total_coins, current_streak, longest_streak, last_active_date, total_focus_seconds, streak_shields, restorable_streak, restorable_until)
@@ -201,7 +206,9 @@ export function useDataManagementController() {
                             backupData.userStats.longest_streak ?? 0,
                             backupData.userStats.last_active_date ?? null,
                             backupData.userStats.total_focus_seconds ?? 0,
-                            backupData.userStats.streak_shields ?? existingStats?.streak_shields ?? 0,
+                            hasStreakClaims
+                                ? backupData.userStats.streak_shields ?? existingStats?.streak_shields ?? 0
+                                : existingStats?.streak_shields ?? 0,
                             backupData.userStats.restorable_streak ?? existingStats?.restorable_streak ?? 0,
                             backupData.userStats.restorable_until ?? existingStats?.restorable_until ?? 0,
                         ]
@@ -243,7 +250,6 @@ export function useDataManagementController() {
                     }
                 }
 
-                const streakClaimsList = backupData.streakClaims ?? backupData.streak_claims;
                 if (Array.isArray(streakClaimsList)) {
                     await db.execAsync("DELETE FROM streak_claims;");
                     for (const claim of streakClaimsList) {
