@@ -35,6 +35,10 @@ class FocusService : Service() {
 
     companion object {
         const val ACTION_RESTORE_SESSION = "expo.modules.focusblocker.RESTORE_SESSION"
+        private const val MAX_ACTIVITY_STACK_SIZE = 16
+        private const val LAUNCHER_GUARD_TIMEOUT_MS = 350L
+        private const val INITIAL_HISTORY_WINDOW_MS = 24 * 60 * 60 * 1000L
+        private const val EVENT_OVERLAP_MS = 5000L
 
         @Volatile
         var isServiceActive = false
@@ -213,6 +217,7 @@ class FocusService : Service() {
 
     private var windowManager: WindowManager? = null
     private var overlayView: View? = null
+    @Volatile
     private var isOverlayShowing = false
 
     private var endTime: Long = -1L
@@ -226,6 +231,25 @@ class FocusService : Service() {
 
     @Volatile
     private var currentForegroundPackage: String? = null
+
+    private val foregroundLock = Any()
+    private val activityStack = ArrayList<ActivityKey>()
+    private var lastEventTimestamp: Long = -1L
+    private var previousQueryEnd: Long = -1L
+    private val seenEventsByTimestamp = HashMap<Long, HashSet<String>>()
+    private var launcherGuardDeadline: Long = 0L
+
+    private data class ActivityKey(
+        val packageName: String,
+        val className: String,
+        val paused: Boolean = false
+    )
+
+    private data class ForegroundDecision(
+        val topPackage: String?,
+        val distractingPackage: String?,
+        val deferHide: Boolean
+    )
 
     @Volatile
     private var lastWidgetSyncTime: Long = 0L
@@ -258,19 +282,302 @@ class FocusService : Service() {
         return packages
     }
 
-    private fun isPackageAllowedOrSystem(pkg: String): Boolean {
-        if (pkg == packageName) return true
-        if (pkg == "com.android.systemui") return true
-        if (pkg == "android") return true
-        if (pkg.contains("launcher", ignoreCase = true)) return true
-
+    private fun refreshLauncherPackageCacheIfNeeded() {
         val now = System.currentTimeMillis()
         if (now - lastLauncherCheckTime > 30000 || cachedLauncherPackages.isEmpty()) {
             cachedLauncherPackages = getLauncherPackages()
             lastLauncherCheckTime = now
         }
+    }
 
+    private fun isLauncherPackage(pkg: String): Boolean {
+        if (pkg.contains("launcher", ignoreCase = true)) return true
         return cachedLauncherPackages.contains(pkg)
+    }
+
+    private fun isPackageAllowedOrSystem(pkg: String): Boolean {
+        if (pkg == packageName) return true
+        if (pkg == "com.android.systemui") return true
+        if (pkg == "android") return true
+        return isLauncherPackage(pkg)
+    }
+
+    private fun normalizedClassName(className: String?): String {
+        return className?.trim()?.takeIf { it.isNotEmpty() } ?: ""
+    }
+
+    private fun eventSignature(eventType: Int, packageName: String, className: String): String {
+        return "$eventType|$packageName|$className"
+    }
+
+    private fun addResumedActivityLocked(packageName: String, className: String) {
+        if (className.isNotEmpty()) {
+            val placeholderIndex = activityStack.indexOfFirst {
+                it.packageName == packageName && it.className.isEmpty()
+            }
+            if (placeholderIndex >= 0) {
+                activityStack.removeAt(placeholderIndex)
+            }
+        }
+
+        var index = activityStack.size - 1
+        while (index >= 0) {
+            if (activityStack[index].packageName == packageName && activityStack[index].className == className) {
+                activityStack.removeAt(index)
+            }
+            index--
+        }
+        activityStack.add(ActivityKey(packageName, className))
+        while (activityStack.size > MAX_ACTIVITY_STACK_SIZE) {
+            activityStack.removeAt(0)
+        }
+    }
+
+    private fun markPausedActivityLocked(packageName: String, className: String) {
+        val index = if (className.isNotEmpty()) {
+            activityStack.indexOfLast { it.packageName == packageName && it.className == className }
+        } else {
+            activityStack.indexOfLast { it.packageName == packageName }
+        }
+        if (index >= 0) {
+            val key = activityStack[index]
+            if (!key.paused) {
+                activityStack[index] = key.copy(paused = true)
+            }
+        }
+    }
+
+    private fun removeStoppedActivityLocked(
+        packageName: String,
+        className: String,
+        onlyPaused: Boolean
+    ) {
+        val index = if (className.isNotEmpty()) {
+            activityStack.indexOfLast {
+                it.packageName == packageName &&
+                    it.className == className &&
+                    (!onlyPaused || it.paused)
+            }
+        } else {
+            activityStack.indexOfLast {
+                it.packageName == packageName &&
+                    (!onlyPaused || it.paused)
+            }
+        }
+        if (index >= 0) {
+            activityStack.removeAt(index)
+        }
+    }
+
+    private fun applyUsageEventLocked(event: UsageEvents.Event) {
+        val pkg = event.packageName ?: return
+        if (pkg == "com.android.systemui" || pkg == "android") return
+
+        val cls = normalizedClassName(event.className)
+        val eventType = event.eventType
+        when {
+            eventType == UsageEvents.Event.MOVE_TO_FOREGROUND -> {
+                addResumedActivityLocked(pkg, cls)
+            }
+            Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
+                eventType == UsageEvents.Event.MOVE_TO_BACKGROUND -> {
+                removeStoppedActivityLocked(pkg, cls, onlyPaused = false)
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                eventType == UsageEvents.Event.ACTIVITY_PAUSED -> {
+                markPausedActivityLocked(pkg, cls)
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                eventType == UsageEvents.Event.ACTIVITY_STOPPED -> {
+                removeStoppedActivityLocked(pkg, cls, onlyPaused = true)
+            }
+        }
+    }
+
+    private fun markEventSeenLocked(eventTime: Long, signature: String) {
+        val signatures = seenEventsByTimestamp[eventTime]
+        if (signatures == null) {
+            seenEventsByTimestamp[eventTime] = hashSetOf(signature)
+        } else {
+            signatures.add(signature)
+        }
+    }
+
+    private fun pruneSeenEventsLocked(now: Long) {
+        val cutoff = now - EVENT_OVERLAP_MS
+        val iterator = seenEventsByTimestamp.entries.iterator()
+        while (iterator.hasNext()) {
+            if (iterator.next().key < cutoff) {
+                iterator.remove()
+            }
+        }
+    }
+
+    private fun processHistoryBatchLocked(events: UsageEvents, now: Long) {
+        val cutoff = now - EVENT_OVERLAP_MS
+        val event = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            val eventTime = event.timeStamp
+            val pkg = event.packageName ?: ""
+            val cls = normalizedClassName(event.className)
+            if (eventTime > lastEventTimestamp) {
+                lastEventTimestamp = eventTime
+            }
+            if (eventTime >= cutoff) {
+                markEventSeenLocked(eventTime, eventSignature(event.eventType, pkg, cls))
+            }
+            applyUsageEventLocked(event)
+        }
+    }
+
+    private fun processEventBatchLocked(events: UsageEvents, now: Long): Boolean {
+        val event = UsageEvents.Event()
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            val eventTime = event.timeStamp
+            val pkg = event.packageName ?: ""
+            val cls = normalizedClassName(event.className)
+            val signature = eventSignature(event.eventType, pkg, cls)
+            val signaturesAtTime = seenEventsByTimestamp[eventTime]
+            if (signaturesAtTime != null && signaturesAtTime.contains(signature)) continue
+
+            if (eventTime < lastEventTimestamp) {
+                return true
+            }
+
+            markEventSeenLocked(eventTime, signature)
+            if (eventTime > lastEventTimestamp) {
+                lastEventTimestamp = eventTime
+            }
+            applyUsageEventLocked(event)
+        }
+
+        previousQueryEnd = now
+        pruneSeenEventsLocked(now)
+        return false
+    }
+
+    private fun initializeForegroundState(usageStatsManager: UsageStatsManager, now: Long) {
+        val events = try {
+            usageStatsManager.queryEvents(now - INITIAL_HISTORY_WINDOW_MS, now)
+        } catch (e: Exception) {
+            Log.e("FocusBlocker", "Error querying initial usage events", e)
+            null
+        }
+
+        synchronized(foregroundLock) {
+            if (events == null) {
+                val hasTrackingState = previousQueryEnd >= 0L ||
+                    activityStack.isNotEmpty() ||
+                    currentForegroundPackage != null
+                if (!hasTrackingState) {
+                    activityStack.add(ActivityKey(packageName, ""))
+                    currentForegroundPackage = packageName
+                }
+                previousQueryEnd = -1L
+                return
+            }
+
+            activityStack.clear()
+            launcherGuardDeadline = 0L
+            seenEventsByTimestamp.clear()
+            lastEventTimestamp = -1L
+            previousQueryEnd = now
+
+            processHistoryBatchLocked(events, now)
+
+            if (activityStack.isEmpty()) {
+                activityStack.add(ActivityKey(packageName, ""))
+            }
+
+            currentForegroundPackage = activityStack.lastOrNull()?.packageName
+        }
+    }
+
+    private fun applyLatestUsageEvents(usageStatsManager: UsageStatsManager, now: Long) {
+        var shouldRebuild = false
+        var queryStart = 0L
+        synchronized(foregroundLock) {
+            shouldRebuild = previousQueryEnd < 0L ||
+                now < previousQueryEnd ||
+                (lastEventTimestamp >= 0L && now < lastEventTimestamp)
+            queryStart = (previousQueryEnd - EVENT_OVERLAP_MS).coerceAtLeast(0L)
+        }
+
+        if (shouldRebuild) {
+            initializeForegroundState(usageStatsManager, now)
+            return
+        }
+
+        val usageEvents = try {
+            usageStatsManager.queryEvents(queryStart, now)
+        } catch (e: Exception) {
+            Log.e("FocusBlocker", "Error querying usage events in loop", e)
+            return
+        } ?: return
+
+        val needsRebuild = synchronized(foregroundLock) {
+            processEventBatchLocked(usageEvents, now)
+        }
+        if (needsRebuild) {
+            initializeForegroundState(usageStatsManager, now)
+        }
+    }
+
+    private fun evaluateForegroundState(now: Long): ForegroundDecision {
+        refreshLauncherPackageCacheIfNeeded()
+        return synchronized(foregroundLock) {
+            val topPackage = activityStack.lastOrNull()?.packageName
+            currentForegroundPackage = topPackage
+
+            val isGracePeriod = now < ignoreBlockingUntil
+            if (isGracePeriod || topPackage == null) {
+                launcherGuardDeadline = 0L
+                ForegroundDecision(topPackage, null, false)
+            } else {
+                val isAllowed = isPackageAllowedOrSystem(topPackage)
+                val isMarkedToBlock = customBlockedApps.contains(topPackage)
+                if (!isAllowed && isMarkedToBlock) {
+                    launcherGuardDeadline = 0L
+                    ForegroundDecision(topPackage, topPackage, false)
+                } else {
+                    val secondPackage = activityStack.getOrNull(activityStack.size - 2)?.packageName
+                    val secondIsBlocked = secondPackage != null &&
+                        customBlockedApps.contains(secondPackage) &&
+                        !isPackageAllowedOrSystem(secondPackage)
+
+                    if (isLauncherPackage(topPackage) && secondIsBlocked && isOverlayShowing) {
+                        if (launcherGuardDeadline == 0L) {
+                            launcherGuardDeadline = now + LAUNCHER_GUARD_TIMEOUT_MS
+                        } else if (launcherGuardDeadline > 0L && now >= launcherGuardDeadline) {
+                            launcherGuardDeadline = -1L
+                        }
+                        ForegroundDecision(topPackage, null, launcherGuardDeadline > 0L)
+                    } else {
+                        launcherGuardDeadline = 0L
+                        ForegroundDecision(topPackage, null, false)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun resetForegroundTracking(topPackage: String? = null) {
+        synchronized(foregroundLock) {
+            activityStack.clear()
+            if (topPackage != null) {
+                activityStack.add(ActivityKey(topPackage, ""))
+            }
+            currentForegroundPackage = topPackage
+            launcherGuardDeadline = 0L
+        }
+    }
+
+    private fun clearLauncherGuard() {
+        synchronized(foregroundLock) {
+            launcherGuardDeadline = 0L
+        }
     }
 
     override fun onCreate() {
@@ -526,28 +833,8 @@ class FocusService : Service() {
             val powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
             val keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
 
-            // Initialize with the most recent app in the last 24 hours, or default to Lockout
             val initialNow = System.currentTimeMillis()
-            try {
-                var topPackage: String? = null
-                val initialEvents = usageStatsManager.queryEvents(initialNow - 24 * 60 * 60 * 1000L, initialNow)
-                val event = UsageEvents.Event()
-                while (initialEvents.hasNextEvent()) {
-                    initialEvents.getNextEvent(event)
-                    if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) {
-                        topPackage = event.packageName
-                    }
-                }
-
-                if (topPackage != null) {
-                    currentForegroundPackage = topPackage
-                } else {
-                    currentForegroundPackage = packageName
-                }
-            } catch (e: Exception) {
-                Log.e("FocusBlocker", "Error querying initial usage events", e)
-                currentForegroundPackage = packageName
-            }
+            initializeForegroundState(usageStatsManager, initialNow)
 
             var wasBreakActive = breakEndTime > System.currentTimeMillis()
 
@@ -672,55 +959,25 @@ class FocusService : Service() {
                 }
 
                 if (powerManager?.isInteractive == false || keyguardManager?.isKeyguardLocked == true) {
+                    clearLauncherGuard()
                     hideBlockOverlay()
                     Thread.sleep(300)
                     continue
                 }
 
                 val nowTime = System.currentTimeMillis()
+                applyLatestUsageEvents(usageStatsManager, nowTime)
 
-                try {
-                    var topPackage: String? = null
-                    val usageEvents = usageStatsManager.queryEvents(nowTime - 2000, nowTime)
-                    val event = UsageEvents.Event()
-
-                    while (usageEvents.hasNextEvent()) {
-                        usageEvents.getNextEvent(event)
-                        if (event.eventType == UsageEvents.Event.MOVE_TO_FOREGROUND) {
-                            topPackage = event.packageName
-                        }
-                    }
-                    if (topPackage != null) {
-                        if (currentForegroundPackage != topPackage) {
-                            Log.d("FocusBlocker", "[Native] App moved to foreground: $topPackage")
-                        }
-                        currentForegroundPackage = topPackage
-                    }
-                } catch (e: Exception) {
-                    Log.e("FocusBlocker", "Error querying usage events in loop", e)
+                val previousForeground = currentForegroundPackage
+                val decision = evaluateForegroundState(System.currentTimeMillis())
+                if (decision.topPackage != null && decision.topPackage != previousForeground) {
+                    Log.d("FocusBlocker", "[Native] App moved to foreground: ${decision.topPackage}")
                 }
 
-                var isDistracting = false
-                var distractingApp = ""
-
-                val isGracePeriod = System.currentTimeMillis() < ignoreBlockingUntil
-
-                if (!isGracePeriod && currentForegroundPackage != null) {
-                    val isAllowed = isPackageAllowedOrSystem(currentForegroundPackage!!)
-                    val isMarkedToBlock = customBlockedApps.contains(currentForegroundPackage)
-
-                    if (!isAllowed && isMarkedToBlock) {
-                        if (!isDistracting) {
-                            Log.d("FocusBlocker", "[Native] BLOCKING $currentForegroundPackage!")
-                        }
-                        isDistracting = true
-                        distractingApp = currentForegroundPackage!!
-                    }
-                }
-
-                if (isDistracting) {
-                    showBlockOverlay(distractingApp)
-                } else {
+                if (decision.distractingPackage != null) {
+                    Log.d("FocusBlocker", "[Native] BLOCKING ${decision.distractingPackage}!")
+                    showBlockOverlay(decision.distractingPackage)
+                } else if (!decision.deferHide) {
                     hideBlockOverlay()
                 }
 
@@ -1039,7 +1296,7 @@ class FocusService : Service() {
 
                 setOnClickListener {
                     ignoreBlockingUntil = System.currentTimeMillis() + 2500L
-                    currentForegroundPackage = null
+                    resetForegroundTracking()
                     hideBlockOverlay()
 
                     val intent = Intent(Intent.ACTION_MAIN).apply {
@@ -1086,7 +1343,7 @@ class FocusService : Service() {
 
                 setOnClickListener {
                     ignoreBlockingUntil = System.currentTimeMillis() + 2500L
-                    currentForegroundPackage = packageName
+                    resetForegroundTracking(packageName)
                     hideBlockOverlay()
 
                     val launchIntent = packageManager.getLaunchIntentForPackage(packageName)?.apply {
@@ -1239,7 +1496,7 @@ class FocusService : Service() {
         ignoreBlockingUntil = 0L
         sessionOrigin = "app"
         sessionTargetDurationMs = -1L
-        currentForegroundPackage = null
+        resetForegroundTracking()
         lastTileRemainingMinutes = -1L
         if (!tileSessionFinishedSynced) {
             tileSessionFinishedSynced = true
