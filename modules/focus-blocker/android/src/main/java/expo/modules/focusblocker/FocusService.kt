@@ -239,7 +239,11 @@ class FocusService : Service() {
     private val seenEventsByTimestamp = HashMap<Long, HashSet<String>>()
     private var launcherGuardDeadline: Long = 0L
 
-    private data class ActivityKey(val packageName: String, val className: String)
+    private data class ActivityKey(
+        val packageName: String,
+        val className: String,
+        val paused: Boolean = false
+    )
 
     private data class ForegroundDecision(
         val topPackage: String?,
@@ -329,11 +333,36 @@ class FocusService : Service() {
         }
     }
 
-    private fun removeStoppedActivityLocked(packageName: String, className: String) {
+    private fun markPausedActivityLocked(packageName: String, className: String) {
         val index = if (className.isNotEmpty()) {
             activityStack.indexOfLast { it.packageName == packageName && it.className == className }
         } else {
             activityStack.indexOfLast { it.packageName == packageName }
+        }
+        if (index >= 0) {
+            val key = activityStack[index]
+            if (!key.paused) {
+                activityStack[index] = key.copy(paused = true)
+            }
+        }
+    }
+
+    private fun removeStoppedActivityLocked(
+        packageName: String,
+        className: String,
+        onlyPaused: Boolean
+    ) {
+        val index = if (className.isNotEmpty()) {
+            activityStack.indexOfLast {
+                it.packageName == packageName &&
+                    it.className == className &&
+                    (!onlyPaused || it.paused)
+            }
+        } else {
+            activityStack.indexOfLast {
+                it.packageName == packageName &&
+                    (!onlyPaused || it.paused)
+            }
         }
         if (index >= 0) {
             activityStack.removeAt(index)
@@ -352,11 +381,15 @@ class FocusService : Service() {
             }
             Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
                 eventType == UsageEvents.Event.MOVE_TO_BACKGROUND -> {
-                removeStoppedActivityLocked(pkg, cls)
+                removeStoppedActivityLocked(pkg, cls, onlyPaused = false)
+            }
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                eventType == UsageEvents.Event.ACTIVITY_PAUSED -> {
+                markPausedActivityLocked(pkg, cls)
             }
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
                 eventType == UsageEvents.Event.ACTIVITY_STOPPED -> {
-                removeStoppedActivityLocked(pkg, cls)
+                removeStoppedActivityLocked(pkg, cls, onlyPaused = true)
             }
         }
     }
@@ -434,15 +467,25 @@ class FocusService : Service() {
         }
 
         synchronized(foregroundLock) {
+            if (events == null) {
+                val hasTrackingState = previousQueryEnd >= 0L ||
+                    activityStack.isNotEmpty() ||
+                    currentForegroundPackage != null
+                if (!hasTrackingState) {
+                    activityStack.add(ActivityKey(packageName, ""))
+                    currentForegroundPackage = packageName
+                }
+                previousQueryEnd = -1L
+                return
+            }
+
             activityStack.clear()
             launcherGuardDeadline = 0L
             seenEventsByTimestamp.clear()
             lastEventTimestamp = -1L
             previousQueryEnd = now
 
-            if (events != null) {
-                processHistoryBatchLocked(events, now)
-            }
+            processHistoryBatchLocked(events, now)
 
             if (activityStack.isEmpty()) {
                 activityStack.add(ActivityKey(packageName, ""))
@@ -472,7 +515,7 @@ class FocusService : Service() {
         } catch (e: Exception) {
             Log.e("FocusBlocker", "Error querying usage events in loop", e)
             return
-        }
+        } ?: return
 
         val needsRebuild = synchronized(foregroundLock) {
             processEventBatchLocked(usageEvents, now)
