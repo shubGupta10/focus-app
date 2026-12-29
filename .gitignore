@@ -76,6 +76,8 @@ example
 /android/.gradle/
 
 fixes.md
+UI-polish.md
+bug-fixes.md
 
 # local modules
 modules/*/android/build

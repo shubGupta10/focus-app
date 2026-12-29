@@ -1,4 +1,5 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { AppList } from "@/features/blocklist/components/AppList";
 import { BlocklistSearchHeader } from "@/features/blocklist/components/BlocklistSearchHeader";
@@ -93,10 +94,10 @@ export function RoutineAppSelectionModal({
                 <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
                     <AnimatedPressable
                         onPress={handleClose}
-                        hitSlop={10}
+                        hitSlop={4}
                         scaleTo={0.88}
                         hapticMode="light"
-                        className="w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center"
+                        className="w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center"
                         accessibilityRole="button"
                         accessibilityLabel={t("routines.appSelection.closeA11y")}
                     >
@@ -106,19 +107,18 @@ export function RoutineAppSelectionModal({
                     <Text className="text-text font-black text-lg">
                         {t("routines.appSelection.title")}
                     </Text>
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="pill"
                         onPress={handleSave}
-                        scaleTo={0.92}
                         hapticMode="light"
-                        className="bg-accent px-5 py-2 rounded-full"
-                        style={{ elevation: 1 }}
+                        className="bg-accent px-5 py-2.5 rounded-full"
                         accessibilityRole="button"
                         accessibilityLabel={t("routines.appSelection.saveA11y")}
                     >
-                        <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
+                        <Text className="text-accentForeground font-bold text-sm">
                             {t("common.actions.save")}
                         </Text>
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
 
                 <View className="flex-row items-center justify-between px-6 pb-3">
@@ -136,7 +136,7 @@ export function RoutineAppSelectionModal({
                             scaleTo={0.94}
                             hapticMode="light"
                             hitSlop={8}
-                            className="px-3 py-1.5 rounded-full bg-surfaceElevated border border-border"
+                            className="px-3.5 py-1.5 rounded-full bg-surfaceElevated"
                             accessibilityRole="button"
                             accessibilityLabel={t("routines.appSelection.useDefaultA11y", {
                                 defaultValue: "Clear custom selection and use default Blocked Apps",

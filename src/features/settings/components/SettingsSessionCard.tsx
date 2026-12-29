@@ -119,50 +119,57 @@ export function SettingsSessionCard() {
     const supportsAddTilePrompt = Platform.OS === "android" && Number(Platform.Version) >= 33;
 
     return (
-        <View className="px-6 mb-6">
-            <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+        <View className="px-6 mb-5">
+            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                 {t("settings.session.section")}
             </Text>
 
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl overflow-hidden"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
-            >
+            <View className="gap-[2px]">
                 <AnimatedPressable
                     onPress={() => setIsModalOpen(true)}
                     hapticMode="light"
                     scaleTo={0.98}
-                    className="flex-row items-center justify-between p-5"
+                    className="bg-surfaceElevated px-5 py-4 flex-row items-center justify-between"
+                    style={{
+                        borderTopLeftRadius: 24,
+                        borderTopRightRadius: 24,
+                        borderBottomLeftRadius: 6,
+                        borderBottomRightRadius: 6,
+                    }}
                     accessibilityRole="button"
                     accessibilityLabel={defaultTimerA11yLabel}
                 >
-                    <View className="flex-1 pr-4">
-                        <Text className="text-text font-bold text-[16px] mb-1">
-                            {t("settings.session.defaultTimerTitle")}
-                        </Text>
-
-                        <Text className="text-textSecondary text-sm leading-5">
-                            {t("settings.session.defaultTimerDescription")}
-                        </Text>
+                    <View className="flex-row items-center flex-1 pr-3">
+                        <View className="w-7 items-center justify-center mr-4">
+                            <Ionicons name="timer-outline" size={22} color={colors.textSecondary} />
+                        </View>
+                        <View className="flex-1">
+                            <Text className="text-text font-bold text-[16px] mb-0.5">
+                                {t("settings.session.defaultTimerTitle")}
+                            </Text>
+                            <Text className="text-textSecondary text-sm leading-5">
+                                {t("settings.session.defaultTimerDescription")}
+                            </Text>
+                        </View>
                     </View>
 
-                    <View className="flex-row items-center bg-surface border border-border px-3.5 py-2 rounded-2xl">
-                        <Text className="text-text font-bold text-sm mr-1.5 tabular-nums">
+                    <View className="flex-row items-center bg-surface px-3.5 py-2 rounded-full max-w-[50%] shrink">
+                        <Text className="text-text font-semibold text-sm mr-1 tabular-nums shrink" numberOfLines={1}>
                             {defaultTimerValueLabel}
                         </Text>
                         <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
                     </View>
                 </AnimatedPressable>
 
-                <View className="h-[1px] bg-border/40 mx-5" />
-
-                <View className="p-5">
+                <View
+                    className="bg-surfaceElevated px-5 py-4"
+                    style={{
+                        borderTopLeftRadius: 6,
+                        borderTopRightRadius: 6,
+                        borderBottomLeftRadius: 24,
+                        borderBottomRightRadius: 24,
+                    }}
+                >
                     <AnimatedPressable
                         onPress={() => setIsTileModalOpen(true)}
                         hapticMode="light"
@@ -171,17 +178,22 @@ export function SettingsSessionCard() {
                         accessibilityRole="button"
                         accessibilityLabel={t("settings.session.quickTileA11y", { value: tileValueLabel })}
                     >
-                        <View className="flex-1 pr-4">
-                            <Text className="text-text font-bold text-[16px] mb-1">
-                                {t("settings.session.quickTileTitle")}
-                            </Text>
-                            <Text className="text-textSecondary text-sm leading-5">
-                                {t("settings.session.quickTileDescription")}
-                            </Text>
+                        <View className="flex-row items-center flex-1 pr-3">
+                            <View className="w-7 items-center justify-center mr-4">
+                                <Ionicons name="grid-outline" size={22} color={colors.textSecondary} />
+                            </View>
+                            <View className="flex-1">
+                                <Text className="text-text font-bold text-[16px] mb-0.5">
+                                    {t("settings.session.quickTileTitle")}
+                                </Text>
+                                <Text className="text-textSecondary text-sm leading-5">
+                                    {t("settings.session.quickTileDescription")}
+                                </Text>
+                            </View>
                         </View>
 
-                        <View className="flex-row items-center bg-surface border border-border px-3.5 py-2 rounded-2xl">
-                            <Text className="text-text font-bold text-sm mr-1.5 tabular-nums">
+                        <View className="flex-row items-center bg-surface px-3.5 py-2 rounded-full max-w-[50%] shrink">
+                            <Text className="text-text font-semibold text-sm mr-1 tabular-nums shrink" numberOfLines={1}>
                                 {tileValueLabel}
                             </Text>
                             <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
@@ -189,16 +201,16 @@ export function SettingsSessionCard() {
                     </AnimatedPressable>
 
                     {supportsAddTilePrompt ? (
-                        <View className="mt-3.5">
+                        <View className="mt-3.5 ml-11">
                             <AnimatedPressable
                                 onPress={() => void handleAddTile()}
                                 hapticMode="light"
                                 scaleTo={0.97}
-                                className="self-start flex-row items-center bg-surface border border-border px-3.5 py-2 rounded-2xl"
+                                className="self-start flex-row items-center bg-surface px-3.5 py-2 rounded-full"
                                 accessibilityRole="button"
                             >
                                 <Ionicons name="add-circle-outline" size={16} color={colors.accent} style={{ marginRight: 6 }} />
-                                <Text className="text-text font-bold text-xs">
+                                <Text className="text-text font-semibold text-xs">
                                     {t("settings.session.quickTileAddButton")}
                                 </Text>
                             </AnimatedPressable>
@@ -209,7 +221,7 @@ export function SettingsSessionCard() {
                             )}
                         </View>
                     ) : (
-                        <Text className="text-textMuted text-xs mt-3 leading-4">
+                        <Text className="text-textMuted text-xs mt-3 ml-11 leading-4">
                             {t("settings.session.quickTileHint")}
                         </Text>
                     )}

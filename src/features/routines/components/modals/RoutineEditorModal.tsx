@@ -1,4 +1,5 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { Material3Switch } from "@/components/Material3Switch";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Routine, RoutineInput } from "@/types/routine";
@@ -162,10 +163,10 @@ function RoutineEditorForm({
                 <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
                     <AnimatedPressable
                         onPress={onClose}
-                        hitSlop={10}
+                        hitSlop={4}
                         scaleTo={0.88}
                         hapticMode="light"
-                        className="w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center"
+                        className="w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center"
                         accessibilityRole="button"
                         accessibilityLabel={t("routines.editor.closeA11y")}
                     >
@@ -174,19 +175,18 @@ function RoutineEditorForm({
                     <Text className="text-text font-black text-lg">
                         {routineToEdit ? t("routines.editor.editTitle") : t("routines.editor.newTitle")}
                     </Text>
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="pill"
                         onPress={handleSave}
-                        scaleTo={0.92}
                         hapticMode="light"
-                        className="bg-accent px-5 py-2 rounded-full"
-                        style={{ elevation: 1 }}
+                        className="bg-accent px-5 py-2.5 rounded-full"
                         accessibilityRole="button"
                         accessibilityLabel={t("routines.editor.saveA11y")}
                     >
-                        <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
+                        <Text className="text-accentForeground font-bold text-sm">
                             {t("common.actions.save")}
                         </Text>
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
 
                 <ScrollView className="flex-1 px-6 pt-4" contentContainerStyle={{ paddingBottom: 40 }} showsVerticalScrollIndicator={false}>
@@ -197,7 +197,7 @@ function RoutineEditorForm({
                     ) : null}
 
                     <View className="mb-7">
-                        <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider mb-2.5 px-1">
+                        <Text className="text-accent text-[13px] font-bold mb-2.5 ml-1">
                             {t("routines.editor.nameLabel")}
                         </Text>
                         <TextInput
@@ -208,21 +208,23 @@ function RoutineEditorForm({
                             }}
                             placeholder={t("routines.editor.namePlaceholder")}
                             placeholderTextColor={colors.textMuted}
-                            className="bg-surfaceElevated border border-border rounded-2xl px-5 py-4 text-text font-bold text-base mb-3"
+                            className="bg-surfaceElevated rounded-2xl px-5 py-4 text-text font-bold text-base mb-3"
                         />
 
                         <View className="flex-row flex-wrap gap-2 px-1">
                             {presetNames.map((preset) => {
                                 const isSelected = name.trim() === preset;
                                 return (
-                                    <AnimatedPressable
+                                    <SpringPressable
                                         key={preset}
+                                        animation="tile"
+                                        baseRadius={20}
+                                        pressedRadius={12}
                                         onPress={() => setName(preset)}
-                                        scaleTo={0.94}
                                         hapticMode="light"
                                         className={`px-4 py-2 rounded-full ${isSelected
                                                 ? "bg-accent"
-                                                : "bg-surfaceElevated border border-border"
+                                                : "bg-surfaceElevated"
                                             }`}
                                         accessibilityRole="button"
                                         accessibilityLabel={t("routines.editor.setPresetA11y", { preset })}
@@ -235,7 +237,7 @@ function RoutineEditorForm({
                                         >
                                             {preset}
                                         </Text>
-                                    </AnimatedPressable>
+                                    </SpringPressable>
                                 );
                             })}
                         </View>
@@ -255,21 +257,12 @@ function RoutineEditorForm({
                         onToggleDay={toggleDay}
                     />
 
-                    <View
-                        className="bg-surfaceElevated border border-border rounded-3xl p-5 flex-row items-center justify-between mb-8"
-                        style={{
-                            elevation: 2,
-                            shadowColor: "#000",
-                            shadowOffset: { width: 0, height: 4 },
-                            shadowOpacity: 0.06,
-                            shadowRadius: 10,
-                        }}
-                    >
+                    <View className="bg-surfaceElevated rounded-3xl px-5 py-4 flex-row items-center justify-between mb-8">
                         <View className="flex-1 pr-4">
                             <View className="flex-row items-center mb-1">
                                 <Text className="text-text font-bold text-base mr-2">{t("routines.editor.strictTitle")}</Text>
                                 <View className="bg-accent px-2 py-0.5 rounded-md">
-                                    <Text className="text-accentForeground text-[10px] font-bold uppercase">{t("routines.editor.strictBadge")}</Text>
+                                    <Text className="text-accentForeground text-[10px] font-bold">{t("routines.editor.strictBadge")}</Text>
                                 </View>
                             </View>
                             <Text className="text-textSecondary text-xs leading-4">
@@ -283,21 +276,14 @@ function RoutineEditorForm({
                         onPress={() => setIsAppSelectionVisible(true)}
                         scaleTo={0.98}
                         hapticMode="light"
-                        className="bg-surfaceElevated border border-border rounded-3xl p-5 flex-row items-center justify-between mb-3"
-                        style={{
-                            elevation: 2,
-                            shadowColor: "#000",
-                            shadowOffset: { width: 0, height: 4 },
-                            shadowOpacity: 0.06,
-                            shadowRadius: 10,
-                        }}
+                        className="bg-surfaceElevated rounded-3xl px-5 py-4 flex-row items-center justify-between mb-3"
                     >
-                        <View className="flex-row items-center flex-1">
+                        <View className="flex-row items-center flex-1 mr-3">
                             <View className="w-10 h-10 rounded-full bg-accentMuted items-center justify-center mr-3">
                                 <Ionicons name="apps" size={20} color={colors.accent} />
                             </View>
 
-                            <View>
+                            <View className="flex-1">
                                 <Text className="text-text font-bold text-base mb-0.5">
                                     {t("routines.editor.appsToBlock")}
                                 </Text>

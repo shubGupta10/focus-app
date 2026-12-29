@@ -23,19 +23,21 @@ export default function SettingsTab() {
 
     return (
         <SafeAreaView className="flex-1 bg-background" style={activeStyle}>
-            <View className="flex-row items-center px-6 pt-5 pb-2">
+            <View className="flex-row items-center px-6 pt-5 pb-3">
                 <AnimatedPressable
                     onPress={() => router.back()}
                     hapticMode="light"
                     scaleTo={0.88}
-                    className="mr-4 w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm"
-                    style={{ elevation: 2 }}
+                    hitSlop={4}
+                    className="mr-4 w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center"
                     accessibilityRole="button"
                     accessibilityLabel={t("settings.goBackHomeA11y")}
                 >
                     <Ionicons name="chevron-back" size={20} color={colors.text} />
                 </AnimatedPressable>
-                <Text className="text-text text-3xl font-black tracking-tight leading-none">{t("settings.title")}</Text>
+                <Text className="text-text text-2xl font-black tracking-tight flex-1" numberOfLines={1}>
+                    {t("settings.title")}
+                </Text>
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 40 }}>

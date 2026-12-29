@@ -1,4 +1,5 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { PressPreset, SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { ReactNode } from "react";
@@ -10,6 +11,7 @@ interface ActionPillProps {
     leftIcon?: ReactNode;
     showChevron?: boolean;
     chevronSize?: number;
+    animation?: PressPreset;
     hapticMode?: "light" | "medium" | "heavy" | "success" | "error" | "none";
     scaleTo?: number;
     hitSlop?: Insets | number;
@@ -25,8 +27,9 @@ export function ActionPill({
     leftIcon,
     showChevron = false,
     chevronSize = 14,
+    animation,
     hapticMode = "light",
-    scaleTo = 0.96,
+    scaleTo,
     hitSlop,
     accessibilityLabel,
     className = "",
@@ -34,27 +37,8 @@ export function ActionPill({
     style,
 }: ActionPillProps) {
     const { colors } = useTheme();
-
-    return (
-        <AnimatedPressable
-            onPress={onPress}
-            hapticMode={hapticMode}
-            scaleTo={scaleTo}
-            hitSlop={hitSlop}
-            accessibilityRole="button"
-            accessibilityLabel={accessibilityLabel ?? label}
-            className={`bg-surfaceElevated border border-border rounded-full overflow-hidden flex-row items-center justify-center shadow-sm ${className}`}
-            style={[
-                {
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.05,
-                    shadowRadius: 6,
-                },
-                style,
-            ]}
-        >
+    const content = (
+        <>
             {leftIcon}
             <Text className={labelClassName} numberOfLines={1}>
                 {label}
@@ -67,6 +51,39 @@ export function ActionPill({
                     style={{ marginLeft: 4, marginTop: 1 }}
                 />
             )}
+        </>
+    );
+
+    if (animation) {
+        return (
+            <SpringPressable
+                onPress={onPress}
+                animation={animation}
+                hapticMode={hapticMode}
+                scaleTo={scaleTo}
+                hitSlop={hitSlop}
+                accessibilityRole="button"
+                accessibilityLabel={accessibilityLabel ?? label}
+                className={`bg-surfaceElevated rounded-full overflow-hidden flex-row items-center justify-center ${className}`}
+                style={style}
+            >
+                {content}
+            </SpringPressable>
+        );
+    }
+
+    return (
+        <AnimatedPressable
+            onPress={onPress}
+            hapticMode={hapticMode}
+            scaleTo={scaleTo ?? 0.96}
+            hitSlop={hitSlop}
+            accessibilityRole="button"
+            accessibilityLabel={accessibilityLabel ?? label}
+            className={`bg-surfaceElevated rounded-full overflow-hidden flex-row items-center justify-center ${className}`}
+            style={style}
+        >
+            {content}
         </AnimatedPressable>
     );
 }

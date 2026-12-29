@@ -3,12 +3,13 @@ import { useStrictMode } from "@/hooks/useStrictMode";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
-import { Modal, Pressable, ScrollView, Text, Vibration, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, Vibration, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Material3Switch } from "../../../../components/Material3Switch";
 import { useTheme } from "../../../../contexts/ThemeContext";
 import { InfoSheet } from "@/components/InfoSheet";
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useAppStore } from "@/store/useAppStore";
 import { useTranslation } from "react-i18next";
 
@@ -49,15 +50,13 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
 
     return (
         <Modal transparent animationType="slide" visible={visible} onRequestClose={onClose}>
-            <BlurView
-                intensity={isDarkMode ? 25 : 45}
-                tint={isDarkMode ? "dark" : "light"}
-                style={{
-                    flex: 1,
-                    justifyContent: 'flex-end',
-                    backgroundColor: colors.scrim,
-                }}
-            >
+            <View className="flex-1 justify-end">
+                <BlurView
+                    intensity={isDarkMode ? 25 : 45}
+                    tint={isDarkMode ? "dark" : "light"}
+                    style={StyleSheet.absoluteFill}
+                />
+                <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable
                     style={{ flex: 1 }}
                     onPress={onClose}
@@ -92,15 +91,14 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
 
 
                     <View className="mb-6">
-                        <Text className="text-textSecondary font-bold mb-2.5 tracking-wider text-xs uppercase">{t("home.timerModal.noTimerSection")}</Text>
-                        <Pressable
-                            onPress={() => {
-                                if (useAppStore.getState().hapticsEnabled) {
-                                    try { Vibration.vibrate(8); } catch { }
-                                }
-                                setSelectedMinutes(-1);
-                            }}
-                            className={`rounded-2xl p-4 active:opacity-80 flex-row items-center justify-between ${selectedMinutes === -1
+                        <Text className="text-accent font-bold mb-2.5 ml-1 text-[13px]">{t("home.timerModal.noTimerSection")}</Text>
+                        <SpringPressable
+                            animation="card"
+                            baseRadius={16}
+                            pressedRadius={12}
+                            hapticMode="light"
+                            onPress={() => setSelectedMinutes(-1)}
+                            className={`rounded-2xl p-4 flex-row items-center justify-between ${selectedMinutes === -1
                                 ? "bg-accent"
                                 : "bg-surface"
                                 }`}
@@ -126,10 +124,10 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                 size={30}
                                 color={selectedMinutes === -1 ? colors.accentForeground : colors.accent}
                             />
-                        </Pressable>
+                        </SpringPressable>
                     </View>
 
-                    <Text className="text-textSecondary font-bold mb-2.5 tracking-wider text-xs uppercase">{t("home.timerModal.timedFocusSection")}</Text>
+                    <Text className="text-accent font-bold mb-2.5 ml-1 text-[13px]">{t("home.timerModal.timedFocusSection")}</Text>
                     <ScrollView
                         horizontal
                         showsHorizontalScrollIndicator={false}
@@ -139,17 +137,14 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                         {PRESET_TIMES.map((mins) => {
                             const isSelected = selectedMinutes === mins;
                             return (
-                                <Pressable
+                                <SpringPressable
                                     key={mins}
-                                    onPress={() => {
-                                        if (useAppStore.getState().hapticsEnabled) {
-                                            try { Vibration.vibrate(8); } catch { }
-                                        }
-                                        setSelectedMinutes(mins);
-                                    }}
+                                    animation="tile"
+                                    hapticMode="light"
+                                    onPress={() => setSelectedMinutes(mins)}
                                     className={`mr-3 rounded-2xl px-5 py-3.5 ${isSelected
                                         ? "bg-accent"
-                                        : "bg-surface active:opacity-80"
+                                        : "bg-surface"
                                         }`}
                                     accessibilityRole="button"
                                     accessibilityLabel={t("common.time.minutes", { count: mins })}
@@ -158,7 +153,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                     <Text className={`font-black text-lg ${isSelected ? "text-accentForeground" : "text-textSecondary"}`}>
                                         {t("common.time.minuteShort", { count: mins })}
                                     </Text>
-                                </Pressable>
+                                </SpringPressable>
                             );
                         })}
                     </ScrollView>
@@ -167,7 +162,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                         }`}>
                         <View className="flex-row items-center justify-between">
                             <View className="flex-row items-center flex-1 mr-3">
-                                <View className={`w-10 h-10 rounded-xl items-center justify-center mr-3 ${isStrict && selectedMinutes !== -1 ? 'bg-accentMuted' : 'border border-border'
+                                <View className={`w-10 h-10 rounded-xl items-center justify-center mr-3 ${isStrict && selectedMinutes !== -1 ? 'bg-accentMuted' : 'bg-surfaceElevated'
                                     }`}>
                                     <Ionicons
                                         name={isStrict && selectedMinutes !== -1 ? "shield-checkmark" : "shield-outline"}
@@ -179,7 +174,7 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                     <View className="flex-row items-center">
                                         <Text className="text-text font-bold text-base mr-2">{t("home.timerModal.strictModeTitle")}</Text>
                                         <View className="bg-accentMuted px-2 py-0.5 rounded-md">
-                                            <Text className="text-accent text-[10px] font-bold tracking-wider uppercase">{t("home.timerModal.strictBonusBadge")}</Text>
+                                            <Text className="text-accent text-[10px] font-bold">{t("home.timerModal.strictBonusBadge")}</Text>
                                         </View>
                                     </View>
                                     <Text className="text-textSecondary text-xs font-medium mt-0.5">
@@ -223,15 +218,12 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                     </View>
 
                     {/* M3 Filled Button */}
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="pill"
+                        hapticMode="medium"
                         onPress={() => {
-                            if (useAppStore.getState().hapticsEnabled) {
-                                try { Vibration.vibrate(12); } catch { }
-                            }
                             onStartSession(selectedMinutes, selectedMinutes === -1 ? false : isStrict);
                         }}
-                        hapticMode="light"
-                        scaleTo={0.97}
                         className="w-full bg-accent rounded-full py-4 items-center justify-center flex-row"
                         accessibilityRole="button"
                         accessibilityLabel={
@@ -248,16 +240,16 @@ export default function TimerSelectionModal({ visible, onClose, onStartSession }
                                 style={{ marginRight: 8 }}
                             />
                         )}
-                        <Text className="text-accentForeground font-bold text-base uppercase tracking-wider">
+                        <Text className="text-accentForeground font-bold text-base">
                             {selectedMinutes === -1
                                 ? t("home.timerModal.startStopwatch")
                                 : isStrict
                                     ? t("home.timerModal.startStrictTimed", { minutes: selectedMinutes })
                                     : t("home.timerModal.startTimed", { minutes: selectedMinutes })}
                         </Text>
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
-            </BlurView>
+            </View>
         </Modal>
     );
 }

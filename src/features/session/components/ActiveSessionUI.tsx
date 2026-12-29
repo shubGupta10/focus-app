@@ -9,6 +9,7 @@ import { formatTimerDisplay } from "@/utils/timeUtils";
 import { useAppStore } from "@/store/useAppStore";
 import { BlockedAppsModal } from "./modals/BlockedAppsModal";
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { CoinIcon } from "@/components/CoinIcon";
 import { useFocusEngine } from "@/hooks/useFocusEngine";
 import { TakeBreakModal } from "./modals/TakeBreakModal";
@@ -120,11 +121,11 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
     return (
         <View className={`flex-1 items-center justify-between px-6 ${isSmallDevice ? "py-4" : "py-10"} w-full max-w-md mx-auto`}>
             <Animated.View entering={reducedMotion ? undefined : FadeInDown.duration(400).delay(150)} className={`items-center w-full ${isSmallDevice ? "pt-2" : "pt-6"}`}>
-                <View className={`flex-row items-center justify-center gap-2.5 ${isSmallDevice ? "mb-3" : "mb-6"}`}>
+                <View className={`flex-row flex-wrap items-center justify-center gap-2 ${isSmallDevice ? "mb-3" : "mb-6"}`}>
                     {isStrict && (
                         <View className={`flex-row items-center bg-accent ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full`}>
                             <Ionicons name="shield-checkmark" size={isSmallDevice ? 14 : 16} color={colors.accentForeground} style={{ marginRight: 6 }} />
-                            <Text className={`text-accentForeground ${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold tracking-widest uppercase`}>
+                            <Text className={`text-accentForeground ${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold`}>
                                 {t("home.session.strictModeBadge")}
                             </Text>
                         </View>
@@ -132,7 +133,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
 
                     {isBreakActive && (
                         <View
-                            className={`flex-row items-center ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full bg-surfaceElevated border border-border`}
+                            className={`flex-row items-center ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full bg-surfaceElevated`}
                         >
                             <Ionicons
                                 name="cafe-outline"
@@ -149,11 +150,11 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                     )}
 
                     {!isStrict && !isBreakActive && breaksRemaining > 0 && availableBreaks.length > 0 && (
-                        <AnimatedPressable
+                        <SpringPressable
                             onPress={() => setIsBreakModalVisible(true)}
+                            animation="pill"
                             hapticMode="light"
-                            scaleTo={0.92}
-                            className={`flex-row items-center ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full bg-surfaceElevated border border-border`}
+                            className={`flex-row items-center ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full bg-surfaceElevated`}
                         >
                             <Ionicons
                                 name="cafe-outline"
@@ -166,14 +167,14 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                             >
                                 {t("home.session.takeABreak")}
                             </Text>
-                        </AnimatedPressable>
+                        </SpringPressable>
                     )}
 
                     <AnimatedPressable
                         onPress={() => setIsBlockedAppsModalVisible(true)}
                         hapticMode="light"
-                        scaleTo={0.92}
-                        className={`flex-row items-center bg-surfaceElevated ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full border border-border`}
+                        scaleTo={0.94}
+                        className={`flex-row items-center bg-surfaceElevated ${isSmallDevice ? "px-3 py-1.5" : "px-4 py-2"} rounded-full`}
                     >
                         <Ionicons name="apps-outline" size={isSmallDevice ? 14 : 16} color={colors.textSecondary} style={{ marginRight: 6 }} />
                         <Text className={`text-textSecondary ${isSmallDevice ? "text-[11px]" : "text-[13px]"} font-bold`}>

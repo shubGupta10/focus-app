@@ -1,7 +1,7 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { ButtonGroup } from "@/components/ButtonGroup";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, Text, TextInput, View } from "react-native";
+import { Pressable, TextInput, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 interface BlocklistSearchHeaderProps {
@@ -26,16 +26,7 @@ export function BlocklistSearchHeader({
 
     return (
         <View className="px-6 mb-4">
-            <View
-                className="flex-row items-center bg-surfaceElevated border border-border rounded-2xl px-4 py-3"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.05,
-                    shadowRadius: 6,
-                }}
-            >
+            <View className="flex-row items-center bg-surfaceElevated rounded-full px-5 py-3">
                 <Ionicons name="search" size={20} color={colors.textSecondary} />
                 <TextInput
                     className="flex-1 ml-2.5 text-text text-[15px] font-medium py-0"
@@ -62,47 +53,25 @@ export function BlocklistSearchHeader({
                 )}
             </View>
 
-            <View className="flex-row gap-2.5 mt-3.5">
-                <AnimatedPressable
-                    onPress={() => setFilterMode("all")}
-                    hapticMode="light"
-                    scaleTo={0.92}
-                    className={`px-4 py-2 rounded-full border ${filterMode === "all"
-                        ? "bg-accent border-transparent"
-                        : "bg-surfaceElevated border-border"
-                        }`}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: filterMode === "all" }}
-                    accessibilityLabel={t("apps.search.allFilterA11y")}
-                >
-                    <Text
-                        className={`text-xs font-bold ${filterMode === "all" ? "text-accentForeground" : "text-textSecondary"
-                            }`}
-                    >
-                        {t("apps.search.allFilter", { count: installedAppsCount })}
-                    </Text>
-                </AnimatedPressable>
-
-                <AnimatedPressable
-                    onPress={() => setFilterMode("guarded")}
-                    hapticMode="light"
-                    scaleTo={0.92}
-                    className={`px-4 py-2 rounded-full border ${filterMode === "guarded"
-                        ? "bg-accent border-transparent"
-                        : "bg-surfaceElevated border-border"
-                        }`}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: filterMode === "guarded" }}
-                    accessibilityLabel={t("apps.search.blockedFilterA11y")}
-                >
-                    <Text
-                        className={`text-xs font-bold ${filterMode === "guarded" ? "text-accentForeground" : "text-textSecondary"
-                            }`}
-                    >
-                        {t("apps.search.blockedFilter", { count: selectedAppsCount })}
-                    </Text>
-                </AnimatedPressable>
-            </View>
+            <ButtonGroup
+                options={[
+                    {
+                        value: "all",
+                        label: t("apps.search.allFilter", { count: installedAppsCount }),
+                        accessibilityLabel: t("apps.search.allFilterA11y"),
+                    },
+                    {
+                        value: "guarded",
+                        label: t("apps.search.blockedFilter", { count: selectedAppsCount }),
+                        accessibilityLabel: t("apps.search.blockedFilterA11y"),
+                    },
+                ]}
+                value={filterMode}
+                onChange={setFilterMode}
+                fullWidth={false}
+                size="sm"
+                className="mt-3.5"
+            />
         </View>
     );
 }

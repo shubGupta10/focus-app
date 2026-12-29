@@ -1,8 +1,9 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { cssInterop } from "nativewind";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import FocusBlocker from "../../../modules/focus-blocker/src/FocusBlockerModule";
 import { useTheme } from "../../contexts/ThemeContext";
 import { usePermissions } from "@/hooks/usePermissions";
@@ -34,6 +35,9 @@ export function PermissionRow({
     onRequest,
     accessibilityLabel,
     accessibilityHint,
+    surfaceClassName = "bg-surface",
+    isFirst,
+    isLast,
 }: {
     label: string;
     description: string;
@@ -41,14 +45,27 @@ export function PermissionRow({
     onRequest: () => void;
     accessibilityLabel: string;
     accessibilityHint: string;
+    surfaceClassName?: string;
+    isFirst?: boolean;
+    isLast?: boolean;
 }) {
     const { t } = useTranslation();
     const { colors } = useTheme();
+    const hasGroupedCorners = isFirst !== undefined && isLast !== undefined;
+    const groupedRadiusStyle = hasGroupedCorners
+        ? {
+            borderTopLeftRadius: isFirst ? 24 : 6,
+            borderTopRightRadius: isFirst ? 24 : 6,
+            borderBottomLeftRadius: isLast ? 24 : 6,
+            borderBottomRightRadius: isLast ? 24 : 6,
+        }
+        : undefined;
 
     return (
         <AnimatedPressable
-            className={`p-4 rounded-2xl flex-row justify-between items-center ${isGranted ? 'bg-successMuted border border-transparent' : 'bg-surface border border-border'
+            className={`px-5 py-4 ${hasGroupedCorners ? "" : "rounded-2xl"} flex-row justify-between items-center ${isGranted ? 'bg-successMuted' : surfaceClassName
                 }`}
+            style={groupedRadiusStyle}
             onPress={isGranted ? undefined : onRequest}
             disabled={isGranted}
             scaleTo={0.98}
@@ -97,17 +114,13 @@ export function PermissionModal({
 
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-            <BlurView
-                intensity={isDarkMode ? 25 : 45}
-                tint={isDarkMode ? "dark" : "light"}
-                style={{
-                    flex: 1,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    padding: 20,
-                    backgroundColor: colors.scrim,
-                }}
-            >
+            <View className="flex-1 justify-center items-center p-5">
+                <BlurView
+                    intensity={isDarkMode ? 25 : 45}
+                    tint={isDarkMode ? "dark" : "light"}
+                    style={StyleSheet.absoluteFill}
+                />
+                <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable
                     className="absolute inset-0"
                     onPress={onClose}
@@ -115,7 +128,7 @@ export function PermissionModal({
                     accessibilityLabel={t("permissions.closeA11y")}
                 />
                 <View
-                    className="bg-surfaceElevated border border-border w-full max-w-sm rounded-[28px] p-6"
+                    className="bg-surfaceElevated w-full max-w-sm rounded-[28px] p-6"
                     style={{
                         elevation: 6,
                         shadowColor: "#000",
@@ -177,19 +190,18 @@ export function PermissionModal({
                         />
                     </View>
 
-                    {/* M3 Filled Button (Primary Emphasis) */}
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="pill"
                         className="mt-6 w-full bg-accent py-4 rounded-full items-center justify-center"
                         onPress={onClose}
-                        scaleTo={0.97}
                         hapticMode="light"
                         accessibilityRole="button"
                         accessibilityLabel={t("permissions.doneA11y")}
                     >
-                        <Text className="text-accentForeground font-bold text-sm tracking-wider uppercase">{t("common.actions.done")}</Text>
-                    </AnimatedPressable>
+                        <Text className="text-accentForeground font-bold text-base">{t("common.actions.done")}</Text>
+                    </SpringPressable>
                 </View>
-            </BlurView>
+            </View>
         </Modal>
     );
 }

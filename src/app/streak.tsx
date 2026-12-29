@@ -38,19 +38,19 @@ export default function StreakScreen() {
         <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={["top", "bottom"]}>
 
             <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
-                <View className="flex-row items-center">
+                <View className="flex-row items-center flex-1 mr-3">
                     <AnimatedPressable
                         onPress={() => router.back()}
                         hapticMode="light"
                         scaleTo={0.88}
-                        className="w-12 h-12 rounded-full bg-surfaceElevated border border-border items-center justify-center mr-4 shadow-sm"
-                        style={{ elevation: 2 }}
+                        hitSlop={4}
+                        className="w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center mr-4"
                         accessibilityRole="button"
                         accessibilityLabel={t("common.actions.goBack")}
                     >
-                        <Ionicons name="chevron-back" size={22} color={colors.text} />
+                        <Ionicons name="chevron-back" size={20} color={colors.text} />
                     </AnimatedPressable>
-                    <Text className="text-text font-black text-2xl tracking-tight">
+                    <Text className="text-text font-black text-2xl tracking-tight flex-1" numberOfLines={1}>
                         {t("streak.title")}
                     </Text>
                 </View>

@@ -5,7 +5,7 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { Image } from "expo-image";
 import { useMemo } from "react";
-import { Modal, Pressable, ScrollView, Text, View, useWindowDimensions } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -33,15 +33,13 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
 
     return (
         <Modal transparent animationType="slide" visible={visible} onRequestClose={onClose}>
-            <BlurView
-                intensity={isDarkMode ? 25 : 45}
-                tint={isDarkMode ? "dark" : "light"}
-                style={{
-                    flex: 1,
-                    justifyContent: "flex-end",
-                    backgroundColor: colors.scrim,
-                }}
-            >
+            <View className="flex-1 justify-end">
+                <BlurView
+                    intensity={isDarkMode ? 25 : 45}
+                    tint={isDarkMode ? "dark" : "light"}
+                    style={StyleSheet.absoluteFill}
+                />
+                <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable style={{ flex: 1 }} onPress={onClose} />
 
                 <View
@@ -61,7 +59,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                                     <Text className="text-text text-lg font-black tracking-tight">
                                         {t("home.blockedAppsModal.title")}
                                     </Text>
-                                    <View className="bg-surface px-2 py-0.5 rounded-full border border-border">
+                                    <View className="bg-surface px-2 py-0.5 rounded-full">
                                         <Text className="text-textSecondary text-[11px] font-bold">
                                             {blockedApps.length}
                                         </Text>
@@ -75,7 +73,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
                         </View>
 
                         <AnimatedPressable
-                            className="w-9 h-9 rounded-full bg-surface items-center justify-center border border-border"
+                            className="w-9 h-9 rounded-full bg-surface items-center justify-center"
                             hapticMode="light"
                             scaleTo={0.88}
                             onPress={onClose}
@@ -127,7 +125,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
 
                                     <View className="flex-row items-center bg-accentMuted px-2 py-0.5 rounded-full">
                                         <Ionicons name="lock-closed" size={10} color={colors.accent} style={{ marginRight: 3 }} />
-                                        <Text className="text-accent text-[10px] font-bold uppercase tracking-wider">
+                                        <Text className="text-accent text-[10px] font-bold">
                                             {t("home.blockedAppsModal.badge")}
                                         </Text>
                                     </View>
@@ -138,16 +136,16 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
 
                     <AnimatedPressable
                         onPress={onClose}
-                        hapticMode="medium"
+                        hapticMode="light"
                         scaleTo={0.97}
-                        className="w-full bg-accent py-3.5 rounded-2xl items-center justify-center mt-3 shadow-sm"
+                        className="w-full bg-accent py-4 rounded-full items-center justify-center mt-3"
                     >
-                        <Text className="text-accentForeground font-bold text-sm tracking-wider uppercase">
+                        <Text className="text-accentForeground font-bold text-base">
                             {t("home.blockedAppsModal.backButton")}
                         </Text>
                     </AnimatedPressable>
                 </View>
-            </BlurView>
+            </View>
         </Modal>
     );
 }

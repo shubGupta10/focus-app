@@ -1,10 +1,11 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { Material3Switch } from "@/components/Material3Switch";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useState } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -62,15 +63,13 @@ export function DefaultTimerModal({
 
     return (
         <Modal transparent animationType="slide" visible={visible} onRequestClose={handleClose}>
-            <BlurView
-                intensity={isDarkMode ? 25 : 45}
-                tint={isDarkMode ? "dark" : "light"}
-                style={{
-                    flex: 1,
-                    justifyContent: "flex-end",
-                    backgroundColor: colors.scrim,
-                }}
-            >
+            <View className="flex-1 justify-end">
+                <BlurView
+                    intensity={isDarkMode ? 25 : 45}
+                    tint={isDarkMode ? "dark" : "light"}
+                    style={StyleSheet.absoluteFill}
+                />
+                <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable
                     style={{ flex: 1 }}
                     onPress={handleClose}
@@ -90,9 +89,10 @@ export function DefaultTimerModal({
                                 : t("settings.session.modal.title")}
                         </Text>
                         <AnimatedPressable
-                            className="w-9 h-9 rounded-full bg-surface items-center justify-center border border-border"
+                            className="w-9 h-9 rounded-full bg-surface items-center justify-center"
                             hapticMode="light"
                             scaleTo={0.88}
+                            hitSlop={12}
                             onPress={handleClose}
                             accessibilityRole="button"
                             accessibilityLabel={t("common.actions.close")}
@@ -111,7 +111,7 @@ export function DefaultTimerModal({
                                 </Text>
 
                                 {isSessionActive && (
-                                    <View className="bg-surface border border-border rounded-2xl px-3.5 py-2.5 mb-4">
+                                    <View className="bg-surface rounded-2xl px-3.5 py-2.5 mb-4">
                                         <Text className="text-textSecondary text-xs font-semibold">
                                             {t("settings.session.tileModal.activeNote", {
                                                 defaultValue: "Applies to your next session.",
@@ -120,14 +120,16 @@ export function DefaultTimerModal({
                                     </View>
                                 )}
 
-                                <AnimatedPressable
+                                <SpringPressable
+                                    animation="card"
+                                    baseRadius={16}
+                                    pressedRadius={12}
                                     onPress={() => setDraftMinutes(0)}
                                     hapticMode="light"
-                                    scaleTo={0.97}
-                                    className={`w-full py-3.5 px-4 rounded-2xl border flex-row items-center justify-between mb-3 ${
+                                    className={`w-full py-3.5 px-4 rounded-2xl flex-row items-center justify-between mb-3 ${
                                         tempMinutes === 0
-                                            ? "bg-accent border-accent"
-                                            : "bg-surface border-border"
+                                            ? "bg-accent"
+                                            : "bg-surface"
                                     }`}
                                     accessibilityRole="button"
                                     accessibilityState={{ selected: tempMinutes === 0 }}
@@ -149,10 +151,10 @@ export function DefaultTimerModal({
                                     {tempMinutes === 0 && (
                                         <Ionicons name="checkmark-circle" size={20} color={colors.accentForeground} />
                                     )}
-                                </AnimatedPressable>
+                                </SpringPressable>
                             </>
                         ) : (
-                            <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-3">
+                            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-1">
                                 {t("settings.session.modal.selectDefault")}
                             </Text>
                         )}
@@ -161,14 +163,14 @@ export function DefaultTimerModal({
                             {PRESET_OPTIONS.map((m) => {
                                 const isSelected = tempMinutes === m;
                                 return (
-                                    <AnimatedPressable
+                                    <SpringPressable
                                         key={m}
+                                        animation="tile"
                                         onPress={() => setDraftMinutes(m)}
                                         hapticMode="light"
-                                        scaleTo={0.92}
-                                        className={`flex-1 min-w-[21%] h-14 rounded-2xl items-center justify-center border ${isSelected
-                                            ? "bg-accent border-accent"
-                                            : "bg-surface border-border"
+                                        className={`flex-1 min-w-[21%] h-14 rounded-2xl items-center justify-center ${isSelected
+                                            ? "bg-accent"
+                                            : "bg-surface"
                                             }`}
                                         accessibilityRole="button"
                                         accessibilityLabel={t("common.time.minutes", { count: m })}
@@ -182,21 +184,23 @@ export function DefaultTimerModal({
                                         >
                                             {t("common.time.minuteShort", { count: m })}
                                         </Text>
-                                    </AnimatedPressable>
+                                    </SpringPressable>
                                 );
                             })}
                         </View>
 
                         {isTileMode && (
                             <>
-                                <AnimatedPressable
+                                <SpringPressable
+                                    animation="card"
+                                    baseRadius={16}
+                                    pressedRadius={12}
                                     onPress={() => setDraftMinutes(-1)}
                                     hapticMode="light"
-                                    scaleTo={0.97}
-                                    className={`w-full py-3.5 px-4 rounded-2xl border flex-row items-center justify-between mb-3 ${
+                                    className={`w-full py-3.5 px-4 rounded-2xl flex-row items-center justify-between mb-3 ${
                                         tempMinutes === -1
-                                            ? "bg-accent border-accent"
-                                            : "bg-surface border-border"
+                                            ? "bg-accent"
+                                            : "bg-surface"
                                     }`}
                                     accessibilityRole="button"
                                     accessibilityState={{ selected: tempMinutes === -1 }}
@@ -213,10 +217,10 @@ export function DefaultTimerModal({
                                     {tempMinutes === -1 && (
                                         <Ionicons name="checkmark-circle" size={20} color={colors.accentForeground} />
                                     )}
-                                </AnimatedPressable>
+                                </SpringPressable>
 
                                 <View
-                                    className={`bg-surface border border-border rounded-2xl p-3.5 mb-6 flex-row items-center justify-between ${
+                                    className={`bg-surface rounded-2xl p-3.5 mb-6 flex-row items-center justify-between ${
                                         isEffectiveStopwatch ? "opacity-40" : ""
                                     }`}
                                 >
@@ -225,7 +229,7 @@ export function DefaultTimerModal({
                                             className={`w-9 h-9 rounded-xl items-center justify-center mr-3 ${
                                                 tempStrict && !isEffectiveStopwatch
                                                     ? "bg-accentMuted"
-                                                    : "border border-border"
+                                                    : "bg-surfaceElevated"
                                             }`}
                                         >
                                             <Ionicons
@@ -248,7 +252,7 @@ export function DefaultTimerModal({
                                                     {t("home.timerModal.strictModeTitle")}
                                                 </Text>
                                                 <View className="bg-accentMuted px-1.5 py-0.5 rounded">
-                                                    <Text className="text-accent text-[10px] font-bold uppercase tracking-wider">
+                                                    <Text className="text-accent text-[10px] font-bold">
                                                         {t("home.timerModal.strictBonusBadge")}
                                                     </Text>
                                                 </View>
@@ -274,23 +278,22 @@ export function DefaultTimerModal({
                         )}
                     </ScrollView>
 
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="pill"
                         onPress={handleSave}
                         hapticMode="medium"
-                        scaleTo={0.97}
-                        className="w-full py-4 rounded-2xl bg-accent items-center justify-center shadow-sm"
-                        style={{ elevation: 2 }}
+                        className="w-full py-4 rounded-full bg-accent items-center justify-center"
                     >
-                        <Text className="text-accentForeground font-black text-base">
+                        <Text className="text-accentForeground font-bold text-base">
                             {isTileMode
                                 ? t("settings.session.tileModal.saveButton", {
                                     defaultValue: "Save Tile Timer",
                                 })
                                 : t("settings.session.modal.saveButton")}
                         </Text>
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
-            </BlurView>
+            </View>
         </Modal>
     );
 }

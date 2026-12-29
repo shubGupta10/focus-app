@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { CoinIcon } from "@/components/CoinIcon";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -61,7 +61,7 @@ export function ShopActionBar({
 
             {isSelectedEquipped ? (
                 <View
-                    className="w-full h-12 rounded-full items-center justify-center border border-border"
+                    className="w-full h-12 rounded-full items-center justify-center"
                     style={{ backgroundColor: colors.surfaceElevated }}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: true }}
@@ -72,12 +72,12 @@ export function ShopActionBar({
                     </Text>
                 </View>
             ) : isSelectedOwned ? (
-                <AnimatedPressable
+                <SpringPressable
+                    animation="pill"
                     disabled={isProcessing}
                     onPress={() => onEquip(selectedStyle.id)}
                     hapticMode="light"
-                    scaleTo={0.97}
-                    className="w-full h-12 rounded-full items-center justify-center active:opacity-90"
+                    className="w-full h-12 rounded-full items-center justify-center"
                     style={{ backgroundColor: colors.accent }}
                     accessibilityRole="button"
                     accessibilityLabel={t("shop.actionBar.equipA11y", { name: localizedName })}
@@ -89,14 +89,14 @@ export function ShopActionBar({
                             {t("shop.actionBar.equip")}
                         </Text>
                     )}
-                </AnimatedPressable>
+                </SpringPressable>
             ) : canAffordSelected ? (
-                <AnimatedPressable
+                <SpringPressable
+                    animation="pill"
                     disabled={isProcessing}
                     onPress={() => onBuy(selectedStyle)}
-                    hapticMode="light"
-                    scaleTo={0.97}
-                    className="w-full h-12 rounded-full flex-row items-center justify-center active:opacity-90"
+                    hapticMode="medium"
+                    className="w-full h-12 rounded-full flex-row items-center justify-center"
                     style={{ backgroundColor: colors.accent }}
                     accessibilityRole="button"
                     accessibilityLabel={t("shop.actionBar.buyA11y", {
@@ -109,17 +109,17 @@ export function ShopActionBar({
                     ) : (
                         <>
                             <CoinIcon size={17} />
-                            <Text className="text-accentForeground font-bold text-[15px] ml-2">
+                            <Text className="text-accentForeground font-bold text-[15px] ml-2 tabular-nums">
                                 {t("shop.actionBar.buyFor", {
                                     cost: selectedStyle.cost.toLocaleString(dateLocale),
                                 })}
                             </Text>
                         </>
                     )}
-                </AnimatedPressable>
+                </SpringPressable>
             ) : (
                 <View
-                    className="w-full h-12 rounded-full items-center justify-center border border-border"
+                    className="w-full h-12 rounded-full items-center justify-center"
                     style={{ backgroundColor: colors.surfaceElevated }}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: true }}

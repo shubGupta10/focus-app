@@ -1,8 +1,8 @@
 export const Colors = {
   light: {
-    background: '#F7F9FF',
-    surface: '#ECEEF4',
-    surfaceElevated: '#E6E8EE',
+    background: '#DBDFE8',
+    surface: '#CDD2DC',
+    surfaceElevated: '#F1F3F8',
     text: '#181C20',
     textSecondary: '#42474E',
     textMuted: '#5A5F66',
@@ -16,6 +16,7 @@ export const Colors = {
     warning: '#825507',
     warningMuted: '#FFDDB4',
     destructive: '#BA1A1A',
+    destructiveForeground: '#FFFFFF',
     destructiveMuted: '#FFDAD6',
     scrim: 'rgba(0, 0, 0, 0.32)',
   },
@@ -36,6 +37,7 @@ export const Colors = {
     warning: '#F7BC69',
     warningMuted: '#633F00',
     destructive: '#FFB4AB',
+    destructiveForeground: '#410002',
     destructiveMuted: '#93000A',
     scrim: 'rgba(0, 0, 0, 0.5)',
   },

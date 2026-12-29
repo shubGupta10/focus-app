@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useState } from "react";
 import { Text, View } from "react-native";
@@ -32,14 +32,7 @@ export function RestoreStreakCard({
 
     return (
         <View
-            className="bg-surfaceElevated border border-border rounded-3xl p-5 mb-6 flex-row items-center justify-between gap-4"
-            style={{
-                elevation: 2,
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.06,
-                shadowRadius: 10,
-            }}
+            className="bg-surfaceElevated rounded-3xl p-5 mb-6 flex-row items-center justify-between gap-4"
         >
             <View className="flex-1">
                 <Text className="text-text font-bold text-[16px] leading-5">
@@ -53,10 +46,10 @@ export function RestoreStreakCard({
             </View>
 
             {canRestore ? (
-                <AnimatedPressable
+                <SpringPressable
+                    animation="pill"
                     onPress={onPressRestore}
                     hapticMode="medium"
-                    scaleTo={0.96}
                     className="px-5 min-h-[44px] rounded-full items-center justify-center"
                     style={{ backgroundColor: colors.accent }}
                     accessibilityRole="button"
@@ -68,7 +61,7 @@ export function RestoreStreakCard({
                     >
                         {t("streak.restoreCard.restoreButton")}
                     </Text>
-                </AnimatedPressable>
+                </SpringPressable>
             ) : null}
         </View>
     );

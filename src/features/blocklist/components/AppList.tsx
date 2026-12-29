@@ -1,3 +1,4 @@
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlashList } from "@shopify/flash-list";
@@ -65,24 +66,26 @@ export function AppList({
                     <Pressable
                         onPress={() => setSearchQuery("")}
                         hitSlop={8}
-                        className="mt-4 px-4 py-2 rounded-xl bg-surfaceElevated active:opacity-75"
+                        className="mt-4 px-5 py-2.5 rounded-full bg-surfaceElevated active:opacity-75"
                         accessibilityRole="button"
                         accessibilityLabel={t("apps.list.clearSearchA11y")}
                     >
                         <Text className="text-text font-bold text-xs">{t("apps.list.clearSearch")}</Text>
                     </Pressable>
                 ) : installedAppsLength > 0 && onShowAllApps ? (
-                    <Pressable
+                    <SpringPressable
+                        animation="pill"
+                        hapticMode="light"
                         onPress={onShowAllApps}
                         hitSlop={8}
-                        className="mt-4 px-5 py-2.5 rounded-full bg-accent active:opacity-85"
+                        className="mt-4 px-5 py-2.5 rounded-full bg-accent"
                         accessibilityRole="button"
                         accessibilityLabel={t("apps.list.showAllAppsA11y", { defaultValue: "Show all installed apps" })}
                     >
-                        <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
+                        <Text className="text-accentForeground font-bold text-sm">
                             {t("apps.list.showAllApps", { defaultValue: "Show All Apps" })}
                         </Text>
-                    </Pressable>
+                    </SpringPressable>
                 ) : null}
             </View>
         );
@@ -94,12 +97,14 @@ export function AppList({
             keyExtractor={(app) => app.packageName}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={{ paddingBottom: 24 }}
-            renderItem={({ item: app }) => (
+            renderItem={({ item: app, index }) => (
                 <AppListItem
                     app={app}
                     isSelected={selectedApps.includes(app.packageName)}
                     onToggle={handleToggleApp}
                     disabled={isSessionActive}
+                    isFirst={index === 0}
+                    isLast={index === filteredApps.length - 1}
                 />
             )}
         />

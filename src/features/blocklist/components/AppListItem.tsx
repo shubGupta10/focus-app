@@ -12,23 +12,33 @@ interface AppListItemProps {
     isSelected: boolean;
     onToggle: (packageName: string) => void;
     disabled?: boolean;
+    isFirst?: boolean;
+    isLast?: boolean;
 }
 
-export function AppListItemInner({ app, isSelected, onToggle, disabled }: AppListItemProps) {
+export function AppListItemInner({
+    app,
+    isSelected,
+    onToggle,
+    disabled,
+    isFirst = true,
+    isLast = true,
+}: AppListItemProps) {
     const { t } = useTranslation();
     const { colors } = useTheme();
+    const topRadius = isFirst ? 24 : 6;
+    const bottomRadius = isLast ? 24 : 6;
 
     return (
         <Pressable
             onPress={() => onToggle(app.packageName)}
             disabled={disabled}
-            className={`flex-row justify-between items-center p-4 mb-2.5 bg-surfaceElevated border border-border rounded-[24px] ${disabled ? "opacity-50" : "active:opacity-80"}`}
+            className={`flex-row justify-between items-center p-4 bg-surfaceElevated ${isLast ? "" : "mb-[2px]"} ${disabled ? "opacity-50" : "active:opacity-80"}`}
             style={{
-                elevation: 1,
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: 0.04,
-                shadowRadius: 4,
+                borderTopLeftRadius: topRadius,
+                borderTopRightRadius: topRadius,
+                borderBottomLeftRadius: bottomRadius,
+                borderBottomRightRadius: bottomRadius,
             }}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: isSelected }}
@@ -68,6 +78,8 @@ export const AppListItem = memo(AppListItemInner, (prev, next) => {
     return (
         prev.isSelected === next.isSelected &&
         prev.disabled === next.disabled &&
+        prev.isFirst === next.isFirst &&
+        prev.isLast === next.isLast &&
         prev.app.packageName === next.app.packageName &&
         prev.onToggle === next.onToggle
     );

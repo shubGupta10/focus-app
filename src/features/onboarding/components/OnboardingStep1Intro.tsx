@@ -1,5 +1,6 @@
+import { SpringPressable } from "@/components/SpringPressable";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
 
@@ -60,16 +61,18 @@ export function OnboardingStep1Intro({ onNext }: OnboardingStep1IntroProps) {
                 </View>
             </View>
 
-            <Pressable
+            <SpringPressable
+                animation="pill"
                 onPress={onNext}
-                className="bg-accent py-4 rounded-full items-center justify-center active:opacity-90 mt-4"
+                hapticMode="medium"
+                className="bg-accent py-4 rounded-full items-center justify-center mt-4"
                 accessibilityRole="button"
                 accessibilityLabel={t("onboarding.step1.cta")}
             >
-                <Text className="text-accentForeground font-bold text-[15px] tracking-wide">
+                <Text className="text-accentForeground font-bold text-base">
                     {t("onboarding.step1.cta")}
                 </Text>
-            </Pressable>
+            </SpringPressable>
         </View>
     );
 }

@@ -1,15 +1,23 @@
 import { useTheme } from '@/contexts/ThemeContext';
 import { useEffect } from 'react';
-import { Pressable } from 'react-native';
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
+import { Insets, Pressable } from 'react-native';
+import Animated, {
+    clamp,
+    interpolateColor,
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
+    withTiming,
+} from 'react-native-reanimated';
 
 interface Material3SwitchProps {
     value: boolean;
     onValueChange: (val: boolean) => void;
     disabled?: boolean;
+    hitSlop?: Insets | number;
 }
 
-export function Material3Switch({ value, onValueChange, disabled }: Material3SwitchProps) {
+export function Material3Switch({ value, onValueChange, disabled, hitSlop }: Material3SwitchProps) {
     const { switchColors } = useTheme();
     const progress = useSharedValue(value ? 1 : 0);
 
@@ -23,12 +31,18 @@ export function Material3Switch({ value, onValueChange, disabled }: Material3Swi
     }, [progress, value]);
 
     const trackStyle = useAnimatedStyle(() => {
+        const clamped = clamp(progress.value, 0, 1);
         return {
-            backgroundColor: value ? switchColors.trackActive : switchColors.trackInactive,
+            backgroundColor: interpolateColor(
+                clamped,
+                [0, 1],
+                [switchColors.trackInactive, switchColors.trackActive]
+            ),
         };
     });
 
     const thumbStyle = useAnimatedStyle(() => {
+        const clamped = clamp(progress.value, 0, 1);
         const size = value ? 24 : 16;
         const margin = value ? 4 : 8;
         const translateX = progress.value * (52 - size - (margin * 2));
@@ -37,7 +51,11 @@ export function Material3Switch({ value, onValueChange, disabled }: Material3Swi
             width: withTiming(size, { duration: 150 }),
             height: withTiming(size, { duration: 150 }),
             transform: [{ translateX }],
-            backgroundColor: value ? switchColors.thumbActive : switchColors.thumbInactive,
+            backgroundColor: interpolateColor(
+                clamped,
+                [0, 1],
+                [switchColors.thumbInactive, switchColors.thumbActive]
+            ),
             left: margin,
         };
     });
@@ -45,6 +63,7 @@ export function Material3Switch({ value, onValueChange, disabled }: Material3Swi
     return (
         <Pressable
             onPress={() => !disabled && onValueChange(!value)}
+            hitSlop={hitSlop}
             accessibilityRole='switch'
             accessibilityState={{ checked: value, disabled: !!disabled }}
             style={[{ width: 52, height: 32, justifyContent: 'center' }, disabled ? { opacity: 0.5 } : {}]}

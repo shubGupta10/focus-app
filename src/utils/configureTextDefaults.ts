@@ -31,13 +31,17 @@ const CREATE_ELEMENT_KEY = "createElement" as const;
 const rawCreateElement = React[CREATE_ELEMENT_KEY];
 
 function createDefaultTextComponent<
-    P extends { allowFontScaling?: boolean; style?: StyleProp<TextStyle> }
+    P extends {
+        allowFontScaling?: boolean;
+        maxFontSizeMultiplier?: number | null;
+        style?: StyleProp<TextStyle>;
+    }
 >(Component: React.ComponentType<P>, displayName: string) {
     const Wrapped = React.forwardRef<unknown, P>(function DefaultTextComponent(
         rawProps,
         ref
     ) {
-        const { allowFontScaling = false, style } = rawProps;
+        const { allowFontScaling = true, maxFontSizeMultiplier = 1.3, style } = rawProps;
         const flatStyle = style ? StyleSheet.flatten(style) : undefined;
         const mappedFamily = !flatStyle?.fontFamily
             ? resolveInterFontFamily(flatStyle?.fontWeight)
@@ -68,6 +72,7 @@ function createDefaultTextComponent<
             ...rawProps,
             ref,
             allowFontScaling,
+            maxFontSizeMultiplier,
             style: finalStyle,
         });
     });

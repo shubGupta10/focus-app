@@ -1,8 +1,10 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { ShieldIcon } from "@/components/ShieldIcon";
 import { useTheme } from "@/contexts/ThemeContext";
+import { BlurView } from "expo-blur";
 import { useState } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -28,7 +30,7 @@ export function RestoreStreakModal({
     isRestoring,
 }: RestoreStreakModalProps) {
     const { t } = useTranslation();
-    const { colors, activeStyle } = useTheme();
+    const { colors, activeStyle, isDarkMode } = useTheme();
     const insets = useSafeAreaInsets();
     const [now] = useState(() => Date.now());
 
@@ -48,6 +50,11 @@ export function RestoreStreakModal({
             statusBarTranslucent
         >
             <View className="flex-1 justify-end">
+                <BlurView
+                    intensity={isDarkMode ? 25 : 45}
+                    tint={isDarkMode ? "dark" : "light"}
+                    style={StyleSheet.absoluteFill}
+                />
                 <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable
                     className="flex-1"
@@ -98,50 +105,50 @@ export function RestoreStreakModal({
                                 disabled={isRestoring}
                                 hapticMode="light"
                                 scaleTo={0.96}
-                                className="flex-1 py-4 rounded-full items-center justify-center border border-border"
+                                className="flex-1 py-4 rounded-full items-center justify-center bg-surface"
                                 accessibilityRole="button"
                                 accessibilityLabel={t("common.actions.cancel")}
                             >
-                                <Text className="text-text font-bold text-sm">
+                                <Text className="text-text font-bold text-[15px]">
                                     {t("common.actions.cancel")}
                                 </Text>
                             </AnimatedPressable>
 
-                            <AnimatedPressable
+                            <SpringPressable
+                                animation="pill"
                                 onPress={onConfirmRestore}
                                 disabled={isRestoring}
                                 hapticMode="medium"
-                                scaleTo={0.96}
                                 className="flex-1 py-4 rounded-full items-center justify-center"
                                 style={{ backgroundColor: colors.accent }}
                                 accessibilityRole="button"
                                 accessibilityLabel={t("streak.restoreModal.restoreA11y", { count: targetStreak })}
                             >
                                 <Text
-                                    className="font-bold text-sm"
+                                    className="font-bold text-[15px]"
                                     style={{ color: colors.accentForeground }}
                                 >
                                     {isRestoring ? t("streak.restoreModal.restoring") : t("common.actions.restore")}
                                 </Text>
-                            </AnimatedPressable>
+                            </SpringPressable>
                         </View>
                     ) : (
-                        <AnimatedPressable
+                        <SpringPressable
+                            animation="pill"
                             onPress={onClose}
                             hapticMode="light"
-                            scaleTo={0.97}
                             className="w-full py-4 rounded-full items-center justify-center"
                             style={{ backgroundColor: colors.accent }}
                             accessibilityRole="button"
                             accessibilityLabel={t("common.actions.gotIt")}
                         >
                             <Text
-                                className="font-bold text-sm"
+                                className="font-bold text-base"
                                 style={{ color: colors.accentForeground }}
                             >
                                 {t("common.actions.gotIt")}
                             </Text>
-                        </AnimatedPressable>
+                        </SpringPressable>
                     )}
                 </View>
             </View>

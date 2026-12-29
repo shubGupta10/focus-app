@@ -77,7 +77,12 @@ export function TodayFocusCard() {
                             {formatCoinBalance(stats.total_coins)}
                         </Text>
                     </View>
-                    <Text className="text-textSecondary font-bold text-[11px] uppercase tracking-wider mt-2 text-center" numberOfLines={1}>
+                    <Text
+                        className="text-textSecondary font-bold text-[11px] uppercase tracking-wider mt-2 text-center"
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.8}
+                    >
                         {t("progress.metrics.coinBalance")}
                     </Text>
                 </View>
@@ -101,7 +106,12 @@ export function TodayFocusCard() {
                         </Text>
                     </View>
                     <View className="flex-row items-center justify-center mt-2">
-                        <Text className="text-textSecondary font-bold text-[11px] uppercase tracking-wider text-center" numberOfLines={1}>
+                        <Text
+                            className="text-textSecondary font-bold text-[11px] uppercase tracking-wider text-center"
+                            numberOfLines={1}
+                            adjustsFontSizeToFit
+                            minimumFontScale={0.8}
+                        >
                             {t("progress.metrics.dayStreak")}
                         </Text>
                         <Ionicons name="chevron-forward" size={11} color={colors.textSecondary} style={{ marginLeft: 3 }} />

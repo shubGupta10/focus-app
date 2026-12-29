@@ -20,74 +20,83 @@ export function BackupRestoreCard({
     const { colors } = useTheme();
 
     return (
-        <View
-            className="bg-surfaceElevated rounded-3xl overflow-hidden border border-border mb-6 shadow-sm"
-            style={{
-                elevation: 2,
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: 0.06,
-                shadowRadius: 10,
-            }}
-        >
+        <View className="gap-[2px] mb-6">
             <Pressable
                 onPress={onCreateBackup}
                 disabled={isExporting}
-                className="p-5 border-b border-border active:bg-surface"
+                className="bg-surfaceElevated px-5 py-4 active:opacity-80"
+                style={{
+                    borderTopLeftRadius: 24,
+                    borderTopRightRadius: 24,
+                    borderBottomLeftRadius: 6,
+                    borderBottomRightRadius: 6,
+                }}
                 accessibilityRole="button"
                 accessibilityLabel={t("settings.dataManagement.createTitle")}
             >
-                <View className="flex-row items-center justify-between mb-2">
-                    <View className="flex-row items-center">
-                        <Ionicons
-                            name="cloud-upload"
-                            size={20}
-                            color="#3b82f6"
-                            style={{ marginRight: 12 }}
-                        />
-                        <Text className="text-text font-bold text-base">
-                            {isExporting ? t("settings.dataManagement.creatingTitle") : t("settings.dataManagement.createTitle")}
-                        </Text>
+                <View className="flex-row items-center justify-between">
+                    <View className="flex-row items-center flex-1 mr-3">
+                        <View className="w-7 items-center justify-center mr-4">
+                            <Ionicons
+                                name="cloud-upload-outline"
+                                size={22}
+                                color={colors.accent}
+                            />
+                        </View>
+                        <View className="flex-1">
+                            <Text className="text-text font-bold text-[16px] mb-0.5">
+                                {isExporting ? t("settings.dataManagement.creatingTitle") : t("settings.dataManagement.createTitle")}
+                            </Text>
+                            <Text className="text-textSecondary text-sm leading-5">
+                                {t("settings.dataManagement.createDescription")}
+                            </Text>
+                        </View>
                     </View>
                     <Ionicons
                         name="chevron-forward"
                         size={18}
-                        color={colors.textSecondary}
+                        color={colors.textMuted}
                     />
                 </View>
-                <Text className="text-textSecondary text-sm ml-8">
-                    {t("settings.dataManagement.createDescription")}
-                </Text>
             </Pressable>
 
             <Pressable
                 onPress={onRestoreBackup}
                 disabled={isRestoring}
-                className="p-5 active:bg-surface"
+                className="bg-surfaceElevated px-5 py-4 active:opacity-80"
+                style={{
+                    borderTopLeftRadius: 6,
+                    borderTopRightRadius: 6,
+                    borderBottomLeftRadius: 24,
+                    borderBottomRightRadius: 24,
+                }}
                 accessibilityRole="button"
                 accessibilityLabel={t("settings.dataManagement.restoreTitle")}
             >
-                <View className="flex-row items-center justify-between mb-2">
-                    <View className="flex-row items-center">
-                        <Ionicons
-                            name="cloud-download"
-                            size={20}
-                            color="#10b981"
-                            style={{ marginRight: 12 }}
-                        />
-                        <Text className="text-text font-bold text-base">
-                            {isRestoring ? t("settings.dataManagement.restoringTitle") : t("settings.dataManagement.restoreTitle")}
-                        </Text>
+                <View className="flex-row items-center justify-between">
+                    <View className="flex-row items-center flex-1 mr-3">
+                        <View className="w-7 items-center justify-center mr-4">
+                            <Ionicons
+                                name="cloud-download-outline"
+                                size={22}
+                                color={colors.success}
+                            />
+                        </View>
+                        <View className="flex-1">
+                            <Text className="text-text font-bold text-[16px] mb-0.5">
+                                {isRestoring ? t("settings.dataManagement.restoringTitle") : t("settings.dataManagement.restoreTitle")}
+                            </Text>
+                            <Text className="text-textSecondary text-sm leading-5">
+                                {t("settings.dataManagement.restoreDescription")}
+                            </Text>
+                        </View>
                     </View>
                     <Ionicons
                         name="chevron-forward"
                         size={18}
-                        color={colors.textSecondary}
+                        color={colors.textMuted}
                     />
                 </View>
-                <Text className="text-textSecondary text-sm ml-8">
-                    {t("settings.dataManagement.restoreDescription")}
-                </Text>
             </Pressable>
         </View>
     );

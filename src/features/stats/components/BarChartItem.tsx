@@ -1,4 +1,5 @@
 import { useTheme } from "@/contexts/ThemeContext";
+import { useDynamicReducedMotion } from "@/hooks/useDynamicReducedMotion";
 import * as Haptics from "expo-haptics";
 import { memo, useEffect } from "react";
 import { Pressable, Text, View } from "react-native";
@@ -24,6 +25,7 @@ export const BarChartItem = memo(function BarChartItem({
 }) {
     const { t } = useTranslation();
     const { colors } = useTheme();
+    const reducedMotion = useDynamicReducedMotion();
     const heightAnim = useSharedValue(0);
 
     useEffect(() => {
@@ -32,8 +34,10 @@ export const BarChartItem = memo(function BarChartItem({
             const ratio = Math.min(focusSeconds / maxSeconds, 1);
             targetHeight = Math.max(Math.sqrt(ratio) * 100, 10);
         }
-        heightAnim.set(withSpring(targetHeight, { damping: 16, stiffness: 120 }));
-    }, [focusSeconds, heightAnim, maxSeconds]);
+        heightAnim.set(
+            reducedMotion ? targetHeight : withSpring(targetHeight, { damping: 16, stiffness: 120 })
+        );
+    }, [focusSeconds, heightAnim, maxSeconds, reducedMotion]);
 
     const animatedStyle = useAnimatedStyle(() => ({
         height: `${heightAnim.value}%`,

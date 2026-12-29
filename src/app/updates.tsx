@@ -111,23 +111,25 @@ export default function UpdatesScreen() {
                     onPress={() => router.back()}
                     scaleTo={0.88}
                     hapticMode="light"
-                    className="mr-4 w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm"
-                    style={{ elevation: 2 }}
+                    hitSlop={4}
+                    className="mr-4 w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center"
                     accessibilityRole="button"
                     accessibilityLabel={t("common.actions.goBack")}
                 >
                     <Ionicons name="chevron-back" size={20} color={colors.text} />
                 </AnimatedPressable>
-                <Text className="text-text text-3xl font-black tracking-tight">{t("updates.title")}</Text>
+                <Text className="text-text text-2xl font-black tracking-tight flex-1" numberOfLines={1}>
+                    {t("updates.title")}
+                </Text>
             </View>
 
             <ScrollView className="flex-1" contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
-                <View className="flex-row items-center justify-between bg-surfaceElevated border border-border rounded-2xl px-4 py-3 mb-6">
+                <View className="flex-row items-center justify-between bg-surfaceElevated rounded-2xl px-4 py-3 mb-6">
                     <View className="flex-row items-center">
                         <Ionicons name="information-circle-outline" size={18} color={colors.textSecondary} style={{ marginRight: 8 }} />
-                        <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider">{t("updates.installedVersion")}</Text>
+                        <Text className="text-textSecondary text-sm font-semibold">{t("updates.installedVersion")}</Text>
                     </View>
-                    <View className="bg-surface px-2.5 py-1 rounded-full border border-border">
+                    <View className="bg-surface px-2.5 py-1 rounded-full">
                         <Text className="text-text font-bold text-xs">v{currentVersion}</Text>
                     </View>
                 </View>
@@ -136,20 +138,17 @@ export default function UpdatesScreen() {
                     {t("updates.description")}
                 </Text>
 
-                <View
-                    className="bg-surfaceElevated rounded-3xl overflow-hidden border border-border mb-6 shadow-sm"
-                    style={{
-                        elevation: 2,
-                        shadowColor: "#000",
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.06,
-                        shadowRadius: 10,
-                    }}
-                >
+                <View className="gap-[2px] mb-6">
                     <Pressable
                         onPress={checkForUpdates}
                         disabled={isChecking}
-                        className="p-5 border-b border-border active:bg-surface"
+                        className="bg-surfaceElevated px-5 py-4 active:opacity-80"
+                        style={{
+                            borderTopLeftRadius: 24,
+                            borderTopRightRadius: 24,
+                            borderBottomLeftRadius: 6,
+                            borderBottomRightRadius: 6,
+                        }}
                     >
                         <View className="flex-row items-center justify-between mb-1.5">
                             <View className="flex-row items-center flex-1 mr-2">
@@ -186,7 +185,13 @@ export default function UpdatesScreen() {
                     <Pressable
                         onPress={handleFullUpdate}
                         disabled={isFetchingRelease}
-                        className="p-5 active:bg-surface"
+                        className="bg-surfaceElevated px-5 py-4 active:opacity-80"
+                        style={{
+                            borderTopLeftRadius: 6,
+                            borderTopRightRadius: 6,
+                            borderBottomLeftRadius: 24,
+                            borderBottomRightRadius: 24,
+                        }}
                     >
                         <View className="flex-row items-center justify-between mb-1.5">
                             <View className="flex-row items-center flex-1 mr-2">
@@ -212,6 +217,7 @@ export default function UpdatesScreen() {
                                         <Text className="text-accentForeground text-[10px] font-bold">{t("updates.updateAvailable", { tag: latestVersionTag })}</Text>
                                     </View>
                                 )}
+                                <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
                             </View>
                         </View>
                         <Text className="text-textSecondary text-xs leading-relaxed ml-9">
