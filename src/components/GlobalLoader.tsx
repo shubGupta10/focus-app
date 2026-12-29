@@ -1,7 +1,5 @@
-import React, { useEffect, useMemo } from 'react';
-import { Platform, View } from 'react-native';
-import { Host, LoadingIndicator } from '@expo/ui/jetpack-compose';
-import { size as composeSize } from '@expo/ui/jetpack-compose/modifiers';
+import React, { useEffect } from 'react';
+import { View } from 'react-native';
 import Animated, {
     useSharedValue,
     useAnimatedStyle,
@@ -79,23 +77,11 @@ function FallbackSpinner({ color, dimensions }: { color: string; dimensions: num
 }
 
 export function GlobalLoader({ color, size = 'medium', fullScreen = false }: GlobalLoaderProps) {
-    const { colors, isDarkMode } = useTheme();
+    const { colors } = useTheme();
     const activeColor = color || colors.accent;
     const dimensions = LOADER_SIZES[size];
-    const indicatorModifiers = useMemo(() => [composeSize(dimensions, dimensions)], [dimensions]);
 
-    const LoaderContent = Platform.OS === 'android' ? (
-        <Host
-            pointerEvents="none"
-            colorScheme={isDarkMode ? 'dark' : 'light'}
-            style={{ width: dimensions, height: dimensions }}
-        >
-            <LoadingIndicator
-                color={activeColor}
-                modifiers={indicatorModifiers}
-            />
-        </Host>
-    ) : (
+    const LoaderContent = (
         <FallbackSpinner color={activeColor} dimensions={dimensions} />
     );
 
