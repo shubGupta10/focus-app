@@ -56,7 +56,7 @@ export function RoutineCardInner({
             scaleTo={0.98}
             hapticMode="light"
             disabled={disabled}
-            className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 ${isEnabled && !disabled ? "" : "opacity-55"}`}
+            className={`rounded-[24px] p-5 mb-3 ${isEnabled ? "bg-accentMuted" : "bg-surfaceElevated"} ${disabled ? "opacity-55" : ""}`}
             accessibilityRole="button"
             accessibilityState={{ disabled }}
             accessibilityLabel={t("routines.card.a11y", { name: routine.name })}
@@ -98,8 +98,12 @@ export function RoutineCardInner({
                         <View className="flex-row items-center">
                             {displayApps.map((app, index) => (
                                 <View key={app.packageName}
-                                    className="w-6 h-6 rounded-full bg-surface border border-surfaceElevated overflow-hidden items-center justify-center"
-                                    style={{ marginLeft: index > 0 ? -8 : 0, zIndex: 10 - index }}
+                                    className="w-6 h-6 rounded-full bg-surface border overflow-hidden items-center justify-center"
+                                    style={{
+                                        borderColor: isEnabled ? colors.accentMuted : colors.surfaceElevated,
+                                        marginLeft: index > 0 ? -8 : 0,
+                                        zIndex: 10 - index,
+                                    }}
                                 >
                                     {app.icon ? (
                                         <Image
@@ -115,8 +119,12 @@ export function RoutineCardInner({
                             ))}
                             {extraCount > 0 && (
                                 <View
-                                    className="w-6 h-6 rounded-full bg-surface border border-surfaceElevated items-center justify-center"
-                                    style={{ marginLeft: -8, zIndex: 0 }}
+                                    className="w-6 h-6 rounded-full bg-surface border items-center justify-center"
+                                    style={{
+                                        borderColor: isEnabled ? colors.accentMuted : colors.surfaceElevated,
+                                        marginLeft: -8,
+                                        zIndex: 0,
+                                    }}
                                 >
                                     <Text className="text-textSecondary font-bold" style={{ fontSize: 10 }}>
                                         +{extraCount}
@@ -148,7 +156,7 @@ export function RoutineCardInner({
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.card.deleteA11y")}
                 >
-                    <Ionicons name="trash-outline" size={18} color={colors.textMuted} />
+                    <Ionicons name="trash-outline" size={18} color={isEnabled ? colors.textSecondary : colors.textMuted} />
                 </Pressable>
             </View>
         </AnimatedPressable>

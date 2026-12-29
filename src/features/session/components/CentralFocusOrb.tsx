@@ -320,7 +320,7 @@ export function CentralFocusOrb({
                                                     ? colors.accentForeground
                                                     : colors.accent,
                                         }}
-                                        className="w-full font-black text-[11px] tracking-wider uppercase text-center"
+                                        className="w-full font-bold text-[11px] text-center"
                                         numberOfLines={1}
                                         adjustsFontSizeToFit
                                         minimumFontScale={0.65}
@@ -354,7 +354,7 @@ export function CentralFocusOrb({
                                         color: isHolding ? colors.accentForeground : colors.textSecondary,
                                         opacity: isHolding ? 0.8 : 1,
                                     }}
-                                    className="w-full px-7 text-xs font-bold tracking-widest uppercase mt-2 text-center"
+                                    className="w-full px-7 text-xs font-medium mt-2 text-center"
                                     numberOfLines={1}
                                     adjustsFontSizeToFit
                                     minimumFontScale={0.75}

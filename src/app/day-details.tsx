@@ -243,7 +243,7 @@ export default function DayDetailsScreen() {
 
                 {isLoading ? (
                     <View className="py-12 items-center justify-center">
-                        <GlobalLoader size="small" color={colors.accent} />
+                        <GlobalLoader size="large" color={colors.accent} />
                     </View>
                 ) : sessions.length > 0 ? (
                     <View className="mb-2">

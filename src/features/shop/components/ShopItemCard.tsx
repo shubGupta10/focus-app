@@ -71,7 +71,7 @@ export function ShopItemCard({ item, isOwned, isEquipped, isProcessing, onBuy, o
                     style={{ backgroundColor: colors.accent }}
                 >
                     {isProcessing ? (
-                        <GlobalLoader color="#fff" size="small" />
+                        <GlobalLoader color={colors.accentForeground} size="small" />
                     ) : (
                         <Text className="text-accentForeground font-bold text-sm">{t("shop.actionBar.unlockTheme")}</Text>
                     )}

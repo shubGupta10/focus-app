@@ -63,7 +63,7 @@ export default function RoutinesTab() {
 
             {isLoading ? (
                 <View className="flex-1 items-center justify-center">
-                    <GlobalLoader color={colors.accent} size="small" />
+                    <GlobalLoader color={colors.accent} size="large" />
                 </View>
             ) : routines.length === 0 ? (
                 <RoutineEmptyState

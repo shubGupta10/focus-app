@@ -27,6 +27,7 @@ export function RoutineAppSelectionModal({
     const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const [installedApps, setInstalledApps] = useState<any[]>([]);
+    const [isListReady, setIsListReady] = useState(false);
     const [draftSelectedApps, setDraftSelectedApps] = useState<string[] | null>(null);
     const [searchQuery, setSearchQuery] = useState("");
     const [filteredMode, setFilteredMode] = useState<"all" | "guarded">("all");
@@ -36,6 +37,16 @@ export function RoutineAppSelectionModal({
     useEffect(() => {
         if (!visible) return;
         let cancelled = false;
+        let timerId: ReturnType<typeof setTimeout> | null = null;
+
+        const frameId = requestAnimationFrame(() => {
+            timerId = setTimeout(() => {
+                if (!cancelled) {
+                    setIsListReady(true);
+                }
+            }, 0);
+        });
+
         FocusBlocker.getInstalledApps().then((apps: any) => {
             if (cancelled) return;
             const sortedApps = [...(apps || [])].sort((a: any, b: any) =>
@@ -45,12 +56,16 @@ export function RoutineAppSelectionModal({
             );
             setInstalledApps(sortedApps);
         });
+
         return () => {
             cancelled = true;
+            cancelAnimationFrame(frameId);
+            if (timerId !== null) clearTimeout(timerId);
         };
     }, [visible]);
 
     const handleClose = () => {
+        setIsListReady(false);
         setDraftSelectedApps(null);
         setSearchQuery("");
         setFilteredMode("all");
@@ -59,6 +74,7 @@ export function RoutineAppSelectionModal({
 
     const handleSave = () => {
         onSave(selectedApps);
+        setIsListReady(false);
         setDraftSelectedApps(null);
         setSearchQuery("");
         setFilteredMode("all");
@@ -162,8 +178,8 @@ export function RoutineAppSelectionModal({
 
                 <View className="flex-1 px-6">
                     <AppList
-                        installedAppsLength={installedApps.length}
-                        filteredApps={filteredApps}
+                        installedAppsLength={isListReady ? installedApps.length : 0}
+                        filteredApps={isListReady ? filteredApps : []}
                         searchQuery={searchQuery}
                         setSearchQuery={setSearchQuery}
                         selectedApps={selectedApps}

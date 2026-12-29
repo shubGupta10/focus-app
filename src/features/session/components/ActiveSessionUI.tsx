@@ -195,7 +195,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                                 ? t("home.session.titleFlowState")
                                 : t("home.session.titleFocusSession")}
                 </Text>
-                <Text className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-bold tracking-widest uppercase text-center`}>
+                <Text className={`text-textSecondary ${isSmallDevice ? "text-xs" : "text-sm"} font-medium text-center`}>
                     {isBreakActive
                         ? t("home.session.subtitleBreak")
                         : isInfinite
@@ -221,7 +221,7 @@ export function ActiveSessionUI({ onStopPress, startTime, endTime, blockedAppsCo
                     {!isBreakActive && (
                         <View className="flex-row items-center justify-center">
                             <CoinIcon size={isSmallDevice ? 18 : 22} />
-                            <Text className={`text-text font-black ml-2 ${isSmallDevice ? "text-base" : "text-xl"}`}>
+                            <Text className={`text-text font-black tabular-nums ml-2 ${isSmallDevice ? "text-base" : "text-xl"}`}>
                                 {t("home.session.coinsEarned", { count: earnedCoins })}
                             </Text>
                         </View>

@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { formatTime12Hour } from "@/utils/routineScheduler";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -37,10 +37,10 @@ export function RoutineTimePickerCard({
             </View>
 
             <View className="flex-row items-center gap-[2px]">
-                <AnimatedPressable
+                <SpringPressable
                     onPress={onSelectStartTime}
+                    animation="segment"
                     hapticMode="light"
-                    scaleTo={0.96}
                     className="flex-1 bg-surfaceElevated p-5"
                     style={{
                         borderTopLeftRadius: 24,
@@ -60,12 +60,12 @@ export function RoutineTimePickerCard({
                         </Text>
                         <Ionicons name="time-outline" size={20} color={colors.textSecondary} />
                     </View>
-                </AnimatedPressable>
+                </SpringPressable>
 
-                <AnimatedPressable
+                <SpringPressable
                     onPress={onSelectEndTime}
+                    animation="segment"
                     hapticMode="light"
-                    scaleTo={0.96}
                     className="flex-1 bg-surfaceElevated p-5"
                     style={{
                         borderTopLeftRadius: 6,
@@ -92,7 +92,7 @@ export function RoutineTimePickerCard({
                         </Text>
                         <Ionicons name="time-outline" size={20} color={colors.textSecondary} />
                     </View>
-                </AnimatedPressable>
+                </SpringPressable>
             </View>
         </View>
     );
