@@ -1,5 +1,7 @@
-import React, { useEffect } from 'react';
-import { View } from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { Platform, View } from 'react-native';
+import { Host, LoadingIndicator } from '@expo/ui/jetpack-compose';
+import { size as composeSize } from '@expo/ui/jetpack-compose/modifiers';
 import Animated, {
     useSharedValue,
     useAnimatedStyle,
@@ -19,16 +21,13 @@ interface GlobalLoaderProps {
     fullScreen?: boolean;
 }
 
-export function GlobalLoader({ color, size = 'medium', fullScreen = false }: GlobalLoaderProps) {
-    const { colors } = useTheme();
-    const activeColor = color || colors.accent;
+const LOADER_SIZES = {
+    small: 24,
+    medium: 48,
+    large: 64,
+} as const;
 
-    const dimensions = {
-        small: 20,
-        medium: 36,
-        large: 54
-    }[size];
-
+function FallbackSpinner({ color, dimensions }: { color: string; dimensions: number }) {
     const strokeWidth = dimensions * 0.12;
     const radius = (dimensions - strokeWidth) / 2;
     const circumference = radius * 2 * Math.PI;
@@ -37,34 +36,28 @@ export function GlobalLoader({ color, size = 'medium', fullScreen = false }: Glo
     const progress = useSharedValue(0);
 
     useEffect(() => {
-        rotation.value = withRepeat(
+        rotation.set(withRepeat(
             withTiming(360, { duration: 1000, easing: Easing.linear }),
             -1,
             false
-        );
-        
-        progress.value = withRepeat(
+        ));
+
+        progress.set(withRepeat(
             withTiming(1, { duration: 1500, easing: Easing.inOut(Easing.ease) }),
             -1,
             true
-        );
+        ));
     }, [progress, rotation]);
 
-    const animatedStyle = useAnimatedStyle(() => {
-        return {
-            transform: [{ rotate: `${rotation.value}deg` }]
-        };
-    });
+    const animatedStyle = useAnimatedStyle(() => ({
+        transform: [{ rotate: `${rotation.value}deg` }],
+    }));
 
-    const animatedProps = useAnimatedProps(() => {
-        // Material spinners grow from a small tail to a large tail
-        const strokeDashoffset = circumference - (0.15 + progress.value * 0.6) * circumference;
-        return {
-            strokeDashoffset,
-        };
-    });
+    const animatedProps = useAnimatedProps(() => ({
+        strokeDashoffset: circumference - (0.15 + progress.value * 0.6) * circumference,
+    }));
 
-    const LoaderContent = (
+    return (
         <View style={{ width: dimensions, height: dimensions, alignItems: 'center', justifyContent: 'center' }}>
             <Animated.View style={[{ width: dimensions, height: dimensions }, animatedStyle]}>
                 <Svg width={dimensions} height={dimensions} viewBox={`0 0 ${dimensions} ${dimensions}`}>
@@ -72,7 +65,7 @@ export function GlobalLoader({ color, size = 'medium', fullScreen = false }: Glo
                         cx={dimensions / 2}
                         cy={dimensions / 2}
                         r={radius}
-                        stroke={activeColor}
+                        stroke={color}
                         strokeWidth={strokeWidth}
                         fill="none"
                         strokeLinecap="round"
@@ -82,6 +75,28 @@ export function GlobalLoader({ color, size = 'medium', fullScreen = false }: Glo
                 </Svg>
             </Animated.View>
         </View>
+    );
+}
+
+export function GlobalLoader({ color, size = 'medium', fullScreen = false }: GlobalLoaderProps) {
+    const { colors, isDarkMode } = useTheme();
+    const activeColor = color || colors.accent;
+    const dimensions = LOADER_SIZES[size];
+    const indicatorModifiers = useMemo(() => [composeSize(dimensions, dimensions)], [dimensions]);
+
+    const LoaderContent = Platform.OS === 'android' ? (
+        <Host
+            pointerEvents="none"
+            colorScheme={isDarkMode ? 'dark' : 'light'}
+            style={{ width: dimensions, height: dimensions }}
+        >
+            <LoadingIndicator
+                color={activeColor}
+                modifiers={indicatorModifiers}
+            />
+        </Host>
+    ) : (
+        <FallbackSpinner color={activeColor} dimensions={dimensions} />
     );
 
     if (fullScreen) {

@@ -29,13 +29,13 @@ export function TodayFocusCard() {
                 <View className="flex-row items-baseline mb-2">
                     {todayHours > 0 ? (
                         <>
-                            <Text className="text-text font-black text-6xl tracking-tight leading-none">
+                            <Text className="text-text font-black text-6xl tracking-tight tabular-nums leading-none">
                                 {todayHours}
                             </Text>
                             <Text className="text-textSecondary font-bold text-2xl ml-1 mr-3">
                                 {t("common.time.hourUnit")}
                             </Text>
-                            <Text className="text-text font-black text-6xl tracking-tight leading-none">
+                            <Text className="text-text font-black text-6xl tracking-tight tabular-nums leading-none">
                                 {todayMinutes}
                             </Text>
                             <Text className="text-textSecondary font-bold text-2xl ml-1">
@@ -44,7 +44,7 @@ export function TodayFocusCard() {
                         </>
                     ) : (
                         <>
-                            <Text className="text-text font-black text-6xl tracking-tight leading-none">
+                            <Text className="text-text font-black text-6xl tracking-tight tabular-nums leading-none">
                                 {todayMinutes}
                             </Text>
                             <Text className="text-textSecondary font-bold text-2xl ml-1">

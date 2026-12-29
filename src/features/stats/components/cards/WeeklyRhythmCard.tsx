@@ -92,7 +92,7 @@ export function WeeklyRhythmCard() {
                 <View className="flex-row items-end justify-between">
                     {isLoading ? (
                         <View className="flex-1 h-36 items-center justify-center">
-                            <GlobalLoader size="small" color={colors.accent} />
+                            <GlobalLoader size="large" color={colors.accent} />
                         </View>
                     ) : (
                         weeklyData.map((data, index) => (

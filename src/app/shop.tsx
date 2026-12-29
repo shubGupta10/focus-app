@@ -253,7 +253,7 @@ export default function ShopScreen() {
                 <View className="flex-1">
                     {!isActiveTabReady && (
                         <View className="flex-1 items-center justify-center pb-6">
-                            <GlobalLoader size="small" color={colors.accent} />
+                            <GlobalLoader size="large" color={colors.accent} />
                         </View>
                     )}
 

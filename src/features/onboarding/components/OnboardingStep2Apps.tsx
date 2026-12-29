@@ -70,7 +70,7 @@ export function OnboardingStep2Apps({
 
                 {installedAppsLength === 0 ? (
                     <View className="flex-1 items-center justify-center">
-                        <GlobalLoader color={colors.accent} size="small" />
+                        <GlobalLoader color={colors.accent} size="large" />
                     </View>
                 ) : (
                     <FlashList
