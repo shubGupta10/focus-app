@@ -268,7 +268,7 @@ export function MilestonesTimeline({
                                                             hapticMode="light"
                                                             scaleTo={0.95}
                                                             hitSlop={8}
-                                                            className="flex-row items-center px-3.5 py-1.5 rounded-full bg-surface"
+                                                            className="flex-row items-center max-w-full shrink px-3.5 py-1.5 rounded-full bg-surface"
                                                         >
                                                             <Ionicons
                                                                 name="eye-outline"
@@ -276,7 +276,7 @@ export function MilestonesTimeline({
                                                                 color={colors.textSecondary}
                                                                 style={{ marginRight: 5 }}
                                                             />
-                                                            <Text className="text-xs font-semibold text-textSecondary">
+                                                            <Text className="text-xs font-semibold text-textSecondary shrink">
                                                                 {t("streak.milestones.previewInShop")}
                                                             </Text>
                                                         </AnimatedPressable>
