@@ -78,7 +78,7 @@ export function ButtonGroup<T extends string>({
                             />
                         )}
                         <Text
-                            className={`${baseLabelClass} ${
+                            className={`${baseLabelClass} text-center shrink ${
                                 size === "md"
                                     ? isActive
                                         ? "font-bold"
@@ -86,7 +86,6 @@ export function ButtonGroup<T extends string>({
                                     : ""
                             }`}
                             style={{ color: contentColor }}
-                            numberOfLines={1}
                         >
                             {option.label}
                         </Text>

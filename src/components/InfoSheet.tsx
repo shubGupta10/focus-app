@@ -2,7 +2,7 @@ import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useDynamicReducedMotion } from "@/hooks/useDynamicReducedMotion";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { Modal, Pressable, Text, View } from "react-native";
 import Animated, {
     runOnJS,
@@ -24,6 +24,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
     const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
     const reducedMotion = useDynamicReducedMotion();
+    const reducedMotionRef = useRef(reducedMotion);
     const insets = useSafeAreaInsets();
     const [isVisible, setIsVisible] = useState(false);
 
@@ -31,8 +32,12 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
     const slideAnim = useSharedValue(500);
 
     useEffect(() => {
+        reducedMotionRef.current = reducedMotion;
+    }, [reducedMotion]);
+
+    useEffect(() => {
         if (isVisible) {
-            if (reducedMotion) {
+            if (reducedMotionRef.current) {
                 fadeAnim.set(1);
                 slideAnim.set(0);
             } else {
@@ -40,7 +45,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                 slideAnim.set(withSpring(0, { damping: 20, stiffness: 220, mass: 0.9 }));
             }
         }
-    }, [isVisible, fadeAnim, slideAnim, reducedMotion]);
+    }, [isVisible, fadeAnim, slideAnim]);
 
     const closeSheet = () => {
         if (reducedMotion) {

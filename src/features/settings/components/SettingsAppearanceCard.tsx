@@ -19,6 +19,7 @@ export function SettingsAppearanceCard() {
     } = useTheme();
     const [pendingMode, setPendingMode] = useState<"system" | "light" | "dark" | null>(null);
     const pendingModeRef = useRef<"system" | "light" | "dark" | null>(null);
+    const submittedModeRef = useRef<"system" | "light" | "dark" | null>(null);
     const setThemeModeRef = useRef(setThemeMode);
     const rafRef = useRef<number | null>(null);
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -28,12 +29,19 @@ export function SettingsAppearanceCard() {
     }, [setThemeMode]);
 
     useEffect(() => {
+        if (submittedModeRef.current === themeMode) {
+            submittedModeRef.current = null;
+        }
+    }, [themeMode]);
+
+    useEffect(() => {
         return () => {
             if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
             if (timerRef.current !== null) clearTimeout(timerRef.current);
             if (pendingModeRef.current !== null) {
                 const modeToFlush = pendingModeRef.current;
                 pendingModeRef.current = null;
+                submittedModeRef.current = modeToFlush;
                 setThemeModeRef.current(modeToFlush);
             }
         };
@@ -50,6 +58,10 @@ export function SettingsAppearanceCard() {
         timerRef.current = null;
 
         if (mode === themeMode) {
+            if (submittedModeRef.current !== null && submittedModeRef.current !== mode) {
+                submittedModeRef.current = null;
+                setThemeModeRef.current(mode);
+            }
             pendingModeRef.current = null;
             setPendingMode(null);
             return;
@@ -63,6 +75,7 @@ export function SettingsAppearanceCard() {
             timerRef.current = setTimeout(() => {
                 timerRef.current = null;
                 pendingModeRef.current = null;
+                submittedModeRef.current = mode;
                 startTransition(() => {
                     setThemeModeRef.current(mode);
                     setPendingMode(null);

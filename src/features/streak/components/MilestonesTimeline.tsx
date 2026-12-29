@@ -193,7 +193,7 @@ export function MilestonesTimeline({
                                     {isAnimation ? (
                                         <View className="mt-2.5">
                                             {isReached && !isClaimed ? (
-                                                <View className="flex-row items-center gap-2">
+                                                <View className="flex-row flex-wrap items-center gap-2">
                                                     <SpringPressable
                                                         animation="pill"
                                                         baseRadius={16}
@@ -225,7 +225,7 @@ export function MilestonesTimeline({
                                                     </AnimatedPressable>
                                                 </View>
                                             ) : isReached && isClaimed ? (
-                                                <View className="flex-row items-center gap-3">
+                                                <View className="flex-row flex-wrap items-center gap-x-3 gap-y-2">
                                                     <Text
                                                         className="text-xs font-bold"
                                                         style={{ color: colors.accent }}

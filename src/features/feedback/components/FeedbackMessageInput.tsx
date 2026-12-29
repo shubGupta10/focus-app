@@ -25,7 +25,7 @@ export function FeedbackMessageInput({
 
     return (
         <View className="mb-6">
-            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
+            <Text className="text-text font-bold text-[13px] mb-2.5 ml-2">
                 {getPromptLabel()}
             </Text>
             <View className="bg-surfaceElevated rounded-3xl p-5 min-h-[200px] justify-between">
