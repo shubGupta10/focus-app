@@ -1,8 +1,16 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useDynamicReducedMotion } from "@/hooks/useDynamicReducedMotion";
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { ReactNode, useEffect, useState } from "react";
-import { Animated, Modal, Pressable, Text, View } from "react-native";
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { Modal, Pressable, Text, View } from "react-native";
+import Animated, {
+    runOnJS,
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
+    withTiming,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -15,27 +23,52 @@ interface InfoSheetProps {
 export function InfoSheet({ title, description, children }: InfoSheetProps) {
     const { t } = useTranslation();
     const { colors, activeStyle } = useTheme();
+    const reducedMotion = useDynamicReducedMotion();
+    const reducedMotionRef = useRef(reducedMotion);
     const insets = useSafeAreaInsets();
     const [isVisible, setIsVisible] = useState(false);
 
-    const [fadeAnim] = useState(() => new Animated.Value(0));
-    const [slideAnim] = useState(() => new Animated.Value(500));
+    const fadeAnim = useSharedValue(0);
+    const slideAnim = useSharedValue(500);
+
+    useEffect(() => {
+        reducedMotionRef.current = reducedMotion;
+    }, [reducedMotion]);
 
     useEffect(() => {
         if (isVisible) {
-            Animated.parallel([
-                Animated.timing(fadeAnim, { toValue: 1, duration: 250, useNativeDriver: true }),
-                Animated.spring(slideAnim, { toValue: 0, friction: 8, tension: 65, useNativeDriver: true })
-            ]).start();
+            if (reducedMotionRef.current) {
+                fadeAnim.set(1);
+                slideAnim.set(0);
+            } else {
+                fadeAnim.set(withTiming(1, { duration: 200 }));
+                slideAnim.set(withSpring(0, { damping: 20, stiffness: 220, mass: 0.9 }));
+            }
         }
     }, [isVisible, fadeAnim, slideAnim]);
 
     const closeSheet = () => {
-        Animated.parallel([
-            Animated.timing(fadeAnim, { toValue: 0, duration: 200, useNativeDriver: true }),
-            Animated.timing(slideAnim, { toValue: 500, duration: 200, useNativeDriver: true })
-        ]).start(() => setIsVisible(false));
+        if (reducedMotion) {
+            fadeAnim.set(0);
+            slideAnim.set(500);
+            setIsVisible(false);
+            return;
+        }
+        fadeAnim.set(withTiming(0, { duration: 180 }));
+        slideAnim.set(withTiming(500, { duration: 180 }, (finished) => {
+            if (finished) {
+                runOnJS(setIsVisible)(false);
+            }
+        }));
     };
+
+    const scrimStyle = useAnimatedStyle(() => ({
+        opacity: fadeAnim.value,
+    }));
+
+    const sheetStyle = useAnimatedStyle(() => ({
+        transform: [{ translateY: slideAnim.value }],
+    }));
 
     return (
         <>
@@ -44,8 +77,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                 hapticMode="light"
                 scaleTo={0.88}
                 hitSlop={10}
-                className="w-8 h-8 rounded-full bg-surfaceElevated items-center justify-center border border-border shadow-sm"
-                style={{ elevation: 1 }}
+                className="w-8 h-8 rounded-full bg-surfaceElevated items-center justify-center"
                 accessibilityRole="button"
                 accessibilityLabel={t("common.a11y.moreInfo", { title })}
             >
@@ -56,7 +88,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                 <View className="flex-1 justify-end">
 
                     <Animated.View
-                        style={{ opacity: fadeAnim, backgroundColor: colors.scrim }}
+                        style={[scrimStyle, { backgroundColor: colors.scrim }]}
                         className="absolute inset-0"
                     >
                         <Pressable className="flex-1" onPress={closeSheet} />
@@ -65,8 +97,8 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
 
                     <Animated.View
                         style={[
+                            sheetStyle,
                             {
-                                transform: [{ translateY: slideAnim }],
                                 paddingBottom: Math.max(insets.bottom + 16, 28)
                             },
                             activeStyle
@@ -89,7 +121,7 @@ export function InfoSheet({ title, description, children }: InfoSheetProps) {
                             accessibilityRole="button"
                             accessibilityLabel={t("common.a11y.dismissSheet")}
                         >
-                            <Text className="text-accentForeground font-bold text-base uppercase tracking-wider">{t("common.actions.gotIt")}</Text>
+                            <Text className="text-accentForeground font-bold text-base">{t("common.actions.gotIt")}</Text>
                         </AnimatedPressable>
                     </Animated.View>
                 </View>

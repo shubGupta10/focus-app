@@ -88,7 +88,6 @@ export function FeedbackMilestoneModal({
                         opacity: fadeAnim,
                         transform: [{ scale: scaleAnim }],
                         backgroundColor: colors.surfaceElevated,
-                        borderColor: colors.border,
                         width: modalWidth,
                         elevation: 6,
                         shadowColor: "#000",
@@ -96,7 +95,7 @@ export function FeedbackMilestoneModal({
                         shadowOpacity: 0.12,
                         shadowRadius: 16,
                     }}
-                    className="rounded-[28px] p-6 border flex-col items-center"
+                    className="rounded-[28px] p-6 flex-col items-center"
                 >
                     <View
                         className="w-13 h-13 rounded-full items-center justify-center mb-4"
@@ -123,7 +122,7 @@ export function FeedbackMilestoneModal({
                             onPress={onClose}
                             hapticMode="light"
                             scaleTo={0.96}
-                            className="flex-1 py-3.5 rounded-full items-center justify-center border border-border bg-surfaceElevated"
+                            className="flex-1 py-3.5 rounded-full items-center justify-center bg-surface"
                         >
                             <Text className="text-text font-bold text-[15px]">
                                 {t("home.feedbackMilestoneModal.notNow")}

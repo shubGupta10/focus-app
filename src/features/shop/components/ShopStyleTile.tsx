@@ -1,10 +1,11 @@
 import { CoinIcon } from "@/components/CoinIcon";
+import { SpringPressable } from "@/components/SpringPressable";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/contexts/ThemeContext";
 import { getOrbBackground } from "@/features/session/components/orb-themes";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import React, { memo } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { isNewShopItem, ShopItem } from "../data/shopCatalog";
 import { formatCoinBalance } from "@/features/stats/utils/stats_utils";
 import { useTranslation } from "react-i18next";
@@ -49,22 +50,26 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                 : t("shop.status.lockedA11y", { cost: item.cost });
 
     return (
-        <Pressable
+        <SpringPressable
+            animation="tile"
+            baseRadius={16}
+            pressedRadius={24}
+            hapticMode="light"
             onPress={() => onSelect(item)}
-            className="flex-1 p-2 rounded-[16px] active:opacity-85"
+            className="flex-1 p-2 rounded-[16px]"
             style={{
                 backgroundColor: isEquipped ? colors.accent : colors.surfaceElevated,
-                borderWidth: isSelected ? 2 : 1.5,
+                borderWidth: isSelected ? 2 : 0,
                 borderColor: isSelected
                     ? (isEquipped ? colors.accentForeground : colors.accent)
-                    : (isEquipped ? colors.accent : colors.border),
+                    : "transparent",
             }}
             accessibilityRole="button"
             accessibilityState={{ selected: isSelected }}
             accessibilityLabel={`${localizedName}${showNewBadge ? `, ${newLabel}` : ""}, ${accessibilityStatus}`}
         >
             <View
-                className="w-full h-[74px] rounded-[10px] items-center justify-center overflow-hidden border border-border"
+                className="w-full h-[74px] rounded-[10px] items-center justify-center overflow-hidden"
                 style={{ backgroundColor: colors.background }}
             >
                 {item.type === "theme" ? (
@@ -112,7 +117,7 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                         style={{ backgroundColor: colors.accent }}
                     >
                         <Text
-                            className="text-[8px] font-extrabold uppercase tracking-wide"
+                            className="text-[10px] font-bold"
                             style={{ color: colors.accentForeground }}
                         >
                             {newLabel}
@@ -154,7 +159,7 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                 ) : canAfford ? (
                     <>
                         <CoinIcon size={11.5} />
-                        <Text className="text-text text-[11px] font-bold ml-1">
+                        <Text className="text-text text-[11px] font-bold ml-1 tabular-nums">
                             {formatCoinBalance(item.cost)}
                         </Text>
                     </>
@@ -166,12 +171,12 @@ export const ShopStyleTile = memo(function ShopStyleTile({
                             color={colors.textMuted}
                             style={{ marginRight: 3 }}
                         />
-                        <Text className="text-textMuted text-[11px] font-semibold">
+                        <Text className="text-textMuted text-[11px] font-semibold tabular-nums">
                             {formatCoinBalance(item.cost)}
                         </Text>
                     </>
                 )}
             </View>
-        </Pressable>
+        </SpringPressable>
     );
 });

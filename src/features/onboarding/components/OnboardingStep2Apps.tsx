@@ -1,3 +1,4 @@
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { AppListItem } from "@/features/blocklist/components/AppListItem";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -42,27 +43,27 @@ export function OnboardingStep2Apps({
                     {t("onboarding.step2.subtitle")}
                 </Text>
 
-                <View className="flex-row items-center bg-surfaceElevated border border-border rounded-full px-4 py-2 mb-3">
+                <View className="flex-row items-center bg-surfaceElevated rounded-full px-5 py-3 mb-4">
                     <Ionicons name="search" size={20} color={colors.textSecondary} />
                     <TextInput
                         value={searchQuery}
                         onChangeText={setSearchQuery}
                         placeholder={t("onboarding.step2.searchPlaceholder")}
                         placeholderTextColor={colors.textMuted}
-                        className="flex-1 text-text ml-2 text-[15px] py-1.5 font-medium"
+                        className="flex-1 text-text ml-2.5 text-[15px] py-0 font-medium"
                     />
                     {searchQuery.length > 0 && (
-                        <Pressable onPress={() => setSearchQuery("")} className="p-1">
+                        <Pressable onPress={() => setSearchQuery("")} hitSlop={8} className="p-1">
                             <Ionicons name="close-circle" size={18} color={colors.textSecondary} />
                         </Pressable>
                     )}
                 </View>
 
-                <View className="flex-row items-center justify-between mb-3 px-1 mt-2">
-                    <Text className="text-textSecondary text-[11px] font-medium uppercase tracking-widest">
+                <View className="flex-row items-center justify-between mb-2.5 px-2">
+                    <Text className="text-accent text-[13px] font-bold">
                         {t("onboarding.step2.installedAppsLabel")}
                     </Text>
-                    <Text className="text-accent text-[11px] font-bold uppercase tracking-widest">
+                    <Text className="text-textSecondary text-xs font-medium">
                         {t("onboarding.step2.selectedCount", { count: selectedSetSize })}
                     </Text>
                 </View>
@@ -78,11 +79,13 @@ export function OnboardingStep2Apps({
                         keyExtractor={(item) => item.packageName}
                         showsVerticalScrollIndicator={false}
                         contentContainerStyle={{ paddingBottom: 16 }}
-                        renderItem={({ item }) => (
+                        renderItem={({ item, index }) => (
                             <AppListItem
                                 app={item}
                                 isSelected={selectedSet.has(item.packageName)}
                                 onToggle={toggleAppSelection}
+                                isFirst={index === 0}
+                                isLast={index === filteredApps.length - 1}
                             />
                         )}
                     />
@@ -90,16 +93,18 @@ export function OnboardingStep2Apps({
             </View>
 
             <View className="pt-3 flex-row gap-3">
-                <Pressable
+                <SpringPressable
+                    animation="pill"
                     onPress={onContinue}
-                    className="w-full bg-accent py-4 rounded-full items-center justify-center active:opacity-90"
+                    hapticMode="medium"
+                    className="w-full bg-accent py-4 rounded-full items-center justify-center"
                     accessibilityRole="button"
                     accessibilityLabel={t("onboarding.step2.continueA11y")}
                 >
-                    <Text className="text-accentForeground font-bold text-[15px] tracking-wide">
+                    <Text className="text-accentForeground font-bold text-base">
                         {t("onboarding.step2.continueButton")}
                     </Text>
-                </Pressable>
+                </SpringPressable>
             </View>
         </View>
     );

@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Text } from "react-native";
@@ -19,15 +19,15 @@ export function FeedbackSubmitButton({
     const { colors } = useTheme();
 
     return (
-        <AnimatedPressable
+        <SpringPressable
+            animation="pill"
             onPress={onSubmit}
             disabled={disabled}
-            scaleTo={0.97}
             hapticMode="medium"
             className="w-full py-4 rounded-full items-center justify-center bg-accent"
             style={[
                 { backgroundColor: colors.accent },
-                disabled ? { opacity: 0.5 } : { elevation: 2 },
+                disabled ? { opacity: 0.5 } : undefined,
             ]}
         >
             {isSubmitting ? (
@@ -40,6 +40,6 @@ export function FeedbackSubmitButton({
                     {t("feedback.submitButton")}
                 </Text>
             )}
-        </AnimatedPressable>
+        </SpringPressable>
     );
 }

@@ -1,4 +1,5 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { RoutineInput } from "@/types/routine";
 import { formatRoutineDays, formatTime12Hour } from "@/utils/routineScheduler";
@@ -79,11 +80,11 @@ export function RoutineEmptyState({
                     {t("routines.empty.description")}
                 </Text>
 
-                <AnimatedPressable
+                <SpringPressable
+                    animation="pill"
                     onPress={onCreateCustom}
                     disabled={disabled}
                     hapticMode="medium"
-                    scaleTo={0.92}
                     className={`mt-6 flex-row items-center bg-accent px-7 py-3.5 rounded-full ${disabled ? "opacity-50" : ""}`}
                     accessibilityRole="button"
                     accessibilityState={{ disabled }}
@@ -93,11 +94,11 @@ export function RoutineEmptyState({
                     <Text className="text-accentForeground font-bold text-sm">
                         {t("routines.empty.createButton")}
                     </Text>
-                </AnimatedPressable>
+                </SpringPressable>
             </View>
 
             <View className="mt-4 mb-1">
-                <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+                <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                     {t("routines.empty.suggestedTemplates")}
                 </Text>
             </View>
@@ -110,14 +111,7 @@ export function RoutineEmptyState({
                         disabled={disabled}
                         hapticMode="light"
                         scaleTo={0.98}
-                        className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 border border-border ${disabled ? "opacity-55" : ""}`}
-                        style={{
-                            elevation: 2,
-                            shadowColor: "#000",
-                            shadowOffset: { width: 0, height: 4 },
-                            shadowOpacity: 0.06,
-                            shadowRadius: 10,
-                        }}
+                        className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 ${disabled ? "opacity-55" : ""}`}
                         accessibilityRole="button"
                         accessibilityState={{ disabled }}
                         accessibilityLabel={t("routines.empty.useTemplateA11y", { name: template.name })}

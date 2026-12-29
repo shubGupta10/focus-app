@@ -38,6 +38,7 @@ module.exports = {
         warning: 'var(--color-warning)',
         warningMuted: 'var(--color-warning-muted)',
         destructive: 'var(--color-destructive)',
+        destructiveForeground: 'var(--color-destructive-foreground)',
         destructiveMuted: 'var(--color-destructive-muted)',
         scrim: 'var(--color-scrim)',
       }

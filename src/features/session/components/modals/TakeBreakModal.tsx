@@ -1,9 +1,10 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useState } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -41,15 +42,13 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
 
     return (
         <Modal transparent animationType="slide" visible={visible} onRequestClose={handleClose}>
-            <BlurView
-                intensity={isDarkMode ? 25 : 45}
-                tint={isDarkMode ? "dark" : "light"}
-                style={{
-                    flex: 1,
-                    justifyContent: "flex-end",
-                    backgroundColor: colors.scrim,
-                }}
-            >
+            <View className="flex-1 justify-end">
+                <BlurView
+                    intensity={isDarkMode ? 25 : 45}
+                    tint={isDarkMode ? "dark" : "light"}
+                    style={StyleSheet.absoluteFill}
+                />
+                <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable
                     style={{ flex: 1 }}
                     onPress={handleClose}
@@ -72,7 +71,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                         </View>
 
                         <AnimatedPressable
-                            className="w-10 h-10 rounded-full bg-surface items-center justify-center border border-border"
+                            className="w-10 h-10 rounded-full bg-surface items-center justify-center"
                             hapticMode="light"
                             scaleTo={0.88}
                             hitSlop={12}
@@ -88,7 +87,7 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                         {t("home.breakModal.description")}
                     </Text>
 
-                    <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-3">
+                    <Text className="text-accent font-bold text-[13px] mb-2.5 ml-1">
                         {t("home.breakModal.durationLabel")}
                     </Text>
 
@@ -96,14 +95,14 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                         {presets.map((m) => {
                             const isSelected = selectedMinutes === m;
                             return (
-                                <AnimatedPressable
+                                <SpringPressable
                                     key={m}
-                                    onPress={() => setPickedMinutes(m)}
+                                    animation="tile"
                                     hapticMode="light"
-                                    scaleTo={0.92}
-                                    className={`flex-1 h-14 rounded-2xl items-center justify-center border ${isSelected
-                                        ? "bg-accent border-accent"
-                                        : "bg-surface border-border"
+                                    onPress={() => setPickedMinutes(m)}
+                                    className={`flex-1 h-14 rounded-2xl items-center justify-center ${isSelected
+                                        ? "bg-accent"
+                                        : "bg-surface"
                                         }`}
                                 >
                                     <Text
@@ -114,24 +113,23 @@ export function TakeBreakModal({ visible, onClose, onStartBreak, availablePreset
                                     >
                                         {t("common.time.minuteShort", { count: m })}
                                     </Text>
-                                </AnimatedPressable>
+                                </SpringPressable>
                             );
                         })}
                     </View>
 
-                    <AnimatedPressable
-                        onPress={handleConfirm}
+                    <SpringPressable
+                        animation="pill"
                         hapticMode="medium"
-                        scaleTo={0.97}
-                        className="w-full py-4 rounded-2xl bg-accent items-center justify-center shadow-sm"
-                        style={{ elevation: 2 }}
+                        onPress={handleConfirm}
+                        className="w-full py-4 rounded-full bg-accent items-center justify-center"
                     >
-                        <Text className="text-accentForeground font-black text-base">
+                        <Text className="text-accentForeground font-bold text-base">
                             {t("home.breakModal.startButton", { minutes: selectedMinutes })}
                         </Text>
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
-            </BlurView>
+            </View>
         </Modal>
     )
 }

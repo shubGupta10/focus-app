@@ -5,7 +5,7 @@ import { vars } from "nativewind";
 import { Appearance, AppState, View, useColorScheme as useRNColorScheme } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import * as SystemUI from "expo-system-ui";
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from "react";
 import FocusBlocker, { DynamicPalette } from "../../modules/focus-blocker/src/FocusBlockerModule";
 import { useAppStore, setWidgetTheme, syncWidget } from "@/store/useAppStore";
 
@@ -27,9 +27,9 @@ function buildLayersFromScheme(seedHex: string, isDark: boolean) {
             border: hexFromArgb(scheme.outlineVariant),
         }
         : {
-            background: hexFromArgb(theme.palettes.neutralVariant.tone(94)),
-            surface: hexFromArgb(theme.palettes.neutralVariant.tone(90)),
-            surfaceElevated: hexFromArgb(theme.palettes.neutralVariant.tone(98)),
+            background: hexFromArgb(theme.palettes.neutralVariant.tone(89)),
+            surface: hexFromArgb(theme.palettes.neutralVariant.tone(85)),
+            surfaceElevated: hexFromArgb(theme.palettes.neutralVariant.tone(96)),
             border: hexFromArgb(scheme.outlineVariant),
         };
 }
@@ -79,6 +79,27 @@ interface ThemeContextType {
     };
 }
 const ThemeContext = createContext<ThemeContextType | null>(null);
+
+function arePalettesEqual(a: DynamicPalette | null, b: DynamicPalette | null): boolean {
+    if (a === b) return true;
+    if (!a || !b) return false;
+    return (
+        a.accent === b.accent &&
+        a.accentMuted === b.accentMuted &&
+        a.lightAccent === b.lightAccent &&
+        a.lightAccentMuted === b.lightAccentMuted &&
+        a.darkAccent === b.darkAccent &&
+        a.darkAccentMuted === b.darkAccentMuted &&
+        a.lightBackground === b.lightBackground &&
+        a.lightSurface === b.lightSurface &&
+        a.lightSurfaceElevated === b.lightSurfaceElevated &&
+        a.lightBorder === b.lightBorder &&
+        a.darkBackground === b.darkBackground &&
+        a.darkSurface === b.darkSurface &&
+        a.darkSurfaceElevated === b.darkSurfaceElevated &&
+        a.darkBorder === b.darkBorder
+    );
+}
 
 function resolveThemeColors(
     isDark: boolean,
@@ -175,7 +196,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             }
             try {
                 const latest = FocusBlocker?.getDynamicColors?.();
-                if (latest) setDynamicPalette(latest);
+                if (latest) {
+                    setDynamicPalette((prev) => (arePalettesEqual(prev, latest) ? prev : latest));
+                }
             } catch { }
         };
 
@@ -185,7 +208,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
             }
             try {
                 const latest = FocusBlocker?.getDynamicColors?.();
-                if (latest) setDynamicPalette(latest);
+                if (latest) {
+                    setDynamicPalette((prev) => (arePalettesEqual(prev, latest) ? prev : latest));
+                }
             } catch { }
         });
 
@@ -217,15 +242,38 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         });
     }, [getSetting]);
 
+    const persistFrameRef = useRef<number | null>(null);
+
+    useEffect(() => {
+        return () => {
+            if (persistFrameRef.current !== null) {
+                cancelAnimationFrame(persistFrameRef.current);
+                persistFrameRef.current = null;
+            }
+        };
+    }, []);
+
+    const cancelPendingPersist = () => {
+        if (persistFrameRef.current !== null) {
+            cancelAnimationFrame(persistFrameRef.current);
+            persistFrameRef.current = null;
+        }
+    };
+
     const toggleDarkMode = (val: boolean) => {
+        cancelPendingPersist();
         const nextScheme = val ? "dark" : "light";
         setThemeModeState(nextScheme);
         setSetting("colorScheme", nextScheme);
     };
 
     const setThemeMode = (mode: "light" | "dark" | "system") => {
+        cancelPendingPersist();
         setThemeModeState(mode);
-        setSetting("colorScheme", mode);
+        persistFrameRef.current = requestAnimationFrame(() => {
+            persistFrameRef.current = null;
+            setSetting("colorScheme", mode);
+        });
     };
 
     const setUseDynamicTheme = (val: boolean) => {
@@ -234,6 +282,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     };
 
     const reloadTheme = async () => {
+        cancelPendingPersist();
         const [orbVal, schemeVal, dynamicVal] = await Promise.all([
             getSetting("equipped_orb_theme"),
             getSetting("colorScheme"),
@@ -255,60 +304,77 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         ? effectiveSystemScheme === "dark"
         : themeMode === "dark";
 
-    const lightColors = resolveThemeColors(false, useDynamicTheme, dynamicPalette, orbTheme);
-    const darkColors = resolveThemeColors(true, useDynamicTheme, dynamicPalette, orbTheme);
+    const lightColors = useMemo(
+        () => resolveThemeColors(false, useDynamicTheme, dynamicPalette, orbTheme),
+        [useDynamicTheme, dynamicPalette, orbTheme]
+    );
+    const darkColors = useMemo(
+        () => resolveThemeColors(true, useDynamicTheme, dynamicPalette, orbTheme),
+        [useDynamicTheme, dynamicPalette, orbTheme]
+    );
     const colors = isDarkMode ? darkColors : lightColors;
 
-    const activeStyle = vars({
-        "--color-background": colors.background,
-        "--color-surface": colors.surface,
-        "--color-surface-elevated": colors.surfaceElevated,
-        "--color-text": colors.text,
-        "--color-text-secondary": colors.textSecondary,
-        "--color-text-muted": colors.textMuted,
-        "--color-border": colors.border,
-        "--color-icon": colors.icon,
-        "--color-accent": colors.accent,
-        "--color-accent-foreground": colors.accentForeground,
-        "--color-accent-muted": colors.accentMuted,
-        "--color-success": colors.success,
-        "--color-success-muted": colors.successMuted,
-        "--color-warning": colors.warning,
-        "--color-warning-muted": colors.warningMuted,
-        "--color-destructive": colors.destructive,
-        "--color-destructive-muted": colors.destructiveMuted,
-        "--color-scrim": colors.scrim,
-    });
+    const activeStyle = useMemo(
+        () =>
+            vars({
+                "--color-background": colors.background,
+                "--color-surface": colors.surface,
+                "--color-surface-elevated": colors.surfaceElevated,
+                "--color-text": colors.text,
+                "--color-text-secondary": colors.textSecondary,
+                "--color-text-muted": colors.textMuted,
+                "--color-border": colors.border,
+                "--color-icon": colors.icon,
+                "--color-accent": colors.accent,
+                "--color-accent-foreground": colors.accentForeground,
+                "--color-accent-muted": colors.accentMuted,
+                "--color-success": colors.success,
+                "--color-success-muted": colors.successMuted,
+                "--color-warning": colors.warning,
+                "--color-warning-muted": colors.warningMuted,
+                "--color-destructive": colors.destructive,
+                "--color-destructive-foreground": colors.destructiveForeground,
+                "--color-destructive-muted": colors.destructiveMuted,
+                "--color-scrim": colors.scrim,
+            }),
+        [colors]
+    );
 
-    const switchColors = {
-        trackActive: colors.accent,
-        thumbActive: colors.accentForeground,
-        trackInactive: colors.border,
-        thumbInactive: colors.textSecondary,
-    };
+    const switchColors = useMemo(
+        () => ({
+            trackActive: colors.accent,
+            thumbActive: colors.accentForeground,
+            trackInactive: colors.border,
+            thumbInactive: colors.textSecondary,
+        }),
+        [colors]
+    );
 
     useEffect(() => {
         SystemUI.setBackgroundColorAsync(colors.background).catch(() => { });
     }, [colors.background]);
 
     useEffect(() => {
-        try {
-            setWidgetTheme(colors, {
-                themeMode,
-                useDynamicTheme,
-                hasCustomOrbTheme: orbTheme !== "theme_default",
-                lightColors,
-                darkColors,
-            });
-            const store = useAppStore.getState();
-            syncWidget(
-                store.isSessionActive,
-                store.stats.current_streak,
-                store.todayStats.today_focus_seconds,
-                store.sessionEndTime,
-                store.sessionStartTime
-            );
-        } catch { }
+        const frameId = requestAnimationFrame(() => {
+            try {
+                setWidgetTheme(colors, {
+                    themeMode,
+                    useDynamicTheme,
+                    hasCustomOrbTheme: orbTheme !== "theme_default",
+                    lightColors,
+                    darkColors,
+                });
+                const store = useAppStore.getState();
+                syncWidget(
+                    store.isSessionActive,
+                    store.stats.current_streak,
+                    store.todayStats.today_focus_seconds,
+                    store.sessionEndTime,
+                    store.sessionStartTime
+                );
+            } catch { }
+        });
+        return () => cancelAnimationFrame(frameId);
     }, [colors, lightColors, darkColors, themeMode, useDynamicTheme, orbTheme, isDarkMode]);
 
     return (

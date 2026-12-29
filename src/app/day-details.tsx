@@ -103,12 +103,12 @@ export default function DayDetailsScreen() {
                         onPress={() => router.back()}
                         scaleTo={0.88}
                         hapticMode="light"
-                        className="w-12 h-12 rounded-full bg-surfaceElevated items-center justify-center mr-4 border border-border shadow-sm"
-                        style={{ elevation: 2 }}
+                        hitSlop={4}
+                        className="w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center mr-4"
                         accessibilityRole="button"
                         accessibilityLabel={t("common.actions.goBack")}
                     >
-                        <Ionicons name="chevron-back" size={22} color={colors.text} />
+                        <Ionicons name="chevron-back" size={20} color={colors.text} />
                     </AnimatedPressable>
 
                     <Text className="text-text font-black text-2xl tracking-tight flex-1" numberOfLines={1}>
@@ -120,7 +120,7 @@ export default function DayDetailsScreen() {
                     <Pressable
                         onPress={handlePrevDay}
                         hitSlop={8}
-                        className="w-11 h-11 rounded-full bg-surfaceElevated border border-border items-center justify-center active:opacity-60"
+                        className="w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center active:opacity-60"
                         accessibilityLabel={t("progress.dayDetails.prevDayA11y")}
                     >
                         <Ionicons name="chevron-back" size={18} color={colors.text} />
@@ -130,7 +130,7 @@ export default function DayDetailsScreen() {
                         onPress={handleNextDay}
                         disabled={isNextDisabled}
                         hitSlop={8}
-                        className={`w-11 h-11 rounded-full bg-surfaceElevated border border-border items-center justify-center active:opacity-60 ${isNextDisabled ? "opacity-25" : ""}`}
+                        className={`w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center active:opacity-60 ${isNextDisabled ? "opacity-25" : ""}`}
                         accessibilityLabel={t("progress.dayDetails.nextDayA11y")}
                     >
                         <Ionicons name="chevron-forward" size={18} color={colors.text} />
@@ -143,7 +143,7 @@ export default function DayDetailsScreen() {
                 contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 48, paddingTop: 8 }}
                 showsVerticalScrollIndicator={false}
             >
-                <View className="bg-surfaceElevated border border-border rounded-3xl p-6 mb-6 shadow-sm" style={{ elevation: 2 }}>
+                <View className="bg-surfaceElevated rounded-3xl p-6 mb-6">
                     <View className="flex-row items-center justify-between">
                         <View className="flex-1 pr-4">
                             <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-2">
@@ -151,23 +151,27 @@ export default function DayDetailsScreen() {
                             </Text>
                             <View className="flex-row items-baseline">
                                 {hours > 0 ? (
-                                    <>
-                                        <Text className="text-text font-black text-5xl tabular-nums tracking-tighter mr-1.5 leading-none">
-                                            {hours}
-                                        </Text>
-                                        <Text className="text-xl text-textSecondary font-bold mr-3">{t("common.time.hourUnit")}</Text>
-                                        <Text className="text-text font-black text-5xl tabular-nums tracking-tighter mr-1.5 leading-none">
-                                            {minutes}
-                                        </Text>
-                                        <Text className="text-xl text-textSecondary font-bold">{t("common.time.minuteUnit")}</Text>
-                                    </>
+                                    <Text
+                                        className="text-text font-black text-5xl tabular-nums tracking-tighter leading-none flex-shrink"
+                                        numberOfLines={1}
+                                        adjustsFontSizeToFit
+                                        minimumFontScale={0.75}
+                                    >
+                                        {hours}
+                                        <Text className="text-xl text-textSecondary font-bold">{` ${t("common.time.hourUnit")}  `}</Text>
+                                        {minutes}
+                                        <Text className="text-xl text-textSecondary font-bold">{` ${t("common.time.minuteUnit")}`}</Text>
+                                    </Text>
                                 ) : (
-                                    <>
-                                        <Text className="text-text font-black text-5xl tabular-nums tracking-tighter mr-1.5 leading-none">
-                                            {minutes}
-                                        </Text>
-                                        <Text className="text-xl text-textSecondary font-bold">{t("common.time.minuteUnit")}</Text>
-                                    </>
+                                    <Text
+                                        className="text-text font-black text-5xl tabular-nums tracking-tighter leading-none flex-shrink"
+                                        numberOfLines={1}
+                                        adjustsFontSizeToFit
+                                        minimumFontScale={0.75}
+                                    >
+                                        {minutes}
+                                        <Text className="text-xl text-textSecondary font-bold">{` ${t("common.time.minuteUnit")}`}</Text>
+                                    </Text>
                                 )}
                             </View>
                         </View>
@@ -178,7 +182,12 @@ export default function DayDetailsScreen() {
                             <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider mb-2">
                                 {t("progress.dayDetails.coinsEarned")}
                             </Text>
-                            <Text className="text-accent font-black text-5xl tabular-nums tracking-tighter leading-none">
+                            <Text
+                                className="text-accent font-black text-5xl tabular-nums tracking-tighter leading-none"
+                                numberOfLines={1}
+                                adjustsFontSizeToFit
+                                minimumFontScale={0.75}
+                            >
                                 +{totalCoins}
                             </Text>
                         </View>
@@ -186,12 +195,12 @@ export default function DayDetailsScreen() {
                 </View>
 
                 <View className="mb-2.5 px-1">
-                    <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider">
+                    <Text className="text-accent font-bold text-[13px]">
                         {t("progress.dayDetails.focusTimeline")}
                     </Text>
                 </View>
 
-                <View className="bg-surfaceElevated border border-border rounded-3xl p-5 mb-5 shadow-sm" style={{ elevation: 1 }}>
+                <View className="bg-surfaceElevated rounded-3xl p-5 mb-5">
                     <View className="h-14 bg-surface rounded-2xl overflow-hidden relative justify-center">
                         <View style={{ position: "absolute", left: "25%", top: 0, bottom: 0, width: 1, backgroundColor: colors.border, opacity: 0.4 }} />
                         <View style={{ position: "absolute", left: "50%", top: 0, bottom: 0, width: 1, backgroundColor: colors.border, opacity: 0.4 }} />
@@ -249,8 +258,7 @@ export default function DayDetailsScreen() {
                             return (
                                 <View
                                     key={session.id}
-                                    className="bg-surfaceElevated border border-border rounded-3xl p-5 mb-3 shadow-sm"
-                                    style={{ elevation: 1 }}
+                                    className="bg-surfaceElevated rounded-3xl p-5 mb-3"
                                 >
                                     <View className="flex-row items-center justify-between mb-2">
                                         <Text className="text-text font-black text-lg tracking-tight">
@@ -268,9 +276,9 @@ export default function DayDetailsScreen() {
                                         </Text>
 
                                         {session.is_strict ? (
-                                            <View className="flex-row items-center bg-surface border border-border px-2.5 py-1 rounded-full ml-3">
+                                            <View className="flex-row items-center bg-surface px-2.5 py-1 rounded-full ml-3">
                                                 <Ionicons name="lock-closed" size={11} color={colors.accent} style={{ marginRight: 4 }} />
-                                                <Text className="text-accent font-bold text-[10px] uppercase tracking-wider">
+                                                <Text className="text-accent font-bold text-[10px]">
                                                     {t("progress.dayDetails.strictBadge")}
                                                 </Text>
                                             </View>
@@ -281,7 +289,7 @@ export default function DayDetailsScreen() {
                         })}
                     </View>
                 ) : (
-                    <View className="bg-surfaceElevated border border-border rounded-3xl p-8 items-center justify-center mb-4">
+                    <View className="bg-surfaceElevated rounded-3xl p-8 items-center justify-center mb-4">
                         <Ionicons
                             name="time-outline"
                             size={28}
@@ -298,12 +306,12 @@ export default function DayDetailsScreen() {
                 )}
 
                 <View className="mt-4 mb-2.5 px-1">
-                    <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider">
+                    <Text className="text-accent font-bold text-[13px]">
                         {t("progress.dayDetails.distractionsBlocked")}
                     </Text>
                 </View>
 
-                <View className="bg-surfaceElevated border border-border rounded-3xl p-6 mb-6 shadow-sm" style={{ elevation: 1 }}>
+                <View className="bg-surfaceElevated rounded-3xl p-6 mb-6">
                     {blockedApps.length > 0 ? (
                         blockedApps.map((item: any, index: number) => {
                             const app = getAppInfo(item.package_name);
@@ -314,7 +322,7 @@ export default function DayDetailsScreen() {
                             return (
                                 <View
                                     key={item.package_name}
-                                    className={`flex-row items-center ${isLast ? "" : "pb-4 mb-4 border-b border-border"}`}
+                                    className={`flex-row items-center ${isLast ? "" : "pb-4 mb-4 border-b border-border/40"}`}
                                 >
                                     <View className="mr-3.5">
                                         {app?.icon ? (
@@ -323,7 +331,7 @@ export default function DayDetailsScreen() {
                                                 style={{ width: 40, height: 40, borderRadius: 12 }}
                                             />
                                         ) : (
-                                            <View className="w-10 h-10 rounded-xl bg-surface border border-border items-center justify-center">
+                                            <View className="w-10 h-10 rounded-xl bg-surface items-center justify-center">
                                                 <Text className="text-text font-bold text-sm">
                                                     {appName.charAt(0).toUpperCase()}
                                                 </Text>
@@ -342,7 +350,7 @@ export default function DayDetailsScreen() {
                                             </Text>
                                         </View>
 
-                                        <View className="w-full bg-surface h-1.5 rounded-full overflow-hidden">
+                                        <View className="w-full bg-surface h-2 rounded-full overflow-hidden">
                                             <View
                                                 className="h-full bg-accent rounded-full"
                                                 style={{ width: `${barWidthPercent}%` }}

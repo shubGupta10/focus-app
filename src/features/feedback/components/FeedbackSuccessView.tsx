@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Text, View } from "react-native";
@@ -16,10 +16,7 @@ export function FeedbackSuccessView({ onDone }: FeedbackSuccessViewProps) {
     return (
         <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={["top", "bottom", "left", "right"]}>
             <View className="flex-1 items-center justify-center px-8">
-                <View
-                    className="w-20 h-20 rounded-full bg-surfaceElevated border border-accent items-center justify-center mb-6"
-                    style={{ elevation: 4 }}
-                >
+                <View className="w-20 h-20 rounded-full bg-surfaceElevated items-center justify-center mb-6">
                     <Ionicons name="checkmark-done" size={44} color={colors.accent} />
                 </View>
 
@@ -31,17 +28,16 @@ export function FeedbackSuccessView({ onDone }: FeedbackSuccessViewProps) {
                     {t("feedback.success.body")}
                 </Text>
 
-                <AnimatedPressable
+                <SpringPressable
+                    animation="pill"
                     onPress={onDone}
-                    scaleTo={0.96}
                     hapticMode="medium"
                     className="w-full max-w-xs py-4 rounded-full bg-accent items-center justify-center"
-                    style={{ elevation: 3 }}
                 >
                     <Text className="text-accentForeground font-bold text-base">
                         {t("feedback.success.done")}
                     </Text>
-                </AnimatedPressable>
+                </SpringPressable>
             </View>
         </SafeAreaView>
     );

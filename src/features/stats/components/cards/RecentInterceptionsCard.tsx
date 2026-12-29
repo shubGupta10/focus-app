@@ -30,16 +30,7 @@ export function RecentInterceptionsCard() {
                 </Text>
             </View>
 
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl p-6 shadow-sm"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
-            >
+            <View className="bg-surfaceElevated rounded-3xl p-6">
                 {todayBlockedApps && todayBlockedApps.length > 0 ? (
                     todayBlockedApps.map((item, index) => {
                         const app = getAppInfo(item.package_name);
@@ -50,7 +41,7 @@ export function RecentInterceptionsCard() {
                         return (
                             <View
                                 key={item.package_name}
-                                className={`flex-row items-center ${isLast ? "" : "pb-4 mb-4 border-b border-border"}`}
+                                className={`flex-row items-center ${isLast ? "" : "pb-4 mb-4 border-b border-border/40"}`}
                             >
                                 <View className="mr-3.5">
                                     {app?.icon ? (
@@ -59,7 +50,7 @@ export function RecentInterceptionsCard() {
                                             style={{ width: 40, height: 40, borderRadius: 12 }}
                                         />
                                     ) : (
-                                        <View className="w-10 h-10 rounded-xl bg-surface border border-border items-center justify-center">
+                                        <View className="w-10 h-10 rounded-xl bg-surface items-center justify-center">
                                             <Text className="text-text font-bold text-sm">
                                                 {appName.charAt(0).toUpperCase()}
                                             </Text>
@@ -78,7 +69,7 @@ export function RecentInterceptionsCard() {
                                         </Text>
                                     </View>
 
-                                    <View className="w-full bg-surface h-1.5 rounded-full overflow-hidden">
+                                    <View className="w-full bg-surface h-2 rounded-full overflow-hidden">
                                         <View
                                             className="h-full bg-accent rounded-full"
                                             style={{ width: `${barWidthPercent}%` }}

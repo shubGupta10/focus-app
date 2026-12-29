@@ -56,14 +56,7 @@ export function RoutineCardInner({
             scaleTo={0.98}
             hapticMode="light"
             disabled={disabled}
-            className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 ${isEnabled && !disabled ? "" : "opacity-55"} border border-border`}
-            style={{
-                elevation: isEnabled && !disabled ? 2 : 0,
-                shadowColor: "#000",
-                shadowOffset: { width: 0, height: 4 },
-                shadowOpacity: isEnabled && !disabled ? 0.06 : 0,
-                shadowRadius: 10,
-            }}
+            className={`bg-surfaceElevated rounded-[24px] p-5 mb-3 ${isEnabled && !disabled ? "" : "opacity-55"}`}
             accessibilityRole="button"
             accessibilityState={{ disabled }}
             accessibilityLabel={t("routines.card.a11y", { name: routine.name })}
@@ -75,7 +68,7 @@ export function RoutineCardInner({
                     </Text>
                     {Boolean(routine.is_strict) && (
                         <View className="bg-accent px-2 py-0.5 rounded-md">
-                            <Text className="text-accentForeground text-[10px] font-bold uppercase tracking-wider">
+                            <Text className="text-accentForeground text-[10px] font-bold">
                                 {t("routines.card.strictBadge")}
                             </Text>
                         </View>
@@ -86,6 +79,7 @@ export function RoutineCardInner({
                     value={isEnabled}
                     onValueChange={onToggle}
                     disabled={disabled}
+                    hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
                 />
             </View>
 
@@ -124,7 +118,7 @@ export function RoutineCardInner({
                                     className="w-6 h-6 rounded-full bg-surface border border-surfaceElevated items-center justify-center"
                                     style={{ marginLeft: -8, zIndex: 0 }}
                                 >
-                                    <Text className="text-textSecondary font-bold" style={{ fontSize: 9 }}>
+                                    <Text className="text-textSecondary font-bold" style={{ fontSize: 10 }}>
                                         +{extraCount}
                                     </Text>
                                 </View>

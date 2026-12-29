@@ -1,8 +1,16 @@
 import { ThemeColors, useTheme } from "@/contexts/ThemeContext";
+import { useDynamicReducedMotion } from "@/hooks/useDynamicReducedMotion";
 import { useFocusEngine } from "@/hooks/useFocusEngine";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Tabs } from "expo-router";
+import { useEffect } from "react";
 import { View } from "react-native";
+import Animated, {
+    clamp,
+    useAnimatedStyle,
+    useSharedValue,
+    withSpring,
+} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 
@@ -12,22 +20,50 @@ function TabIcon({
     outlineName,
     badgeCount,
     colors,
+    reducedMotion,
 }: {
     focused: boolean;
     name: keyof typeof Ionicons.glyphMap;
     outlineName: keyof typeof Ionicons.glyphMap;
     badgeCount?: number;
     colors: ThemeColors;
+    reducedMotion: boolean;
 }) {
+    const progress = useSharedValue(focused ? 1 : 0);
+
+    useEffect(() => {
+        if (reducedMotion) {
+            progress.value = focused ? 1 : 0;
+            return;
+        }
+        progress.value = withSpring(focused ? 1 : 0, {
+            damping: 16,
+            stiffness: 260,
+            mass: 0.8,
+        });
+    }, [focused, progress, reducedMotion]);
+
+    const pillStyle = useAnimatedStyle(() => ({
+        opacity: clamp(progress.value, 0, 1),
+        transform: [{ scaleX: 0.65 + 0.35 * progress.value }],
+    }));
+
     return (
         <View className="items-center justify-center">
-            <View
-                className="w-16 h-8 items-center justify-center"
-                style={{
-                    backgroundColor: focused ? colors.accent : "transparent",
-                    borderRadius: 16,
-                }}
-            >
+            <View className="w-16 h-8 items-center justify-center">
+                <Animated.View
+                    pointerEvents="none"
+                    style={[
+                        {
+                            position: "absolute",
+                            width: 64,
+                            height: 32,
+                            borderRadius: 16,
+                            backgroundColor: colors.accent,
+                        },
+                        pillStyle,
+                    ]}
+                />
                 <Ionicons
                     name={focused ? name : outlineName}
                     size={22}
@@ -49,7 +85,8 @@ function TabIcon({
 
 export default function TabLayout() {
     const engine = useFocusEngine(true);
-    const { colors, isDarkMode } = useTheme();
+    const { colors } = useTheme();
+    const reducedMotion = useDynamicReducedMotion();
     const insets = useSafeAreaInsets();
     const { t } = useTranslation();
 
@@ -59,7 +96,7 @@ export default function TabLayout() {
             detachInactiveScreens={false}
             screenOptions={{
                 headerShown: false,
-                animation: "none",
+                animation: "fade",
                 tabBarHideOnKeyboard: true,
                 sceneStyle: {
                     backgroundColor: colors.background,
@@ -68,14 +105,10 @@ export default function TabLayout() {
                     backgroundColor: colors.surface,
                     borderTopWidth: 1,
                     borderTopColor: colors.border,
-                    height: 80 + insets.bottom,
-                    paddingTop: 10,
-                    paddingBottom: insets.bottom > 0 ? insets.bottom + 6 : 10,
-                    elevation: 8,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: -3 },
-                    shadowOpacity: isDarkMode ? 0.35 : 0.08,
-                    shadowRadius: 6,
+                    height: 72 + insets.bottom,
+                    paddingTop: 8,
+                    paddingBottom: insets.bottom > 0 ? insets.bottom + 4 : 8,
+                    elevation: 0,
                 },
                 tabBarShowLabel: true,
                 tabBarLabelStyle: {
@@ -104,6 +137,7 @@ export default function TabLayout() {
                             name="home"
                             outlineName="home-outline"
                             colors={colors}
+                            reducedMotion={reducedMotion}
                         />
                     ),
                 }}
@@ -120,6 +154,7 @@ export default function TabLayout() {
                             name="calendar"
                             outlineName="calendar-outline"
                             colors={colors}
+                            reducedMotion={reducedMotion}
                         />
                     )
                 }}
@@ -129,7 +164,10 @@ export default function TabLayout() {
                 name="apps"
                 options={{
                     title: t("tabs.apps"),
-                    tabBarAccessibilityLabel: t("tabs.a11y.apps"),
+                    tabBarAccessibilityLabel:
+                        engine.selectedApps.length === 0
+                            ? `${t("tabs.a11y.apps")}, ${t("apps.list.emptyBlockedTitle", { defaultValue: "No apps selected" })}`
+                            : t("tabs.a11y.apps"),
                     tabBarIcon: ({ focused }) => (
                         <TabIcon
                             focused={focused}
@@ -137,6 +175,7 @@ export default function TabLayout() {
                             outlineName="apps-outline"
                             badgeCount={engine.selectedApps.length === 0 ? 1 : undefined}
                             colors={colors}
+                            reducedMotion={reducedMotion}
                         />
                     ),
                 }}
@@ -153,6 +192,7 @@ export default function TabLayout() {
                             name="bar-chart"
                             outlineName="bar-chart-outline"
                             colors={colors}
+                            reducedMotion={reducedMotion}
                         />
                     ),
                 }}

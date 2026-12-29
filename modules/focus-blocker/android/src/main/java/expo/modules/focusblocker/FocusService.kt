@@ -10,9 +10,12 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.Typeface
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.RippleDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
@@ -24,6 +27,7 @@ import android.view.View
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.RemoteViews
 import android.widget.ScrollView
@@ -226,8 +230,11 @@ class FocusService : Service() {
     private var customBlockedApps: List<String> = emptyList()
 
     private val appLabelCache = mutableMapOf<String, String>()
+    private val appIconCache = mutableMapOf<String, Drawable?>()
     private var lastTitleText = ""
     private var lastSubtitleText = ""
+    private var lastBlockedPackage = ""
+    private var overlayAccentColor: Int = 0
 
     @Volatile
     private var currentForegroundPackage: String? = null
@@ -986,6 +993,31 @@ class FocusService : Service() {
         }.start()
     }
 
+    private fun applyOverlayIcon(
+        iconView: ImageView?,
+        badgeView: View?,
+        appIcon: Drawable?,
+        accentColor: Int,
+        dp: (Int) -> Int
+    ) {
+        if (iconView == null) return
+        if (appIcon != null) {
+            iconView.setPadding(dp(10), dp(10), dp(10), dp(10))
+            iconView.imageTintList = null
+            iconView.colorFilter = null
+            iconView.alpha = 1f
+            iconView.setImageDrawable(appIcon)
+            badgeView?.visibility = View.VISIBLE
+        } else {
+            iconView.setPadding(dp(20), dp(20), dp(20), dp(20))
+            iconView.colorFilter = null
+            iconView.alpha = 1f
+            iconView.setImageResource(R.drawable.ic_overlay_lock)
+            iconView.imageTintList = ColorStateList.valueOf(accentColor)
+            badgeView?.visibility = View.GONE
+        }
+    }
+
     private fun showBlockOverlay(blockedPackage: String) {
         val appLabel = appLabelCache.getOrPut(blockedPackage) {
             try {
@@ -993,6 +1025,13 @@ class FocusService : Service() {
                 packageManager.getApplicationLabel(appInfo).toString()
             } catch (e: Exception) {
                 "This app"
+            }
+        }
+        val appIcon = appIconCache.getOrPut(blockedPackage) {
+            try {
+                packageManager.getApplicationIcon(blockedPackage)
+            } catch (e: Exception) {
+                null
             }
         }
 
@@ -1004,14 +1043,18 @@ class FocusService : Service() {
             "Session in progress"
         }
 
-        val newTitle = "$appLabel is guarded"
+        val newTitle = "$appLabel is locked"
         val newSubtitle = "$timeMessage · Stay in the zone"
 
-        if (isOverlayShowing && lastTitleText == newTitle && lastSubtitleText == newSubtitle) {
+        if (isOverlayShowing && lastBlockedPackage == blockedPackage && lastTitleText == newTitle && lastSubtitleText == newSubtitle) {
             return
         }
 
         Handler(Looper.getMainLooper()).post {
+            val density = resources.displayMetrics.density
+            fun dp(v: Int): Int = (v * density).toInt()
+            fun dpF(v: Float): Float = v * density
+
             if (isOverlayShowing) {
                 if (lastTitleText != newTitle) {
                     titleView?.text = newTitle
@@ -1021,11 +1064,16 @@ class FocusService : Service() {
                     subtitleView?.text = newSubtitle
                     lastSubtitleText = newSubtitle
                 }
+                if (lastBlockedPackage != blockedPackage) {
+                    applyOverlayIcon(appIconView, lockBadgeView, appIcon, overlayAccentColor, ::dp)
+                    lastBlockedPackage = blockedPackage
+                }
                 return@post
             }
 
             lastTitleText = newTitle
             lastSubtitleText = newSubtitle
+            lastBlockedPackage = blockedPackage
 
             windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
 
@@ -1047,60 +1095,34 @@ class FocusService : Service() {
                 windowAnimations = android.R.style.Animation_Toast
             }
 
-            val density = resources.displayMetrics.density
-            fun dp(v: Int): Int = (v * density).toInt()
-            fun dpF(v: Float): Float = v * density
-
             val isDynamicColorSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-            val dynamicBg = if (isDynamicColorSupported) {
-                try {
-                    getColor(android.R.color.system_neutral1_900)
+            fun resolveOverlayColor(dynamicResId: Int, fallbackHex: String): Int {
+                val fallback = Color.parseColor(fallbackHex)
+                if (!isDynamicColorSupported) return fallback
+                return try {
+                    getColor(dynamicResId)
                 } catch (e: Exception) {
-                    Color.parseColor("#161517")
+                    fallback
                 }
-            } else {
-                Color.parseColor("#161517")
             }
 
-            val dynamicSurface = if (isDynamicColorSupported) {
-                try {
-                    getColor(android.R.color.system_neutral1_800)
-                } catch (e: Exception) {
-                    Color.parseColor("#1F1E20")
-                }
-            } else {
-                Color.parseColor("#1F1E20")
-            }
-
-            val dynamicBorder = if (isDynamicColorSupported) {
-                try {
-                    getColor(android.R.color.system_neutral2_700)
-                } catch (e: Exception) {
-                    Color.parseColor("#333033")
-                }
-            } else {
-                Color.parseColor("#333033")
-            }
-
-            val dynamicAccent = if (isDynamicColorSupported) {
-                try {
-                    getColor(android.R.color.system_accent1_200)
-                } catch (e: Exception) {
-                    Color.parseColor("#3B82F6")
-                }
-            } else {
-                Color.parseColor("#3B82F6")
-            }
+            val dynamicBg = resolveOverlayColor(android.R.color.system_neutral1_900, "#101418")
+            val dynamicSurface = resolveOverlayColor(android.R.color.system_neutral1_800, "#1D2024")
+            val dynamicBorder = resolveOverlayColor(android.R.color.system_neutral2_700, "#42474E")
+            val dynamicAccent = resolveOverlayColor(android.R.color.system_accent1_200, "#AACAEE")
+            overlayAccentColor = dynamicAccent
+            val dynamicText = resolveOverlayColor(android.R.color.system_neutral1_50, "#E0E2E8")
+            val dynamicTextSecondary = resolveOverlayColor(android.R.color.system_neutral2_200, "#C2C7CF")
 
             val dynamicAccentText = if (isDynamicColorSupported) {
                 val r = Color.red(dynamicAccent) / 255.0
                 val g = Color.green(dynamicAccent) / 255.0
                 val b = Color.blue(dynamicAccent) / 255.0
                 val luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b
-                if (luminance > 0.5) Color.parseColor("#1C1618") else Color.WHITE
+                if (luminance > 0.5) Color.parseColor("#0E141B") else Color.WHITE
             } else {
-                Color.WHITE
+                Color.parseColor("#0E334F")
             }
 
             val container = LinearLayout(this).apply {
@@ -1118,17 +1140,58 @@ class FocusService : Service() {
             }
             container.addView(topSpacer)
 
-            val icon = TextView(this).apply {
-                text = "🔒"
-                textSize = 72f
-                gravity = Gravity.CENTER
-                setPadding(0, 0, 0, dp(16))
+            val badgeWrapper = FrameLayout(this).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(96), dp(96)).apply {
+                    bottomMargin = dp(20)
+                }
             }
-            container.addView(icon)
+
+            val iconContainer = FrameLayout(this).apply {
+                layoutParams = FrameLayout.LayoutParams(dp(80), dp(80), Gravity.CENTER)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.RECTANGLE
+                    cornerRadius = dpF(24f)
+                    setColor(dynamicSurface)
+                    setStroke(dp(1), dynamicBorder)
+                }
+                clipToOutline = true
+            }
+            val icon = ImageView(this).apply {
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            iconContainer.addView(icon)
+
+            val lockBadge = FrameLayout(this).apply {
+                layoutParams = FrameLayout.LayoutParams(dp(32), dp(32), Gravity.END or Gravity.BOTTOM)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(dynamicAccent)
+                    setStroke(dp(3), dynamicBg)
+                }
+            }
+            val lockBadgeIcon = ImageView(this).apply {
+                layoutParams = FrameLayout.LayoutParams(dp(16), dp(16), Gravity.CENTER)
+                setImageResource(R.drawable.ic_overlay_lock)
+                imageTintList = ColorStateList.valueOf(dynamicAccentText)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+            lockBadge.addView(lockBadgeIcon)
+
+            badgeWrapper.addView(iconContainer)
+            badgeWrapper.addView(lockBadge)
+            appIconView = icon
+            lockBadgeView = lockBadge
+            applyOverlayIcon(icon, lockBadge, appIcon, dynamicAccent, ::dp)
+            container.addView(badgeWrapper)
 
             val title = TextView(this).apply {
-                text = "$appLabel is guarded"
-                setTextColor(Color.parseColor("#F0EDEC"))
+                text = "$appLabel is locked"
+                setTextColor(dynamicText)
                 textSize = 26f
                 setTypeface(null, Typeface.BOLD)
                 gravity = Gravity.CENTER
@@ -1138,7 +1201,7 @@ class FocusService : Service() {
 
             val subtitle = TextView(this).apply {
                 text = "$timeMessage · Stay in the zone"
-                setTextColor(Color.parseColor("#A09896"))
+                setTextColor(dynamicTextSecondary)
                 textSize = 15f
                 setTypeface(null, Typeface.NORMAL)
                 gravity = Gravity.CENTER
@@ -1147,147 +1210,26 @@ class FocusService : Service() {
             subtitleView = subtitle
             container.addView(subtitle)
 
-            if (!isStrictActive) {
-                val breakSection = LinearLayout(this).apply {
-                    orientation = LinearLayout.VERTICAL
-                    gravity = Gravity.CENTER
-                    val params = LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply {
-                        setMargins(dp(24), dp(18), dp(24), dp(4))
-                    }
-                    layoutParams = params
-                }
-
-                if (breaksRemaining > 0) {
-                    val remainingMs = if (endTime > 0) endTime - System.currentTimeMillis() else -1L
-                    val remainingMinutes = if (remainingMs > 0) (remainingMs + 30000) / 60000 else 999L
-
-                    if (endTime == -1L || remainingMinutes >= 5) {
-                        var isOptionsExpanded = false
-
-                        val toggleButton = TextView(this).apply {
-                            text = "Need a break? ($breaksRemaining left)"
-                            setTextColor(Color.parseColor("#D4C7C3"))
-                            textSize = 14f
-                            setTypeface(null, Typeface.BOLD)
-                            gravity = Gravity.CENTER
-                            val bg = android.graphics.drawable.GradientDrawable().apply {
-                                shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                                cornerRadius = dpF(20f)
-                                setColor(dynamicSurface)
-                                setStroke(dp(1), dynamicBorder)
-                            }
-                            background = bg
-                            setPadding(dp(20), dp(10), dp(20), dp(10))
-                        }
-
-                        val pillsLayout = LinearLayout(this).apply {
-                            orientation = LinearLayout.HORIZONTAL
-                            gravity = Gravity.CENTER
-                            visibility = View.GONE
-                            val pParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.WRAP_CONTENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply {
-                                topMargin = dp(12)
-                            }
-                            layoutParams = pParams
-                        }
-
-                        val durations = listOf(5, 10, 20, 30)
-                        for (mins in durations) {
-                            val isPillEnabled = endTime == -1L || remainingMinutes >= mins
-
-                            val pill = TextView(this).apply {
-                                text = "${mins}m"
-                                textSize = 13f
-                                setTypeface(null, Typeface.BOLD)
-                                gravity = Gravity.CENTER
-                                val pBg = android.graphics.drawable.GradientDrawable().apply {
-                                    shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                                    cornerRadius = dpF(16f)
-                                    if (isPillEnabled) {
-                                        setColor(dynamicSurface)
-                                        setStroke(dp(1), dynamicBorder)
-                                    } else {
-                                        setColor(dynamicBg)
-                                        setStroke(dp(1), dynamicBorder)
-                                    }
-                                }
-                                background = pBg
-                                setTextColor(
-                                    if (isPillEnabled) Color.parseColor("#F0EDEC")
-                                    else Color.parseColor("#5A5255")
-                                )
-                                setPadding(dp(14), dp(8), dp(14), dp(8))
-
-                                val pillMargin = LinearLayout.LayoutParams(
-                                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                                    LinearLayout.LayoutParams.WRAP_CONTENT
-                                ).apply {
-                                    setMargins(dp(4), 0, dp(4), 0)
-                                }
-                                layoutParams = pillMargin
-
-                                if (isPillEnabled) {
-                                    setOnClickListener {
-                                        triggerBreak(mins)
-                                    }
-                                }
-                            }
-                            pillsLayout.addView(pill)
-                        }
-
-                        toggleButton.setOnClickListener {
-                            isOptionsExpanded = !isOptionsExpanded
-                            pillsLayout.visibility = if (isOptionsExpanded) View.VISIBLE else View.GONE
-                        }
-
-                        breakSection.addView(toggleButton)
-                        breakSection.addView(pillsLayout)
-                    } else {
-                        val endingSoonText = TextView(this).apply {
-                            text = "Session ending soon · Breaks unavailable"
-                            setTextColor(Color.parseColor("#6E6568"))
-                            textSize = 12f
-                            gravity = Gravity.CENTER
-                        }
-                        breakSection.addView(endingSoonText)
-                    }
-                } else {
-                    val noBreaksText = TextView(this).apply {
-                        text = "No breaks left for this session"
-                        setTextColor(Color.parseColor("#6E6568"))
-                        textSize = 12f
-                        gravity = Gravity.CENTER
-                    }
-                    breakSection.addView(noBreaksText)
-                }
-
-                container.addView(breakSection)
-            }
-
             val bottomSpacer = Space(this).apply {
                 layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
             }
             container.addView(bottomSpacer)
 
             val homeButton = Button(this).apply {
-                text = "RETURN TO HOME"
+                text = "Return to home"
                 setTextColor(dynamicAccentText)
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
-                isAllCaps = true
+                isAllCaps = false
                 stateListAnimator = null
 
                 val shape = android.graphics.drawable.GradientDrawable().apply {
                     shape = android.graphics.drawable.GradientDrawable.RECTANGLE
-                    cornerRadius = dpF(24f)
+                    cornerRadius = dpF(26f)
                     setColor(dynamicAccent)
                 }
-                background = shape
+                val rippleColor = (dynamicAccentText and 0x00FFFFFF) or (36 shl 24)
+                background = RippleDrawable(ColorStateList.valueOf(rippleColor), shape, null)
 
                 val btnParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(52)).apply {
                     setMargins(dp(32), 0, dp(32), dp(12))
@@ -1321,11 +1263,11 @@ class FocusService : Service() {
             container.addView(homeButton)
 
             val openAppButton = Button(this).apply {
-                text = "OPEN LOCKOUT"
-                setTextColor(Color.parseColor("#A09896"))
-                textSize = 13f
+                text = "Open Lockout"
+                setTextColor(dynamicTextSecondary)
+                textSize = 14f
                 setTypeface(null, Typeface.BOLD)
-                isAllCaps = true
+                isAllCaps = false
                 stateListAnimator = null
 
                 val shape = android.graphics.drawable.GradientDrawable().apply {
@@ -1334,7 +1276,8 @@ class FocusService : Service() {
                     setColor(dynamicSurface)
                     setStroke((1.5f * density).toInt().coerceAtLeast(1), dynamicBorder)
                 }
-                background = shape
+                val rippleColor = (dynamicTextSecondary and 0x00FFFFFF) or (36 shl 24)
+                background = RippleDrawable(ColorStateList.valueOf(rippleColor), shape, null)
 
                 val btnParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48)).apply {
                     setMargins(dp(32), 0, dp(32), dp(32))
@@ -1387,6 +1330,8 @@ class FocusService : Service() {
 
     private var titleView: TextView? = null
     private var subtitleView: TextView? = null
+    private var appIconView: ImageView? = null
+    private var lockBadgeView: View? = null
 
     private fun logBlockedAttempt(packageName: String) {
         dbExecutor.execute {
@@ -1412,40 +1357,6 @@ class FocusService : Service() {
         }
     }
 
-    private fun triggerBreak(minutes: Int) {
-        if (isStrictActive || breaksRemaining <= 0) return
-        val breakMs = minutes * 60 * 1000L
-        val now = System.currentTimeMillis()
-        // Guard: don't grant a break that would extend past the session end
-        if (endTime != -1L && (endTime - now) < breakMs) return
-        breaksRemaining = (breaksRemaining - 1).coerceAtLeast(0)
-        breakStartTime = now
-        breakEndTime = now + breakMs
-        breakDurationMs = breakMs
-        ignoreBlockingUntil = breakEndTime
-        totalBreakMs += breakMs
-        if (endTime > 0) {
-            endTime += breakMs
-            activeEndTime += breakMs
-        }
-
-        val prefs = getSharedPreferences("FocusBlockerState", Context.MODE_PRIVATE)
-        prefs.edit()
-            .putLong("breakStartTime", breakStartTime)
-            .putLong("breakEndTime", breakEndTime)
-            .putLong("breakDurationMs", breakDurationMs)
-            .putInt("breaksRemaining", breaksRemaining)
-            .putLong("totalBreakMs", totalBreakMs)
-            .putLong("activeEndTime", activeEndTime)
-            .apply()
-
-        updateForegroundNotification(isBreak = true, breakMinutes = minutes)
-
-        hideBlockOverlay()
-        syncWidgetsFromService(isFocusing = true)
-        LockoutQuickSettingsTile.requestTileUpdate(this)
-    }
-
     private fun hideBlockOverlay() {
         if (!isOverlayShowing) return
         Handler(Looper.getMainLooper()).post {
@@ -1455,8 +1366,12 @@ class FocusService : Service() {
                 overlayView = null
                 titleView = null
                 subtitleView = null
+                appIconView = null
+                lockBadgeView = null
                 lastTitleText = ""
                 lastSubtitleText = ""
+                lastBlockedPackage = ""
+                overlayAccentColor = 0
                 isOverlayShowing = false
             } catch (e: Exception) {
                 Log.e("FocusBlocker", "Failed to remove overlay", e)

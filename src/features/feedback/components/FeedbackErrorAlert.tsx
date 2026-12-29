@@ -12,7 +12,7 @@ export function FeedbackErrorAlert({ message }: FeedbackErrorAlertProps) {
     if (!message) return null;
 
     return (
-        <View className="bg-surfaceElevated border border-destructive rounded-2xl p-3.5 mb-5 flex-row items-center">
+        <View className="bg-destructiveMuted border border-destructive rounded-2xl p-3.5 mb-5 flex-row items-center">
             <Ionicons name="alert-circle" size={18} color={colors.destructive} style={{ marginRight: 8 }} />
             <Text className="text-destructive text-xs font-semibold flex-1">
                 {message}

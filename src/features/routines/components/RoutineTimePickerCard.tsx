@@ -28,7 +28,7 @@ export function RoutineTimePickerCard({
     return (
         <View className="mb-7">
             <View className="flex-row items-center justify-between mb-2.5 px-1">
-                <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider">
+                <Text className="text-accent text-[13px] font-bold">
                     {t("routines.editor.timeWindow")}
                 </Text>
                 <Text className="text-accent text-xs font-semibold">
@@ -36,18 +36,17 @@ export function RoutineTimePickerCard({
                 </Text>
             </View>
 
-            <View className="flex-row items-center justify-between">
+            <View className="flex-row items-center gap-[2px]">
                 <AnimatedPressable
                     onPress={onSelectStartTime}
                     hapticMode="light"
                     scaleTo={0.96}
-                    className="flex-1 bg-surfaceElevated border border-border rounded-3xl p-5 mr-2"
+                    className="flex-1 bg-surfaceElevated p-5"
                     style={{
-                        elevation: 2,
-                        shadowColor: "#000",
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.06,
-                        shadowRadius: 10,
+                        borderTopLeftRadius: 24,
+                        borderBottomLeftRadius: 24,
+                        borderTopRightRadius: 6,
+                        borderBottomRightRadius: 6,
                     }}
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.editor.selectStartA11y")}
@@ -67,13 +66,12 @@ export function RoutineTimePickerCard({
                     onPress={onSelectEndTime}
                     hapticMode="light"
                     scaleTo={0.96}
-                    className="flex-1 bg-surfaceElevated border border-border rounded-3xl p-5 ml-2"
+                    className="flex-1 bg-surfaceElevated p-5"
                     style={{
-                        elevation: 2,
-                        shadowColor: "#000",
-                        shadowOffset: { width: 0, height: 4 },
-                        shadowOpacity: 0.06,
-                        shadowRadius: 10,
+                        borderTopLeftRadius: 6,
+                        borderBottomLeftRadius: 6,
+                        borderTopRightRadius: 24,
+                        borderBottomRightRadius: 24,
                     }}
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.editor.selectEndA11y")}
@@ -82,7 +80,7 @@ export function RoutineTimePickerCard({
                         <Text className="text-textSecondary text-xs font-medium">{t("routines.editor.ends")}</Text>
                         {isNextDay && (
                             <View className="bg-accentMuted px-2 py-0.5 rounded-md">
-                                <Text className="text-accent text-[10px] font-bold uppercase">
+                                <Text className="text-accent text-[10px] font-bold">
                                     {t("routines.editor.nextDay", { defaultValue: "Next day" })}
                                 </Text>
                             </View>

@@ -44,7 +44,7 @@ export default function OnboardingScreen() {
                                 ? "w-8 bg-accent"
                                 : s < step
                                     ? "w-4 bg-accentMuted"
-                                    : "w-4 bg-surface border border-border"
+                                    : "w-4 bg-surface"
                                 }`}
                         />
                     ))}
@@ -52,11 +52,12 @@ export default function OnboardingScreen() {
                 {step < 3 && (
                     <Pressable
                         onPress={handleCompleteOnboarding}
-                        className="py-1 px-3 active:opacity-60"
+                        hitSlop={8}
+                        className="py-1.5 px-3 active:opacity-60"
                         accessibilityRole="button"
                         accessibilityLabel={t("onboarding.skipA11y")}
                     >
-                        <Text className="text-textSecondary text-xs font-bold tracking-wider uppercase">
+                        <Text className="text-textSecondary text-sm font-semibold">
                             {t("common.actions.skip")}
                         </Text>
                     </Pressable>

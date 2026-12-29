@@ -132,21 +132,21 @@ export default function NotificationScreen() {
         }
     };
 
-    const renderCard = (item: NotificationItem) => {
+    const renderCard = (item: NotificationItem, index: number, total: number) => {
         const badge = getBadgeConfig(item.type);
         const localized = getLocalizedNotification(item);
+        const isFirst = index === 0;
+        const isLast = index === total - 1;
         return (
             <View
                 key={item.id}
-                className="bg-surfaceElevated border border-border rounded-2xl p-4 mb-3 flex-row items-start"
+                className="bg-surfaceElevated px-5 py-4 flex-row items-start"
                 style={{
-                    elevation: 1.5,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.05,
-                    shadowRadius: 6,
+                    borderTopLeftRadius: isFirst ? 24 : 6,
+                    borderTopRightRadius: isFirst ? 24 : 6,
+                    borderBottomLeftRadius: isLast ? 24 : 6,
+                    borderBottomRightRadius: isLast ? 24 : 6,
                 }}
-
             >
                 <View
                     style={{ backgroundColor: badge.bg }}
@@ -183,7 +183,7 @@ export default function NotificationScreen() {
                             accessibilityRole="button"
                             accessibilityLabel={localized.actionLabel}
                         >
-                            <Text className="text-accentForeground font-bold text-xs uppercase tracking-wider">
+                            <Text className="text-accentForeground font-bold text-xs">
                                 {localized.actionLabel}
                             </Text>
                         </AnimatedPressable>
@@ -197,10 +197,12 @@ export default function NotificationScreen() {
         if (items.length === 0) return null;
         return (
             <View key={title} className="mb-5">
-                <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+                <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                     {title}
                 </Text>
-                {items.map(renderCard)}
+                <View className="gap-[2px]">
+                    {items.map((item, idx) => renderCard(item, idx, items.length))}
+                </View>
             </View>
         );
     };
@@ -209,31 +211,37 @@ export default function NotificationScreen() {
         <SafeAreaView className="flex-1 bg-background" style={activeStyle} edges={["top", "bottom"]}>
             <StatusBar style={isDarkMode ? "light" : "dark"} />
 
-            <View className="flex-row items-center justify-between px-6 pt-5 pb-3">
+            <View className="flex-row items-center justify-between px-6 pt-5 pb-4">
+                <View className="flex-row items-center flex-1 mr-3">
+                    <AnimatedPressable scaleTo={0.88} hapticMode="light"
+                        hitSlop={4}
+                        onPress={() => router.back()}
+                        className="w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center mr-4"
+                        accessibilityRole="button"
+                        accessibilityLabel={t("common.actions.goBack")}
+                    >
+                        <Ionicons name="chevron-back" size={20} color={colors.text} />
+                    </AnimatedPressable>
+                    <Text
+                        className="text-text text-2xl font-black tracking-tight flex-1"
+                        numberOfLines={1}
+                        adjustsFontSizeToFit
+                        minimumFontScale={0.8}
+                    >
+                        {t("notifications.title")}
+                    </Text>
+                </View>
                 <AnimatedPressable scaleTo={0.88} hapticMode="light"
-                    onPress={() => router.back()}
-                    className="w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm"
-                    style={{ elevation: 2 }}
-                    accessibilityRole="button"
-                    accessibilityLabel={t("common.actions.goBack")}
-                >
-                    <Ionicons name="chevron-back" size={24} color={colors.text} />
-                </AnimatedPressable>
-                <AnimatedPressable scaleTo={0.88} hapticMode="light"
+                    hitSlop={4}
                     onPress={handleClearAll}
                     disabled={notifications.length === 0}
-                    className={`w-10 h-10 rounded-full bg-surfaceElevated border border-border items-center justify-center shadow-sm ${notifications.length === 0 ? "opacity-30" : ""
+                    className={`w-11 h-11 rounded-full bg-surfaceElevated items-center justify-center ${notifications.length === 0 ? "opacity-30" : ""
                         }`}
-                    style={{ elevation: 2 }}
                     accessibilityRole="button"
                     accessibilityLabel={t("notifications.clearAllA11y")}
                 >
                     <Ionicons name="trash-outline" size={20} color={colors.textSecondary} />
                 </AnimatedPressable>
-            </View>
-
-            <View className="px-6 pt-2 pb-4">
-                <Text className="text-text text-3xl font-black tracking-tight">{t("notifications.title")}</Text>
             </View>
 
             <ScrollView

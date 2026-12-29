@@ -1,5 +1,5 @@
 import React from "react";
-import { Modal, Pressable, ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from "react-native";
 import { BlurView } from "expo-blur";
 import { Ionicons } from "@expo/vector-icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -74,12 +74,12 @@ export function LanguagePickerModal({
         >
             <View className="flex-1 justify-end">
                 <BlurView
-                    intensity={25}
+                    intensity={isDarkMode ? 25 : 45}
                     tint={isDarkMode ? "dark" : "light"}
-                    className="absolute inset-0"
-                >
-                    <Pressable className="flex-1 bg-black/40" onPress={onClose} />
-                </BlurView>
+                    style={StyleSheet.absoluteFill}
+                />
+                <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
+                <Pressable className="flex-1" onPress={onClose} />
 
                 <View
                     className="bg-surfaceElevated rounded-t-[32px] border-t border-border px-6 pt-3"
@@ -97,13 +97,17 @@ export function LanguagePickerModal({
                             </Text>
                         </View>
 
-                        <TouchableOpacity
+                        <AnimatedPressable
                             onPress={onClose}
-                            activeOpacity={0.7}
-                            className="w-9 h-9 rounded-full bg-surface border border-border items-center justify-center"
+                            hapticMode="light"
+                            scaleTo={0.88}
+                            hitSlop={12}
+                            className="w-9 h-9 rounded-full bg-surface items-center justify-center"
+                            accessibilityRole="button"
+                            accessibilityLabel={t("common.actions.close")}
                         >
                             <Ionicons name="close" size={18} color={colors.textSecondary} />
-                        </TouchableOpacity>
+                        </AnimatedPressable>
                     </View>
 
                     <ScrollView
@@ -115,14 +119,23 @@ export function LanguagePickerModal({
                             hapticMode="light"
                             scaleTo={0.98}
                             className={`flex-row items-center justify-between px-4 py-3.5 rounded-2xl mb-1.5 ${
-                                selectedLanguage === "system" ? "bg-accentMuted" : ""
+                                selectedLanguage === "system" ? "bg-accent" : ""
                             }`}
                         >
                             <View className="flex-1 pr-3">
-                                <Text className="text-text font-semibold text-[15px]">
+                                <Text
+                                    className={`font-semibold text-[15px] ${
+                                        selectedLanguage === "system" ? "text-accentForeground" : "text-text"
+                                    }`}
+                                >
                                     {t("settings.language.systemDefault")}
                                 </Text>
-                                <Text className="text-textSecondary text-xs mt-0.5">
+                                <Text
+                                    className={`text-xs mt-0.5 ${
+                                        selectedLanguage === "system" ? "text-accentForeground" : "text-textSecondary"
+                                    }`}
+                                    style={selectedLanguage === "system" ? { opacity: 0.85 } : undefined}
+                                >
                                     {t("settings.language.systemDescription", {
                                         language: phoneLanguageLabel,
                                     })}
@@ -130,7 +143,7 @@ export function LanguagePickerModal({
                             </View>
 
                             {selectedLanguage === "system" && (
-                                <Ionicons name="checkmark" size={20} color={colors.accent} />
+                                <Ionicons name="checkmark" size={20} color={colors.accentForeground} />
                             )}
                         </AnimatedPressable>
 
@@ -145,20 +158,29 @@ export function LanguagePickerModal({
                                         hapticMode="light"
                                         scaleTo={0.98}
                                         className={`flex-row items-center justify-between px-4 py-3.5 rounded-2xl ${
-                                            isSelected ? "bg-accentMuted" : ""
+                                            isSelected ? "bg-accent" : ""
                                         }`}
                                     >
                                         <View className="flex-1 pr-3">
-                                            <Text className="text-text font-semibold text-[15px]">
+                                            <Text
+                                                className={`font-semibold text-[15px] ${
+                                                    isSelected ? "text-accentForeground" : "text-text"
+                                                }`}
+                                            >
                                                 {option.nativeName}
                                             </Text>
-                                            <Text className="text-textSecondary text-xs mt-0.5">
+                                            <Text
+                                                className={`text-xs mt-0.5 ${
+                                                    isSelected ? "text-accentForeground" : "text-textSecondary"
+                                                }`}
+                                                style={isSelected ? { opacity: 0.85 } : undefined}
+                                            >
                                                 {option.englishName}
                                             </Text>
                                         </View>
 
                                         {isSelected && (
-                                            <Ionicons name="checkmark" size={20} color={colors.accent} />
+                                            <Ionicons name="checkmark" size={20} color={colors.accentForeground} />
                                         )}
                                     </AnimatedPressable>
                                 );
@@ -167,15 +189,16 @@ export function LanguagePickerModal({
                     </ScrollView>
 
                     {/* Footer CTA */}
-                    <TouchableOpacity
+                    <AnimatedPressable
                         onPress={handleRequestLanguage}
-                        activeOpacity={0.7}
+                        hapticMode="light"
+                        scaleTo={0.96}
                         className="items-center justify-center py-3 mt-4"
                     >
                         <Text className="text-accent font-medium text-sm">
                             {t("settings.language.missingLanguage")}
                         </Text>
-                    </TouchableOpacity>
+                    </AnimatedPressable>
                 </View>
             </View>
         </Modal>

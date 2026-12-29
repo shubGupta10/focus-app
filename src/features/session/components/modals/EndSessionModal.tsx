@@ -1,9 +1,10 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
 import { useEffect, useState } from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import { Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 interface EndSessionModalProps {
@@ -61,7 +62,7 @@ function EndSessionContent({
                 <BlurView
                     intensity={isDarkMode ? 30 : 60}
                     tint={isDarkMode ? "dark" : "light"}
-                    className="absolute inset-0"
+                    style={StyleSheet.absoluteFill}
                 />
                 <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
                 <Pressable
@@ -72,7 +73,7 @@ function EndSessionContent({
                 />
 
                 <View
-                    className="bg-surfaceElevated border border-border w-[88%] max-w-sm rounded-[28px] p-6"
+                    className="bg-surfaceElevated w-[88%] max-w-sm rounded-[28px] p-6"
                     style={{
                         elevation: 6,
                         shadowColor: "#000",
@@ -102,37 +103,36 @@ function EndSessionContent({
                     </Text>
                     <View className="flex-col gap-3">
                         {/* M3 Filled Button (Primary Emphasis) */}
-                        <AnimatedPressable
+                        <SpringPressable
+                            animation="pill"
                             onPress={onClose}
                             hapticMode="light"
-                            scaleTo={0.97}
                             className="w-full bg-accent py-4 rounded-full items-center justify-center"
                             accessibilityRole="button"
                             accessibilityLabel={t("home.endSessionModal.keepFocusing")}
                         >
                             <Text
-                                className="text-accentForeground font-bold text-sm tracking-wider uppercase text-center"
+                                className="text-accentForeground font-bold text-base text-center"
                                 numberOfLines={1}
                             >
                                 {t("home.endSessionModal.keepFocusing")}
                             </Text>
-                        </AnimatedPressable>
+                        </SpringPressable>
 
-                        {/* M3 Destructive Tonal Button (Medium Emphasis) */}
                         <AnimatedPressable
                             onPress={isButtonDisabled ? undefined : onConfirmEnd}
                             disabled={isButtonDisabled}
                             hapticMode="heavy"
                             scaleTo={0.97}
                             className={`w-full py-3.5 rounded-full items-center justify-center ${isButtonDisabled
-                                ? "bg-surface opacity-50 border border-border"
-                                : "bg-destructiveMuted border border-transparent"
+                                ? "bg-surface opacity-50"
+                                : "bg-destructiveMuted"
                                 }`}
                             accessibilityRole="button"
                             accessibilityLabel={isStrict ? t("home.endSessionModal.useEmergencySkip") : t("home.endSessionModal.endSession")}
                         >
                             <Text
-                                className={`font-bold text-sm tracking-wider uppercase text-center ${isButtonDisabled ? "text-textMuted" : "text-destructive"
+                                className={`font-bold text-base text-center ${isButtonDisabled ? "text-textMuted" : "text-destructive"
                                     }`}
                                 numberOfLines={1}
                             >

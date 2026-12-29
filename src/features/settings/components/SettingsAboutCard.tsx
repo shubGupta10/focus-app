@@ -36,7 +36,7 @@ export function SettingsAboutCard() {
         setAnalyticsEnabled(val);
     };
 
-    const aboutRows = [
+    const supportRows = [
         {
             icon: "cloud-download-outline" as const,
             label: t("settings.about.appUpdates"),
@@ -48,6 +48,14 @@ export function SettingsAboutCard() {
             onPress: () => router.push("/feedback"),
         },
         {
+            icon: "mail-outline" as const,
+            label: t("settings.about.contactSupport"),
+            onPress: () => Linking.openURL("https://shubgupta.vercel.app"),
+        },
+    ];
+
+    const communityRows = [
+        {
             icon: "logo-discord" as const,
             label: t("settings.about.discord"),
             onPress: () => Linking.openURL("https://discord.gg/x7CvmA2qX"),
@@ -56,11 +64,6 @@ export function SettingsAboutCard() {
             icon: "logo-x" as const,
             label: t("settings.about.followX"),
             onPress: () => Linking.openURL("https://x.com/buildwithshub"),
-        },
-        {
-            icon: "mail-outline" as const,
-            label: t("settings.about.contactSupport"),
-            onPress: () => Linking.openURL("https://shubgupta.vercel.app"),
         },
         {
             icon: "shield-checkmark-outline" as const,
@@ -79,43 +82,65 @@ export function SettingsAboutCard() {
         },
     ];
 
+    const renderRow = (
+        row: {
+            icon: keyof typeof Ionicons.glyphMap;
+            label: string;
+            onPress: () => void | Promise<unknown>;
+        },
+        index: number,
+        total: number
+    ) => {
+        const isFirst = index === 0;
+        const isLast = index === total - 1;
+        return (
+            <Pressable
+                key={row.label}
+                onPress={row.onPress}
+                className="bg-surfaceElevated flex-row items-center justify-between px-5 py-4 active:opacity-80"
+                style={{
+                    borderTopLeftRadius: isFirst ? 24 : 6,
+                    borderTopRightRadius: isFirst ? 24 : 6,
+                    borderBottomLeftRadius: isLast ? 24 : 6,
+                    borderBottomRightRadius: isLast ? 24 : 6,
+                }}
+                accessibilityRole="button"
+                accessibilityLabel={row.label}
+            >
+                <View className="flex-row items-center flex-1 mr-3">
+                    <View className="w-7 items-center justify-center mr-4">
+                        <Ionicons name={row.icon} size={22} color={colors.textSecondary} />
+                    </View>
+                    <Text className="text-text font-bold text-[16px]">
+                        {row.label}
+                    </Text>
+                </View>
+                <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+            </Pressable>
+        );
+    };
+
+    const allRows = [...supportRows, ...communityRows];
+    const totalItems = allRows.length + 1;
+
     return (
         <View className="px-6 mb-10">
-            <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                 {t("settings.about.section")}
             </Text>
 
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl overflow-hidden py-2"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
-            >
-                {aboutRows.map((row) => (
-                    <Pressable
-                        key={row.label}
-                        onPress={row.onPress}
-                        className="flex-row items-center justify-between px-5 py-4 active:bg-surface"
-                        accessibilityRole="button"
-                        accessibilityLabel={row.label}
-                    >
-                        <View className="flex-row items-center flex-1 mr-3">
-                            <View className="w-7 items-center justify-center mr-4">
-                                <Ionicons name={row.icon} size={22} color={colors.textSecondary} />
-                            </View>
-                            <Text className="text-text font-bold text-[16px]">
-                                {row.label}
-                            </Text>
-                        </View>
-                        <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-                    </Pressable>
-                ))}
+            <View className="gap-[2px]">
+                {allRows.map((row, idx) => renderRow(row, idx, totalItems))}
 
-                <View className="flex-row items-center justify-between px-5 py-4">
+                <View
+                    className="bg-surfaceElevated flex-row items-center justify-between px-5 py-4"
+                    style={{
+                        borderTopLeftRadius: 6,
+                        borderTopRightRadius: 6,
+                        borderBottomLeftRadius: 24,
+                        borderBottomRightRadius: 24,
+                    }}
+                >
                     <View className="flex-row items-center flex-1 mr-3">
                         <View className="w-7 items-center justify-center mr-4">
                             <Ionicons name="analytics-outline" size={22} color={colors.textSecondary} />
@@ -137,7 +162,7 @@ export function SettingsAboutCard() {
             </View>
 
             <View className="items-center mt-6">
-                <Text className="text-textMuted text-[11px] font-medium tracking-widest uppercase">
+                <Text className="text-textMuted text-xs font-medium">
                     {t("settings.about.versionLabel", { version: Constants.expoConfig?.version ?? "1.0.0" })}
                 </Text>
             </View>

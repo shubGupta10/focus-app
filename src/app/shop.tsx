@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { ButtonGroup } from "@/components/ButtonGroup";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { Colors } from "@/constants/Colors";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -8,11 +8,10 @@ import { ShopStyleTile } from "@/features/shop/components/ShopStyleTile";
 import { getShopItemAddedTime, ShopItem } from "@/features/shop/data/shopCatalog";
 import { useShopController } from "@/features/shop/hooks/useShopController";
 import { STREAK_MILESTONES } from "@/features/streak/data/streakMilestones";
-import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FlatList, Text, View } from "react-native";
+import { FlatList, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 type ShopTab = "animation" | "theme";
@@ -239,50 +238,16 @@ export default function ShopScreen() {
                 style={{ backgroundColor: colors.surface }}
             >
                 <View className="px-4 pt-4 pb-2.5">
-                    <View
-                        className="w-full flex-row rounded-2xl p-1 border border-border"
-                        style={{ backgroundColor: colors.surfaceElevated }}
-                    >
-                        {(
-                            [
-                                { key: "animation", label: t("shop.tabs.animations"), icon: "sparkles-outline" as const },
-                                { key: "theme", label: t("shop.tabs.themes"), icon: "color-palette-outline" as const },
-                            ] as const
-                        ).map((tab) => {
-                            const isActive = activeTab === tab.key;
-                            return (
-                                <AnimatedPressable
-                                    key={tab.key}
-                                    onPress={() => setActiveTab(tab.key)}
-                                    hapticMode="light"
-                                    scaleTo={0.98}
-                                    className="flex-1 py-2.5 px-3 rounded-xl flex-row items-center justify-center"
-                                    style={{
-                                        backgroundColor: isActive ? colors.accent : "transparent",
-                                    }}
-                                    accessibilityRole="tab"
-                                    accessibilityState={{ selected: isActive }}
-                                    accessibilityLabel={tab.label}
-                                >
-                                    <Ionicons
-                                        name={tab.icon}
-                                        size={15}
-                                        color={isActive ? colors.accentForeground : colors.textSecondary}
-                                        style={{ marginRight: 6 }}
-                                    />
-                                    <Text
-                                        className={`text-[13.5px] ${isActive ? "font-bold" : "font-medium"}`}
-                                        style={{
-                                            color: isActive ? colors.accentForeground : colors.textSecondary,
-                                        }}
-                                        numberOfLines={1}
-                                    >
-                                        {tab.label}
-                                    </Text>
-                                </AnimatedPressable>
-                            );
-                        })}
-                    </View>
+                    <ButtonGroup
+                        options={[
+                            { value: "animation", label: t("shop.tabs.animations"), icon: "sparkles-outline" },
+                            { value: "theme", label: t("shop.tabs.themes"), icon: "color-palette-outline" },
+                        ]}
+                        value={activeTab}
+                        onChange={setActiveTab}
+                        iconSize={15}
+                        role="tab"
+                    />
                 </View>
 
                 <View className="flex-1">

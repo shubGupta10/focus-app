@@ -5,7 +5,7 @@ import { RoutineEditorModal } from "../../features/routines/components/modals/Ro
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { FlatList, Text, View } from "react-native";
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { GlobalLoader } from "@/components/GlobalLoader";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useRoutinesController } from "../../features/routines/hooks/useRoutinesController";
@@ -78,7 +78,7 @@ export default function RoutinesTab() {
                     showsVerticalScrollIndicator={false}
                     contentContainerStyle={{ paddingHorizontal: 24, paddingTop: 10, paddingBottom: 96 }}
                     ListHeaderComponent={
-                        <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+                        <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                             {t("routines.yourSchedules")}
                         </Text>
                     }
@@ -96,10 +96,12 @@ export default function RoutinesTab() {
 
             {!isLoading && routines.length > 0 && (
                 <View className="absolute bottom-6 right-6">
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="icon"
+                        baseRadius={16}
+                        pressedRadius={28}
                         onPress={() => handleOpenCreate()}
                         hapticMode="medium"
-                        scaleTo={0.92}
                         disabled={engine.isSessionActive}
                         className={`w-14 h-14 rounded-2xl bg-accent items-center justify-center shadow-lg ${engine.isSessionActive ? 'opacity-50' : ''}`}
                         style={{
@@ -114,7 +116,7 @@ export default function RoutinesTab() {
                         accessibilityLabel={t("routines.createFabA11y")}
                     >
                         <Ionicons name="add" size={28} color={colors.accentForeground} />
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
             )}
 

@@ -30,47 +30,40 @@ export function SettingsLanguageCard() {
     const currentLabel = LANGUAGE_DISPLAY[activeLanguage];
 
     return (
-        <View className="px-6 mb-6">
-            <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+        <View className="px-6 mb-5">
+            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                 {t("settings.language.section")}
             </Text>
 
-            <View className="bg-surfaceElevated border border-border rounded-3xl p-5"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
+            <AnimatedPressable
+                onPress={() => setShowModal(true)}
+                hapticMode="light"
+                scaleTo={0.98}
+                className="bg-surfaceElevated rounded-3xl px-5 py-4 flex-row items-center justify-between"
+                accessibilityRole="button"
+                accessibilityLabel={`${t("settings.language.title")}: ${currentLabel}`}
             >
-                <AnimatedPressable
-                    onPress={() => setShowModal(true)}
-                    hapticMode="light"
-                    scaleTo={0.98}
-                    className="flex-row items-center justify-between"
-                    accessibilityRole="button"
-                    accessibilityLabel={`${t("settings.language.title")}: ${currentLabel}`}
-                >
-                    <View className="flex-1 pr-4">
-                        <Text className="text-text font-bold text-[16px] mb-1">
+                <View className="flex-row items-center flex-1 pr-3">
+                    <View className="w-7 items-center justify-center mr-4">
+                        <Ionicons name="language-outline" size={22} color={colors.textSecondary} />
+                    </View>
+                    <View className="flex-1">
+                        <Text className="text-text font-bold text-[16px] mb-0.5">
                             {t("settings.language.title")}
                         </Text>
-
                         <Text className="text-textSecondary text-sm leading-5">
                             {t("settings.language.description")}
                         </Text>
                     </View>
+                </View>
 
-                    <View className="flex-row items-center bg-surface border border-border px-3.5 py-2 rounded-2xl">
-                        <Text className="text-text font-bold text-sm mr-1.5">
-                            {currentLabel}
-                        </Text>
-
-                        <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
-                    </View>
-                </AnimatedPressable>
-            </View>
+                <View className="flex-row items-center bg-surface px-3.5 py-2 rounded-full">
+                    <Text className="text-text font-semibold text-sm mr-1">
+                        {currentLabel}
+                    </Text>
+                    <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
+                </View>
+            </AnimatedPressable>
 
 
             <LanguagePickerModal

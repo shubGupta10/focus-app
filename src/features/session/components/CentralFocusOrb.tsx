@@ -1,3 +1,4 @@
+import { SpringPressable } from "@/components/SpringPressable";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useSettings } from "@/hooks/useSettings";
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -272,15 +273,15 @@ export function CentralFocusOrb({
                                             id="orbTextScrim"
                                             cx="170"
                                             cy="170"
-                                            r="118"
+                                            r="98"
                                             gradientUnits="userSpaceOnUse"
                                         >
-                                            <Stop offset="0" stopColor={colors.background} stopOpacity="0.92" />
-                                            <Stop offset="0.6" stopColor={colors.background} stopOpacity="0.8" />
+                                            <Stop offset="0" stopColor={colors.background} stopOpacity="0.88" />
+                                            <Stop offset="0.6" stopColor={colors.background} stopOpacity="0.55" />
                                             <Stop offset="1" stopColor={colors.background} stopOpacity="0" />
                                         </RadialGradient>
                                     </Defs>
-                                    <Circle cx="170" cy="170" r="118" fill="url(#orbTextScrim)" />
+                                    <Circle cx="170" cy="170" r="98" fill="url(#orbTextScrim)" />
                                 </Svg>
                             </View>
                         )}
@@ -364,16 +365,17 @@ export function CentralFocusOrb({
                         </Animated.View>
                     </View>
                 ) : (
-                    <Pressable
+                    <SpringPressable
+                        animation="orb"
                         disabled={disabled}
                         onPress={() => {
                             if (disabled) return;
-                            if (useAppStore.getState().hapticsEnabled) {
-                                try { Vibration.vibrate(12); } catch { }
-                            }
                             onStartPress?.();
                         }}
-                        className="w-48 h-48 rounded-full items-center justify-center active:opacity-85"
+                        accessibilityRole="button"
+                        accessibilityLabel={idleAccessibilityLabel ?? t("home.orb.startLabel")}
+                        accessibilityHint={t("home.orb.startHint")}
+                        className="w-48 h-48 items-center justify-center"
                         style={{
                             backgroundColor: colorAccent,
                             shadowColor: colorAccent,
@@ -381,12 +383,7 @@ export function CentralFocusOrb({
                             shadowOpacity: 0.4,
                             shadowRadius: 24,
                             elevation: 4,
-                            borderWidth: 1.5,
-                            borderColor: colors.border,
                         }}
-                        accessibilityRole="button"
-                        accessibilityLabel={idleAccessibilityLabel ?? t("home.orb.startLabel")}
-                        accessibilityHint={t("home.orb.startHint")}
                     >
                         <View className="w-40 h-40 rounded-full items-center justify-center px-4">
                             <Ionicons
@@ -397,7 +394,7 @@ export function CentralFocusOrb({
                             />
                             {!previewOnly && (
                                 <Text
-                                    className="font-extrabold text-[11px] tracking-widest uppercase text-center mt-2"
+                                    className="font-bold text-[13px] text-center mt-2"
                                     style={{ color: colors.accentForeground }}
                                     numberOfLines={1}
                                     adjustsFontSizeToFit
@@ -407,7 +404,7 @@ export function CentralFocusOrb({
                                 </Text>
                             )}
                         </View>
-                    </Pressable>
+                    </SpringPressable>
                 )}
             </View>
         </View>

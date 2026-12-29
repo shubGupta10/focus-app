@@ -13,20 +13,11 @@ export function FeedbackEmailInput({ email, onChangeEmail }: FeedbackEmailInputP
 
     return (
         <View className="mb-6">
-            <View className="flex-row justify-between items-center mb-3">
-                <Text className="text-text font-bold text-base">{t("feedback.emailTitle")}</Text>
+            <View className="flex-row justify-between items-center mb-2.5 px-2">
+                <Text className="text-accent font-bold text-[13px]">{t("feedback.emailTitle")}</Text>
                 <Text className="text-textMuted text-xs font-medium">{t("feedback.optional")}</Text>
             </View>
-            <View
-                className="bg-surfaceElevated border border-border rounded-2xl px-5 py-4 mb-2 shadow-sm"
-                style={{
-                    elevation: 1,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 2 },
-                    shadowOpacity: 0.03,
-                    shadowRadius: 8,
-                }}
-            >
+            <View className="bg-surfaceElevated rounded-3xl px-5 py-4 mb-2">
                 <TextInput
                     value={email}
                     onChangeText={onChangeEmail}

@@ -1,4 +1,5 @@
 import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { CoinIcon } from "@/components/CoinIcon";
 import { ShieldIcon } from "@/components/ShieldIcon";
 import { useTheme } from "@/contexts/ThemeContext";
@@ -98,8 +99,8 @@ export function MilestonesTimeline({
 
     return (
         <View className="mb-6">
-            <View className="flex-row justify-between items-center mb-4 px-1">
-                <Text className="text-textSecondary font-bold text-xs tracking-widest uppercase">
+            <View className="flex-row justify-between items-center mb-2.5 px-2">
+                <Text className="text-accent font-bold text-[13px]">
                     {t("streak.milestones.title")}
                 </Text>
                 <Text className="text-textSecondary text-xs font-medium">
@@ -110,7 +111,7 @@ export function MilestonesTimeline({
                 </Text>
             </View>
 
-            <View>
+            <View className="bg-surfaceElevated rounded-3xl p-5">
                 {STREAK_MILESTONES.map((milestone, index) => {
                     const isLast = index === STREAK_MILESTONES.length - 1;
                     const isReached = bestStreak >= milestone.days;
@@ -123,11 +124,12 @@ export function MilestonesTimeline({
                     const isAnimation = milestone.type === "animation";
 
                     const previewBoxStyle = {
+                        borderWidth: (milestone.type === "shield" || isAnimation) && isReached ? 1.5 : 0,
                         borderColor:
                             (milestone.type === "shield" || isAnimation) && isReached
                                 ? colors.accent
-                                : colors.border,
-                        backgroundColor: colors.surfaceElevated,
+                                : "transparent",
+                        backgroundColor: colors.surface,
                     };
 
                     return (
@@ -135,16 +137,15 @@ export function MilestonesTimeline({
                             {/* Left Timeline Node & Line */}
                             <View className="items-center mr-3.5">
                                 <View
-                                    className="w-14 h-14 rounded-2xl overflow-hidden border"
+                                    className="w-14 h-14 rounded-2xl overflow-hidden"
                                     style={{
-                                        borderColor: isReached ? colors.accent : colors.border,
-                                        backgroundColor: isReached ? colors.accent : colors.surfaceElevated,
+                                        backgroundColor: isReached ? colors.accent : colors.surface,
                                     }}
                                 >
                                     <View
                                         className="py-1 items-center justify-center"
                                         style={{
-                                            backgroundColor: isReached ? "rgba(0, 0, 0, 0.1)" : colors.surface,
+                                            backgroundColor: isReached ? "rgba(0, 0, 0, 0.1)" : colors.border + "59",
                                         }}
                                     >
                                         <Text
@@ -192,12 +193,15 @@ export function MilestonesTimeline({
                                     {isAnimation ? (
                                         <View className="mt-2.5">
                                             {isReached && !isClaimed ? (
-                                                <View className="flex-row items-center gap-2">
-                                                    <AnimatedPressable
+                                                <View className="flex-row flex-wrap items-center gap-2">
+                                                    <SpringPressable
+                                                        animation="pill"
+                                                        baseRadius={16}
+                                                        pressedRadius={8}
                                                         onPress={() => onClaim(milestone)}
                                                         disabled={claimingId === milestone.id}
                                                         hapticMode="medium"
-                                                        scaleTo={0.94}
+                                                        hitSlop={8}
                                                         className="px-4 py-1.5 rounded-full"
                                                         style={{ backgroundColor: colors.accent }}
                                                     >
@@ -207,12 +211,13 @@ export function MilestonesTimeline({
                                                         >
                                                             {claimingId === milestone.id ? t("streak.milestones.claiming") : t("streak.milestones.claim")}
                                                         </Text>
-                                                    </AnimatedPressable>
+                                                    </SpringPressable>
                                                     <AnimatedPressable
                                                         onPress={() => openAnimationPreview(milestone.itemId)}
                                                         hapticMode="light"
                                                         scaleTo={0.95}
-                                                        className="px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
+                                                        hitSlop={8}
+                                                        className="px-3.5 py-1.5 rounded-full bg-surface"
                                                     >
                                                         <Text className="text-xs font-semibold text-textSecondary">
                                                             {t("streak.milestones.preview")}
@@ -220,7 +225,7 @@ export function MilestonesTimeline({
                                                     </AnimatedPressable>
                                                 </View>
                                             ) : isReached && isClaimed ? (
-                                                <View className="flex-row items-center gap-3">
+                                                <View className="flex-row flex-wrap items-center gap-x-3 gap-y-2">
                                                     <Text
                                                         className="text-xs font-bold"
                                                         style={{ color: colors.accent }}
@@ -231,7 +236,8 @@ export function MilestonesTimeline({
                                                         onPress={() => openAnimationPreview(milestone.itemId)}
                                                         hapticMode="light"
                                                         scaleTo={0.95}
-                                                        className="px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
+                                                        hitSlop={8}
+                                                        className="px-3.5 py-1.5 rounded-full bg-surface"
                                                     >
                                                         <Text className="text-xs font-semibold text-textSecondary">
                                                             {t("streak.milestones.preview")}
@@ -242,7 +248,7 @@ export function MilestonesTimeline({
                                                 <View>
                                                     {isNext && (
                                                         <View className="flex-row items-center mt-0.5 mb-2.5 gap-3">
-                                                            <View className="flex-1 h-1.5 bg-surface rounded-full overflow-hidden">
+                                                            <View className="flex-1 h-2 bg-surface rounded-full overflow-hidden">
                                                                 <View
                                                                     className="h-full rounded-full"
                                                                     style={{
@@ -261,7 +267,8 @@ export function MilestonesTimeline({
                                                             onPress={() => openAnimationPreview(milestone.itemId)}
                                                             hapticMode="light"
                                                             scaleTo={0.95}
-                                                            className="flex-row items-center px-3 py-1.5 rounded-full border border-border bg-surfaceElevated"
+                                                            hitSlop={8}
+                                                            className="flex-row items-center max-w-full shrink px-3.5 py-1.5 rounded-full bg-surface"
                                                         >
                                                             <Ionicons
                                                                 name="eye-outline"
@@ -269,7 +276,7 @@ export function MilestonesTimeline({
                                                                 color={colors.textSecondary}
                                                                 style={{ marginRight: 5 }}
                                                             />
-                                                            <Text className="text-xs font-semibold text-textSecondary">
+                                                            <Text className="text-xs font-semibold text-textSecondary shrink">
                                                                 {t("streak.milestones.previewInShop")}
                                                             </Text>
                                                         </AnimatedPressable>
@@ -286,11 +293,14 @@ export function MilestonesTimeline({
                                         </Text>
                                     ) : isReached ? (
                                         <View className="flex-row mt-3">
-                                            <AnimatedPressable
+                                            <SpringPressable
+                                                animation="pill"
+                                                baseRadius={16}
+                                                pressedRadius={8}
                                                 onPress={() => onClaim(milestone)}
                                                 disabled={claimingId === milestone.id}
                                                 hapticMode="medium"
-                                                scaleTo={0.94}
+                                                hitSlop={8}
                                                 className="px-4 py-1.5 rounded-full"
                                                 style={{ backgroundColor: colors.accent }}
                                             >
@@ -300,11 +310,11 @@ export function MilestonesTimeline({
                                                 >
                                                     {claimingId === milestone.id ? t("streak.milestones.claiming") : t("streak.milestones.claim")}
                                                 </Text>
-                                            </AnimatedPressable>
+                                            </SpringPressable>
                                         </View>
                                     ) : isNext ? (
                                         <View className="flex-row items-center mt-3 gap-3">
-                                            <View className="flex-1 h-1.5 bg-surface rounded-full overflow-hidden">
+                                            <View className="flex-1 h-2 bg-surface rounded-full overflow-hidden">
                                                 <View
                                                     className="h-full rounded-full"
                                                     style={{
@@ -326,7 +336,7 @@ export function MilestonesTimeline({
                                         onPress={() => openAnimationPreview(milestone.itemId)}
                                         hapticMode="light"
                                         scaleTo={0.94}
-                                        className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center border"
+                                        className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center"
                                         style={previewBoxStyle}
                                         accessibilityRole="button"
                                         accessibilityLabel={t("streak.milestones.previewA11y", { title: milestoneTitle })}
@@ -335,7 +345,7 @@ export function MilestonesTimeline({
                                     </AnimatedPressable>
                                 ) : (
                                     <View
-                                        className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center border"
+                                        className="w-14 h-14 rounded-2xl overflow-hidden items-center justify-center"
                                         style={previewBoxStyle}
                                     >
                                         <RewardPreview milestone={milestone} isReached={isReached} />

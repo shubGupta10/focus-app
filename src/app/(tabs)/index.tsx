@@ -59,7 +59,6 @@ export default function Index() {
         hasAllPermissions,
         hasSelectedApps,
         showPermission,
-        setShowPermission,
         isTimerModalVisible,
         setIsTimerModalVisible,
         isEndModalVisible,
@@ -195,7 +194,6 @@ export default function Index() {
                         <View className={`flex-row items-center ${isSmallDevice ? "gap-1.5" : "gap-2"}`}>
                             <ActionPill
                                 onPress={() => router.push("/shop")}
-                                scaleTo={0.94}
                                 hitSlop={{ top: 6, bottom: 6, left: 6, right: 4 }}
                                 className={`px-3 ${isSmallDevice ? "h-9" : "h-10"}`}
                                 label={formatCoinBalance(totalCoins)}
@@ -207,45 +205,59 @@ export default function Index() {
                                 style={{ elevation: 0, shadowOpacity: 0 }}
                             />
 
-                            <AnimatedPressable
-                                onPress={() => router.push("/notifications")}
-                                hapticMode="light"
-                                scaleTo={0.92}
-                                hitSlop={4}
-                                className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} rounded-full bg-surfaceElevated border border-border items-center justify-center`}
-                                accessibilityRole="button"
-                                accessibilityLabel={t("home.header.openNotifications")}
-                            >
-                                <Ionicons
-                                    name="notifications-outline"
-                                    size={isSmallDevice ? 18 : 20}
-                                    color={colors.textSecondary}
-                                />
+                            <View className="flex-row items-center gap-[2px]">
+                                <AnimatedPressable
+                                    onPress={() => router.push("/notifications")}
+                                    hapticMode="light"
+                                    scaleTo={0.92}
+                                    hitSlop={{ top: isSmallDevice ? 6 : 4, bottom: isSmallDevice ? 6 : 4, left: isSmallDevice ? 6 : 4, right: 1 }}
+                                    className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} bg-surfaceElevated items-center justify-center`}
+                                    style={{
+                                        borderTopLeftRadius: 20,
+                                        borderBottomLeftRadius: 20,
+                                        borderTopRightRadius: 6,
+                                        borderBottomRightRadius: 6,
+                                    }}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t("home.header.openNotifications")}
+                                >
+                                    <Ionicons
+                                        name="notifications-outline"
+                                        size={isSmallDevice ? 18 : 20}
+                                        color={colors.textSecondary}
+                                    />
 
-                                {unreadCount > 0 && (
-                                    <View className="absolute -top-0.5 -right-0.5 min-w-[16px] h-[16px] rounded-full bg-accent items-center justify-center px-1 border-[1.5px] border-background">
-                                        <Text className="text-accentForeground text-[9px] font-black leading-none">
-                                            {unreadCount > 9 ? "9+" : unreadCount}
-                                        </Text>
-                                    </View>
-                                )}
-                            </AnimatedPressable>
+                                    {unreadCount > 0 && (
+                                        <View className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] rounded-full bg-accent items-center justify-center px-1 border-[1.5px] border-background">
+                                            <Text className="text-accentForeground text-[10px] font-black leading-none">
+                                                {unreadCount > 9 ? "9+" : unreadCount}
+                                            </Text>
+                                        </View>
+                                    )}
+                                </AnimatedPressable>
 
-                            <AnimatedPressable
-                                onPress={() => router.push("/settings")}
-                                hapticMode="light"
-                                scaleTo={0.92}
-                                hitSlop={4}
-                                className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} rounded-full bg-surfaceElevated border border-border items-center justify-center`}
-                                accessibilityRole="button"
-                                accessibilityLabel={t("home.header.openSettings")}
-                            >
-                                <Ionicons
-                                    name="settings-outline"
-                                    size={isSmallDevice ? 18 : 20}
-                                    color={colors.textSecondary}
-                                />
-                            </AnimatedPressable>
+                                <AnimatedPressable
+                                    onPress={() => router.push("/settings")}
+                                    hapticMode="light"
+                                    scaleTo={0.92}
+                                    hitSlop={{ top: isSmallDevice ? 6 : 4, bottom: isSmallDevice ? 6 : 4, left: 1, right: isSmallDevice ? 6 : 4 }}
+                                    className={`${isSmallDevice ? "w-9 h-9" : "w-10 h-10"} bg-surfaceElevated items-center justify-center`}
+                                    style={{
+                                        borderTopLeftRadius: 6,
+                                        borderBottomLeftRadius: 6,
+                                        borderTopRightRadius: 20,
+                                        borderBottomRightRadius: 20,
+                                    }}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t("home.header.openSettings")}
+                                >
+                                    <Ionicons
+                                        name="settings-outline"
+                                        size={isSmallDevice ? 18 : 20}
+                                        color={colors.textSecondary}
+                                    />
+                                </AnimatedPressable>
+                            </View>
                         </View>
                     </View>
 
@@ -277,38 +289,19 @@ export default function Index() {
                     >
                         {(!hasSelectedApps || !hasAllPermissions) && (
                             <View className={`items-center ${isSmallDevice ? "mt-1" : "mt-2"}`}>
-                                <AnimatedPressable
-                                    onPress={() => {
-                                        if (!hasSelectedApps) {
-                                            router.push("/(tabs)/apps");
-                                        } else if (!hasAllPermissions) {
-                                            setShowPermission(true);
-                                        }
-                                    }}
-                                    hapticMode="light"
-                                    scaleTo={0.96}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={!hasSelectedApps ? t("home.setup.chooseAppsStep") : t("home.setup.enablePermissionsStep")}
-                                    className={`flex-row items-center bg-surfaceElevated border border-border px-5 ${isSmallDevice ? "py-2.5 mt-1" : "py-3 mt-3"} rounded-full shadow-sm`}
-                                    style={{
-                                        elevation: 3,
-                                        shadowColor: "#000",
-                                        shadowOffset: { width: 0, height: 2 },
-                                        shadowOpacity: 0.06,
-                                        shadowRadius: 8,
-                                    }}
+                                <View
+                                    className={`flex-row items-center ${isSmallDevice ? "mt-1" : "mt-3"}`}
                                 >
                                     <Ionicons
                                         name={!hasSelectedApps ? "apps-outline" : "shield-outline"}
-                                        size={18}
+                                        size={15}
                                         color={colors.accent}
-                                        style={{ marginRight: 8 }}
+                                        style={{ marginRight: 7 }}
                                     />
-                                    <Text className="text-text font-bold text-[15px] mr-2">
+                                    <Text className="text-textSecondary font-semibold text-xs">
                                         {!hasSelectedApps ? t("home.setup.chooseAppsStep") : t("home.setup.enablePermissionsStep")}
                                     </Text>
-                                    <Ionicons name="chevron-forward" size={16} color={colors.textSecondary} />
-                                </AnimatedPressable>
+                                </View>
                             </View>
                         )}
 
@@ -335,7 +328,7 @@ export default function Index() {
                         </View>
 
                         <View
-                            className="w-full mt-auto flex-row items-center justify-center gap-2.5"
+                            className="w-full mt-auto flex-row items-center justify-center gap-[2px]"
                             style={{ marginBottom: isSmallDevice ? 16 : 24 }}
                         >
                             {hasSelectedApps && hasAllPermissions ? (
@@ -349,9 +342,16 @@ export default function Index() {
                                                 }
                                                 engine.startSession(defaultDurationMinutes, false);
                                             }}
+                                            animation="segment"
                                             hapticMode="medium"
                                             hitSlop={{ top: 4, bottom: 4 }}
                                             className={`w-full px-3.5 ${isSmallDevice ? "h-10" : "h-11"}`}
+                                            style={{
+                                                borderTopLeftRadius: 24,
+                                                borderBottomLeftRadius: 24,
+                                                borderTopRightRadius: 6,
+                                                borderBottomRightRadius: 6,
+                                            }}
                                             label={presetPillLabel}
                                             leftIcon={
                                                 <Ionicons
@@ -371,8 +371,15 @@ export default function Index() {
                                     <View style={{ flexGrow: 1, flexShrink: 1 }}>
                                         <ActionPill
                                             onPress={() => router.push("/(tabs)/apps")}
+                                            animation="segment"
                                             hitSlop={{ top: 4, bottom: 4 }}
                                             className={`w-full px-3.5 ${isSmallDevice ? "h-10" : "h-11"}`}
+                                            style={{
+                                                borderTopLeftRadius: 6,
+                                                borderBottomLeftRadius: 6,
+                                                borderTopRightRadius: 24,
+                                                borderBottomRightRadius: 24,
+                                            }}
                                             label={t("home.blockedPill.count", { count: engine.selectedApps.length })}
                                             leftIcon={
                                                 <Ionicons

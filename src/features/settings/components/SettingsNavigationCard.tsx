@@ -1,41 +1,41 @@
+import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { useTheme } from "@/contexts/ThemeContext";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 export function SettingsNavigationCard() {
     const { t } = useTranslation();
+    const { colors } = useTheme();
 
     return (
-        <View className="px-6 mb-6">
-            <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+        <View className="px-6 mb-5">
+            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                 {t("settings.guides.section")}
             </Text>
-            
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl p-5"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
+
+            <AnimatedPressable
+                onPress={() => router.push("/onboarding")}
+                hapticMode="light"
+                scaleTo={0.98}
+                className="bg-surfaceElevated rounded-3xl px-5 py-4 flex-row items-center justify-between"
+                accessibilityRole="button"
+                accessibilityLabel={t("settings.guides.onboardingTitle")}
             >
-                <View className="mb-5">
-                    <Text className="text-text font-bold text-[16px] mb-1">{t("settings.guides.onboardingTitle")}</Text>
-                    <Text className="text-textSecondary text-sm leading-5">
-                        {t("settings.guides.onboardingDescription")}
-                    </Text>
+                <View className="flex-row items-center flex-1 pr-3">
+                    <View className="w-7 items-center justify-center mr-4">
+                        <Ionicons name="compass-outline" size={22} color={colors.textSecondary} />
+                    </View>
+                    <View className="flex-1">
+                        <Text className="text-text font-bold text-[16px] mb-0.5">{t("settings.guides.onboardingTitle")}</Text>
+                        <Text className="text-textSecondary text-sm leading-5" numberOfLines={2}>
+                            {t("settings.guides.onboardingDescription")}
+                        </Text>
+                    </View>
                 </View>
-                <Pressable
-                    onPress={() => router.push("/onboarding")}
-                    className="bg-accent py-3 px-6 rounded-full items-center justify-center active:opacity-80 self-end"
-                >
-                    <Text className="text-accentForeground font-bold text-[14px] tracking-wide">
-                        {t("settings.guides.revisitButton")}
-                    </Text>
-                </Pressable>
-            </View>
+                <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+            </AnimatedPressable>
         </View>
     );
 }

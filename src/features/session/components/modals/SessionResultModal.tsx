@@ -1,9 +1,9 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { CoinIcon } from "@/components/CoinIcon";
 import { useTheme } from "@/contexts/ThemeContext";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { BlurView } from "expo-blur";
-import { Modal, Text, View } from "react-native";
+import { Modal, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
 interface SessionResultModalProps {
@@ -30,13 +30,13 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
             <BlurView
                 intensity={isDarkMode ? 30 : 45}
                 tint={isDarkMode ? "dark" : "light"}
-                className="absolute inset-0"
+                style={StyleSheet.absoluteFill}
             />
             <View style={{ backgroundColor: colors.scrim }} className="absolute inset-0" />
 
             <View className="flex-1 justify-center items-center px-6">
                 <View
-                    className="w-full max-w-sm bg-surfaceElevated border border-border rounded-[28px] p-8 items-center"
+                    className="w-full max-w-sm bg-surfaceElevated rounded-[28px] p-8 items-center"
                     style={{
                         elevation: 6,
                         shadowColor: "#000",
@@ -66,7 +66,7 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
 
                     {isSuccess && result.coins > 0 && (
                         <View className="bg-surface rounded-2xl py-4 px-6 w-full items-center mb-2">
-                            <Text className="text-textSecondary text-[10px] font-bold uppercase tracking-wider mb-1">
+                            <Text className="text-textSecondary text-xs font-semibold mb-1">
                                 {t("home.resultModal.rewardEarned")}
                             </Text>
                             <View className="flex-row items-center justify-center">
@@ -76,7 +76,7 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                             {result.isStrict && (
                                 <View className="flex-row items-center mt-2">
                                     <Ionicons name="shield-checkmark" size={12} color={colors.accent} style={{ marginRight: 4 }} />
-                                    <Text className="text-accent text-[10px] font-bold uppercase tracking-wider">
+                                    <Text className="text-accent text-[10px] font-bold">
                                         {t("home.resultModal.strictBonus")}
                                     </Text>
                                 </View>
@@ -85,18 +85,18 @@ export function SessionResultModal({ visible, onClose, result }: SessionResultMo
                     )}
 
                     {/* M3 Filled Button */}
-                    <AnimatedPressable
+                    <SpringPressable
+                        animation="pill"
                         onPress={onClose}
                         hapticMode="light"
-                        scaleTo={0.97}
                         className="w-full rounded-full py-4 items-center justify-center bg-accent mt-4"
                         accessibilityRole="button"
                         accessibilityLabel={isSuccess ? t("common.actions.continue") : t("common.actions.dismiss")}
                     >
-                        <Text className="font-bold text-base uppercase tracking-wider text-accentForeground">
+                        <Text className="font-bold text-base text-accentForeground">
                             {isSuccess ? t("home.resultModal.continue") : t("home.resultModal.dismiss")}
                         </Text>
-                    </AnimatedPressable>
+                    </SpringPressable>
                 </View>
             </View>
         </Modal>

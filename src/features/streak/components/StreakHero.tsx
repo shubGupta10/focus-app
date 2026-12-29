@@ -37,7 +37,7 @@ export function StreakHero({
             </Text>
 
             {showPassiveShield && streakShields > 0 ? (
-                <View className="flex-row items-center px-3.5 py-1.5 rounded-full bg-surfaceElevated border border-border mt-4">
+                <View className="flex-row items-center px-3.5 py-1.5 rounded-full bg-surfaceElevated mt-4">
                     <View style={{ marginRight: 6 }}>
                         <ShieldIcon size={14} color={colors.textSecondary} />
                     </View>

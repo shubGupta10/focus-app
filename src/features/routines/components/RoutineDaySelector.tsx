@@ -1,4 +1,4 @@
-import { AnimatedPressable } from "@/components/AnimatedPressable";
+import { SpringPressable } from "@/components/SpringPressable";
 import { Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 
@@ -25,20 +25,22 @@ export function RoutineDaySelector({
 
     return (
         <View className="mb-7">
-            <Text className="text-textSecondary text-xs font-bold uppercase tracking-wider mb-2.5 px-1">
+            <Text className="text-accent text-[13px] font-bold mb-2.5 ml-1">
                 {t("routines.editor.activeDays")}
             </Text>
-            <View className="flex-row justify-between">
+            <View className="flex-row gap-1.5">
                 {DAYS.map((day) => {
                     const isSelected = selectedDays.has(day.value);
                     const label = t(`common.days.short.${day.key}`);
                     return (
-                        <AnimatedPressable
+                        <SpringPressable
                             key={day.value}
+                            animation="tile"
+                            baseRadius={isSelected ? 22 : 12}
+                            pressedRadius={isSelected ? 12 : 22}
                             onPress={() => onToggleDay(day.value)}
                             hapticMode="light"
-                            scaleTo={0.88}
-                            className={`w-11 h-11 rounded-full items-center justify-center ${isSelected ? "bg-accent" : "bg-surfaceElevated border border-border"
+                            className={`flex-1 h-11 items-center justify-center ${isSelected ? "bg-accent" : "bg-surfaceElevated"
                                 }`}
                             accessibilityRole="checkbox"
                             accessibilityState={{ checked: isSelected }}
@@ -50,7 +52,7 @@ export function RoutineDaySelector({
                             >
                                 {label}
                             </Text>
-                        </AnimatedPressable>
+                        </SpringPressable>
                     );
                 })}
             </View>

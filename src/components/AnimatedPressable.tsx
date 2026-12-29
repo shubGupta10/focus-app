@@ -1,17 +1,17 @@
 import { useAppStore } from "@/store/useAppStore";
-import * as Haptics from "expo-haptics"
-import { ReactNode } from "react";
-import { Pressable, PressableProps, ViewStyle, StyleProp } from "react-native"
-import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated"
+import * as Haptics from "expo-haptics";
+import { ReactNode, useEffect } from "react";
+import { Pressable, PressableProps, ViewStyle, StyleProp } from "react-native";
+import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 
 const AnimatedPressableComponent = Animated.createAnimatedComponent(Pressable);
 
 interface AnimatedPressableProps extends Omit<PressableProps, 'style'> {
     children: ReactNode;
-    hapticMode?: 'light' | 'medium' | 'heavy' | 'success' | 'error' | 'none'
+    hapticMode?: 'light' | 'medium' | 'heavy' | 'success' | 'error' | 'none';
     scaleTo?: number;
     className?: string;
-    style?: StyleProp<ViewStyle>
+    style?: StyleProp<ViewStyle>;
 }
 
 export function AnimatedPressable({
@@ -20,6 +20,7 @@ export function AnimatedPressable({
     scaleTo = 0.86,
     className,
     style,
+    disabled,
     onPressIn,
     onPressOut,
     onPress,
@@ -27,11 +28,24 @@ export function AnimatedPressable({
 }: AnimatedPressableProps) {
     const scale = useSharedValue(1);
     const opacity = useSharedValue(1);
+    const isDisabled = Boolean(disabled);
+
+    useEffect(() => {
+        if (isDisabled) {
+            scale.value = 1;
+            opacity.value = 1;
+        }
+    }, [isDisabled, scale, opacity]);
 
     const animatedStyle = useAnimatedStyle(() => {
+        if (isDisabled) {
+            return {
+                transform: [{ scale: scale.value }],
+            };
+        }
         return {
             transform: [{ scale: scale.value }],
-            opacity: opacity.value
+            opacity: opacity.value,
         };
     });
 
@@ -39,19 +53,24 @@ export function AnimatedPressable({
         if (!useAppStore.getState().hapticsEnabled) return;
 
         switch (hapticMode) {
-            case 'light': Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+            case 'light':
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
                 break;
 
-            case 'medium': Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+            case 'medium':
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
                 break;
 
-            case 'heavy': Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy);
+            case 'heavy':
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
                 break;
 
-            case 'success': Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+            case 'success':
+                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
                 break;
 
-            case 'error': Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
+            case 'error':
+                Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
                 break;
 
             case 'none':
@@ -64,14 +83,16 @@ export function AnimatedPressable({
         <AnimatedPressableComponent
             className={className}
             style={[style, animatedStyle]}
-
+            disabled={disabled}
             onPressIn={(e) => {
-                scale.set(withSpring(scaleTo, {
-                    damping: 15, stiffness: 300
-                }));
-                opacity.set(withTiming(0.8, {
-                    duration: 100
-                }));
+                if (!disabled) {
+                    scale.set(withSpring(scaleTo, {
+                        damping: 15, stiffness: 300
+                    }));
+                    opacity.set(withTiming(0.8, {
+                        duration: 100
+                    }));
+                }
                 if (onPressIn) onPressIn(e);
             }}
 
@@ -86,12 +107,14 @@ export function AnimatedPressable({
             }}
 
             onPress={(e) => {
-                triggerHaptic();
-                if (onPress) onPress(e);
+                if (!disabled) {
+                    triggerHaptic();
+                    if (onPress) onPress(e);
+                }
             }}
             {...rest}
         >
             {children}
         </AnimatedPressableComponent>
-    )
+    );
 }

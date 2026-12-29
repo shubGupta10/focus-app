@@ -25,19 +25,10 @@ export function FeedbackMessageInput({
 
     return (
         <View className="mb-6">
-            <Text className="text-text font-bold text-base mb-3">
+            <Text className="text-text font-bold text-[13px] mb-2.5 ml-2">
                 {getPromptLabel()}
             </Text>
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl p-5 min-h-[200px] justify-between shadow-sm"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.04,
-                    shadowRadius: 10,
-                }}
-            >
+            <View className="bg-surfaceElevated rounded-3xl p-5 min-h-[200px] justify-between">
                 <TextInput
                     value={message}
                     onChangeText={onChangeMessage}

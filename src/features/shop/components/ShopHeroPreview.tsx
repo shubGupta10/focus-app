@@ -55,8 +55,9 @@ export function ShopHeroPreview({
                     onPress={onBack}
                     hapticMode="light"
                     scaleTo={0.88}
-                    className="w-11 h-11 rounded-full items-center justify-center border border-border"
-                    style={{ backgroundColor: colors.surfaceElevated, elevation: 1 }}
+                    hitSlop={4}
+                    className="w-11 h-11 rounded-full items-center justify-center"
+                    style={{ backgroundColor: colors.surfaceElevated }}
                     accessibilityRole="button"
                     accessibilityLabel={t("common.actions.goBack")}
                 >
@@ -66,13 +67,13 @@ export function ShopHeroPreview({
                 <Pressable
                     onLongPress={onSecretBoost}
                     delayLongPress={600}
-                    className="h-11 px-4 rounded-full flex-row items-center border border-border active:opacity-85"
-                    style={{ backgroundColor: colors.surfaceElevated, elevation: 1 }}
+                    className="h-11 px-4 rounded-full flex-row items-center active:opacity-85"
+                    style={{ backgroundColor: colors.surfaceElevated }}
                     accessibilityRole="button"
                     accessibilityLabel={t("shop.hero.coinBalanceA11y", { coins: totalCoins })}
                 >
                     <CoinIcon size={18} />
-                    <Text className="text-text font-bold text-base ml-2">
+                    <Text className="text-text font-bold text-base ml-2 tabular-nums">
                         {formatCoinBalance(totalCoins)}
                     </Text>
                 </Pressable>

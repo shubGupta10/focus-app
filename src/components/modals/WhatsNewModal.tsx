@@ -166,7 +166,6 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
                         opacity: fadeAnim,
                         transform: [{ scale: scaleAnim }],
                         backgroundColor: colors.surfaceElevated,
-                        borderColor: colors.border,
                         height: modalHeight,
                         width: modalWidth,
                         elevation: 6,
@@ -175,12 +174,12 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
                         shadowOpacity: 0.12,
                         shadowRadius: 16,
                     }}
-                    className="rounded-[32px] p-6 border flex-col"
+                    className="rounded-[32px] p-6 flex-col"
                 >
                     {/* Header */}
                     <Text
                         style={{ color: colors.accent }}
-                        className="text-xs font-bold tracking-widest uppercase mb-1"
+                        className="text-xs font-bold mb-1"
                     >
                         {t("home.whatsNewModal.releaseNotes", { version: data.version })}
                     </Text>
@@ -212,7 +211,7 @@ export function WhatsNewModal({ visible, data, onClose }: WhatsNewModalProps) {
                         accessibilityLabel={t("common.actions.gotIt")}
                     >
                         <Text
-                            className="font-bold text-base tracking-wider uppercase"
+                            className="font-bold text-base"
                             style={{ color: colors.accentForeground }}
                         >
                             {t("common.actions.gotIt")}

@@ -1,7 +1,9 @@
 import { Material3Switch } from "@/components/Material3Switch";
+import { useTheme } from "@/contexts/ThemeContext";
 import { usePermissions } from "@/hooks/usePermissions";
 import { useSettings } from "@/hooks/useSettings";
 import { useAppStore } from "@/store/useAppStore";
+import Ionicons from "@expo/vector-icons/Ionicons";
 import FocusBlocker from "../../../../modules/focus-blocker/src/FocusBlockerModule";
 import * as Haptics from "expo-haptics";
 import { useCallback, useEffect, useState } from "react";
@@ -10,6 +12,7 @@ import { useTranslation } from "react-i18next";
 
 export function SettingNotificationCard() {
     const { t } = useTranslation();
+    const { colors } = useTheme();
     const { getSetting, setSetting } = useSettings();
     const { hasNotification, requestNotification } = usePermissions();
     const [hapticsEnabled, setHapticsEnabled] = useState(true);
@@ -76,35 +79,37 @@ export function SettingNotificationCard() {
     };
 
     return (
-        <View className="px-6 mb-6">
-            <Text className="text-accent font-bold text-sm tracking-widest uppercase mb-3 ml-2">
+        <View className="px-6 mb-5">
+            <Text className="text-accent font-bold text-[13px] mb-2.5 ml-2">
                 {t("settings.notifications.section")}
             </Text>
 
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl overflow-hidden"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
-            >
+            <View className="gap-[2px]">
                 <Pressable
                     onPress={() => handleHapticsToggle(!hapticsEnabled)}
-                    className="flex-row items-center justify-between p-5 active:opacity-80"
+                    className="bg-surfaceElevated flex-row items-center justify-between px-5 py-4 active:opacity-80"
+                    style={{
+                        borderTopLeftRadius: 24,
+                        borderTopRightRadius: 24,
+                        borderBottomLeftRadius: 6,
+                        borderBottomRightRadius: 6,
+                    }}
                     accessibilityRole="switch"
                     accessibilityState={{ checked: hapticsEnabled }}
                     accessibilityLabel={t("settings.notifications.hapticsA11y")}
                 >
-                    <View className="flex-1 pr-4">
-                        <Text className="text-text font-bold text-[16px] mb-1">
-                            {t("settings.notifications.hapticsTitle")}
-                        </Text>
-                        <Text className="text-textSecondary text-sm leading-5">
-                            {t("settings.notifications.hapticsDescription")}
-                        </Text>
+                    <View className="flex-row items-center flex-1 pr-4">
+                        <View className="w-7 items-center justify-center mr-4">
+                            <Ionicons name="phone-portrait-outline" size={22} color={colors.textSecondary} />
+                        </View>
+                        <View className="flex-1">
+                            <Text className="text-text font-bold text-[16px] mb-0.5">
+                                {t("settings.notifications.hapticsTitle")}
+                            </Text>
+                            <Text className="text-textSecondary text-sm leading-5">
+                                {t("settings.notifications.hapticsDescription")}
+                            </Text>
+                        </View>
                     </View>
                     <View pointerEvents="none">
                         <Material3Switch
@@ -114,28 +119,37 @@ export function SettingNotificationCard() {
                     </View>
                 </Pressable>
 
-                <View className="h-[1px] bg-border/40 mx-5" />
-
                 <Pressable
                     onPress={() => void handleStreakReminderToggle(!streakReminderEnabled)}
-                    className="flex-row items-center justify-between p-5 active:opacity-80"
+                    className="bg-surfaceElevated flex-row items-center justify-between px-5 py-4 active:opacity-80"
+                    style={{
+                        borderTopLeftRadius: 6,
+                        borderTopRightRadius: 6,
+                        borderBottomLeftRadius: 24,
+                        borderBottomRightRadius: 24,
+                    }}
                     accessibilityRole="switch"
                     accessibilityState={{ checked: streakReminderEnabled }}
                     accessibilityLabel={t("settings.notifications.streakReminderA11y", {
                         defaultValue: "Streak Reminder",
                     })}
                 >
-                    <View className="flex-1 pr-4">
-                        <Text className="text-text font-bold text-[16px] mb-1">
-                            {t("settings.notifications.streakReminderTitle", {
-                                defaultValue: "Streak Reminder",
-                            })}
-                        </Text>
-                        <Text className="text-textSecondary text-sm leading-5">
-                            {t("settings.notifications.streakReminderDescription", {
-                                defaultValue: "Sends an evening reminder if your active streak is still at risk today.",
-                            })}
-                        </Text>
+                    <View className="flex-row items-center flex-1 pr-4">
+                        <View className="w-7 items-center justify-center mr-4">
+                            <Ionicons name="flame-outline" size={22} color={colors.textSecondary} />
+                        </View>
+                        <View className="flex-1">
+                            <Text className="text-text font-bold text-[16px] mb-0.5">
+                                {t("settings.notifications.streakReminderTitle", {
+                                    defaultValue: "Streak Reminder",
+                                })}
+                            </Text>
+                            <Text className="text-textSecondary text-sm leading-5">
+                                {t("settings.notifications.streakReminderDescription", {
+                                    defaultValue: "Sends an evening reminder if your active streak is still at risk today.",
+                                })}
+                            </Text>
+                        </View>
                     </View>
                     <View pointerEvents="none">
                         <Material3Switch

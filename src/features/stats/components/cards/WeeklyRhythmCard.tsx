@@ -46,12 +46,12 @@ export function WeeklyRhythmCard() {
 
     return (
         <View className="mb-6">
-            <View className="flex-row justify-between items-center mb-3 px-1">
+            <View className="flex-row flex-wrap justify-between items-center gap-y-2 mb-3 px-1">
                 <Text className="text-textSecondary font-bold text-xs uppercase tracking-wider">
                     {t("progress.weekly.title")}
                 </Text>
 
-                <View className="flex-row items-center bg-surface border border-border rounded-full px-4 py-2">
+                <View className="flex-row items-center bg-surfaceElevated rounded-full px-4 py-2">
                     <Pressable
                         onPress={() => setWeekOffset(prev => prev - 1)}
                         hitSlop={12}
@@ -79,16 +79,7 @@ export function WeeklyRhythmCard() {
                 </View>
             </View>
 
-            <View
-                className="bg-surfaceElevated border border-border rounded-3xl p-6 shadow-sm"
-                style={{
-                    elevation: 2,
-                    shadowColor: "#000",
-                    shadowOffset: { width: 0, height: 4 },
-                    shadowOpacity: 0.06,
-                    shadowRadius: 10,
-                }}
-            >
+            <View className="bg-surfaceElevated rounded-3xl p-6">
                 <View className="flex-row items-baseline mb-7">
                     <Text className="text-text font-black text-3xl mr-2.5">
                         {totalString}
