@@ -109,7 +109,6 @@ export function RoutineCardInner({
                 </Text>
                 <Text
                     className={`text-xs mt-0.5 font-medium ${isLightActive ? "text-accentForeground" : "text-textSecondary"}`}
-                    style={isLightActive ? { opacity: 0.85 } : undefined}
                 >
                     {formatRoutineDays(routine.days_of_week)} · {formatDurationText(routine.start_time, routine.end_time)}
                 </Text>
@@ -161,11 +160,10 @@ export function RoutineCardInner({
                                 name="shield-checkmark-outline"
                                 size={13}
                                 color={isLightActive ? colors.accentForeground : colors.textSecondary}
-                                style={{ marginRight: 5, opacity: isLightActive ? 0.85 : 1 }}
+                                style={{ marginRight: 5 }}
                             />
                             <Text
                                 className={`text-xs font-medium ${isLightActive ? "text-accentForeground" : "text-textSecondary"}`}
-                                style={isLightActive ? { opacity: 0.85 } : undefined}
                             >
                                 {t("routines.card.defaultBlocklist", { defaultValue: "Default Blocked Apps" })}
                             </Text>
