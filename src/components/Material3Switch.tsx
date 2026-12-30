@@ -15,11 +15,14 @@ interface Material3SwitchProps {
     onValueChange: (val: boolean) => void;
     disabled?: boolean;
     hitSlop?: Insets | number;
+    inverted?: boolean;
 }
 
-export function Material3Switch({ value, onValueChange, disabled, hitSlop }: Material3SwitchProps) {
-    const { switchColors } = useTheme();
+export function Material3Switch({ value, onValueChange, disabled, hitSlop, inverted = false }: Material3SwitchProps) {
+    const { colors, switchColors } = useTheme();
     const progress = useSharedValue(value ? 1 : 0);
+    const activeTrackColor = inverted ? colors.accentForeground : switchColors.trackActive;
+    const activeThumbColor = inverted ? colors.accent : switchColors.thumbActive;
 
     useEffect(() => {
         progress.value = withSpring(value ? 1 : 0, {
@@ -36,7 +39,7 @@ export function Material3Switch({ value, onValueChange, disabled, hitSlop }: Mat
             backgroundColor: interpolateColor(
                 clamped,
                 [0, 1],
-                [switchColors.trackInactive, switchColors.trackActive]
+                [switchColors.trackInactive, activeTrackColor]
             ),
         };
     });
@@ -54,7 +57,7 @@ export function Material3Switch({ value, onValueChange, disabled, hitSlop }: Mat
             backgroundColor: interpolateColor(
                 clamped,
                 [0, 1],
-                [switchColors.thumbInactive, switchColors.thumbActive]
+                [switchColors.thumbInactive, activeThumbColor]
             ),
             left: margin,
         };
