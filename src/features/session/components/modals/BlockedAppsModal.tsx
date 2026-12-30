@@ -56,7 +56,7 @@ export function BlockedAppsModal({ visible, onClose, isStrict }: BlockedAppsModa
 
                             <View className="flex-1">
                                 <View className="flex-row items-center gap-2">
-                                    <Text className="text-text text-xl font-black tracking-tight" numberOfLines={1}>
+                                    <Text className="text-text text-xl font-black tracking-tight shrink" numberOfLines={1}>
                                         {t("home.blockedAppsModal.title")}
                                     </Text>
                                     <View className="bg-surface px-2 py-0.5 rounded-full">

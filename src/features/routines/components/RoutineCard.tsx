@@ -87,7 +87,7 @@ export function RoutineCardInner({
                     </Text>
                     {Boolean(routine.is_strict) && (
                         <View className={`px-2 py-0.5 rounded-md ${isLightActive ? "bg-surfaceElevated" : "bg-accent"}`}>
-                            <Text className={`text-[10px] font-bold ${isLightActive ? "text-accent" : "text-accentForeground"}`}>
+                            <Text className={`text-[10px] font-bold ${isLightActive ? "text-text" : "text-accentForeground"}`}>
                                 {t("routines.card.strictBadge")}
                             </Text>
                         </View>
