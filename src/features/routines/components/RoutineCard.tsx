@@ -29,8 +29,24 @@ export function RoutineCardInner({
     onDelete
 }: RoutineCardProps) {
     const { t } = useTranslation();
-    const { colors } = useTheme();
+    const { colors, isDarkMode } = useTheme();
     const isEnabled = Boolean(routine.is_enabled);
+    const isLightActive = !isDarkMode && isEnabled;
+    const cardBgClass = isDarkMode
+        ? isEnabled
+            ? "bg-accentMuted"
+            : "bg-surfaceElevated"
+        : isEnabled
+            ? "bg-accent"
+            : "bg-surfaceElevated";
+    const cutoutBorderColor = isDarkMode
+        ? isEnabled
+            ? colors.accentMuted
+            : colors.surfaceElevated
+        : isEnabled
+            ? colors.accent
+            : colors.surfaceElevated;
+    const chipBgClass = isLightActive ? "bg-surfaceElevated" : "bg-surface";
     const { installedApps } = useAppStore()
 
     const isCustomBlocklist = Boolean(routine.blocked_apps && routine.blocked_apps.trim().length > 0);
@@ -56,19 +72,22 @@ export function RoutineCardInner({
             scaleTo={0.98}
             hapticMode="light"
             disabled={disabled}
-            className={`rounded-[24px] p-5 mb-3 ${isEnabled ? "bg-accentMuted" : "bg-surfaceElevated"} ${disabled ? "opacity-55" : ""}`}
+            className={`rounded-[24px] p-5 mb-3 ${cardBgClass} ${disabled ? "opacity-55" : ""}`}
             accessibilityRole="button"
             accessibilityState={{ disabled }}
             accessibilityLabel={t("routines.card.a11y", { name: routine.name })}
         >
             <View className="flex-row items-center justify-between mb-1.5">
                 <View className="flex-row items-center flex-1 mr-3">
-                    <Text className="text-text font-bold text-lg mr-2" numberOfLines={1}>
+                    <Text
+                        className={`font-bold text-lg mr-2 ${isLightActive ? "text-accentForeground" : "text-text"}`}
+                        numberOfLines={1}
+                    >
                         {routine.name}
                     </Text>
                     {Boolean(routine.is_strict) && (
-                        <View className="bg-accent px-2 py-0.5 rounded-md">
-                            <Text className="text-accentForeground text-[10px] font-bold">
+                        <View className={`px-2 py-0.5 rounded-md ${isLightActive ? "bg-surfaceElevated" : "bg-accent"}`}>
+                            <Text className={`text-[10px] font-bold ${isLightActive ? "text-accent" : "text-accentForeground"}`}>
                                 {t("routines.card.strictBadge")}
                             </Text>
                         </View>
@@ -79,15 +98,19 @@ export function RoutineCardInner({
                     value={isEnabled}
                     onValueChange={onToggle}
                     disabled={disabled}
+                    inverted={isLightActive}
                     hitSlop={{ top: 10, bottom: 10, left: 6, right: 6 }}
                 />
             </View>
 
             <View>
-                <Text className="text-text font-semibold text-sm">
+                <Text className={`font-semibold text-sm ${isLightActive ? "text-accentForeground" : "text-text"}`}>
                     {formatTime12Hour(routine.start_time)} – {formatTime12Hour(routine.end_time)}
                 </Text>
-                <Text className="text-textSecondary text-xs mt-0.5 font-medium">
+                <Text
+                    className={`text-xs mt-0.5 font-medium ${isLightActive ? "text-accentForeground" : "text-textSecondary"}`}
+                    style={isLightActive ? { opacity: 0.85 } : undefined}
+                >
                     {formatRoutineDays(routine.days_of_week)} · {formatDurationText(routine.start_time, routine.end_time)}
                 </Text>
             </View>
@@ -98,9 +121,9 @@ export function RoutineCardInner({
                         <View className="flex-row items-center">
                             {displayApps.map((app, index) => (
                                 <View key={app.packageName}
-                                    className="w-6 h-6 rounded-full bg-surface border overflow-hidden items-center justify-center"
+                                    className={`w-6 h-6 rounded-full ${chipBgClass} border overflow-hidden items-center justify-center`}
                                     style={{
-                                        borderColor: isEnabled ? colors.accentMuted : colors.surfaceElevated,
+                                        borderColor: cutoutBorderColor,
                                         marginLeft: index > 0 ? -8 : 0,
                                         zIndex: 10 - index,
                                     }}
@@ -119,9 +142,9 @@ export function RoutineCardInner({
                             ))}
                             {extraCount > 0 && (
                                 <View
-                                    className="w-6 h-6 rounded-full bg-surface border items-center justify-center"
+                                    className={`w-6 h-6 rounded-full ${chipBgClass} border items-center justify-center`}
                                     style={{
-                                        borderColor: isEnabled ? colors.accentMuted : colors.surfaceElevated,
+                                        borderColor: cutoutBorderColor,
                                         marginLeft: -8,
                                         zIndex: 0,
                                     }}
@@ -137,10 +160,13 @@ export function RoutineCardInner({
                             <Ionicons
                                 name="shield-checkmark-outline"
                                 size={13}
-                                color={colors.textSecondary}
-                                style={{ marginRight: 5 }}
+                                color={isLightActive ? colors.accentForeground : colors.textSecondary}
+                                style={{ marginRight: 5, opacity: isLightActive ? 0.85 : 1 }}
                             />
-                            <Text className="text-textSecondary text-xs font-medium">
+                            <Text
+                                className={`text-xs font-medium ${isLightActive ? "text-accentForeground" : "text-textSecondary"}`}
+                                style={isLightActive ? { opacity: 0.85 } : undefined}
+                            >
                                 {t("routines.card.defaultBlocklist", { defaultValue: "Default Blocked Apps" })}
                             </Text>
                         </View>
@@ -156,7 +182,11 @@ export function RoutineCardInner({
                     accessibilityRole="button"
                     accessibilityLabel={t("routines.card.deleteA11y")}
                 >
-                    <Ionicons name="trash-outline" size={18} color={isEnabled ? colors.textSecondary : colors.textMuted} />
+                    <Ionicons
+                        name="trash-outline"
+                        size={18}
+                        color={isLightActive ? colors.accentForeground : isEnabled ? colors.textSecondary : colors.textMuted}
+                    />
                 </Pressable>
             </View>
         </AnimatedPressable>
